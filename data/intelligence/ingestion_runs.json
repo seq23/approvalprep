@@ -2,6 +2,20 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "a4d7e83f-6a61-4b09-9aa6-f2abbac30be9",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-11-28T20:11:35.822Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "37a9b400-4cb9-478e-b090-d983ae9ddf5b",
+      "connectorId": "competitor_sitemap_discovery",
+      "status": "COMPLETE",
+      "ranAt": "2026-11-28T20:11:35.537Z",
+      "recordsImported": 2
+    },
+    {
       "id": "1c0fec51-3a3a-43eb-8ebf-07a6c613c85a",
       "connectorId": "retest_outcome_evaluator",
       "status": "COMPLETE",
@@ -1892,21 +1906,6 @@
       "status": "COMPLETE",
       "ranAt": "2026-11-09T09:25:38.670Z",
       "recordsImported": 2
-    },
-    {
-      "id": "b953b4a9-ac9e-4261-9a73-f12c0c50129a",
-      "connectorId": "owned_site_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-09T09:25:37.196Z",
-      "recordsImported": 100
-    },
-    {
-      "id": "5271cacb-86f5-416d-886e-11fa86c5391f",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-09T09:25:37.095Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
     }
   ]
 }
