@@ -22,6 +22,7 @@
   "dependencyInstallPolicyOk": true,
   "fixtureTraceInput": true,
   "secretRefs": [
+    "BOSS_OPEN_LOOPS_TOKEN",
     "BUFFER_APPROVALPREP_ACCESS_TOKEN"
   ],
   "npmScripts": [
@@ -81,5 +82,5 @@
     }
   ],
   "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-  "traceId": "f05e327b86caa12c"
+  "traceId": "5efe42131c4cffc3"
 }

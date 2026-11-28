@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-21T11:41:50.341Z",
+  "generatedAt": "2026-11-28T19:08:18.170Z",
   "mode": "structural",
   "policy": "Lifecycle recommendations do not claim traffic, ranking, indexing, or conversion decay without live telemetry.",
   "items": [
@@ -776,7 +776,7 @@
     },
     {
       "route": "/mortgage/gift-letter-explanation",
-      "title": "Mortgage Gift Letter Explanation",
+      "title": "Mortgage Gift Letter Template",
       "risk": "medium",
       "pageFamily": "mortgage",
       "recommendedAction": "refresh",
@@ -947,6 +947,118 @@
       "title": "Rental Application Letter",
       "risk": "medium",
       "pageFamily": "apartment_rental",
+      "recommendedAction": "refresh",
+      "reasonCodes": [
+        "no_live_performance_data_yet"
+      ],
+      "priorityScore": 55,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": false
+    },
+    {
+      "route": "/debt-validation-letter",
+      "title": "Debt Validation Letter: Free Template and What the Law Requires",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/credit-bureau-dispute-addresses",
+      "title": "Credit Bureau Dispute Addresses: Equifax, Experian and TransUnion",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/equifax-dispute-address",
+      "title": "Equifax Dispute Address: Where to Mail a Credit Dispute",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/experian-dispute-address",
+      "title": "Experian Dispute Address: Where to Mail a Credit Dispute",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/transunion-dispute-address",
+      "title": "TransUnion Dispute Address: Where to Mail a Credit Dispute",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/lexington-law-alternative",
+      "title": "Lexington Law: Price, CFPB Record, DIY Option",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/adverse-action-notice",
+      "title": "Adverse Action Notice: What Your Denial Letter Means and What to Ask For",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/security-deposit-demand-letter",
+      "title": "Security Deposit Demand Letter: Free Template",
+      "risk": "medium",
+      "pageFamily": "rental",
       "recommendedAction": "refresh",
       "reasonCodes": [
         "no_live_performance_data_yet"

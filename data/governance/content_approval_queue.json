@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-21T11:41:50.644Z",
+  "generatedAt": "2026-11-28T19:08:18.423Z",
   "policy": "data/governance/publication_policy.json",
   "items": [
     {
@@ -335,10 +335,10 @@
       "path": "/mortgage/gift-letter-explanation",
       "risk": "medium",
       "currentStatus": "blocked",
-      "reason": "BLOCKED_PROHIBITED_CLAIM",
-      "requiredAction": "credit-repair-service",
+      "reason": "BLOCKED_MISSING_DISCLOSURE",
+      "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
       "sourceFile": "data/routes/route_manifest.json",
-      "sourceChecksum": "safeharbor-c5164d04b2ee4ad0",
+      "sourceChecksum": "safeharbor-c883206bc580aa35",
       "ownerApprovalRequired": true
     },
     {
@@ -482,6 +482,97 @@
       "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
       "sourceFile": "data/routes/route_manifest.json",
       "sourceChecksum": "safeharbor-f828696b3d1742df",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/debt-validation-letter",
+      "type": "safe_harbor",
+      "title": "/debt-validation-letter",
+      "path": "/debt-validation-letter",
+      "risk": "regulated",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_MISSING_DISCLOSURE",
+      "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-767906a3cfb63382",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/credit-bureau-dispute-addresses",
+      "type": "safe_harbor",
+      "title": "/credit-bureau-dispute-addresses",
+      "path": "/credit-bureau-dispute-addresses",
+      "risk": "regulated",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_MISSING_DISCLOSURE",
+      "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-721dbd6aea682c46",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/equifax-dispute-address",
+      "type": "safe_harbor",
+      "title": "/equifax-dispute-address",
+      "path": "/equifax-dispute-address",
+      "risk": "regulated",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_MISSING_DISCLOSURE",
+      "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-6f10157b8c4d8c66",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/experian-dispute-address",
+      "type": "safe_harbor",
+      "title": "/experian-dispute-address",
+      "path": "/experian-dispute-address",
+      "risk": "regulated",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_MISSING_DISCLOSURE",
+      "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-e6d18fac723b832e",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/transunion-dispute-address",
+      "type": "safe_harbor",
+      "title": "/transunion-dispute-address",
+      "path": "/transunion-dispute-address",
+      "risk": "regulated",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_MISSING_DISCLOSURE",
+      "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-314f6d0e4804bd5b",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/lexington-law-alternative",
+      "type": "safe_harbor",
+      "title": "/lexington-law-alternative",
+      "path": "/lexington-law-alternative",
+      "risk": "regulated",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_PROHIBITED_CLAIM",
+      "requiredAction": "credit-repair-service",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-a1879ee382d73b0a",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/adverse-action-notice",
+      "type": "safe_harbor",
+      "title": "/adverse-action-notice",
+      "path": "/adverse-action-notice",
+      "risk": "regulated",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_SOURCE_REQUIRED",
+      "requiredAction": "lender-obligation-claim",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-755142ba2970c713",
       "ownerApprovalRequired": true
     }
   ]
