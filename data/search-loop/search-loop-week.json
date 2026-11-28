@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W48",
   "site": "approvalprep.com",
-  "generated_at": "2026-11-27T19:55:12.920Z",
+  "generated_at": "2026-11-28T18:53:02.306Z",
   "state": "running",
   "published": 3,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 648,
+  "ai_bot_hits": 647,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -122,6 +122,24 @@
       "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
       "matched_by": "high token overlap (0.83 >= 0.6)",
       "at": "2026-11-27"
+    },
+    {
+      "query": "how to remove items from your credit report yourself",
+      "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
+      "matched_by": "same wording",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "how to remove negative items from credit report yourself for free online",
+      "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
+      "matched_by": "same wording",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "how to remove negative items from credit report yourself canada",
+      "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
+      "matched_by": "high token overlap (0.83 >= 0.6)",
+      "at": "2026-11-28"
     }
   ],
   "cap": {
@@ -131,9 +149,8 @@
     "why": "down from 36 to 32: Google impressions fell to 34 in the last 28 days from 45 in the 28 before"
   },
   "notes": [
-    "cap: down from 36 to 32: Google impressions fell to 34 in the last 28 days from 45 in the 28 before",
-    "BUILD distinct gate: 9 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 1: 1 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -250,5 +267,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46059891394"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46178213715"
 }
