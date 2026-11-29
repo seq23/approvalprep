@@ -27,6 +27,15 @@ function open(c: Ctx) {
   c.sim.freshInstall(c.app); c.sim.launch();
   if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
 }
+/** Opens one of the app's links as another app would. iOS first asks "Open in “ApprovalPrep”?" (gate run 46207052435):
+ *  that is iOS's prompt, not the app, so the harness answers Open; a prompt with no Open button is a TestError. */
+function openLink(c: Ctx, url: string) {
+  c.sim.openUrl(url);
+  if (!c.ui.waitFor(els => find(els, /^Open in “ApprovalPrep”\?$/), 8_000, 'iOS\'s open-in prompt', false)) return;
+  const open = c.ui.tree().find(e => e.type === 'Button' && e.text === 'Open');
+  if (!open) throw new TestError('iOS asked to open the link but showed no Open button');
+  c.ui.tapPoint(Math.round((open.box.x1 + open.box.x2) / 2), Math.round((open.box.y1 + open.box.y2) / 2), 'open-in-prompt');
+}
 function see(c: Ctx, m: Match, what: string): El { return c.ui.seek(m) ?? fail(`${what}: "${String(m)}" is not on the screen (it says: ${words(c.ui.tree())})`); }
 function absent(c: Ctx, m: Match, what: string) { const e = c.ui.anywhere(m); if (e) fail(`${what}: "${e.text.slice(0, 120)}" is on the screen`); }
 function waitScreen(c: Ctx, m: Match, what: string, ms = 30_000): El {
@@ -131,7 +140,7 @@ function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
 export const CHECKS: Record<string, Check> = {
   /** tap-through first-open; review notes 3 "Open the app. There is no account and no sign-in." and "Kits (listed on
    *  Home)". */
-  'first-open': { min: 13, run(c) {
+  'first-open': { min: PRODUCTS.length + 3, run(c) { // seen: the dispute letter, the kits heading, each kit, the self-help line
     open(c);
     see(c, 'Free credit bureau dispute letter ›', 'Home');
     absent(c, /sign in|log in|create (an )?account|password/i, 'no account and no sign-in');
@@ -162,13 +171,13 @@ export const CHECKS: Record<string, Check> = {
   'paid-unreachable': { min: 40, run(c) {
     open(c);
     for (const l of KIT_LETTERS) {
-      c.sim.openUrl(`approvalprep://letters/${l.kind}`);
+      openLink(c, `approvalprep://letters/${l.kind}`);
       waitScreen(c, /^See the (Credit Letter Kit|Letter of Explanation Kit) ›$/, `${l.name} opened by link`);
       for (const m of PAID_CONTENT) absent(c, m, `${l.name} by link, not bought`);
     }
     for (const p of PRODUCTS.filter(x => x.screen !== '/letters/unlock')) {
       const q = new URLSearchParams(p.params as Record<string, string>).toString();
-      c.sim.openUrl(`approvalprep:/${p.screen}${q ? `?${q}` : ''}`);
+      openLink(c, `approvalprep:/${p.screen}${q ? `?${q}` : ''}`);
       waitScreen(c, 'Restore purchase', `${p.name} opened by link`);
       for (const m of PAID_CONTENT) absent(c, m, `${p.name} by link, not bought`);
     }

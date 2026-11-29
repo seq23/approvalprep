@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { decide, evidenced } from '../scripts/device-gate/gate';
 import { CHECKS, JOURNEYS } from '../scripts/device-gate/checks';
-import { clear, elements, find, type AxNode } from '../scripts/device-gate/ui';
+import { clear, elements, find, matches, region, type AxNode } from '../scripts/device-gate/ui';
 // @ts-ignore plain JavaScript module
 import { join as joinGroups, passed, GROUPS } from '../scripts/device-gate/result.mjs';
 import { ALL_KIT_IDS, COMPLETE_BUNDLE, UPGRADE_TIERS, kitPrice } from '../src/kit';
@@ -83,8 +83,32 @@ test('a tap is refused under the keyboard or the tab bar, and a word finds the b
   assert.equal(clear(els, 'Missing ›').ok, false);
   assert.equal(find(els, 'Your full name', 'field')?.type, 'TextField');
   assert.equal(find(els, 'Your full name')?.type, 'StaticText');
-  const withKb = elements({ ...tree, children: [...tree.children!, { type: 'Keyboard', frame: { x: 0, y: 280, width: 402, height: 300 } }] });
+  // The keyboard exactly as AXe gave it (gate run 46207052435): a Group by id, its keys as children. A key is never a
+  // target, and a button under it is refused.
+  const kb: AxNode = { type: 'Group', AXUniqueId: 'inputView', frame: { x: 0, y: 280, width: 402, height: 300 }, children: [
+    { type: 'Group', AXUniqueId: 'UIKeyboardLayoutStar Preview', frame: { x: 0, y: 290, width: 402, height: 233 }, children: [
+      { type: 'Button', AXLabel: 'P', frame: { x: 360, y: 300, width: 40, height: 54 } }] }] };
+  const withKb = elements({ ...tree, children: [...tree.children!, kb] });
   assert.deepEqual((clear(withKb, 'Print ›') as { why: string }).why, 'keyboard');
+  assert.equal(find(withKb, 'P'), undefined, 'a key of the keyboard is never a target');
+});
+
+test('words match as a person reads them: capitals drawn by a style are the same words, and the header is not the page', () => {
+  const tree: AxNode = { type: 'Application', frame: { x: 0, y: 0, width: 402, height: 874 }, children: [
+    { type: 'Button', AXLabel: 'Back', frame: { x: 20, y: 60, width: 70, height: 48 } },
+    { type: 'ScrollArea', frame: { x: 0, y: 116, width: 402, height: 675 }, children: [
+      { type: 'StaticText', AXLabel: 'QUESTION 1 OF 9', frame: { x: 16, y: 275, width: 370, height: 16 } },
+      { type: 'Button', AXLabel: 'Under the header ›', frame: { x: 16, y: 70, width: 370, height: 30 } }] },
+    { type: 'Button', AXLabel: 'Home, current tab', frame: { x: 0, y: 791, width: 101, height: 49 } },
+  ] };
+  const els = elements(tree);
+  assert.equal(find(els, 'Question 1 of 9')?.text, 'QUESTION 1 OF 9');
+  assert.ok(matches(els.find(e => e.text === 'QUESTION 1 OF 9')!, /^Question \d+ of \d+/), 'a RegExp written in the code\'s case still sees the capitals');
+  assert.equal(find(els, 'Question 2 of 9'), undefined);
+  assert.equal((clear(els, 'Under the header ›') as { why: string }).why, 'above');
+  assert.deepEqual([region(els).y1, region(els).y2], [116, 789]);
+  const noScroll = elements({ ...tree, children: [tree.children![0]!, tree.children![2]!] });
+  assert.equal(region(noScroll).y1, 112, 'the "Back" button (as iOS reads it) bounds the page from above');
 });
 
 test('every in-app product id is in the StoreKit configuration as a one-time product at its approved price', () => {

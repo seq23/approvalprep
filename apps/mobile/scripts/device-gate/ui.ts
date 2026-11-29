@@ -18,29 +18,36 @@ export interface AxNode { AXUniqueId?: string | null; AXLabel?: string | null; A
 /** Every element with a size, in tree order (AXe's describe-ui: frames in points). */
 export function elements(root: AxNode | AxNode[]): El[] {
   const out: El[] = [];
-  const walk = (n: AxNode) => {
+  const walk = (n: AxNode, inKb: boolean) => {
     const f = n.frame, box = f && f.width > 0 && f.height > 0 ? { x1: Math.round(f.x), y1: Math.round(f.y), x2: Math.round(f.x + f.width), y2: Math.round(f.y + f.height) } : null;
-    const kb = /keyboard/i.test(`${n.type ?? ''} ${n.role ?? ''}`);
+    const kb = inKb || KEYBOARD_IDS.has(n.AXUniqueId ?? '');
     if (box) out.push({ text: norm(n.AXLabel || n.title || ''), type: kb ? 'Keyboard' : String(n.type ?? n.role ?? ''), box, enabled: n.enabled !== false, value: n.AXValue ?? '' });
-    for (const c of n.children ?? []) walk(c);
+    for (const c of n.children ?? []) walk(c, kb);
   };
-  for (const r of Array.isArray(root) ? root : [root]) walk(r);
+  for (const r of Array.isArray(root) ? root : [root]) walk(r, false);
   return out;
 }
+/** The iOS keyboard as AXe's describe-ui gives it: a Group with one of these ids, its keys ("q", "shift", "return")
+ *  as its children (gate run 46207052435, website-order-refused). Everything under it is the keyboard, never a target:
+ *  a tap meant for a box under the keyboard once pressed its "g" key. */
+export const KEYBOARD_IDS = new Set(['inputView', 'UIKeyboardLayoutStar Preview']);
 export const norm = (s: string) => s.replace(/[ \s]+/g, ' ').trim();
-/** A string matches the element's words exactly, or as their start (a row reads "title, sub"); a RegExp anywhere. */
+/** A string matches the element's words exactly, or as their start (a row reads "title, sub"); a RegExp anywhere.
+ *  Letter case never counts: the app draws its small labels in capitals with a style, so iOS reads "QUESTION 1 OF 9"
+ *  where the code says "Question 1 of 9" (gate run 46207052435), and a person reads both as the same words. */
 export function matches(e: El, m: Match): boolean {
-  if (typeof m !== 'string') return m.test(e.text);
-  const t = e.text, w = norm(m);
+  if (typeof m !== 'string') return caseless(m).test(e.text);
+  const t = e.text.toLowerCase(), w = norm(m).toLowerCase();
   return t === w || t.startsWith(`${w},`) || t.startsWith(`${w} `) || t.startsWith(w) && w.endsWith('›');
 }
+const caseless = (m: RegExp) => m.flags.includes('i') ? m : new RegExp(m.source, `${m.flags}i`);
 const FIELD = /Text(Field|Area|View)|SecureTextField|SearchField/i;
 export type Kind = 'any' | 'field';
 /** The element a person would mean: an exact match first, then a start; a field only when asked for one. */
 export function find(els: El[], m: Match, kind: Kind = 'any'): El | undefined {
   const pool = els.filter(e => kind === 'field' ? FIELD.test(e.type) : !FIELD.test(e.type) && e.type !== 'Keyboard');
   const hits = pool.filter(e => matches(e, m));
-  return hits.find(e => typeof m === 'string' && e.text === norm(m)) ?? hits[0];
+  return hits.find(e => typeof m === 'string' && e.text.toLowerCase() === norm(m).toLowerCase()) ?? hits[0];
 }
 export const center = (b: Box) => ({ x: Math.round((b.x1 + b.x2) / 2), y: Math.round((b.y1 + b.y2) / 2) });
 const overlaps = (a: Box, b: Box) => Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1) > 2 && Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1) > 2;
@@ -50,13 +57,16 @@ export function keyboard(els: El[]): Box | null {
 }
 /** The app's four tabs (src/screens.ts TABS), read as iOS says them ("Home, current tab"). */
 export const TAB = /^(Home|Write a letter|My letters|☰ More)(, current tab)?$/;
-/** The part of the screen a tap can reach: under the stack header ("← Back" / "✕ Close") or the status bar, above the
- *  tab bar. */
+/** The part of the screen a tap can reach: the page's scroll view (under the stack header, whose back button iOS reads
+ *  as "Back", and the screen title), above the tab bar. With no scroll view: under the header or the status bar. */
 export function region(els: El[]): Box {
   const screen = els[0]?.box ?? { x1: 0, y1: 0, x2: 402, y2: 874 }, h = screen.y2 - screen.y1;
   const tabs = els.filter(e => TAB.test(e.text) && e.box.y1 > h * 0.8);
-  const head = els.filter(e => /^(← Back|✕ Close)$/.test(e.text) && e.box.y2 < h * 0.25);
-  return { x1: screen.x1, x2: screen.x2, y1: head.length ? Math.max(...head.map(e => e.box.y2)) + 4 : 54, y2: tabs.length ? Math.min(...tabs.map(e => e.box.y1)) - 2 : screen.y2 - 34 };
+  const head = els.filter(e => /^(← )?Back$|^(✕ )?Close$/.test(e.text) && e.box.y2 < h * 0.25);
+  const page = els.filter(e => e.type === 'ScrollArea' && e.box.y1 >= screen.y1 && e.box.y2 <= screen.y2).sort((a, b) => (b.box.y2 - b.box.y1) - (a.box.y2 - a.box.y1))[0];
+  const y1 = Math.max(head.length ? Math.max(...head.map(e => e.box.y2)) + 4 : 54, page ? page.box.y1 : 0);
+  const y2 = Math.min(tabs.length ? Math.min(...tabs.map(e => e.box.y1)) - 2 : screen.y2 - 34, page ? page.box.y2 : screen.y2);
+  return { x1: screen.x1, x2: screen.x2, y1, y2 };
 }
 export type Clear = { ok: true; x: number; y: number } | { ok: false; why: 'missing' | 'keyboard' | 'above' | 'below'; target?: Box; view: Box };
 /** Can a tap at the target's centre reach it? Not under the keyboard, the header or the tab bar. */
