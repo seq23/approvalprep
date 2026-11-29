@@ -161,7 +161,16 @@ export class Ui {
     this.log(`type into "${String(label)}"`);
     this.tapPoint(p.x, p.y, 'focus');
     if (had) this.act('erase', ['key-sequence', '--keycodes', Array(had + 10).fill('42').join(',')]); // 42 = Delete
-    this.act('type', ['type', text]); this.steps++; pause(400);
+    // The first key alone, then the rest once its echo has come back: on a loaded CI Simulator the app's answer to the
+    // first key lands late and puts the cursor back after it, so the keys typed meanwhile end up after the rest (gate
+    // run 46220098016: "TEST name general" read "TralEST name gene", the cursor always at 1). A person's first key is
+    // answered before the second; the box must still hold exactly what was typed.
+    const first = text.slice(0, 1), rest = text.slice(1);
+    this.act('type', ['type', first]);
+    this.waitFor(els => { const e = find(els, label, 'field'); return e && e.value === first ? e : undefined; }, 10_000, `"${String(label)}" to show the first key`, false);
+    pause(1500);
+    if (rest) this.act('type', ['type', rest]);
+    this.steps++; pause(400);
     const got = this.waitFor(els => { const e = find(els, label, 'field'); return e && norm(e.value) === norm(text) ? e : undefined; }, 20_000, `"${String(label)}" to hold what was typed`, false);
     if (!got) throw new TestError(`"${String(label)}": the box does not hold what was typed (it shows "${find(this.tree(), label, 'field')?.value ?? '—'}")`);
     this.closeKeyboard();
