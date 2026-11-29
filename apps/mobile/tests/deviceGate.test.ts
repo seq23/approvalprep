@@ -215,18 +215,19 @@ test('kits-open-unpaid: one run names every broken kit, and the kits after a bro
 
 test('paid-unreachable: one run names every broken link, each by its title', () => {
   const kitLetters = [...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
-  const broken = new Set([kitLetters[1]!.name, 'Loan Prep Letter Kit']);
+  // Two broken letters and two broken kits: a loop that stopped at its first would leave the second unnamed.
+  const broken = new Set([kitLetters[1]!.name, kitLetters[4]!.name, 'Loan Prep Letter Kit', 'Complete ApprovalPrep Bundle']);
   const walk = () => fakeCtx((how, what) => {
     if (how === 'launch') return homeScreen();
     if (how !== 'link') return undefined;
     const u = String(what), letter = kitLetters.find(l => u === `approvalprep://letters/${l.kind}`);
     if (letter) return [el(letter.name, 'Heading'), ...(broken.has(letter.name) ? [el('Question 1 of 5')] : [el('See the Credit Letter Kit ›')])];
     const p = PRODUCTS.find(x => u.startsWith(`approvalprep:/${x.screen}`) && u.includes(new URLSearchParams(x.params as Record<string, string>).toString()));
-    return p ? [el(p.name, 'Heading'), ...(broken.has(p.name) ? [el('Open the PDF guide ›')] : []), el('Restore purchase')] : [el('Nothing')];
+    return p ? [el(p.name, 'Heading'), ...(broken.has(p.name) ? [el('Open the PDF guide ›')] : [el('Restore purchase')])] : [el('Nothing')];
   });
   const a = run('paid-unreachable', walk().ctx);
   assert.equal(a.result, 'fail');
-  assert.match(a.why, /^2 misses: /);
+  assert.match(a.why, /^4 misses: /);
   for (const k of broken) assert.ok(a.why.includes(k), `the run names ${k}: ${a.why}`);
   broken.clear();
   assert.equal(run('paid-unreachable', walk().ctx).result, 'pass');
