@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, decide, evidenced, notCaught, patchNames, type Attempt } from '../scripts/device-gate/gate';
 import { AppFail, TestError } from '../scripts/device-gate/sim';
-import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, type Ctx } from '../scripts/device-gate/checks';
 import { clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -284,4 +284,16 @@ test('a mutation is caught only when no try passed, and when the verdict names w
   // The new mutations' names are real titles the app shows: a kit's name, a Studio question.
   assert.ok(PRODUCTS.some(x => x.name === patchNames('/w/apps/mut-one-kit-broken/ApprovalPrep.app')[0]));
   assert.ok(situations.find(x => x.id === 'loan')!.fields.some(x => x.label === patchNames('/w/apps/mut-studio-pdf-answer/ApprovalPrep.app')[0]));
+});
+
+test('no share sheet: the app still making the first PDF since boot is the Simulator warming WebKit (tried again); any other is a fail', () => {
+  assert.equal(noSheet('opening', true), 'not-run', 'gate run 46264936391: first WebKit page on a fresh Simulator, still "Opening PDF…"');
+  assert.equal(noSheet('opening', false), 'fail', 'a warm Simulator still making the PDF at 60 s is the app');
+  assert.equal(noSheet('none', true), 'fail', 'no sheet and no "Opening PDF…" is the app, even first');
+  assert.equal(noSheet('none', false), 'fail');
+  coldBoot();
+  assert.equal(firstPdfSinceBoot(), true);
+  assert.equal(firstPdfSinceBoot(), false, 'only the first PDF after a boot is excused');
+  coldBoot();
+  assert.equal(firstPdfSinceBoot(), true, 'a reboot makes the next PDF the first again');
 });

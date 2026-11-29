@@ -107,14 +107,31 @@ export function shareState(lines: Line[]): 'sheet' | 'opening' | 'none' {
   if (distinct(lines, SHARE_ACTIONS) >= 2) return 'sheet';
   return lines.some(l => /^Opening PDF/.test(l.text)) ? 'opening' : 'none';
 }
+/** Whether this Simulator has made a PDF since it booted (gate.ts calls coldBoot() on every boot). The first PDF after a
+ *  boot is the first WebKit page on that Simulator: in gate run 46264936391 (group C, studio-credit try 1) its WebKit
+ *  processes took 3.3 s to launch (0.9 s on try 2), the page got its navigation decision 39 s after the load began, and
+ *  the app still said "Opening PDF…" at 72 s; try 2 on the same Simulator had the sheet in 4 s. */
+let pdfSinceBoot = false;
+export function coldBoot() { pdfSinceBoot = false; }
+/** True for this Simulator's first PDF since boot, false for every later one. */
+export function firstPdfSinceBoot(): boolean { const first = !pdfSinceBoot; pdfSinceBoot = true; return first; }
+/** The sheet never came. The app still making the PDF on this Simulator's first PDF since boot is the Simulator warming
+ *  WebKit (not-run: tried again on a clean state, where it must come in time); every other miss is the app's fail. */
+export function noSheet(state: 'sheet' | 'opening' | 'none', firstSinceBoot: boolean): 'fail' | 'not-run' {
+  return state === 'opening' && firstSinceBoot ? 'not-run' : 'fail';
+}
 /** 30 s for the sheet, and 30 s more only while the app itself shows it is still making the PDF (gate run 46228160387:
- *  the sheet was sliding up at 30 s, "Opening PDF…" on screen the read before). 60 s at most; then a fail. */
+ *  the sheet was sliding up at 30 s, "Opening PDF…" on screen the read before). 60 s at most; then noSheet(). */
 function shareSheet(c: Ctx, what: string) {
-  const t0 = Date.now();
+  const t0 = Date.now(), first = firstPdfSinceBoot();
   if (!waitLines(c, 'share', l => shareState(l) === 'sheet', 30_000)) {
     const now = shareState(readScreen(c, 'share-after-30s'));
-    if (now !== 'opening' || !waitLines(c, 'share-slow', l => shareState(l) === 'sheet', 30_000))
-      fail(`${what}: no share sheet (OCR read no share actions in ${Math.round((Date.now() - t0) / 1000)} s${now === 'opening' ? '; the app still said "Opening PDF…"' : ''})`);
+    if (now !== 'opening' || !waitLines(c, 'share-slow', l => shareState(l) === 'sheet', 30_000)) {
+      const end = now === 'opening' ? shareState(readScreen(c, 'share-end')) : now;
+      const why = `${what}: no share sheet (OCR read no share actions in ${Math.round((Date.now() - t0) / 1000)} s${end === 'opening' ? '; the app still said "Opening PDF…"' : ''})`;
+      if (noSheet(end, first) === 'not-run') throw new TestError(`${why}, on this Simulator's first PDF since boot (WebKit cold)`);
+      fail(why);
+    }
     c.log(`${what}: the share sheet came after ${Math.round((Date.now() - t0) / 1000)} s, the app making the PDF until then`);
   }
   closeSheet(c, 'share', SHARE_ACTIONS);
