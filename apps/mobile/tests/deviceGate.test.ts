@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { attempt, decide, evidenced } from '../scripts/device-gate/gate';
 import { AppFail, TestError } from '../scripts/device-gate/sim';
-import { CHECKS, JOURNEYS } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, shareState } from '../scripts/device-gate/checks';
 import { clear, elements, find, keyboard, matches, region, type AxNode } from '../scripts/device-gate/ui';
 // @ts-ignore plain JavaScript module
 import { join as joinGroups, passed, GROUPS } from '../scripts/device-gate/result.mjs';
@@ -39,6 +39,14 @@ test('every miss in a check is reported in one go: misses fail the try with all 
   assert.equal(attempt(() => { throw new TestError('AXe saw nothing'); }, []).result, 'not-run');
   const app = attempt(() => { throw new AppFail('no Restore purchase'); }, ['buy button missing']);
   assert.equal(app.result, 'fail'); assert.match(app.why, /buy button missing.*then no Restore purchase/);
+});
+
+test('the share sheet wait runs longer only while the app shows it is making the PDF', () => {
+  const L = (...t: string[]) => t.map((text, i) => ({ x: 20, y: 100 + 60 * i, w: 200, h: 30, text }));
+  assert.equal(shareState(L('Copy', 'Save to Files', 'Print')), 'sheet');
+  assert.equal(shareState(L('Opening PDF...', 'Print ›', 'Copy draft')), 'opening', 'run 46228160387: the PDF still being made');
+  assert.equal(shareState(L('Save or share PDF ›', 'Print ›', 'Copy draft', 'Share draft')), 'none', 'the app\'s own buttons are not the sheet');
+  assert.equal(shareState(L('Copy')), 'none', 'one action is not the sheet');
 });
 
 test('Rule 0: a pass with too few steps or no video/screenshot on disk is not-run', () => {

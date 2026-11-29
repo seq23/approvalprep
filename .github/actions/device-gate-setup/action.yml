@@ -33,14 +33,16 @@ runs:
         for z in packed/*.zip; do n=$(basename "$z" .zip); mkdir -p "apps/$n"; ditto -x -k "$z" "apps/$n"; test -d "apps/$n/ApprovalPrep.app"; done; ls apps
     - name: Install AXe
       shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
         # AXe (github.com/cameroncooke/AXe) reads the screen and taps in about a second a call; Maestro restarted its
         # iPhone driver on every call (keepmyproof gate run 46172617809).
         # The same archive the Homebrew formula installs (cameroncooke/homebrew-axe Formula/axe.rb, v2.2.0), pinned by its
-        # sha256 and fetched with retries: cloning the tap on every run failed once with a GitHub 401 (gate run
-        # 46228160387, group A). A wrong checksum stops the step; nothing runs on an unchecked AXe.
+        # sha256 and fetched with retries: cloning the tap on every run failed with a GitHub 401 (gate run
+        # 46228160387: groups A, B and D, "could not read Username"); the workflow's own token, so it is never anonymous. A wrong checksum stops the step; nothing runs on an unchecked AXe.
         v=2.2.0 sum=66a8696752fe14266a111a231510ac233ce113ba39585aecf945b1e93ee899c1 dir="$RUNNER_TEMP/axe"
-        curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/axe.tar.gz" "https://github.com/cameroncooke/AXe/releases/download/v$v/AXe-macOS-homebrew-v$v.tar.gz"
+        curl -fsSL -H "Authorization: Bearer $GH_TOKEN" --retry 4 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/axe.tar.gz" "https://github.com/cameroncooke/AXe/releases/download/v$v/AXe-macOS-homebrew-v$v.tar.gz"
         echo "$sum  $RUNNER_TEMP/axe.tar.gz" | shasum -a 256 -c -
         mkdir -p "$dir" && tar -xzf "$RUNNER_TEMP/axe.tar.gz" -C "$dir"
         test -x "$dir/axe" && test -d "$dir/Frameworks" && test -d "$dir/AXe_AXe.bundle"

@@ -82,8 +82,22 @@ const SHARE_ACTIONS = /^(Copy|Save to Files|AirDrop|Messages|Mail|Markup|Notes|R
 const PRINT_SHEET = /^(Printer|Print Options|Options|Copies|Select Printer|No Printer Selected|Range|Paper Size|Layout)$/;
 const distinct = (lines: Line[], re: RegExp) => new Set(lines.filter(l => re.test(l.text)).map(l => l.text)).size;
 /** The share sheet shows the PDF: two of its own actions on screen, read by OCR (another process's view). */
+/** What a screen read shows after "Save or share PDF": the sheet (two of its own actions), the app still making the PDF
+ *  (its button reads "Opening PDF…"), or neither. */
+export function shareState(lines: Line[]): 'sheet' | 'opening' | 'none' {
+  if (distinct(lines, SHARE_ACTIONS) >= 2) return 'sheet';
+  return lines.some(l => /^Opening PDF/.test(l.text)) ? 'opening' : 'none';
+}
+/** 30 s for the sheet, and 30 s more only while the app itself shows it is still making the PDF (gate run 46228160387:
+ *  the sheet was sliding up at 30 s, "Opening PDF…" on screen the read before). 60 s at most; then a fail. */
 function shareSheet(c: Ctx, what: string) {
-  if (!waitLines(c, 'share', l => distinct(l, SHARE_ACTIONS) >= 2, 30_000)) fail(`${what}: no share sheet (OCR read no share actions in 30 s)`);
+  const t0 = Date.now();
+  if (!waitLines(c, 'share', l => shareState(l) === 'sheet', 30_000)) {
+    const now = shareState(readScreen(c, 'share-after-30s'));
+    if (now !== 'opening' || !waitLines(c, 'share-slow', l => shareState(l) === 'sheet', 30_000))
+      fail(`${what}: no share sheet (OCR read no share actions in ${Math.round((Date.now() - t0) / 1000)} s${now === 'opening' ? '; the app still said "Opening PDF…"' : ''})`);
+    c.log(`${what}: the share sheet came after ${Math.round((Date.now() - t0) / 1000)} s, the app making the PDF until then`);
+  }
   closeSheet(c, 'share', SHARE_ACTIONS);
 }
 /** Closes a system sheet: a slow drag down from its top half, then Cancel/Close by OCR if it is still there. */
