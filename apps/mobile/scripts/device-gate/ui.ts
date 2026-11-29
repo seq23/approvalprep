@@ -89,6 +89,8 @@ export class Ui {
   static blankMs = 20_000;
   /** Taps, typing and things seen: a check that passes with fewer than its minimum did not walk its journey (Rule 0). */
   steps = 0;
+  /** Stack samples taken this try (waitFor, a wait past 8 s). */
+  samples = 0;
   constructor(private sim: Sim, private dir: string, private log: (s: string) => void) { mkdirSync(dir, { recursive: true }); }
   last = '';
   tree(): El[] {
@@ -177,12 +179,18 @@ export class Ui {
   }
   /** Polls the screen until `pick` returns something; undefined after `ms` (or a TestError when `must`). */
   waitFor<T>(pick: (els: El[]) => T | undefined | false | null, ms: number, what: string, must = true): T | undefined {
-    const end = Date.now() + ms;
-    let blankSince = 0;
+    const start = Date.now(), end = start + ms;
+    let blankSince = 0, sampled = false;
     for (;;) {
       const els = this.tree();
       const v = pick(els);
       if (v) return v;
+      // A wait past 8 s: one stack sample of the app, as evidence of what it is stuck in (at most 3 a try).
+      if (!sampled && Date.now() - start > 8_000 && this.samples < 3) {
+        sampled = true; const f = `${this.dir}/../stall-${++this.samples}.txt`;
+        this.log(`slow: ${what} not seen after ${Math.round((Date.now() - start) / 1000)} s; app sampled to ${f.split('/').slice(-2).join('/')}`);
+        this.sim.sampleApp(f);
+      }
       // A screen with no element at all for 20 s is AXe gone blind, never the app (keepmyproof gate run 46188281479).
       if (els.length > 1) blankSince = 0; else if (!blankSince) blankSince = Date.now();
       else if (Date.now() - blankSince > Ui.blankMs) throw new TestError(`${BLIND}: AXe read no element for ${Math.round(Ui.blankMs / 1000)} s while waiting for ${what}`);

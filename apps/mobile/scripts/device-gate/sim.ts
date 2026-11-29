@@ -81,6 +81,15 @@ export class Sim {
       { encoding: 'utf8', timeout: 120_000, maxBuffer: 64 * 1024 * 1024 });
     try { writeFileSync(file, (r.stdout || '') + (r.stderr ? `\n[stderr] ${r.stderr}` : '')); } catch { /* evidence only */ }
   }
+  /** Evidence only, never judged: every thread's stack of the app for 3 s (macOS `sample`; a Simulator app is a Mac
+   *  process). Taken when a wait runs long, so a stall names the call it is stuck in. */
+  sampleApp(file: string) {
+    const pid = run('pgrep', ['-n', '-f', `${PROCESS}.app/${PROCESS}`]).out.trim().split('\n')[0];
+    if (!pid) { writeFileSync(file, 'no app process to sample'); return; }
+    let r = run('sample', [pid, '3', '-mayDie', '-file', file], { timeout: 60_000 });
+    if (r.status !== 0) r = run('sudo', ['-n', 'sample', pid, '3', '-mayDie', '-file', file], { timeout: 60_000 });
+    if (r.status !== 0) writeFileSync(file, `sample of ${pid} failed (${r.status}): ${(r.err || r.out).slice(-300)}`);
+  }
   screenshot(file: string) { this.simctl(['io', this.udid, 'screenshot', file], false); }
   /** Screen video of one check attempt; stop() finishes the file. */
   record(file: string): { stop(): Promise<void> } {
