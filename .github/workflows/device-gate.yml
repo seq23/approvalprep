@@ -1,0 +1,248 @@
+# Copied from: keepmyproof .github/workflows/device-gate.yml @ 50a866b. Changed: one Release build (ApprovalPrep has
+# no gate seam: the app is driven only through its screens), the app lives in apps/mobile, and the gate runs on every
+# pull request to main that touches the app, and again on main once merged.
+# THE DEVICE GATE (docs/device-gate.md, apps/mobile/scripts/device-gate/gate.ts): ApprovalPrep's real
+# iPhone app, built in Release for the iOS Simulator from this commit, walked by a robot through every journey of
+# tap-through.json and every step of apps/mobile/store/app-review-notes.txt, on free GitHub macOS runners.
+# The build carries no store key (EXPO_PUBLIC_AP_REVENUECAT_IOS_KEY lives in EAS, never here), so it cannot buy:
+# the purchase journeys stop at "nothing paid is reachable unpaid" (docs, Not built). It never builds for a store.
+#
+# Mutation proof (apps/mobile/scripts/device-gate/mutations/*.patch): each patch breaks the app for its checks. A push
+# to a device-gate/mutate* branch (or a manual run with mutate=<name|all> once this file is on main) builds one broken
+# app per patch and passes only if every broken app makes its checks FAIL.
+name: Device gate (Simulator)
+on:
+  pull_request:
+    branches: [main]
+    paths: ['apps/mobile/**', 'src/lib/**', 'src/data/**', 'tap-through.json', '.github/workflows/device-gate.yml', '.github/actions/device-gate-setup/**']
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'One group (A-E) of apps/mobile/scripts/device-gate/groups.json, or all'
+        default: all
+        type: choice
+        options: [all, A, B, C, D, E]
+      mutate:
+        description: 'Mutation proof: a patch name in apps/mobile/scripts/device-gate/mutations/, all, or none (the real gate)'
+        default: none
+        type: string
+      fixture_trace:
+        description: Run fixture workflow data trace only (no build, no Simulator)
+        required: false
+        default: 'false'
+  push:
+    # main: the merged app is walked again, so the gate's own result on main is what proves it (PR #223 Outcome).
+    branches: [main, 'device-gate/mutate**']
+    paths: ['apps/mobile/**', 'src/lib/**', 'src/data/**', 'tap-through.json', '.github/workflows/device-gate.yml', '.github/actions/device-gate-setup/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: device-gate-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  MUTATE: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
+jobs:
+  build:
+    if: github.event.inputs.fixture_trace != 'true'
+    runs-on: macos-26
+    timeout-minutes: 120
+    outputs:
+      mutations: ${{ steps.mut.outputs.list }}
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode on the runner
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - name: Which mutations
+        id: mut
+        run: |
+          if [ "$MUTATE" = none ]; then echo 'list=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$MUTATE" = all ]; then names=$(ls scripts/device-gate/mutations/*.patch | xargs -n1 basename | sed 's/\.patch$//'); else names="$MUTATE"; fi
+          for n in $names; do test -f "scripts/device-gate/mutations/$n.patch" || { echo "NAMED STOP [GATE_NO_SUCH_MUTATION] $n"; exit 2; }; done
+          echo "list=$(printf '%s\n' $names | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+      # The app is a pure function of its sources: a run on the same sources reuses it.
+      - name: Cache key
+        id: key
+        run: echo "key=device-gate-ap-v1-${MUTATE}-${{ hashFiles('apps/mobile/app/**', 'apps/mobile/src/**', 'apps/mobile/assets/**', 'apps/mobile/package-lock.json', 'apps/mobile/package.json', 'apps/mobile/app.config.ts', 'apps/mobile/metro.config.js', 'apps/mobile/tsconfig.json', 'src/lib/**', 'src/data/**', 'apps/mobile/scripts/device-gate/mutations/**') }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: apps
+        with:
+          path: apps/mobile/apps
+          key: ${{ steps.key.outputs.key }}
+      - run: npm ci --no-audit --no-fund
+        if: steps.apps.outputs.cache-hit != 'true'
+      - name: Generate the iOS project
+        if: steps.apps.outputs.cache-hit != 'true'
+        run: npx expo prebuild --platform ios --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
+      - uses: actions/cache@v4
+        if: steps.apps.outputs.cache-hit != 'true'
+        with:
+          path: apps/mobile/ios/Pods
+          key: ap-pods-${{ runner.os }}-${{ hashFiles('apps/mobile/package-lock.json', 'apps/mobile/app.config.ts') }}
+      - name: Install pods
+        if: steps.apps.outputs.cache-hit != 'true'
+        run: cd ios && pod install --repo-update > ../pods.log 2>&1 || { tail -60 ../pods.log; exit 1; }
+      - name: Build the app (and one broken app per mutation)
+        if: steps.apps.outputs.cache-hit != 'true'
+        run: |
+          build() { # build <dest dir>: Release for the Simulator, from a clean Metro cache so no patch leaks between builds
+            rm -rf "${TMPDIR:-/tmp}"/metro-* "${TMPDIR:-/tmp}"/haste-map-* node_modules/.cache
+            xcodebuild -workspace ios/ApprovalPrep.xcworkspace -scheme ApprovalPrep -configuration Release \
+              -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+              ARCHS=arm64 ONLY_ACTIVE_ARCH=NO COMPILER_INDEX_STORE_ENABLE=NO \
+              CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > "xcodebuild-$(basename "$1").log" 2>&1 \
+              || { grep -E 'error:|BUILD FAILED' "xcodebuild-$(basename "$1").log" | head -40; tail -40 "xcodebuild-$(basename "$1").log"; exit 1; }
+            mkdir -p "$1" && rm -rf "$1/ApprovalPrep.app" && cp -R build/Build/Products/Release-iphonesimulator/ApprovalPrep.app "$1/"
+          }
+          # What ships, minus the store key: no EXPO_PUBLIC_AP_ switch at all (the preview switch would add samples).
+          for k in $(env | grep -o '^EXPO_PUBLIC_AP_[A-Z_]*'); do unset "$k"; done
+          if [ "$MUTATE" = none ]; then build apps/app; fi
+          for n in $(echo '${{ steps.mut.outputs.list }}' | jq -r '.[]'); do
+            p="scripts/device-gate/mutations/$n.patch"
+            (cd "$GITHUB_WORKSPACE" && git apply "apps/mobile/$p") || { echo "NAMED STOP [GATE_MUTATION_STALE] $p no longer applies"; exit 2; }
+            build "apps/mut-$n"
+            (cd "$GITHUB_WORKSPACE" && git apply -R "apps/mobile/$p")
+          done
+      - uses: actions/cache/save@v4
+        if: steps.apps.outputs.cache-hit != 'true'
+        with:
+          path: apps/mobile/apps
+          key: ${{ steps.key.outputs.key }}
+      - name: Pack the apps
+        run: |
+          mkdir -p packed && for d in apps/*/; do n=$(basename "$d"); ditto -c -k --keepParent "$d/ApprovalPrep.app" "packed/$n.zip"; done; ls -la packed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: device-gate-apps
+          path: apps/mobile/packed/
+          retention-days: 3
+
+  checks:
+    needs: build
+    if: needs.build.outputs.mutations == '[]'
+    runs-on: macos-26
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: [A, B, C, D, E]
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      CI: '1'
+    steps:
+      - name: Only the asked group
+        id: want
+        working-directory: .
+        run: |
+          w='${{ github.event.inputs.group }}'
+          if [ -z "$w" ] || [ "$w" = all ] || [ "$w" = '${{ matrix.group }}' ]; then echo run=1 >> "$GITHUB_OUTPUT"; else echo run=0 >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.want.outputs.run == '1'
+      - uses: ./.github/actions/device-gate-setup
+        if: steps.want.outputs.run == '1'
+        id: sim
+      - name: Group ${{ matrix.group }} checks
+        if: steps.want.outputs.run == '1'
+        env:
+          GATE_DEVICE: ${{ steps.sim.outputs.device }}
+        run: |
+          set +e
+          npx tsx scripts/device-gate/gate.ts --group ${{ matrix.group }} --udid "${{ steps.sim.outputs.udid }}" \
+            --app "$PWD/apps/app/ApprovalPrep.app" --out "$PWD/gate-out" | tee gate.log
+          echo "$GATE_DEVICE" > gate-out/device.txt
+          node scripts/device-gate/result.mjs gate-out/result.json "${{ matrix.group }}=gate-out/checks.tsv" | tee result.log; s=${PIPESTATUS[0]}
+          { echo "## Device gate, group ${{ matrix.group }}"; echo; echo "Device: $GATE_DEVICE · commit ${GITHUB_SHA::7}"; echo; echo '```'; cat result.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $s
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.want.outputs.run == '1'
+        with:
+          name: device-gate-${{ matrix.group }}
+          path: |
+            apps/mobile/gate-out/checks.tsv
+            apps/mobile/gate-out/device.txt
+            apps/mobile/gate-out/result.json
+            apps/mobile/gate-out/gate.log
+            apps/mobile/gate-out/evidence/**
+          retention-days: 30
+
+  mutations:
+    needs: build
+    if: needs.build.outputs.mutations != '[]'
+    runs-on: macos-26
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        mutation: ${{ fromJSON(needs.build.outputs.mutations) }}
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/device-gate-setup
+        id: sim
+      - name: The broken app makes ${{ matrix.mutation }} fail
+        run: |
+          p="scripts/device-gate/mutations/${{ matrix.mutation }}.patch"
+          check=$(sed -n 's/^# check: //p' "$p"); echo "breaks: $(sed -n 's/^# breaks: //p' "$p")"
+          npx tsx scripts/device-gate/gate.ts --checks "$check" --udid "${{ steps.sim.outputs.udid }}" --app "$PWD/apps/mut-${{ matrix.mutation }}/ApprovalPrep.app" --out "$PWD/gate-out" --expect-fail | tee gate.log
+          s=${PIPESTATUS[0]}
+          { echo "## Mutation ${{ matrix.mutation }}"; echo; echo '```'; tail -12 gate.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-gate-mutation-${{ matrix.mutation }}
+          path: |
+            apps/mobile/gate-out/checks.tsv
+            apps/mobile/gate-out/gate.log
+            apps/mobile/gate-out/evidence/**
+          retention-days: 30
+
+  merge:
+    needs: checks
+    if: always() && needs.checks.result != 'skipped' && (github.event.inputs.group == '' || github.event.inputs.group == 'all')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: device-gate-[A-E]
+          path: groups
+      - name: One result for every check
+        run: |
+          export GATE_DEVICE="$(cat groups/device-gate-*/device.txt 2>/dev/null | sort -u | paste -sd';' -)"
+          mkdir -p gate-out
+          set +e; node apps/mobile/scripts/device-gate/result.mjs gate-out/result.json $(for g in A B C D E; do echo "$g=groups/device-gate-$g/checks.tsv"; done) | tee merge.log; s=${PIPESTATUS[0]}; set -e
+          { echo '## Device gate (all groups)'; echo; echo "Device: $GATE_DEVICE · commit ${GITHUB_SHA::7}"; echo; echo '```'; cat merge.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-gate-result
+          path: gate-out/result.json
+          retention-days: 30

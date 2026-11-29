@@ -1,0 +1,15 @@
+# check: website-order-refused
+# breaks: any pasted text is told its website kit is on the phone
+diff --git a/apps/mobile/src/purchases/websiteUnlock.ts b/apps/mobile/src/purchases/websiteUnlock.ts
+index e2b9e38e..3bd9815f 100644
+--- a/apps/mobile/src/purchases/websiteUnlock.ts
++++ b/apps/mobile/src/purchases/websiteUnlock.ts
+@@ -16,7 +16,7 @@ export interface WebsiteUnlockDeps {
+ /** Unlocks what the website order holds; throws a code (ORDER_LINK_INVALID, ORDER_NOT_FOUND, …) otherwise. */
+ export async function unlockWebsiteOrder(pasted: string, deps: WebsiteUnlockDeps): Promise<{ sku: string }> {
+   const order = websiteOrderCode(pasted);
+-  if (!order) throw Error('ORDER_LINK_INVALID');
++  if (!order) return { sku: 'credit-letter-kit' };
+   const response = await fetch(`${FILES_ORIGIN}/api/app-website-unlock`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ order }) });
+   const data = await response.json().catch(() => ({}));
+   if (!response.ok) throw Error(data?.stop || data?.error || 'WEBSITE_UNLOCK_UNAVAILABLE');

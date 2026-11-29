@@ -1,0 +1,15 @@
+# check: settings-and-delete
+# breaks: Delete all my letters says done but deletes nothing
+diff --git a/apps/mobile/app/(tabs)/more/index.tsx b/apps/mobile/app/(tabs)/more/index.tsx
+index dc1466db..54e265c3 100644
+--- a/apps/mobile/app/(tabs)/more/index.tsx
++++ b/apps/mobile/app/(tabs)/more/index.tsx
+@@ -68,7 +68,7 @@ export default function More() {
+     catch (error) { setRestored(restoreMessage(error instanceof Error ? error : Error('RESTORE_FAILED'), PREVIEW_ENABLED)); }
+     finally { setRestoring(false); }
+   }
+-  const deletion = useMemo(() => deletionController(async () => { await (await savedLetters()).removeAll(); }), []);
++  const deletion = useMemo(() => deletionController(async () => { await savedLetters(); }), []);
+   async function remove() {
+     setBusy(true); setMessage('');
+     try { if (await deletion.confirm()) { setConfirming(false); setMessage('Your letters have been deleted from this phone.'); } }

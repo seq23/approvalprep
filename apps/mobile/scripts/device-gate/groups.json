@@ -1,0 +1,8 @@
+{
+  "_why": "The device gate's checks in 5 groups, each group on its own Simulator in its own job (.github/workflows/device-gate.yml matrix; the free plan runs 5 macOS jobs at once). Every check starts from its own clean install, so a group is only a way to share a booted Simulator: no check leans on another. Every check of scripts/device-gate/checks.ts is in exactly one group (tests/deviceGate.test.ts).",
+  "A": ["first-open", "kits-open-unpaid", "paid-unreachable"],
+  "B": ["review-notes-free-letter", "website-order-refused", "settings-and-delete", "studio-list"],
+  "C": ["studio-credit", "studio-general", "studio-income"],
+  "D": ["studio-rental", "studio-loan", "studio-business"],
+  "E": ["studio-life-admin", "studio-not-sure"]
+}

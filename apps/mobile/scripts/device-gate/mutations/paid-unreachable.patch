@@ -1,0 +1,15 @@
+# check: paid-unreachable
+# breaks: every kit letter opens its questions unpaid (treated as the free letter)
+diff --git a/apps/mobile/app/(tabs)/letters/[kind].tsx b/apps/mobile/app/(tabs)/letters/[kind].tsx
+index e5f1efad..2552c24a 100644
+--- a/apps/mobile/app/(tabs)/letters/[kind].tsx
++++ b/apps/mobile/app/(tabs)/letters/[kind].tsx
+@@ -32,7 +32,7 @@ export default function Questions() {
+   const [failed, setFailed] = useState(false);
+   // undefined = still looking on the phone; null = this kit letter has not been delivered.
+   const [paid, setPaid] = useState<KitLetter | null | undefined>(undefined);
+-  const free = kind === 'bureau-dispute';
++  const free = kind === 'bureau-dispute' || kind.length > 0;
+   const write = useRef<ReturnType<typeof draftWriter> | null>(null);
+   const revision = useRef(0);
+   const pending = useRef<Promise<void>>(Promise.resolve());

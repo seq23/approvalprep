@@ -1,0 +1,77 @@
+# The device gate (iOS Simulator)
+
+ApprovalPrep's real iPhone app, built in Release for the iOS Simulator from the pull request's commit, walked by a
+robot through every journey a person uses. It runs free on GitHub's macOS runners:
+`.github/workflows/device-gate.yml`, on every pull request to main that touches the app (and by hand once the file is
+on main). The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
+`apps/mobile/scripts/device-gate/`.
+
+## What is built, and what it is not
+
+| Build | What it is |
+|---|---|
+| `apps/app/ApprovalPrep.app` | `expo prebuild` + `xcodebuild -configuration Release -sdk iphonesimulator`, with no `EXPO_PUBLIC_AP_` switch: what ships, minus the RevenueCat key (it lives in EAS and is never in this repo or this workflow) |
+
+There is no gate seam: the app is not changed for the gate. Elements are found by the words a person reads (iOS's
+accessibility label of each button, row and line), the share and print sheets by OCR (`ocr.swift`, Apple Vision),
+the PDFs by PDFKit (`pdftext.swift`), and the letters' database with the system `sqlite3`.
+
+## The checks (`apps/mobile/scripts/device-gate/checks.ts`)
+
+Every check starts from a clean install. What it expects comes from the app's own modules (`src/offers.ts`
+products, `src/letters.ts` letters, the Studio's situations and its shared letter builder), so a renamed kit or
+question changes the check with it. Every value typed is marked TEST.
+
+| Check | Journey (tap-through.json) / review note | What it proves |
+|---|---|---|
+| first-open | first-open; notes 3 "no account and no sign-in", "Kits (listed on Home)" | Home: the Studio, the free dispute letter, all 8 products by name with a price, the self-help line; no sign-in or preview text |
+| kits-open-unpaid | credit-kit … bundle (opening); notes 1 "tap a kit on Home, then Get this kit", 3 "Restore purchase is on every kit screen" | each of the 8 kit screens opens with Restore purchase and its buy button, and shows no paid content |
+| paid-unreachable | "nothing paid is reachable unpaid" | all 13 kit letters, the 5 file kits and the bundle opened straight by `approvalprep://` link: each locked, no question, file or document reachable |
+| review-notes-free-letter | main-task, my-letters; notes 3 as written | "Free credit bureau dispute letter", the 7 questions, the letter with her details, "Save or share PDF" (the share sheet, and the PDF on the phone holds her name and account), "Print" (the print sheet), "Mark as sent" free (the kit line, no reminder switch), My letters lists the sent letter, More has "Restore a purchase" |
+| website-order-refused | notes 7 | More › "Bought on approvalprep.com?", any text, "Open my website kit": the not-an-order-link line, and the Credit Letter Kit stays locked (nothing reaches the server: the link is read on the phone first) |
+| settings-and-delete | settings-and-delete, really | a letter saved (the database counts it), More › Delete all my letters › Yes, delete, the app relaunched: My letters is empty and the database holds 0 letters |
+| studio-list | letter-studio | the Studio lists all 9 situations; the credit-report one opens the free dispute letter |
+| studio-&lt;situation&gt; (8) | letter-studio | each question answered; the draft holds every answer as the shared builder writes it; the PDF holds her name and story; saved to My letters |
+
+Results are `pass`, `fail` or `not-run`. A pass needs its minimum steps walked and a screen video and final
+screenshot on disk (Rule 0, `gate.ts` `evidenced()`); a check that cannot reach its target, a Simulator that does not
+answer, or an OCR or PDF tool that did not build is `not-run`, never a pass. A failure is tried again on a clean
+install: failing twice is a SUSPECTED APP BUG. Every try keeps `screen.mp4`, `final.png`, `final-tree.json`,
+`device.log` (and OCR text, PDF text, crash reports) under `evidence/<check>/try-<n>/` in the group's artifact.
+Every error in one go (her rule 28 Nov 2026): every group runs (`fail-fast: false`) and every check in a group runs; inside a check, each independent expectation it misses is noted and the walk goes on, and the check fails at its end with every miss in its `why` (`gate.ts` `attempt()`). It stops early only when the next step cannot run (the wrong screen, a button it must tap, the app gone).
+
+## Mutation proof
+
+`apps/mobile/scripts/device-gate/mutations/<name>.patch` breaks the app for the checks in its `# check:` header. A
+push to a `device-gate/mutate*` branch (or a manual run with `mutate=<name|all>`) builds one broken app per patch and
+passes only when each broken app makes its checks fail. `tests/deviceGate.test.ts` fails when a check has no patch or
+a patch no longer applies.
+
+## Purchases: why the gate cannot buy (Not built)
+
+`apps/mobile/store/ApprovalPrep.storekit` holds all 14 one-time products at their approved prices, and
+`tests/deviceGate.test.ts` fails when an id the app uses is missing from it or from the RevenueCat catalogue, or a
+price differs. The Buy, Restore and unlock journeys are not run, because none of the three things they need exists on
+a Simulator today:
+
+1. The app unlocks a kit only from RevenueCat's answer and then the kit's files from approvalprep.com. RevenueCat's
+   server validates purchases from a StoreKit configuration only after the StoreKit test certificate is uploaded to
+   the RevenueCat project (RevenueCat docs, "StoreKit testing framework"): an account change only the owner can make.
+2. The build has no RevenueCat key (it lives in EAS), and using the live key would add test customers to the live
+   RevenueCat project.
+3. A StoreKit configuration is applied only by Xcode's own Run, or `xcodebuild test` with an XCUITest target, and
+   the latter is broken on the iOS 26.5 Simulator (Apple FB22237318, developer.apple.com/forums/thread/826971).
+
+## Store promises (every listing line about these features)
+
+| Listing line (`apps/mobile/store/en.md`) | Reached by |
+|---|---|
+| the credit bureau dispute letter is free | review-notes-free-letter |
+| one question at a time … a clear first draft. Save it as a PDF, print it or share it | review-notes-free-letter, studio-* |
+| Free: the Letter Studio, a quick first draft for any of 9 situations | studio-list, studio-* |
+| Eight products, each paid once | first-open, kits-open-unpaid |
+| Each kit opens the website kit's PDF guide and editable Word file | Not built (needs a purchase) |
+| goodwill, debt validation, settlement terms and follow-up letters, and nine explanation letters | Not built unlocked (needs a purchase); locked unpaid by paid-unreachable |
+| Mark each letter as sent and My letters keeps the date | review-notes-free-letter |
+| Already own a kit? The bundle upgrade means you never pay for it twice | Not built (needs a purchase) |
+| No account and no upload. Your answers stay on this phone | first-open (no account); "no upload" Not built (no network capture) |
