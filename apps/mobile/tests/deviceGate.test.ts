@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, decide, evidenced, notCaught, patchNames, type Attempt } from '../scripts/device-gate/gate';
 import { AppFail, TestError } from '../scripts/device-gate/sim';
-import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, warmUp, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, warmUp, type Ctx } from '../scripts/device-gate/checks';
 import { Ui, clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -51,6 +51,12 @@ test('the share sheet wait runs longer only while the app shows it is making the
   assert.equal(shareState(L('Opening PDF...', 'Print ›', 'Copy draft')), 'opening', 'run 46228160387: the PDF still being made');
   assert.equal(shareState(L('Save or share PDF ›', 'Print ›', 'Copy draft', 'Share draft')), 'none', 'the app\'s own buttons are not the sheet');
   assert.equal(shareState(L('Copy')), 'none', 'one action is not the sheet');
+  // Gate run 46292303538 (studio-rental try 1): the sheet was up at the 30 s read and was failed as "no share sheet".
+  const at30 = L('Rental application - November 29, 2...', 'PDF Document • 24 KB', 'Preview', 'More', 'Сору', 'Markup', 'Print', 'Save to Files');
+  assert.equal(shareState(at30), 'sheet');
+  assert.equal(afterFirstWait(shareState(at30)), 'sheet', 'a sheet at the 30 s read is a pass, never a miss');
+  assert.equal(afterFirstWait('opening'), 'wait-more');
+  assert.equal(afterFirstWait('none'), 'miss');
 });
 
 test('Rule 0: a pass with too few steps or no video/screenshot on disk is not-run', () => {

@@ -133,13 +133,19 @@ export function firstPdfSinceBoot(): boolean { const first = !pdfSinceBoot; pdfS
 export function noSheet(state: 'sheet' | 'opening' | 'none', firstSinceBoot: boolean): 'fail' | 'not-run' {
   return state === 'opening' && firstSinceBoot ? 'not-run' : 'fail';
 }
+/** The read at 30 s: the sheet there is a pass (gate run 46292303538, studio-rental try 1: the sheet slid up between the
+ *  last read of the first wait and this one, and was failed as "no share sheet"); the app still making the PDF earns
+ *  30 s more; nothing at all is a miss. */
+export function afterFirstWait(now: 'sheet' | 'opening' | 'none'): 'sheet' | 'wait-more' | 'miss' {
+  return now === 'sheet' ? 'sheet' : now === 'opening' ? 'wait-more' : 'miss';
+}
 /** 30 s for the sheet, and 30 s more only while the app itself shows it is still making the PDF (gate run 46228160387:
  *  the sheet was sliding up at 30 s, "Opening PDF…" on screen the read before). 60 s at most; then noSheet(). */
 function shareSheet(c: Ctx, what: string) {
   const t0 = Date.now(), first = firstPdfSinceBoot();
   if (!waitLines(c, 'share', l => shareState(l) === 'sheet', 30_000)) {
     const now = shareState(readScreen(c, 'share-after-30s'));
-    if (now !== 'opening' || !waitLines(c, 'share-slow', l => shareState(l) === 'sheet', 30_000)) {
+    if (afterFirstWait(now) === 'miss' || (afterFirstWait(now) === 'wait-more' && !waitLines(c, 'share-slow', l => shareState(l) === 'sheet', 30_000))) {
       const end = now === 'opening' ? shareState(readScreen(c, 'share-end')) : now;
       const why = `${what}: no share sheet (OCR read no share actions in ${Math.round((Date.now() - t0) / 1000)} s${end === 'opening' ? '; the app still said "Opening PDF…"' : ''})`;
       if (noSheet(end, first) === 'not-run') throw new TestError(`${why}, on this Simulator's first PDF since boot (WebKit cold)`);
