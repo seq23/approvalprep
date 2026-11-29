@@ -86,8 +86,9 @@ export class Sim {
   sampleApp(file: string) {
     const pid = run('pgrep', ['-n', '-f', `${PROCESS}.app/${PROCESS}`]).out.trim().split('\n')[0];
     if (!pid) { writeFileSync(file, 'no app process to sample'); return; }
-    let r = run('sample', [pid, '3', '-mayDie', '-file', file], { timeout: 60_000 });
-    if (r.status !== 0) r = run('sudo', ['-n', 'sample', pid, '3', '-mayDie', '-file', file], { timeout: 60_000 });
+    // One plain try with a short limit: the runner owns the Simulator's processes, and `sudo` only ever timed out
+    // (gate run 46288678190, "spawnSync sudo ETIMEDOUT"), so it is never tried.
+    const r = run('sample', [pid, '2', '-mayDie', '-file', file], { timeout: 15_000 });
     if (r.status !== 0) writeFileSync(file, `sample of ${pid} failed (${r.status}): ${(r.err || r.out).slice(-300)}`);
   }
   screenshot(file: string) { this.simctl(['io', this.udid, 'screenshot', file], false); }

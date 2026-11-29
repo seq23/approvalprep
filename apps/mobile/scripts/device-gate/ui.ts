@@ -87,6 +87,8 @@ export function clear(els: El[], m: Match, kind: Kind = 'any'): Clear {
 export const BLIND = 'AXe saw nothing on screen';
 export class Ui {
   static blankMs = 20_000;
+  /** A wait this long takes one stack sample of the app. */
+  static sampleAfterMs = 8_000;
   /** Taps, typing and things seen: a check that passes with fewer than its minimum did not walk its journey (Rule 0). */
   steps = 0;
   /** Stack samples taken this try (waitFor, a wait past 8 s). */
@@ -179,17 +181,20 @@ export class Ui {
   }
   /** Polls the screen until `pick` returns something; undefined after `ms` (or a TestError when `must`). */
   waitFor<T>(pick: (els: El[]) => T | undefined | false | null, ms: number, what: string, must = true): T | undefined {
-    const start = Date.now(), end = start + ms;
-    let blankSince = 0, sampled = false;
+    const start = Date.now();
+    let end = start + ms, blankSince = 0, sampled = false;
     for (;;) {
       const els = this.tree();
       const v = pick(els);
       if (v) return v;
-      // A wait past 8 s: one stack sample of the app, as evidence of what it is stuck in (at most 3 a try).
-      if (!sampled && Date.now() - start > 8_000 && this.samples < 3) {
+      // A wait past 8 s: one stack sample of the app, as evidence of what it is stuck in (at most 3 a try). The time
+      // the sample takes is added back to the wait and the screen is read again: evidence never eats the wait (gate
+      // run 46288678190: a hung `sample` used the whole 30 s, and the screen that had come meanwhile was never read).
+      if (!sampled && Date.now() - start > Ui.sampleAfterMs && this.samples < 3) {
         sampled = true; const f = `${this.dir}/../stall-${++this.samples}.txt`;
         this.log(`slow: ${what} not seen after ${Math.round((Date.now() - start) / 1000)} s; app sampled to ${f.split('/').slice(-2).join('/')}`);
-        this.sim.sampleApp(f);
+        const t0 = Date.now(); this.sim.sampleApp(f); end += Date.now() - t0;
+        continue;
       }
       // A screen with no element at all for 20 s is AXe gone blind, never the app (keepmyproof gate run 46188281479).
       if (els.length > 1) blankSince = 0; else if (!blankSince) blankSince = Date.now();

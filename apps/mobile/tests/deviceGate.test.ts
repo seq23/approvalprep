@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { attempt, decide, evidenced, notCaught, patchNames, type Attempt } from '../scripts/device-gate/gate';
 import { AppFail, TestError } from '../scripts/device-gate/sim';
 import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, warmUp, type Ctx } from '../scripts/device-gate/checks';
-import { clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
+import { Ui, clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
 import { situations, studioDraft } from '../src/studio';
@@ -315,4 +315,17 @@ test('after each Simulator boot one warm-up walk Home → Letter Studio runs bef
   const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
   assert.ok(gate.indexOf('    warm();') > 0 && gate.indexOf('    warm();') < gate.indexOf('for (const name of names)'), 'the warm-up runs before the first check');
   assert.match(gate, /sim\.reboot\(\); coldBoot\(\); warm\(\);/, 'and again after every reboot');
+});
+
+test('a slow sample of the app never eats the wait: the screen that came meanwhile is read and found', () => {
+  // Gate run 46288678190: `sample` hung past the whole 30 s wait, and the wait gave up without reading the screen again.
+  const was = Ui.sampleAfterMs; Ui.sampleAfterMs = 0;
+  let arrived = false;
+  const sim = { sampleApp: (f: string) => { const t = Date.now(); while (Date.now() - t < 1500) { /* a slow sample */ } arrived = true; writeFileSync(f, 'sampled'); } };
+  const ui = new Ui(sim as never, join(mkdtempSync(join(tmpdir(), 'gate-')), 'try-1'), () => {});
+  ui.tree = () => (arrived ? [{ text: 'Question 1 of 7', type: 'StaticText', box: { x1: 0, y1: 0, x2: 1, y2: 1 } }] : [{ text: 'Back', type: 'Button', box: { x1: 0, y1: 0, x2: 1, y2: 1 } }, { text: 'Questions', type: 'StaticText', box: { x1: 0, y1: 0, x2: 1, y2: 1 } }]) as El[];
+  try {
+    const got = ui.waitFor(els => find(els, 'Question 1 of 7'), 500, 'the free dispute letter', false);
+    assert.equal(got?.text, 'Question 1 of 7', 'the wait reads the screen again after the sample and finds it');
+  } finally { Ui.sampleAfterMs = was; }
 });
