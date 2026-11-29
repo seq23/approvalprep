@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W48",
   "site": "approvalprep.com",
-  "generated_at": "2026-11-28T18:53:02.306Z",
+  "generated_at": "2026-11-29T19:11:04.709Z",
   "state": "running",
   "published": 3,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 647,
+  "ai_bot_hits": 205,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -140,6 +140,36 @@
       "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
       "matched_by": "high token overlap (0.83 >= 0.6)",
       "at": "2026-11-28"
+    },
+    {
+      "query": "credit repair cost per month",
+      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "credit repair price list",
+      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
+      "matched_by": "same 4 intent words plus modifiers",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "are credit repair companies worth it",
+      "strengthen": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "how much is credit repair",
+      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "does credit repair really cost money",
+      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-11-29"
     }
   ],
   "cap": {
@@ -149,8 +179,8 @@
     "why": "down from 36 to 32: Google impressions fell to 34 in the last 28 days from 45 in the 28 before"
   },
   "notes": [
-    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 1 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "BUILD distinct gate: 5 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -267,5 +297,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46178213715"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46299408034"
 }
