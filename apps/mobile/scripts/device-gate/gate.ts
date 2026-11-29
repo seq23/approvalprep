@@ -16,7 +16,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { run, Sim } from './sim';
 import { Ui, BLIND } from './ui';
-import { CHECKS, coldBoot, type Ctx } from './checks';
+import { CHECKS, coldBoot, warmUp, type Ctx } from './checks';
 
 export type Result = 'pass' | 'fail' | 'not-run';
 export interface Attempt { result: Result; why: string }
@@ -100,6 +100,9 @@ function main() {
   const sim = new Sim(udid, log);
   (async () => {
     const final: Record<string, { result: Result; why: string }> = {}, allTries: Record<string, Attempt[]> = {};
+    const warm = () => { const work = join(out, 'evidence', '_warm-up'); mkdirSync(work, { recursive: true });
+      log(warmUp({ sim, ui: new Ui(sim, join(work, 'flows'), log), app: resolve(app), work, log, ocr, pdftext, misses: [] })); };
+    warm();
     for (const name of names) {
       const tries: Attempt[] = [];
       let d = decide(tries);
@@ -120,7 +123,7 @@ function main() {
         a = evidenced(a, ui.steps, CHECKS[name]!.min, { 'screen.mp4': size(join(work, 'screen.mp4')), 'final.png': size(join(work, 'final.png')) });
         log(`${name}, try ${n}: ${a.result} (${ui.steps} steps) — ${a.why}`);
         tries.push(a); d = decide(tries);
-        if (d.result === 'again' && a.why.includes(BLIND)) { sim.reboot(); coldBoot(); }
+        if (d.result === 'again' && a.why.includes(BLIND)) { sim.reboot(); coldBoot(); warm(); }
       }
       allTries[name] = tries;
       final[name] = { result: d.result as Result, why: `${d.why} (tries: ${tries.map(t => t.result).join(', ')}; evidence/${name}/)` };

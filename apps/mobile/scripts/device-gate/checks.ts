@@ -30,6 +30,19 @@ function open(c: Ctx) {
   c.sim.freshInstall(c.app); c.sim.launch();
   if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
 }
+/** One walk Home → Letter Studio after each Simulator boot, before any check, never judged. The first tap after a boot
+ *  makes iOS load its accessibility code from a cold disk in the app's process: in gate run 46271888155 (group C,
+ *  studio-credit try 1) the touch went down at 14:52:40, "Loading PDFKit" was logged on the app's main thread, the
+ *  touch came up at 14:52:45 ("System gesture gate timed out"), and the tap became a long press, so the Studio never
+ *  opened; try 2 on the same Simulator opened it in 6 s. A warm Simulator is what a person's phone is. */
+export function warmUp(c: Ctx): string {
+  try {
+    open(c); c.ui.tap(HOME);
+    const ok = c.ui.waitFor(els => find(els, 'What do you need to write?'), 120_000, 'the Letter Studio', false);
+    return ok ? 'warm: Home and the Letter Studio opened' : `warm-up never reached the Letter Studio (not judged): ${words(c.ui.tree())}`;
+  } catch (e) { return `warm-up stopped (not judged): ${(e as Error).message}`; }
+  finally { c.sim.terminate(); }
+}
 /** Opens one of the app's links as another app would. iOS first asks "Open in “ApprovalPrep”?" (gate run 46207052435):
  *  that is iOS's prompt, not the app, so the harness answers Open; a prompt with no Open button is a TestError. */
 function openLink(c: Ctx, url: string) {

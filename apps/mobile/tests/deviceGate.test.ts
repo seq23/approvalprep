@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, decide, evidenced, notCaught, patchNames, type Attempt } from '../scripts/device-gate/gate';
 import { AppFail, TestError } from '../scripts/device-gate/sim';
-import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, warmUp, type Ctx } from '../scripts/device-gate/checks';
 import { clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -296,4 +296,23 @@ test('no share sheet: the app still making the first PDF since boot is the Simul
   assert.equal(firstPdfSinceBoot(), false, 'only the first PDF after a boot is excused');
   coldBoot();
   assert.equal(firstPdfSinceBoot(), true, 'a reboot makes the next PDF the first again');
+});
+
+test('after each Simulator boot one warm-up walk Home → Letter Studio runs before any check, and is never judged (gate run 46271888155)', () => {
+  const calls: string[] = [];
+  const fake = (studio: boolean, launch: () => void = () => {}) => ({
+    sim: { freshInstall: () => calls.push('install'), launch: () => { calls.push('launch'); launch(); }, terminate: () => calls.push('terminate') },
+    ui: { waitFor: (pick: (els: unknown[]) => unknown) => pick([{ text: HOME, role: 'button' }, ...(studio ? [{ text: 'What do you need to write?' }] : [])]) ?? null,
+      tap: (m: unknown) => calls.push(`tap ${String(m)}`), tree: () => [] },
+    app: 'x.app', work: '', log: () => {}, ocr: '', pdftext: '', misses: [] as string[] }) as unknown as Ctx;
+  assert.match(warmUp(fake(true)), /^warm: /);
+  assert.deepEqual(calls, ['install', 'launch', `tap ${HOME}`, 'terminate'], 'it opens Home, taps into the Studio, then closes the app');
+  calls.length = 0;
+  assert.match(warmUp(fake(false)), /not judged/, 'a warm-up that never reaches the Studio is logged, never a fail');
+  calls.length = 0;
+  assert.match(warmUp(fake(true, () => { throw new TestError('simctl launch failed'); })), /warm-up stopped \(not judged\): simctl launch failed/);
+  assert.equal(calls.at(-1), 'terminate', 'the app is closed even when the warm-up stops');
+  const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
+  assert.ok(gate.indexOf('    warm();') > 0 && gate.indexOf('    warm();') < gate.indexOf('for (const name of names)'), 'the warm-up runs before the first check');
+  assert.match(gate, /sim\.reboot\(\); coldBoot\(\); warm\(\);/, 'and again after every reboot');
 });
