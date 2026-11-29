@@ -88,3 +88,16 @@ test('the PDF keeps at least 0.75in (54pt) from the paper edge, in a face whose 
   assert.doesNotMatch(pdfFileName('Rental: issue/letter', new Date(2026, 0, 2)), /[\/:]/);
   assert.equal(pdfFileName('  ', new Date(2026, 0, 2)), 'Your letter – January 2, 2026.pdf');
 });
+
+test('a PDF maker that never answers is tried once more, then the button is freed with a message (run 46264936391)', async () => {
+  const shared: string[] = [];
+  let tries = 0;
+  const base: PdfTools = { web: false, print: async () => {}, canShare: async () => true, share: async uri => { shared.push(uri); }, makeTimeoutMs: 30,
+    create: async () => { tries++; return tries === 1 ? new Promise<string>(() => {}) : 'file:///second.pdf'; } };
+  await exportLetter('packet', 'save', base);
+  assert.equal(tries, 2, 'the stalled first try is retried');
+  assert.deepEqual(shared, ['file:///second.pdf'], 'the share sheet opens with the second try');
+  tries = 0;
+  await assert.rejects(exportLetter('packet', 'save', { ...base, create: async () => { tries++; return new Promise<string>(() => {}); } }), /could not be made/);
+  assert.equal(tries, 2, 'two tries at most, then a message instead of "Opening PDF…" forever');
+});

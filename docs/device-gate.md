@@ -38,13 +38,13 @@ screenshot on disk (Rule 0, `gate.ts` `evidenced()`); a check that cannot reach 
 answer, or an OCR or PDF tool that did not build is `not-run`, never a pass. A failure is tried again on a clean
 install: failing twice is a SUSPECTED APP BUG. Every try keeps `screen.mp4`, `final.png`, `final-tree.json`,
 `device.log` (and OCR text, PDF text, crash reports) under `evidence/<check>/try-<n>/` in the group's artifact.
-Every error in one go (her rule 28 Nov 2026): every group runs (`fail-fast: false`) and every check in a group runs; inside a check, each independent expectation it misses is noted and the walk goes on, and the check fails at its end with every miss in its `why` (`gate.ts` `attempt()`). It stops early only when the next step cannot run (the wrong screen, a button it must tap, the app gone).
+Every error in one go (her rule 28 Nov 2026): every group runs (`fail-fast: false`) and every check in a group runs; inside a check, each independent expectation it misses is noted and the walk goes on, and the check fails at its end with every miss in its `why` (`gate.ts` `attempt()`). It stops early only when the next step cannot run (the wrong screen, a button it must tap, the app gone). The loops over kits and kit links (`kits-open-unpaid`, `paid-unreachable`) take each kit and each link as its own expectation (`checks.ts` `each()`): a broken one is a miss named by its title and the loop goes on, so one run names every broken kit and link; a loop over fewer kits than tap-through.json's 8 kit journeys fails (Rule 0). The Studio and dispute PDF checks read every answer from the PDF text (`pdfMissing()`: spacing, line wraps, curly quotes and soft hyphens never count) and name each missing one by its question. One harness exception, from gate run 46264936391: on a Simulator's first PDF since boot (its first WebKit page), the app still showing "Opening PDF…" at 60 s is not-run and tried again on a clean state, where the sheet must come in time; every later PDF, and a first one with no "Opening PDF…", is a fail (`checks.ts` `noSheet()`).
 
 ## Mutation proof
 
 `apps/mobile/scripts/device-gate/mutations/<name>.patch` breaks the app for the checks in its `# check:` header. A
 push to a `device-gate/mutate*` branch (or a manual run with `mutate=<name|all>`) builds one broken app per patch and
-passes only when each broken app makes its checks fail. `tests/deviceGate.test.ts` fails when a check has no patch or
+passes only when each broken app makes its checks fail with no try of them passing (a check that fails once and then passes is a fail in the real gate, but not a caught mutation: `gate.ts` `notCaught()`), and every name on the patch's `# names:` line (the broken kit or question, as a person reads it) is in the check's verdict. `tests/deviceGate.test.ts` fails when a check has no patch or
 a patch no longer applies.
 
 ## Purchases: why the gate cannot buy (Not built)

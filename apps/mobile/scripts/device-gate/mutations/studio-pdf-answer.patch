@@ -1,0 +1,16 @@
+# check: studio-loan
+# breaks: the Studio's PDF drops one middle answer (question 6, the dates); the draft on screen still holds it
+# names: When did it happen?
+diff --git a/apps/mobile/app/(tabs)/letters/studio.tsx b/apps/mobile/app/(tabs)/letters/studio.tsx
+index 58670282..4ba390cc 100644
+--- a/apps/mobile/app/(tabs)/letters/studio.tsx
++++ b/apps/mobile/app/(tabs)/letters/studio.tsx
+@@ -91,7 +91,7 @@ export default function Studio() {
+   async function output(action: 'save' | 'print') {
+     if (!draft || busy) return;
+     setBusy(true); setMessage('');
+-    try { await saveOrPrintLetter(letterHtml(draft.text, false, situation!.label), action, situation!.label); }
++    try { await saveOrPrintLetter(letterHtml(letter!.answers.dates ? draft.text.split(letter!.answers.dates).join('') : draft.text, false, situation!.label), action, situation!.label); }
+     catch (error) { setMessage(error instanceof Error ? error.message : 'Your PDF could not be opened. Please try again.'); }
+     finally { setBusy(false); }
+   }

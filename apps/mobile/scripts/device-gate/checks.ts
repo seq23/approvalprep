@@ -30,6 +30,19 @@ function open(c: Ctx) {
   c.sim.freshInstall(c.app); c.sim.launch();
   if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
 }
+/** One walk Home → Letter Studio after each Simulator boot, before any check, never judged. The first tap after a boot
+ *  makes iOS load its accessibility code from a cold disk in the app's process: in gate run 46271888155 (group C,
+ *  studio-credit try 1) the touch went down at 14:52:40, "Loading PDFKit" was logged on the app's main thread, the
+ *  touch came up at 14:52:45 ("System gesture gate timed out"), and the tap became a long press, so the Studio never
+ *  opened; try 2 on the same Simulator opened it in 6 s. A warm Simulator is what a person's phone is. */
+export function warmUp(c: Ctx): string {
+  try {
+    open(c); c.ui.tap(HOME);
+    const ok = c.ui.waitFor(els => find(els, 'What do you need to write?'), 120_000, 'the Letter Studio', false);
+    return ok ? 'warm: Home and the Letter Studio opened' : `warm-up never reached the Letter Studio (not judged): ${words(c.ui.tree())}`;
+  } catch (e) { return `warm-up stopped (not judged): ${(e as Error).message}`; }
+  finally { c.sim.terminate(); }
+}
 /** Opens one of the app's links as another app would. iOS first asks "Open in “ApprovalPrep”?" (gate run 46207052435):
  *  that is iOS's prompt, not the app, so the harness answers Open; a prompt with no Open button is a TestError. */
 function openLink(c: Ctx, url: string) {
@@ -54,6 +67,25 @@ function want(c: Ctx, m: Match, what: string): El | undefined {
   const e = c.ui.seek(m); if (!e) miss(c, `${what}: "${String(m)}" is not on the screen (it says: ${words(c.ui.tree())})`); return e;
 }
 function absent(c: Ctx, m: Match, what: string) { const e = c.ui.anywhere(m); if (e) miss(c, `${what}: "${e.text.slice(0, 120)}" is on the screen`); }
+/** Walks every item of a loop (kits, links) as its own expectation: an item the app gets wrong is a miss named by the
+ *  item's visible title, and the walk goes on to the next one (`recover` first brings it back to where an item starts),
+ *  so one run names every broken kit and link. A harness error (TestError) still stops the walk: it is not the app.
+ *  Rule 0: a loop over fewer than `min` items fails, never passes empty. Returns how many items had no miss. */
+export function each<T>(c: Ctx, items: readonly T[], min: number, what: string, title: (t: T) => string, body: (t: T) => void, recover: () => void = () => {}): number {
+  if (items.length < min) fail(`${what}: ${items.length} to walk, under the minimum of ${min} (Rule 0: a loop over too few proves nothing)`);
+  let clean = 0;
+  for (const t of items) {
+    const before = c.misses.length, name = title(t);
+    try { body(t); }
+    catch (e) {
+      if (!(e instanceof AppFail)) throw e;
+      miss(c, e.message.startsWith(name) ? e.message : `${name}: ${e.message}`);
+      recover();
+    }
+    if (c.misses.length === before) clean++;
+  }
+  return clean;
+}
 function waitScreen(c: Ctx, m: Match, what: string, ms = 30_000): El {
   const e = c.ui.waitFor(els => find(els, m), ms, what, false);
   if (!e) fail(`${what}: "${String(m)}" never showed (the screen says: ${words(c.ui.tree())})`);
@@ -88,14 +120,37 @@ export function shareState(lines: Line[]): 'sheet' | 'opening' | 'none' {
   if (distinct(lines, SHARE_ACTIONS) >= 2) return 'sheet';
   return lines.some(l => /^Opening PDF/.test(l.text)) ? 'opening' : 'none';
 }
+/** Whether this Simulator has made a PDF since it booted (gate.ts calls coldBoot() on every boot). The first PDF after a
+ *  boot is the first WebKit page on that Simulator: in gate run 46264936391 (group C, studio-credit try 1) its WebKit
+ *  processes took 3.3 s to launch (0.9 s on try 2), the page got its navigation decision 39 s after the load began, and
+ *  the app still said "Opening PDF…" at 72 s; try 2 on the same Simulator had the sheet in 4 s. */
+let pdfSinceBoot = false;
+export function coldBoot() { pdfSinceBoot = false; }
+/** True for this Simulator's first PDF since boot, false for every later one. */
+export function firstPdfSinceBoot(): boolean { const first = !pdfSinceBoot; pdfSinceBoot = true; return first; }
+/** The sheet never came. The app still making the PDF on this Simulator's first PDF since boot is the Simulator warming
+ *  WebKit (not-run: tried again on a clean state, where it must come in time); every other miss is the app's fail. */
+export function noSheet(state: 'sheet' | 'opening' | 'none', firstSinceBoot: boolean): 'fail' | 'not-run' {
+  return state === 'opening' && firstSinceBoot ? 'not-run' : 'fail';
+}
+/** The read at 30 s: the sheet there is a pass (gate run 46292303538, studio-rental try 1: the sheet slid up between the
+ *  last read of the first wait and this one, and was failed as "no share sheet"); the app still making the PDF earns
+ *  30 s more; nothing at all is a miss. */
+export function afterFirstWait(now: 'sheet' | 'opening' | 'none'): 'sheet' | 'wait-more' | 'miss' {
+  return now === 'sheet' ? 'sheet' : now === 'opening' ? 'wait-more' : 'miss';
+}
 /** 30 s for the sheet, and 30 s more only while the app itself shows it is still making the PDF (gate run 46228160387:
- *  the sheet was sliding up at 30 s, "Opening PDF…" on screen the read before). 60 s at most; then a fail. */
+ *  the sheet was sliding up at 30 s, "Opening PDF…" on screen the read before). 60 s at most; then noSheet(). */
 function shareSheet(c: Ctx, what: string) {
-  const t0 = Date.now();
+  const t0 = Date.now(), first = firstPdfSinceBoot();
   if (!waitLines(c, 'share', l => shareState(l) === 'sheet', 30_000)) {
     const now = shareState(readScreen(c, 'share-after-30s'));
-    if (now !== 'opening' || !waitLines(c, 'share-slow', l => shareState(l) === 'sheet', 30_000))
-      fail(`${what}: no share sheet (OCR read no share actions in ${Math.round((Date.now() - t0) / 1000)} s${now === 'opening' ? '; the app still said "Opening PDF…"' : ''})`);
+    if (afterFirstWait(now) === 'miss' || (afterFirstWait(now) === 'wait-more' && !waitLines(c, 'share-slow', l => shareState(l) === 'sheet', 30_000))) {
+      const end = now === 'opening' ? shareState(readScreen(c, 'share-end')) : now;
+      const why = `${what}: no share sheet (OCR read no share actions in ${Math.round((Date.now() - t0) / 1000)} s${end === 'opening' ? '; the app still said "Opening PDF…"' : ''})`;
+      if (noSheet(end, first) === 'not-run') throw new TestError(`${why}, on this Simulator's first PDF since boot (WebKit cold)`);
+      fail(why);
+    }
     c.log(`${what}: the share sheet came after ${Math.round((Date.now() - t0) / 1000)} s, the app making the PDF until then`);
   }
   closeSheet(c, 'share', SHARE_ACTIONS);
@@ -118,8 +173,16 @@ function dismissRating(c: Ctx) {
   const nn = lines?.find(l => l.text === 'Not Now');
   if (nn) c.ui.touchPoint(Math.round(nn.x + nn.w / 2), Math.round(nn.y + nn.h / 2), 'rating-not-now');
 }
-/** The PDF the app wrote since `since`: it exists, is a PDF, and holds every one of `must`. */
-function pdfHolds(c: Ctx, since: number, must: string[], what: string): string {
+/** PDF text as compared: PDFKit gives a line break (or nothing) where the letter wraps, and may give curly quotes and
+ *  soft hyphens, so spacing, quote shape and soft hyphens never count; every other character does. */
+const flat = (s: string) => s.normalize('NFKC').replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'").replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"').replace(/\u00AD/g, '').replace(/\s+/g, '');
+/** The answers (question as a person reads it → what was typed) the PDF text does not hold. */
+export function pdfMissing(text: string, must: Record<string, string>): [string, string][] {
+  const t = flat(text);
+  return Object.entries(must).filter(([, v]) => !t.includes(flat(v)));
+}
+/** The PDF the app wrote since `since`: it exists, is a PDF, and holds every one of `must` (question → answer). */
+function pdfHolds(c: Ctx, since: number, must: Record<string, string>, what: string): string {
   const files = c.sim.pdfsSince(since);
   if (!files.length) { miss(c, `${what}: the app wrote no PDF`); return 'no PDF'; }
   const f = files[files.length - 1]!;
@@ -127,8 +190,8 @@ function pdfHolds(c: Ctx, since: number, must: string[], what: string): string {
   const r = run(c.pdftext, [f]);
   if (r.status !== 0) throw new TestError(`pdftext could not read the PDF: ${r.err.slice(0, 200)}`);
   writeFileSync(join(c.work, 'letter.pdf.txt'), r.out);
-  const text = norm(r.out), missing = must.filter(m => !text.includes(norm(m)));
-  if (missing.length) miss(c, `${what}: the PDF does not hold ${missing.map(m => `"${m}"`).join(', ')}`);
+  const missing = pdfMissing(r.out, must);
+  if (missing.length) miss(c, `${what}: the PDF does not hold ${missing.map(([q, v]) => `the answer to "${q}" ("${v}")`).join(', ')}`);
   return `${f.split('/').pop()} (${/PAGES (\d+)/.exec(r.out)?.[1] ?? '?'} pages)`;
 }
 /** The letter on screen: one block of text holding every answer that must be in it. */
@@ -145,6 +208,7 @@ function letterOnScreen(c: Ctx, must: string[], what: string): El | undefined {
 // ── The free dispute letter (app-review-notes.txt section 3) ─────────────────────────────────────────────────────────
 export const DISPUTE = { name: 'TEST Jordan Avery', address: '12 TEST Street, Memphis TN 38103', bureau: 'Equifax', account: 'TEST Bank card ending 1234',
   shows: 'TEST late payment in March', happened: 'TEST I paid on time every month', enclosures: 'TEST bank statement copy' };
+const disputeLabel = (name: string) => disputeQuestions.flatMap(q => q.fields).find(f => f.name === name)?.label ?? name;
 function writeDispute(c: Ctx, a: Partial<typeof DISPUTE> = DISPUTE, read = true) {
   const n = disputeQuestions.length;
   waitScreen(c, `Question 1 of ${n}`, 'the free dispute letter');
@@ -166,6 +230,9 @@ export const kitRow = (name: string) => new RegExp(`^${name.replace(/[.*+?^${}()
 const KIT_LETTERS = [...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
 /** The file kits and the bundle, each with its own screen a link opens (the two letter kits open the letters above). */
 const LINKED_KITS = PRODUCTS.filter(x => x.screen !== '/letters/unlock');
+/** Rule 0 floors for the kit loops, from tap-through.json's kit journeys (JOURNEYS below) and the two letter kits. */
+const KIT_JOURNEYS = ['credit-kit', 'explanation-kit', 'income-employment-kit', 'rental-application-kit', 'loan-prep-kit', 'business-funding-kit', 'life-admin-kit', 'bundle'];
+const LETTER_KITS = PRODUCTS.filter(x => x.screen === '/letters/unlock').length;
 const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›', 'Write a kit letter ›', 'Save or share documents ›', /: your files ›$/, /^Question \d+ of \d+/];
 /** Back to Home's top: the Home tab (a tab press shows that tab's first page). */
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
@@ -189,33 +256,35 @@ export const CHECKS: Record<string, Check> = {
   'kits-open-unpaid': { min: 40, run(c) {
     open(c);
     const seen: string[] = [];
-    for (const p of PRODUCTS) {
+    each(c, PRODUCTS, KIT_JOURNEYS.length, 'the kits on Home', p => p.name, p => {
+      see(c, kitRow(p.name), `${p.name}: its row on Home`);
       c.ui.tap(kitRow(p.name));
       waitScreen(c, 'Restore purchase', `${p.name}: Restore purchase`);
       const buy = want(c, /^(Get this kit, |Get the bundle, |Store price unavailable$)/, `${p.name}: its buy button`);
       for (const m of PAID_CONTENT) absent(c, m, `${p.name}, not bought`);
       seen.push(`${p.name}: "${buy?.text ?? 'no buy button'}"`);
       home(c);
-    }
+    }, () => home(c));
     return `${seen.length} kit screens open with Restore purchase and a buy button, no paid content: ${seen.join('; ')}`;
   } },
 
   /** "Nothing paid is reachable unpaid": every kit letter, file kit and the bundle opened straight by link. */
   'paid-unreachable': { min: 2 * (KIT_LETTERS.length + LINKED_KITS.length), run(c) { // each link: its title and its lock
     open(c);
-    for (const l of KIT_LETTERS) {
+    // Each link is its own expectation (each): the next link opens its own screen, so nothing needs undoing.
+    each(c, KIT_LETTERS, LETTER_KITS, 'the kit letters by link', l => l.name, l => {
       openLink(c, `approvalprep://letters/${l.kind}`);
       titled(c, l.name, `${l.name} opened by link`);
       waitScreen(c, /^See the (Credit Letter Kit|Letter of Explanation Kit) ›$/, `${l.name} opened by link`);
       for (const m of PAID_CONTENT) absent(c, m, `${l.name} by link, not bought`);
-    }
-    for (const p of LINKED_KITS) {
+    });
+    each(c, LINKED_KITS, KIT_JOURNEYS.length - LETTER_KITS, 'the file kits and the bundle by link', p => p.name, p => {
       const q = new URLSearchParams(p.params as Record<string, string>).toString();
       openLink(c, `approvalprep:/${p.screen}${q ? `?${q}` : ''}`);
       titled(c, p.name, `${p.name} opened by link`);
       waitScreen(c, 'Restore purchase', `${p.name} opened by link`);
       for (const m of PAID_CONTENT) absent(c, m, `${p.name} by link, not bought`);
-    }
+    });
     return `${KIT_LETTERS.length} kit letters and ${LINKED_KITS.length} file kits/bundle opened by link, each under its own title: each locked, no question, file or document reachable`;
   } },
 
@@ -228,7 +297,7 @@ export const CHECKS: Record<string, Check> = {
     letterOnScreen(c, [DISPUTE.name, DISPUTE.account, DISPUTE.shows, 'Equifax Information Services'], 'the letter appears at the end');
     const t0 = Date.now();
     c.ui.tap('Save or share PDF ›'); shareSheet(c, '"Save or share PDF"');
-    const pdf = pdfHolds(c, t0, [DISPUTE.name, DISPUTE.account, 'Equifax'], 'the saved PDF');
+    const pdf = pdfHolds(c, t0, { [disputeLabel('name')]: DISPUTE.name, [disputeLabel('account')]: DISPUTE.account, 'Which bureau shows the error?': 'Equifax' }, 'the saved PDF');
     c.ui.tap('Print ›');
     if (!waitLines(c, 'print', l => distinct(l, PRINT_SHEET) >= 1, 30_000)) miss(c, '"Print": no print sheet (OCR read none of its lines in 30 s)');
     else closeSheet(c, 'print', PRINT_SHEET);
@@ -309,8 +378,7 @@ export const JOURNEYS: Record<string, string[]> = {
   'first-open': ['first-open'],
   'main-task': ['review-notes-free-letter'],
   'letter-studio': ['studio-list', ...situations.filter(x => x.kind !== 'dispute').map(x => `studio-${x.id}`)],
-  ...Object.fromEntries(['credit-kit', 'explanation-kit', 'income-employment-kit', 'rental-application-kit', 'loan-prep-kit', 'business-funding-kit', 'life-admin-kit', 'bundle']
-    .map(j => [j, ['kits-open-unpaid', 'paid-unreachable']])),
+  ...Object.fromEntries(KIT_JOURNEYS.map(j => [j, ['kits-open-unpaid', 'paid-unreachable']])),
   'my-letters': ['review-notes-free-letter'],
   'settings-and-delete': ['settings-and-delete'],
 };
@@ -336,7 +404,7 @@ for (const s of situations.filter(x => x.kind !== 'dispute')) {
     letterOnScreen(c, Object.values(answers), `${s.label}: the draft`);
     const t0 = Date.now();
     c.ui.tap('Save or share PDF ›'); shareSheet(c, `${s.label}: "Save or share PDF"`);
-    const pdf = pdfHolds(c, t0, [answers.name!, answers.happened!], `${s.label}: the PDF`);
+    const pdf = pdfHolds(c, t0, Object.fromEntries(s.fields.map(f => [f.label, answers[f.name]!])), `${s.label}: the PDF`);
     // The Studio saves the draft on its own once it is shown (studio.tsx: the button only shows while it is not
     // stored; gate run 46217106408 found it already saved), so Save is pressed only when it is offered.
     if (c.ui.anywhere('Save to My letters ›')) c.ui.tap('Save to My letters ›');
@@ -345,6 +413,6 @@ for (const s of situations.filter(x => x.kind !== 'dispute')) {
     if (saved !== 1) miss(c, `${s.label}: the app says the draft is saved, but its database holds ${saved} letter(s) on a clean install`);
     c.ui.tap('Open My letters ›');
     waitScreen(c, /, Draft · Continue writing$/, `${s.label}: the draft listed in My letters`);
-    return `${s.fields.length} answers typed; the draft and the PDF (${pdf}) hold them; saved (database: 1 letter) and listed in My letters as a draft`;
+    return `${s.fields.length} answers typed; the draft and the PDF (${pdf}) hold all ${s.fields.length}; saved (database: 1 letter) and listed in My letters as a draft`;
   } };
 }

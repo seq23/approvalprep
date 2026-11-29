@@ -9,13 +9,14 @@
 // Results: pass | fail | not-run. not-run = the harness or the Simulator could not do its part (never a pass).
 // A failure is tried again on a clean state: failing twice is a SUSPECTED APP BUG (see decide()).
 // --expect-fail (mutation proof, scripts/device-gate/mutations/): the app was broken on purpose for these checks, and
-// the run exits 0 only if every one of them FAILS (not-run is not a red the mutation caused).
+// the run exits 0 only if every one of them FAILS with no try passing (notCaught()), and names what its patch's
+// "# names:" line says it must (the broken kit, link or answer by its visible title).
 import { mkdirSync, readFileSync, writeFileSync, appendFileSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { run, Sim } from './sim';
 import { Ui, BLIND } from './ui';
-import { CHECKS, type Ctx } from './checks';
+import { CHECKS, coldBoot, warmUp, type Ctx } from './checks';
 
 export type Result = 'pass' | 'fail' | 'not-run';
 export interface Attempt { result: Result; why: string }
@@ -51,6 +52,22 @@ export function attempt(run: () => string, misses: string[], log: (s: string) =>
   const all = `${misses.length} miss${misses.length > 1 ? 'es' : ''}: ${misses.join(' · ')}`;
   return { result: 'fail', why: a.result === 'pass' ? all : `${all}; then ${a.why}` };
 }
+/** Mutation proof for one check: caught only when its verdict is fail AND no try of it passed (a broken app that got
+ *  through once was not caught), and its verdict names each of `names` (what the patch broke, as a person reads it).
+ *  Returns why it was NOT caught, or '' when it was. */
+export function notCaught(tries: Attempt[], final: { result: Result; why: string }, names: string[] = []): string {
+  if (final.result !== 'fail') return final.result;
+  const passed = tries.filter(t => t.result === 'pass').length;
+  if (passed) return `${passed} of ${tries.length} tries passed`;
+  const unnamed = names.filter(n => !final.why.includes(n));
+  return unnamed.length ? `failed without naming ${unnamed.map(n => `"${n}"`).join(', ')}` : '';
+}
+/** The "# names:" line (" | " between names) of the patch a mutation app was built from (apps/mut-<patch>/…app). */
+export function patchNames(app: string, dir = join(__dirname, 'mutations')): string[] {
+  const m = /(?:^|\/)mut-([^/]+)\/[^/]+\.app\/?$/.exec(app), f = m ? join(dir, `${m[1]}.patch`) : '';
+  if (!f || !existsSync(f)) return [];
+  return (/^# names: (.+)$/m.exec(readFileSync(f, 'utf8'))?.[1] ?? '').split(' | ').map(x => x.trim()).filter(Boolean);
+}
 /** Rule 0 on a pass: the journey was walked (steps) and its evidence is on disk; otherwise the try is not-run. */
 export function evidenced(a: Attempt, steps: number, min: number, files: Record<string, number>): Attempt {
   if (a.result !== 'pass') return a;
@@ -82,7 +99,10 @@ function main() {
   }
   const sim = new Sim(udid, log);
   (async () => {
-    const final: Record<string, { result: Result; why: string }> = {};
+    const final: Record<string, { result: Result; why: string }> = {}, allTries: Record<string, Attempt[]> = {};
+    const warm = () => { const work = join(out, 'evidence', '_warm-up'); mkdirSync(work, { recursive: true });
+      log(warmUp({ sim, ui: new Ui(sim, join(work, 'flows'), log), app: resolve(app), work, log, ocr, pdftext, misses: [] })); };
+    warm();
     for (const name of names) {
       const tries: Attempt[] = [];
       let d = decide(tries);
@@ -103,15 +123,18 @@ function main() {
         a = evidenced(a, ui.steps, CHECKS[name]!.min, { 'screen.mp4': size(join(work, 'screen.mp4')), 'final.png': size(join(work, 'final.png')) });
         log(`${name}, try ${n}: ${a.result} (${ui.steps} steps) — ${a.why}`);
         tries.push(a); d = decide(tries);
-        if (d.result === 'again' && a.why.includes(BLIND)) sim.reboot();
+        if (d.result === 'again' && a.why.includes(BLIND)) { sim.reboot(); coldBoot(); warm(); }
       }
+      allTries[name] = tries;
       final[name] = { result: d.result as Result, why: `${d.why} (tries: ${tries.map(t => t.result).join(', ')}; evidence/${name}/)` };
       appendFileSync(tsv, `${name}\t${final[name]!.result}\t${final[name]!.why.replace(/[\t\n]/g, ' ')}\n`);
     }
     for (const [name, r] of Object.entries(final)) console.log(`${r.result.padEnd(7)} ${name}: ${r.why}`);
     if (process.argv.includes('--expect-fail')) {
-      const notRed = Object.entries(final).filter(([, r]) => r.result !== 'fail');
-      console.log(notRed.length ? `MUTATION NOT CAUGHT: ${notRed.map(([n, r]) => `${n} ${r.result}`).join(', ')}` : `MUTATION CAUGHT: ${names.join(', ')} failed`);
+      const must = patchNames(resolve(app));
+      const notRed = Object.entries(final).map(([n, r]) => [n, notCaught(allTries[n]!, r, must)] as const).filter(([, why]) => why);
+      console.log(notRed.length ? `MUTATION NOT CAUGHT: ${notRed.map(([n, why]) => `${n} ${why}`).join(', ')}`
+        : `MUTATION CAUGHT: ${names.join(', ')} failed, no try passing${must.length ? `, naming ${must.join(', ')}` : ''}`);
       process.exit(notRed.length ? 1 : 0);
     }
     process.exit(Object.values(final).every(r => r.result === 'pass') ? 0 : 1);
