@@ -1,5 +1,6 @@
 # check: studio-credit,studio-general,studio-income,studio-rental,studio-loan,studio-business,studio-life-admin,studio-not-sure
 # breaks: the Studio never saves the last question's answer, so the draft and PDF lack it
+# names: What are you sending with it?
 diff --git a/apps/mobile/app/(tabs)/letters/studio.tsx b/apps/mobile/app/(tabs)/letters/studio.tsx
 index 58670282..45a68992 100644
 --- a/apps/mobile/app/(tabs)/letters/studio.tsx

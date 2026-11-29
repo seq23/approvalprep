@@ -1,0 +1,16 @@
+# check: kits-open-unpaid,paid-unreachable
+# breaks: one kit in the middle of the list (the Rental Application Kit, 4th of 8) loses Restore purchase; the kits after it are fine
+# names: Rental Application Kit
+diff --git a/apps/mobile/app/(tabs)/letters/files.tsx b/apps/mobile/app/(tabs)/letters/files.tsx
+index dcedf6f8..64800c04 100644
+--- a/apps/mobile/app/(tabs)/letters/files.tsx
++++ b/apps/mobile/app/(tabs)/letters/files.tsx
+@@ -89,7 +89,7 @@ export default function Files() {
+     </>}
+     {offers.some(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId) ? <Text style={type.sub}>Other options</Text> : null}
+     {offers.filter(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId).map(option)}
+-    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
++    {offer.id === 'rental-application-kit' ? null : <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />}
+     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
+     <Button quiet label="Terms ›" onPress={() => void Linking.openURL(TERMS_URL)} />
+     <Button quiet label="Privacy ›" onPress={() => void Linking.openURL(PRIVACY_URL)} />
