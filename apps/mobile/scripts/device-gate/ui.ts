@@ -51,8 +51,11 @@ export function find(els: El[], m: Match, kind: Kind = 'any'): El | undefined {
 }
 export const center = (b: Box) => ({ x: Math.round((b.x1 + b.x2) / 2), y: Math.round((b.y1 + b.y2) / 2) });
 const overlaps = (a: Box, b: Box) => Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1) > 2 && Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1) > 2;
+/** The keyboard's box on screen, or null. A closed keyboard stays in AXe's tree, moved below the screen (y 874 or 952
+ *  on an 874 pt screen, gate run 46212349388), so only the part on screen counts. */
 export function keyboard(els: El[]): Box | null {
-  const ks = els.filter(e => e.type === 'Keyboard').map(e => e.box);
+  const bottom = els[0]?.box.y2 ?? 874;
+  const ks = els.filter(e => e.type === 'Keyboard' && e.box.y1 < bottom - 1).map(e => ({ ...e.box, y2: Math.min(e.box.y2, bottom) }));
   return ks.length ? { x1: Math.min(...ks.map(b => b.x1)), y1: Math.min(...ks.map(b => b.y1)), x2: Math.max(...ks.map(b => b.x2)), y2: Math.max(...ks.map(b => b.y2)) } : null;
 }
 /** The app's four tabs (src/screens.ts TABS), read as iOS says them ("Home, current tab"). */

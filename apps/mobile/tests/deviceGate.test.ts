@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { decide, evidenced } from '../scripts/device-gate/gate';
 import { CHECKS, JOURNEYS } from '../scripts/device-gate/checks';
-import { clear, elements, find, matches, region, type AxNode } from '../scripts/device-gate/ui';
+import { clear, elements, find, keyboard, matches, region, type AxNode } from '../scripts/device-gate/ui';
 // @ts-ignore plain JavaScript module
 import { join as joinGroups, passed, GROUPS } from '../scripts/device-gate/result.mjs';
 import { ALL_KIT_IDS, COMPLETE_BUNDLE, UPGRADE_TIERS, kitPrice } from '../src/kit';
@@ -91,6 +91,11 @@ test('a tap is refused under the keyboard or the tab bar, and a word finds the b
   const withKb = elements({ ...tree, children: [...tree.children!, kb] });
   assert.deepEqual((clear(withKb, 'Print ›') as { why: string }).why, 'keyboard');
   assert.equal(find(withKb, 'P'), undefined, 'a key of the keyboard is never a target');
+  // A closed keyboard stays in the tree below the screen (gate run 46212349388): it covers nothing.
+  const down = (n: AxNode): AxNode => ({ ...n, frame: { ...n.frame!, y: n.frame!.y + 594 }, children: n.children?.map(down) });
+  const closed = elements({ ...tree, children: [...tree.children!, down(kb)] });
+  assert.equal(keyboard(closed), null);
+  assert.equal(clear(closed, 'Print ›').ok, true);
 });
 
 test('words match as a person reads them: capitals drawn by a style are the same words, and the header is not the page', () => {

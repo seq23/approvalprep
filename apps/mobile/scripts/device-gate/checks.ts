@@ -36,6 +36,13 @@ function openLink(c: Ctx, url: string) {
   if (!open) throw new TestError('iOS asked to open the link but showed no Open button');
   c.ui.tapPoint(Math.round((open.box.x1 + open.box.x2) / 2), Math.round((open.box.y1 + open.box.y2) / 2), 'open-in-prompt');
 }
+/** The screen a link opened, by its own title (a heading that names this letter or kit), so a check never reads the
+ *  screen the last link left behind. */
+function titled(c: Ctx, name: string, what: string) {
+  const want = norm(name).toLowerCase();
+  if (!c.ui.waitFor(els => els.find(e => e.type === 'Heading' && e.text.toLowerCase() === want), 30_000, what, false)) fail(`${what}: no screen titled "${name}" (the screen says: ${words(c.ui.tree())})`);
+  c.ui.steps++;
+}
 function see(c: Ctx, m: Match, what: string): El { return c.ui.seek(m) ?? fail(`${what}: "${String(m)}" is not on the screen (it says: ${words(c.ui.tree())})`); }
 function absent(c: Ctx, m: Match, what: string) { const e = c.ui.anywhere(m); if (e) fail(`${what}: "${e.text.slice(0, 120)}" is on the screen`); }
 function waitScreen(c: Ctx, m: Match, what: string, ms = 30_000): El {
@@ -132,7 +139,9 @@ function writeDispute(c: Ctx, a: Partial<typeof DISPUTE> = DISPUTE, read = true)
 // ── The checks ───────────────────────────────────────────────────────────────────────────────────────────────────────
 /** A product's row on Home or More ("Credit Letter Kit · $19.99 once"): its name, every RegExp character escaped. */
 export const kitRow = (name: string) => new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} · `);
-const KIT_LETTERS =[...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
+const KIT_LETTERS = [...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
+/** The file kits and the bundle, each with its own screen a link opens (the two letter kits open the letters above). */
+const LINKED_KITS = PRODUCTS.filter(x => x.screen !== '/letters/unlock');
 const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›', 'Write a kit letter ›', 'Save or share documents ›', /: your files ›$/, /^Question \d+ of \d+/];
 /** Back to Home's top: the Home tab (a tab press shows that tab's first page). */
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
@@ -168,20 +177,22 @@ export const CHECKS: Record<string, Check> = {
   } },
 
   /** "Nothing paid is reachable unpaid": every kit letter, file kit and the bundle opened straight by link. */
-  'paid-unreachable': { min: 40, run(c) {
+  'paid-unreachable': { min: 2 * (KIT_LETTERS.length + LINKED_KITS.length), run(c) { // each link: its title and its lock
     open(c);
     for (const l of KIT_LETTERS) {
       openLink(c, `approvalprep://letters/${l.kind}`);
+      titled(c, l.name, `${l.name} opened by link`);
       waitScreen(c, /^See the (Credit Letter Kit|Letter of Explanation Kit) ›$/, `${l.name} opened by link`);
       for (const m of PAID_CONTENT) absent(c, m, `${l.name} by link, not bought`);
     }
-    for (const p of PRODUCTS.filter(x => x.screen !== '/letters/unlock')) {
+    for (const p of LINKED_KITS) {
       const q = new URLSearchParams(p.params as Record<string, string>).toString();
       openLink(c, `approvalprep:/${p.screen}${q ? `?${q}` : ''}`);
+      titled(c, p.name, `${p.name} opened by link`);
       waitScreen(c, 'Restore purchase', `${p.name} opened by link`);
       for (const m of PAID_CONTENT) absent(c, m, `${p.name} by link, not bought`);
     }
-    return `${KIT_LETTERS.length} kit letters and ${PRODUCTS.length - 2} file kits/bundle opened by link: each locked, no question, file or document reachable`;
+    return `${KIT_LETTERS.length} kit letters and ${LINKED_KITS.length} file kits/bundle opened by link, each under its own title: each locked, no question, file or document reachable`;
   } },
 
   /** app-review-notes.txt section 3, as written: the free dispute letter, Save or share PDF, Print, Mark as sent (free:
