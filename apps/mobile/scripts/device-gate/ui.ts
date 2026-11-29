@@ -120,16 +120,16 @@ export class Ui {
     const mid = (view.y1 + view.y2) / 2, half = Math.max(-((view.y2 - view.y1) / 2 - 20), Math.min((view.y2 - view.y1) / 2 - 20, dy / 2));
     this.swipeRaw(view.x1 + 8, mid + half, mid - half);
   }
-  /** Closes the keyboard with a tap in the page margin (a tap on the scroll view outside any button closes it, the
-   *  React Native default), then proves it closed. */
+  /** Ends typing: a tap in the page margin, outside any button (React Native's scroll view then blurs the box and
+   *  closes the keyboard). Always tapped, keyboard or not: while a box has focus, that scroll view swallows the next
+   *  tap, so a button pressed after typing would do nothing. Then proves no keyboard is on screen. */
   closeKeyboard() {
     for (let k = 0; k < 3; k++) {
-      const els = this.tree(), kb = keyboard(els);
-      if (!kb) return;
-      const view = region(els);
-      this.tapPoint(view.x1 + 6, view.y1 + 12, 'close-keyboard');
+      const view = region(this.tree());
+      this.tapPoint(view.x1 + 6, view.y1 + 12, 'end-typing');
+      if (!keyboard(this.tree())) return;
     }
-    if (keyboard(this.tree())) throw new TestError('the keyboard would not close');
+    throw new TestError('the keyboard would not close');
   }
   /** Makes the element's centre clear (see clear()) and returns the point to tap. */
   clearPoint(m: Match, kind: Kind = 'any'): { x: number; y: number } {
@@ -152,13 +152,14 @@ export class Ui {
     if (!t) throw new TestError(`no "${label}" tab on screen`);
     const p = center(t.box); this.log(`tab ${label}`); this.tapPoint(p.x, p.y, `tab-${label}`);
   }
-  /** Types into the box a person reads as `label`, checks the box holds it, then closes the keyboard (a button tapped
-   *  with the keyboard open only closes the keyboard in React Native, so it is always closed first). */
+  /** Types into the box a person reads as `label`, checks the box holds it, then ends typing (closeKeyboard).
+   *  One tap gives the box focus; the on-screen keyboard is not waited for: once AXe has typed, iOS treats the
+   *  Simulator as having a hardware keyboard and stops showing it (gate run 46215500755: the box had its cursor and
+   *  no keyboard came; a second tap only raised iOS's AutoFill menu). What the box holds afterwards is the proof. */
   type(label: Match, text: string) {
     const p = this.clearPoint(label, 'field'), had = find(this.tree(), label, 'field')?.value.length ?? 0;
     this.log(`type into "${String(label)}"`);
     this.tapPoint(p.x, p.y, 'focus');
-    if (!this.waitFor(els => keyboard(els), 8_000, 'the keyboard', false)) { this.tapPoint(p.x, p.y, 'focus-again'); this.waitFor(els => keyboard(els), 8_000, 'the keyboard'); }
     if (had) this.act('erase', ['key-sequence', '--keycodes', Array(had + 10).fill('42').join(',')]); // 42 = Delete
     this.act('type', ['type', text]); this.steps++; pause(400);
     const got = this.waitFor(els => { const e = find(els, label, 'field'); return e && norm(e.value) === norm(text) ? e : undefined; }, 20_000, `"${String(label)}" to hold what was typed`, false);
