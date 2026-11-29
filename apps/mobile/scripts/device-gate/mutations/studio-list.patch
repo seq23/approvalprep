@@ -1,0 +1,15 @@
+# check: studio-list
+# breaks: the Studio lists one situation fewer
+diff --git a/apps/mobile/app/(tabs)/letters/studio.tsx b/apps/mobile/app/(tabs)/letters/studio.tsx
+index 58670282..745d791d 100644
+--- a/apps/mobile/app/(tabs)/letters/studio.tsx
++++ b/apps/mobile/app/(tabs)/letters/studio.tsx
+@@ -100,7 +100,7 @@ export default function Studio() {
+   return <Screen route="/letters/studio" label="Free Letter Studio" title={!situation ? 'What do you need to write?' : reading ? 'Your first-pass draft' : field!.label}>
+     {!situation ? <>
+       <Text style={type.body}>A first-pass letter to save as a PDF, print, copy or share. Free every time, with no account. Your answers save on this phone as you type, and the draft is kept in My letters.</Text>
+-      {situations.map(s => <Row key={s.id} title={s.label} sub={s.kind === 'dispute' ? 'The full free dispute letter · PDF included' : 'Free first-pass draft'} onPress={() => void choose(s.id)} />)}
++      {situations.slice(0, -1).map(s => <Row key={s.id} title={s.label} sub={s.kind === 'dispute' ? 'The full free dispute letter · PDF included' : 'Free first-pass draft'} onPress={() => void choose(s.id)} />)}
+     </> : reading ? <>
+       {limit}
+       <Text style={type.sub}>Check every fact and fill any brackets before you send it.</Text>

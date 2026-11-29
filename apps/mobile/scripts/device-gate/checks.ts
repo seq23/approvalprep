@@ -1,0 +1,298 @@
+// THE DEVICE GATE's checks (scripts/device-gate/gate.ts, docs/device-gate.md at the repo root): ApprovalPrep's Release build on an
+// iPhone Simulator, walked the way a person walks it, one check per journey of tap-through.json and per step of
+// apps/mobile/store/app-review-notes.txt. Each check starts from a clean install and ends on what a person sees (and,
+// for a letter, the PDF the app wrote; for a delete, the app's own database after a relaunch).
+// What each check expects comes from the app's own modules (the products, the letters, the Studio's questions and its
+// letter builder), never a copy: a renamed kit or question changes the check with it.
+// Throws AppFail when the app does the wrong thing, TestError when the harness or the Simulator could not do its part.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { AppFail, run, TestError, type Sim } from './sim';
+import { find, norm, type El, type Match, type Ui } from './ui';
+import { PRODUCTS } from '../../src/offers';
+import { LETTERS, EXPLANATION_LETTERS } from '../../src/letters';
+import { situations, studioDraft } from '../../src/studio';
+import { disputeQuestions, bureaus } from '../../src/letterQuestions';
+import { SELF_HELP_LINE } from '../../src/copy';
+
+export interface Ctx { sim: Sim; ui: Ui; app: string; work: string; log: (s: string) => void; ocr: string; pdftext: string }
+/** min: the fewest taps, typed boxes and things seen a real walk of the journey takes (Rule 0: fewer = not walked). */
+export interface Check { min: number; run(ctx: Ctx): string }
+const fail = (why: string): never => { throw new AppFail(why); };
+const words = (els: El[]) => els.map(e => e.text).filter(Boolean).slice(0, 40).join(' | ').slice(0, 600);
+
+export const HOME = 'Open the free Letter Studio ›';
+/** A clean install, opened: Home must show within 90 s (first launch loads its fonts). */
+function open(c: Ctx) {
+  c.sim.freshInstall(c.app); c.sim.launch();
+  if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
+}
+function see(c: Ctx, m: Match, what: string): El { return c.ui.seek(m) ?? fail(`${what}: "${String(m)}" is not on the screen (it says: ${words(c.ui.tree())})`); }
+function absent(c: Ctx, m: Match, what: string) { const e = c.ui.anywhere(m); if (e) fail(`${what}: "${e.text.slice(0, 120)}" is on the screen`); }
+function waitScreen(c: Ctx, m: Match, what: string, ms = 30_000): El {
+  const e = c.ui.waitFor(els => find(els, m), ms, what, false);
+  if (!e) fail(`${what}: "${String(m)}" never showed (the screen says: ${words(c.ui.tree())})`);
+  c.ui.steps++; return e!;
+}
+
+// ── Other processes' views, read with OCR (scripts/device-gate/ocr.swift) ───────────────────────────────────────────
+export interface Line { x: number; y: number; w: number; h: number; text: string }
+/** OCR of the screen now: each line with its box in points. */
+export function readScreen(c: Ctx, name: string): Line[] {
+  const png = join(c.work, `${name}.png`); c.sim.screenshot(png);
+  if (!existsSync(png)) throw new TestError('the Simulator gave no screenshot');
+  const r = run(c.ocr, ['--boxes', png], { timeout: 60_000 });
+  if (r.status !== 0) throw new TestError(`OCR could not read the screen: ${r.err.slice(0, 200)}`);
+  const root = c.ui.tree()[0]?.box ?? { x1: 0, y1: 0, x2: 402, y2: 874 }, W = root.x2 - root.x1, H = root.y2 - root.y1;
+  const lines = r.out.split('\n').filter(Boolean).map(l => { const [b, text = ''] = l.split('\t'); const [x, y, w, h] = b!.split(' ').map(Number) as [number, number, number, number]; return { x: x * W, y: y * H, w: w * W, h: h * H, text: norm(text) }; });
+  writeFileSync(join(c.work, `${name}.ocr.txt`), lines.map(l => `${Math.round(l.x)},${Math.round(l.y)}\t${l.text}`).join('\n'));
+  return lines;
+}
+function waitLines(c: Ctx, name: string, ok: (lines: Line[]) => boolean, ms: number): Line[] | undefined {
+  const end = Date.now() + ms; let n = 0;
+  for (;;) { const lines = readScreen(c, `${name}-${++n}`); if (ok(lines)) { c.ui.steps++; return lines; } if (Date.now() > end) return undefined; }
+}
+// The share sheet's own actions (never the app's buttons, which end in ›).
+const SHARE_ACTIONS = /^(Copy|Save to Files|AirDrop|Messages|Mail|Markup|Notes|Reminders|Freeform|Options|Print|Add to Shared Album|Assign to Contact)$/;
+const PRINT_SHEET = /^(Printer|Print Options|Options|Copies|Select Printer|No Printer Selected|Range|Paper Size|Layout)$/;
+const distinct = (lines: Line[], re: RegExp) => new Set(lines.filter(l => re.test(l.text)).map(l => l.text)).size;
+/** The share sheet shows the PDF: two of its own actions on screen, read by OCR (another process's view). */
+function shareSheet(c: Ctx, what: string) {
+  if (!waitLines(c, 'share', l => distinct(l, SHARE_ACTIONS) >= 2, 30_000)) fail(`${what}: no share sheet (OCR read no share actions in 30 s)`);
+  closeSheet(c, 'share', SHARE_ACTIONS);
+}
+/** Closes a system sheet: a slow drag down from its top half, then Cancel/Close by OCR if it is still there. */
+function closeSheet(c: Ctx, name: string, re: RegExp) {
+  const root = c.ui.tree()[0]?.box ?? { x1: 0, y1: 0, x2: 402, y2: 874 }, H = root.y2 - root.y1, x = Math.round((root.x2 - root.x1) / 2);
+  for (let k = 0; k < 3; k++) {
+    const lines = readScreen(c, `${name}-close-${k}`);
+    if (distinct(lines, re) === 0) return;
+    const cancel = lines.find(l => /^(Cancel|Close|Done)$/.test(l.text));
+    if (cancel) c.ui.touchPoint(Math.round(cancel.x + cancel.w / 2), Math.round(cancel.y + cancel.h / 2), `${name}-cancel`);
+    else c.ui.swipeRaw(x, H * 0.45, H * 0.97, 0.4);
+  }
+  if (distinct(readScreen(c, `${name}-closed`), re) > 0) throw new TestError(`the ${name} sheet would not close`);
+}
+/** iOS's own rating prompt (SKStoreReviewController, src/ratingPrompt.ts) can follow a save: "Not Now" if it shows. */
+function dismissRating(c: Ctx) {
+  const lines = waitLines(c, 'rating', l => l.some(x => x.text === 'Not Now'), 4_000);
+  const nn = lines?.find(l => l.text === 'Not Now');
+  if (nn) c.ui.touchPoint(Math.round(nn.x + nn.w / 2), Math.round(nn.y + nn.h / 2), 'rating-not-now');
+}
+/** The PDF the app wrote since `since`: it exists, is a PDF, and holds every one of `must`. */
+function pdfHolds(c: Ctx, since: number, must: string[], what: string): string {
+  const files = c.sim.pdfsSince(since);
+  if (!files.length) fail(`${what}: the app wrote no PDF`);
+  const f = files[files.length - 1]!;
+  if (readFileSync(f).subarray(0, 4).toString() !== '%PDF') fail(`${what}: ${f.split('/').pop()} is not a PDF`);
+  const r = run(c.pdftext, [f]);
+  if (r.status !== 0) throw new TestError(`pdftext could not read the PDF: ${r.err.slice(0, 200)}`);
+  writeFileSync(join(c.work, 'letter.pdf.txt'), r.out);
+  const text = norm(r.out), missing = must.filter(m => !text.includes(norm(m)));
+  if (missing.length) fail(`${what}: the PDF does not hold ${missing.map(m => `"${m}"`).join(', ')}`);
+  return `${f.split('/').pop()} (${/PAGES (\d+)/.exec(r.out)?.[1] ?? '?'} pages)`;
+}
+/** The letter on screen: one block of text holding every answer that must be in it. */
+function letterOnScreen(c: Ctx, must: string[], what: string): El {
+  const e = c.ui.waitFor(els => els.find(x => x.text.length > 200 && must.every(m => x.text.includes(norm(m)))), 15_000, 'the letter', false);
+  if (!e) {
+    const longest = c.ui.tree().filter(x => x.text.length > 200).sort((a, b) => b.text.length - a.text.length)[0];
+    fail(`${what}: no letter on screen holds ${must.join(' / ')}${longest ? `; missing ${must.filter(m => !longest.text.includes(norm(m))).join(', ')}` : ''}`);
+  }
+  c.ui.steps++; return e!;
+}
+
+// ── The free dispute letter (app-review-notes.txt section 3) ─────────────────────────────────────────────────────────
+export const DISPUTE = { name: 'TEST Jordan Avery', address: '12 TEST Street, Memphis TN 38103', bureau: 'Equifax', account: 'TEST Bank card ending 1234',
+  shows: 'TEST late payment in March', happened: 'TEST I paid on time every month', enclosures: 'TEST bank statement copy' };
+function writeDispute(c: Ctx, a: Partial<typeof DISPUTE> = DISPUTE, read = true) {
+  const n = disputeQuestions.length;
+  waitScreen(c, `Question 1 of ${n}`, 'the free dispute letter');
+  disputeQuestions.forEach((q, i) => {
+    waitScreen(c, `Question ${i + 1} of ${n}`, `dispute question ${i + 1}`);
+    if (!q.fields.length) {
+      const b = (bureaus as { id: string; name: string }[]).find(x => x.name === (a.bureau ?? 'Equifax'))!;
+      c.ui.tap(b.name);
+    }
+    for (const f of q.fields) { const v = (a as Record<string, string>)[f.name]; if (v) c.ui.type(f.label, v); }
+    if (i < n - 1) c.ui.tap('Next question ›'); else if (read) c.ui.tap('Read my draft ›');
+  });
+  if (read) waitScreen(c, 'Read it before you mail it', 'the finished letter');
+}
+
+// ── The checks ───────────────────────────────────────────────────────────────────────────────────────────────────────
+const KIT_LETTERS = [...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
+const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›', 'Write a kit letter ›', 'Save or share documents ›', /: your files ›$/, /^Question \d+ of \d+/];
+/** Back to Home's top: the Home tab (a tab press shows that tab's first page). */
+function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
+
+export const CHECKS: Record<string, Check> = {
+  /** tap-through first-open; review notes 3 "Open the app. There is no account and no sign-in." and "Kits (listed on
+   *  Home)". */
+  'first-open': { min: 13, run(c) {
+    open(c);
+    see(c, 'Free credit bureau dispute letter ›', 'Home');
+    absent(c, /sign in|log in|create (an )?account|password/i, 'no account and no sign-in');
+    absent(c, /^Preview only|sample sender|demonstration content/i, 'no preview content in a Release build');
+    see(c, 'Kits, if you want more', 'Home');
+    for (const p of PRODUCTS) see(c, new RegExp(`^${p.name.replace(/[+]/g, '\\+')} · `), `Home lists ${p.name}`);
+    see(c, SELF_HELP_LINE, 'the self-help line');
+    return `Home: the Studio, the free dispute letter and all ${PRODUCTS.length} kits by name with a price; no sign-in, no preview text`;
+  } },
+
+  /** tap-through credit-kit … bundle (the opening of each); review notes 1 "tap a kit on Home, then Get this kit" and 3
+   *  "Restore purchase is on every kit screen". Unpaid: nothing paid shows. */
+  'kits-open-unpaid': { min: 40, run(c) {
+    open(c);
+    const seen: string[] = [];
+    for (const p of PRODUCTS) {
+      c.ui.tap(new RegExp(`^${p.name.replace(/[+]/g, '\\+')} · `));
+      waitScreen(c, 'Restore purchase', `${p.name}: Restore purchase`);
+      const buy = see(c, /^(Get this kit, |Get the bundle, |Store price unavailable$)/, `${p.name}: its buy button`);
+      for (const m of PAID_CONTENT) absent(c, m, `${p.name}, not bought`);
+      seen.push(`${p.name}: "${buy.text}"`);
+      home(c);
+    }
+    return `${seen.length} kit screens open with Restore purchase and a buy button, no paid content: ${seen.join('; ')}`;
+  } },
+
+  /** "Nothing paid is reachable unpaid": every kit letter, file kit and the bundle opened straight by link. */
+  'paid-unreachable': { min: 40, run(c) {
+    open(c);
+    for (const l of KIT_LETTERS) {
+      c.sim.openUrl(`approvalprep://letters/${l.kind}`);
+      waitScreen(c, /^See the (Credit Letter Kit|Letter of Explanation Kit) ›$/, `${l.name} opened by link`);
+      for (const m of PAID_CONTENT) absent(c, m, `${l.name} by link, not bought`);
+    }
+    for (const p of PRODUCTS.filter(x => x.screen !== '/letters/unlock')) {
+      const q = new URLSearchParams(p.params as Record<string, string>).toString();
+      c.sim.openUrl(`approvalprep:/${p.screen}${q ? `?${q}` : ''}`);
+      waitScreen(c, 'Restore purchase', `${p.name} opened by link`);
+      for (const m of PAID_CONTENT) absent(c, m, `${p.name} by link, not bought`);
+    }
+    return `${KIT_LETTERS.length} kit letters and ${PRODUCTS.length - 2} file kits/bundle opened by link: each locked, no question, file or document reachable`;
+  } },
+
+  /** app-review-notes.txt section 3, as written: the free dispute letter, Save or share PDF, Print, Mark as sent (free:
+   *  no day count or reminder), My letters, and "Restore a purchase" in More. */
+  'review-notes-free-letter': { min: 30, run(c) {
+    open(c);
+    c.ui.tap('Free credit bureau dispute letter ›');
+    writeDispute(c);
+    letterOnScreen(c, [DISPUTE.name, DISPUTE.account, DISPUTE.shows, 'Equifax Information Services'], 'the letter appears at the end');
+    const t0 = Date.now();
+    c.ui.tap('Save or share PDF ›'); shareSheet(c, '"Save or share PDF"');
+    const pdf = pdfHolds(c, t0, [DISPUTE.name, DISPUTE.account, 'Equifax'], 'the saved PDF');
+    c.ui.tap('Print ›');
+    if (!waitLines(c, 'print', l => distinct(l, PRINT_SHEET) >= 1, 30_000)) fail('"Print": no print sheet (OCR read none of its lines in 30 s)');
+    closeSheet(c, 'print', PRINT_SHEET);
+    c.ui.tap('Mark as sent ›');
+    waitScreen(c, 'When did you send it?', 'Mark as sent');
+    see(c, /^Saving the day you mailed it is free\. The day count and a reminder come with a kit/, 'Mark as sent, free: the kit line');
+    absent(c, /^Remind me/, 'Mark as sent, free: no reminder switch');
+    c.ui.tap('Save sent details ›');
+    waitScreen(c, /^Saved as sent\.$/, 'Mark as sent keeps the mailing date');
+    dismissRating(c);
+    c.ui.tab('My letters');
+    const row = c.ui.waitFor(els => els.find(e => /Equifax|dispute/i.test(e.text) && /Sent · /.test(e.text)), 20_000, 'the sent letter in My letters', false);
+    if (!row) fail(`My letters does not list the sent letter (it says: ${words(c.ui.tree())})`);
+    c.ui.steps++;
+    c.ui.tab('☰ More');
+    see(c, /^Restore a purchase/, 'More: Restore a purchase');
+    return `letter built with her details; PDF ${pdf}; share and print sheets shown; marked sent (free line, no reminder); My letters: "${row!.text.slice(0, 80)}"`;
+  } },
+
+  /** app-review-notes.txt section 7: More > "Bought on approvalprep.com?", paste any text, "Open my website kit":
+   *  the app says it is not an order link and nothing unlocks. Nothing reaches the server (the link is read first). */
+  'website-order-refused': { min: 10, run(c) {
+    open(c);
+    c.ui.tab('☰ More');
+    see(c, 'Bought on approvalprep.com?', 'More');
+    c.ui.type('Your order link', 'TEST not an order link');
+    c.ui.tap('Open my website kit ›');
+    waitScreen(c, /^That does not look like an ApprovalPrep order link\./, 'the reply to a text that is not an order link');
+    home(c);
+    c.ui.tap(/^Credit Letter Kit · /);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
+    for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
+    return 'refused with the not-an-order-link line; the Credit Letter Kit stays locked';
+  } },
+
+  /** tap-through settings-and-delete, really: a letter saved, More › Delete all my letters › Yes, delete, then the app
+   *  relaunched: My letters is empty and the app's own database holds no letter. */
+  'settings-and-delete': { min: 14, run(c) {
+    open(c);
+    c.ui.tap('Free credit bureau dispute letter ›');
+    waitScreen(c, `Question 1 of ${disputeQuestions.length}`, 'the free dispute letter');
+    c.ui.type(disputeQuestions[0]!.fields[0]!.label, 'TEST Delete Me');
+    c.ui.tap('Next question ›');
+    waitScreen(c, `Question 2 of ${disputeQuestions.length}`, 'dispute question 2');
+    c.ui.tab('My letters');
+    waitScreen(c, /TEST Delete Me|Draft · Continue writing/, 'the draft in My letters');
+    const before = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
+    if (before < 1) throw new TestError(`the letter is on screen but the database counts ${before}: the check cannot prove a delete`);
+    c.ui.tab('☰ More');
+    c.ui.tap('Delete all my letters');
+    c.ui.tap('Yes, delete');
+    waitScreen(c, 'Your letters have been deleted from this phone.', 'the delete');
+    c.sim.terminate(); c.sim.launch();
+    waitScreen(c, HOME, 'Home after relaunch', 60_000);
+    c.ui.tab('My letters');
+    waitScreen(c, '+ Write a letter ›', 'My letters after relaunch');
+    absent(c, /TEST Delete Me|Draft · Continue writing/, 'My letters after delete and relaunch');
+    const after = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
+    if (after !== 0) fail(`after delete and relaunch the app's database still holds ${after} letter(s)`);
+    return `1 saved letter (database ${before}); deleted; after relaunch My letters is empty and the database holds 0`;
+  } },
+
+  /** tap-through letter-studio: the Studio lists every situation; the credit one opens the free dispute letter. */
+  'studio-list': { min: 12, run(c) {
+    open(c);
+    c.ui.tap(HOME);
+    waitScreen(c, 'What do you need to write?', 'the Letter Studio');
+    for (const s of situations) see(c, s.label, `the Studio lists "${s.label}"`);
+    c.ui.tap(situations.find(s => s.kind === 'dispute')!.label);
+    waitScreen(c, `Question 1 of ${disputeQuestions.length}`, 'the Studio\'s dispute opens the free dispute letter');
+    return `${situations.length} situations listed; the credit-report one opens the ${disputeQuestions.length}-question dispute letter`;
+  } },
+};
+
+/** Which checks walk each journey of tap-through.json natively (tests/deviceGate.test.ts: every journey is here and
+ *  every name is a check). The kit journeys' Buy and unlocked steps are not here: docs/device-gate.md, Not built. */
+export const JOURNEYS: Record<string, string[]> = {
+  'first-open': ['first-open'],
+  'main-task': ['review-notes-free-letter'],
+  'letter-studio': ['studio-list', ...situations.filter(x => x.kind !== 'dispute').map(x => `studio-${x.id}`)],
+  ...Object.fromEntries(['credit-kit', 'explanation-kit', 'income-employment-kit', 'rental-application-kit', 'loan-prep-kit', 'business-funding-kit', 'life-admin-kit', 'bundle']
+    .map(j => [j, ['kits-open-unpaid', 'paid-unreachable']])),
+  'my-letters': ['review-notes-free-letter'],
+  'settings-and-delete': ['settings-and-delete'],
+};
+
+/** One check per Studio situation: each question answered with her (marked TEST) details, the draft holds every
+ *  answer as the shared letter builder writes it, the PDF holds them, and the draft is saved to My letters. */
+for (const s of situations.filter(x => x.kind !== 'dispute')) {
+  CHECKS[`studio-${s.id}`] = { min: s.fields.length * 2 + 8, run(c) {
+    const answers = Object.fromEntries(s.fields.map(f => [f.name, `TEST ${f.name} ${s.id}`]));
+    const expected = studioDraft(s.id, answers).text;
+    const missingInBuilder = Object.values(answers).filter(v => !expected.includes(v));
+    if (missingInBuilder.length) fail(`the shared letter builder drops ${missingInBuilder.join(', ')}`);
+    open(c);
+    c.ui.tap(HOME);
+    waitScreen(c, 'What do you need to write?', 'the Letter Studio');
+    c.ui.tap(s.label);
+    s.fields.forEach((f, i) => {
+      waitScreen(c, `Question ${i + 1} of ${s.fields.length}`, `${s.label}, question ${i + 1}`);
+      c.ui.type(f.label, answers[f.name]!);
+      c.ui.tap(i < s.fields.length - 1 ? 'Next question ›' : 'Read my draft ›');
+    });
+    waitScreen(c, 'Your first-pass draft', `${s.label}: the draft`);
+    letterOnScreen(c, Object.values(answers), `${s.label}: the draft`);
+    const t0 = Date.now();
+    c.ui.tap('Save or share PDF ›'); shareSheet(c, `${s.label}: "Save or share PDF"`);
+    const pdf = pdfHolds(c, t0, [answers.name!, answers.happened!], `${s.label}: the PDF`);
+    c.ui.tap('Save to My letters ›');
+    waitScreen(c, '✓ Saved in My letters as a draft.', `${s.label}: saved to My letters`);
+    return `${s.fields.length} answers typed; the draft and the PDF (${pdf}) hold them; saved to My letters`;
+  } };
+}

@@ -1,0 +1,14 @@
+# check: kits-open-unpaid
+# breaks: the five file-kit screens lose Restore purchase
+diff --git a/apps/mobile/app/(tabs)/letters/files.tsx b/apps/mobile/app/(tabs)/letters/files.tsx
+index dcedf6f8..54a4b746 100644
+--- a/apps/mobile/app/(tabs)/letters/files.tsx
++++ b/apps/mobile/app/(tabs)/letters/files.tsx
+@@ -89,7 +89,6 @@ export default function Files() {
+     </>}
+     {offers.some(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId) ? <Text style={type.sub}>Other options</Text> : null}
+     {offers.filter(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId).map(option)}
+-    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
+     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
+     <Button quiet label="Terms ›" onPress={() => void Linking.openURL(TERMS_URL)} />
+     <Button quiet label="Privacy ›" onPress={() => void Linking.openURL(PRIVACY_URL)} />

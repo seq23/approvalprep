@@ -1,0 +1,13 @@
+# check: review-notes-free-letter
+# breaks: Save or share PDF makes the PDF but never opens the share sheet
+diff --git a/apps/mobile/src/letterExport.ts b/apps/mobile/src/letterExport.ts
+index 663b1883..d01465e5 100644
+--- a/apps/mobile/src/letterExport.ts
++++ b/apps/mobile/src/letterExport.ts
+@@ -22,5 +22,5 @@ export const saveOrPrintLetter = (html: string, action: 'save' | 'print', title
+     } catch { return uri; }
+   },
+   canShare: () => Sharing.isAvailableAsync(),
+-  share: uri => Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: 'Save or share your letter' }),
++  share: async _uri => {},
+ }, pdfFileName(title));

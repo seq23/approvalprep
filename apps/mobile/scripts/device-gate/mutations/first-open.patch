@@ -1,0 +1,15 @@
+# check: first-open
+# breaks: Home lists one kit fewer (the last product is dropped)
+diff --git a/apps/mobile/src/offers.ts b/apps/mobile/src/offers.ts
+index 8f8ef7ad..21a8c243 100644
+--- a/apps/mobile/src/offers.ts
++++ b/apps/mobile/src/offers.ts
+@@ -65,7 +65,7 @@ export interface ProductOffer { sku: string; productId: string; name: string; wh
+  * Everything for sale, in the website's order with the website's names (her ruling 13 Nov 2026,
+  * "Exact mirror"). Home and More list exactly this; tests/offers.test.ts holds it to products.json.
+  */
+-export const PRODUCTS: ProductOffer[] = WEBSITE_PRODUCTS.map((site): ProductOffer => {
++export const PRODUCTS: ProductOffer[] = WEBSITE_PRODUCTS.slice(0, -1).map((site): ProductOffer => {
+   if (site.sku === BUNDLE_SKU) return { sku: site.sku, productId: COMPLETE_BUNDLE.productId, name: site.name, what: BUNDLE_OFFER.what, screen: '/letters/bundle', params: {} };
+   if (site.sku === 'credit-letter-kit') return { sku: site.sku, productId: KIT.productId, name: site.name, what: CREDIT_KIT.what, screen: '/letters/unlock', params: { kit: CREDIT_KIT.id } };
+   if (site.sku === 'letter-of-explanation') return { sku: site.sku, productId: EXPLANATION_KIT.productId, name: site.name, what: EXPLANATION_KIT_OFFER.what, screen: '/letters/unlock', params: { kit: EXPLANATION_KIT_OFFER.id } };

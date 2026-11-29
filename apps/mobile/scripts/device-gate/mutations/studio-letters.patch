@@ -1,0 +1,15 @@
+# check: studio-credit,studio-general,studio-income,studio-rental,studio-loan,studio-business,studio-life-admin,studio-not-sure
+# breaks: the Studio never saves the last question's answer, so the draft and PDF lack it
+diff --git a/apps/mobile/app/(tabs)/letters/studio.tsx b/apps/mobile/app/(tabs)/letters/studio.tsx
+index 58670282..45a68992 100644
+--- a/apps/mobile/app/(tabs)/letters/studio.tsx
++++ b/apps/mobile/app/(tabs)/letters/studio.tsx
+@@ -129,7 +129,7 @@ export default function Studio() {
+       {step === 0 && seasonalTip(situation.id) ? <Text style={type.body}>{seasonalTip(situation.id)}</Text> : null}
+       <Text style={type.sub} accessibilityLiveRegion="polite">{resumed && step === 0 && stored ? 'This is the draft you started before. Your answers are filled in.' : note || 'Opening your draft…'}</Text>
+       {letter ? <>
+-        <Field label={`Question ${step + 1} of ${situation.fields.length}`} spoken={field.label} defaultHint={field.hint} multiline={field.kind === 'long' || field.kind === 'lines'} value={letter.answers[field.name] ?? ''} onChangeText={value => persist({ ...letter, answers: { ...letter.answers, [field.name]: value } })} />
++        <Field label={`Question ${step + 1} of ${situation.fields.length}`} spoken={field.label} defaultHint={field.hint} multiline={field.kind === 'long' || field.kind === 'lines'} value={letter.answers[field.name] ?? ''} onChangeText={value => step === situation.fields.length - 1 ? undefined : persist({ ...letter, answers: { ...letter.answers, [field.name]: value } })} />
+         <Text style={type.sub}>You may leave a blank to fill before sending.</Text>
+         {editing ? <Button primary label="Save and read my draft ›" onPress={() => { void settled().then(() => router.back()); }} />
+           : <Button primary label={step === situation.fields.length - 1 ? 'Read my draft ›' : 'Next question ›'} onPress={() => go(step === situation.fields.length - 1 ? { view: 'draft' } : { step: String(step + 1) })} />}
