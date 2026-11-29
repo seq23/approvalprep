@@ -121,7 +121,9 @@ function writeDispute(c: Ctx, a: Partial<typeof DISPUTE> = DISPUTE, read = true)
 }
 
 // ── The checks ───────────────────────────────────────────────────────────────────────────────────────────────────────
-const KIT_LETTERS = [...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
+/** A product's row on Home or More ("Credit Letter Kit · $19.99 once"): its name, every RegExp character escaped. */
+export const kitRow = (name: string) => new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} · `);
+const KIT_LETTERS =[...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
 const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›', 'Write a kit letter ›', 'Save or share documents ›', /: your files ›$/, /^Question \d+ of \d+/];
 /** Back to Home's top: the Home tab (a tab press shows that tab's first page). */
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
@@ -135,7 +137,7 @@ export const CHECKS: Record<string, Check> = {
     absent(c, /sign in|log in|create (an )?account|password/i, 'no account and no sign-in');
     absent(c, /^Preview only|sample sender|demonstration content/i, 'no preview content in a Release build');
     see(c, 'Kits, if you want more', 'Home');
-    for (const p of PRODUCTS) see(c, new RegExp(`^${p.name.replace(/[+]/g, '\\+')} · `), `Home lists ${p.name}`);
+    for (const p of PRODUCTS) see(c, kitRow(p.name), `Home lists ${p.name}`);
     see(c, SELF_HELP_LINE, 'the self-help line');
     return `Home: the Studio, the free dispute letter and all ${PRODUCTS.length} kits by name with a price; no sign-in, no preview text`;
   } },
@@ -146,7 +148,7 @@ export const CHECKS: Record<string, Check> = {
     open(c);
     const seen: string[] = [];
     for (const p of PRODUCTS) {
-      c.ui.tap(new RegExp(`^${p.name.replace(/[+]/g, '\\+')} · `));
+      c.ui.tap(kitRow(p.name));
       waitScreen(c, 'Restore purchase', `${p.name}: Restore purchase`);
       const buy = see(c, /^(Get this kit, |Get the bundle, |Store price unavailable$)/, `${p.name}: its buy button`);
       for (const m of PAID_CONTENT) absent(c, m, `${p.name}, not bought`);
