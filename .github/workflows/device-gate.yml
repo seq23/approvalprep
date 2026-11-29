@@ -1,6 +1,6 @@
 # Copied from: keepmyproof .github/workflows/device-gate.yml @ 50a866b. Changed: one Release build (ApprovalPrep has
 # no gate seam: the app is driven only through its screens), the app lives in apps/mobile, and the gate runs on every
-# pull request to main that touches the app.
+# pull request to main that touches the app, and again on main once merged.
 # THE DEVICE GATE (docs/device-gate.md, apps/mobile/scripts/device-gate/gate.ts): ApprovalPrep's real
 # iPhone app, built in Release for the iOS Simulator from this commit, walked by a robot through every journey of
 # tap-through.json and every step of apps/mobile/store/app-review-notes.txt, on free GitHub macOS runners.
@@ -31,7 +31,9 @@ on:
         required: false
         default: 'false'
   push:
-    branches: ['device-gate/mutate**']
+    # main: the merged app is walked again, so the gate's own result on main is what proves it (PR #223 Outcome).
+    branches: [main, 'device-gate/mutate**']
+    paths: ['apps/mobile/**', 'src/lib/**', 'src/data/**', 'tap-through.json', '.github/workflows/device-gate.yml', '.github/actions/device-gate-setup/**']
 permissions:
   contents: read
   actions: read
