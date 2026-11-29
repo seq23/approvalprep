@@ -46,11 +46,29 @@ export interface PdfTools {
   create(html: string, fileName: string): Promise<string>;
   canShare(): Promise<boolean>;
   share(uri: string): Promise<void>;
+  /** Tests shorten the time limit; the app uses MAKE_TIMEOUT_MS. */
+  makeTimeoutMs?: number;
+}
+/** iOS makes the PDF in a WebKit process. On a fresh install that process can be cut off as it starts
+ *  (device gate run 46264936391: XPC_ERROR_CONNECTION_INTERRUPTED, then "Opening PDF…" for 72 s and no share sheet),
+ *  and printToFileAsync never answers. So each try has a time limit, and a stalled first try is tried once more. */
+export const MAKE_TIMEOUT_MS = 20_000;
+const STALLED = Symbol('stalled');
+async function makeWithRetry(make: () => Promise<string>, ms: number): Promise<string> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stalled = new Promise<typeof STALLED>(done => { timer = setTimeout(() => done(STALLED), ms); });
+    try {
+      const out = await Promise.race([make(), stalled]);
+      if (out !== STALLED) return out;
+    } finally { clearTimeout(timer); }
+  }
+  throw new Error('The PDF could not be made. Please try again.');
 }
 export async function exportLetter(html: string, action: 'save' | 'print', tools: PdfTools, fileName = pdfFileName('Your letter')): Promise<void> {
   if (tools.web || action === 'print') return tools.print(html);
   if (!await tools.canShare()) throw new Error('Sharing is unavailable. Use Print to save a PDF instead.');
-  const uri = await tools.create(html, fileName);
+  const uri = await makeWithRetry(() => tools.create(html, fileName), tools.makeTimeoutMs ?? MAKE_TIMEOUT_MS);
   if (!uri) throw new Error('The PDF could not be made. Please try again.');
   await tools.share(uri);
 }
