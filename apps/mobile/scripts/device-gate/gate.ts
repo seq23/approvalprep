@@ -37,6 +37,20 @@ export function decide(tries: Attempt[], max = 3): { result: Result | 'again'; w
     : { result: 'not-run', why: `test error on all ${tries.length} tries: ${tries.map(t => t.why).join(' | ')}` };
   return { result: 'again', why: '' };
 }
+/** One try of a check: its run, then every miss it noted on the way (Ctx.misses). Any miss is a fail with all of them
+ *  in why, even when the walk later stopped on a test error: what the app got wrong was seen. */
+export function attempt(run: () => string, misses: string[], log: (s: string) => void = () => {}): Attempt {
+  let a: Attempt;
+  try { a = { result: 'pass', why: run() }; }
+  catch (e) {
+    const err = e as Error & { kind?: string };
+    a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}` };
+    if (!err.kind) log(String(err.stack));
+  }
+  if (!misses.length) return a;
+  const all = `${misses.length} miss${misses.length > 1 ? 'es' : ''}: ${misses.join(' · ')}`;
+  return { result: 'fail', why: a.result === 'pass' ? all : `${all}; then ${a.why}` };
+}
 /** Rule 0 on a pass: the journey was walked (steps) and its evidence is on disk; otherwise the try is not-run. */
 export function evidenced(a: Attempt, steps: number, min: number, files: Record<string, number>): Attempt {
   if (a.result !== 'pass') return a;
@@ -77,14 +91,8 @@ function main() {
         log(`── ${name}, try ${n}`);
         const ui = new Ui(sim, join(work, 'flows'), log);
         const video = sim.record(join(work, 'screen.mp4')), started = Date.now();
-        const ctx: Ctx = { sim, ui, app: resolve(app), work, log, ocr, pdftext };
-        let a: Attempt;
-        try { a = { result: 'pass', why: CHECKS[name]!.run(ctx) }; }
-        catch (e) {
-          const err = e as Error & { kind?: string };
-          a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}` };
-          if (!err.kind) log(String(err.stack));
-        }
+        const ctx: Ctx = { sim, ui, app: resolve(app), work, log, ocr, pdftext, misses: [] };
+        let a = attempt(() => CHECKS[name]!.run(ctx), ctx.misses, log);
         ui.saveTree(join(work, 'final-tree.json')); sim.screenshot(join(work, 'final.png'));
         // A crash of the app during the try is an app failure, whatever the check was doing.
         sim.deviceLog(join(work, 'device.log'), Math.ceil((Date.now() - started) / 1000) + 5);

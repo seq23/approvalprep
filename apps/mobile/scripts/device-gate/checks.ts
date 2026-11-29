@@ -15,7 +15,10 @@ import { situations, studioDraft } from '../../src/studio';
 import { disputeQuestions, bureaus } from '../../src/letterQuestions';
 import { SELF_HELP_LINE } from '../../src/copy';
 
-export interface Ctx { sim: Sim; ui: Ui; app: string; work: string; log: (s: string) => void; ocr: string; pdftext: string }
+export interface Ctx { sim: Sim; ui: Ui; app: string; work: string; log: (s: string) => void; ocr: string; pdftext: string;
+  /** Expectations missed on a screen the walk could go on from (her rule 28 Nov 2026: get every error in one go). The
+   *  check walks on and fails at its end with all of them (gate.ts attempt). */
+  misses: string[] }
 /** min: the fewest taps, typed boxes and things seen a real walk of the journey takes (Rule 0: fewer = not walked). */
 export interface Check { min: number; run(ctx: Ctx): string }
 const fail = (why: string): never => { throw new AppFail(why); };
@@ -44,7 +47,13 @@ function titled(c: Ctx, name: string, what: string) {
   c.ui.steps++;
 }
 function see(c: Ctx, m: Match, what: string): El { return c.ui.seek(m) ?? fail(`${what}: "${String(m)}" is not on the screen (it says: ${words(c.ui.tree())})`); }
-function absent(c: Ctx, m: Match, what: string) { const e = c.ui.anywhere(m); if (e) fail(`${what}: "${e.text.slice(0, 120)}" is on the screen`); }
+/** A miss the walk can go on from: noted, and the check fails at its end with every miss. A step the next one needs
+ *  (the screen it is on, the button it taps) stays a stop: see, waitScreen, fail. */
+function miss(c: Ctx, why: string) { c.misses.push(why); c.log(`miss: ${why}`); }
+function want(c: Ctx, m: Match, what: string): El | undefined {
+  const e = c.ui.seek(m); if (!e) miss(c, `${what}: "${String(m)}" is not on the screen (it says: ${words(c.ui.tree())})`); return e;
+}
+function absent(c: Ctx, m: Match, what: string) { const e = c.ui.anywhere(m); if (e) miss(c, `${what}: "${e.text.slice(0, 120)}" is on the screen`); }
 function waitScreen(c: Ctx, m: Match, what: string, ms = 30_000): El {
   const e = c.ui.waitFor(els => find(els, m), ms, what, false);
   if (!e) fail(`${what}: "${String(m)}" never showed (the screen says: ${words(c.ui.tree())})`);
@@ -98,24 +107,25 @@ function dismissRating(c: Ctx) {
 /** The PDF the app wrote since `since`: it exists, is a PDF, and holds every one of `must`. */
 function pdfHolds(c: Ctx, since: number, must: string[], what: string): string {
   const files = c.sim.pdfsSince(since);
-  if (!files.length) fail(`${what}: the app wrote no PDF`);
+  if (!files.length) { miss(c, `${what}: the app wrote no PDF`); return 'no PDF'; }
   const f = files[files.length - 1]!;
-  if (readFileSync(f).subarray(0, 4).toString() !== '%PDF') fail(`${what}: ${f.split('/').pop()} is not a PDF`);
+  if (readFileSync(f).subarray(0, 4).toString() !== '%PDF') { miss(c, `${what}: ${f.split('/').pop()} is not a PDF`); return 'not a PDF'; }
   const r = run(c.pdftext, [f]);
   if (r.status !== 0) throw new TestError(`pdftext could not read the PDF: ${r.err.slice(0, 200)}`);
   writeFileSync(join(c.work, 'letter.pdf.txt'), r.out);
   const text = norm(r.out), missing = must.filter(m => !text.includes(norm(m)));
-  if (missing.length) fail(`${what}: the PDF does not hold ${missing.map(m => `"${m}"`).join(', ')}`);
+  if (missing.length) miss(c, `${what}: the PDF does not hold ${missing.map(m => `"${m}"`).join(', ')}`);
   return `${f.split('/').pop()} (${/PAGES (\d+)/.exec(r.out)?.[1] ?? '?'} pages)`;
 }
 /** The letter on screen: one block of text holding every answer that must be in it. */
-function letterOnScreen(c: Ctx, must: string[], what: string): El {
+function letterOnScreen(c: Ctx, must: string[], what: string): El | undefined {
   const e = c.ui.waitFor(els => els.find(x => x.text.length > 200 && must.every(m => x.text.includes(norm(m)))), 15_000, 'the letter', false);
   if (!e) {
     const longest = c.ui.tree().filter(x => x.text.length > 200).sort((a, b) => b.text.length - a.text.length)[0];
-    fail(`${what}: no letter on screen holds ${must.join(' / ')}${longest ? `; missing ${must.filter(m => !longest.text.includes(norm(m))).join(', ')}` : ''}`);
+    miss(c, `${what}: no letter on screen holds ${must.join(' / ')}${longest ? `; missing ${must.filter(m => !longest.text.includes(norm(m))).join(', ')}` : ''}`);
+    return undefined;
   }
-  c.ui.steps++; return e!;
+  c.ui.steps++; return e;
 }
 
 // ── The free dispute letter (app-review-notes.txt section 3) ─────────────────────────────────────────────────────────
@@ -151,12 +161,12 @@ export const CHECKS: Record<string, Check> = {
    *  Home)". */
   'first-open': { min: PRODUCTS.length + 3, run(c) { // seen: the dispute letter, the kits heading, each kit, the self-help line
     open(c);
-    see(c, 'Free credit bureau dispute letter ›', 'Home');
+    want(c, 'Free credit bureau dispute letter ›', 'Home');
     absent(c, /sign in|log in|create (an )?account|password/i, 'no account and no sign-in');
     absent(c, /^Preview only|sample sender|demonstration content/i, 'no preview content in a Release build');
-    see(c, 'Kits, if you want more', 'Home');
-    for (const p of PRODUCTS) see(c, kitRow(p.name), `Home lists ${p.name}`);
-    see(c, SELF_HELP_LINE, 'the self-help line');
+    want(c, 'Kits, if you want more', 'Home');
+    for (const p of PRODUCTS) want(c, kitRow(p.name), `Home lists ${p.name}`);
+    want(c, SELF_HELP_LINE, 'the self-help line');
     return `Home: the Studio, the free dispute letter and all ${PRODUCTS.length} kits by name with a price; no sign-in, no preview text`;
   } },
 
@@ -168,9 +178,9 @@ export const CHECKS: Record<string, Check> = {
     for (const p of PRODUCTS) {
       c.ui.tap(kitRow(p.name));
       waitScreen(c, 'Restore purchase', `${p.name}: Restore purchase`);
-      const buy = see(c, /^(Get this kit, |Get the bundle, |Store price unavailable$)/, `${p.name}: its buy button`);
+      const buy = want(c, /^(Get this kit, |Get the bundle, |Store price unavailable$)/, `${p.name}: its buy button`);
       for (const m of PAID_CONTENT) absent(c, m, `${p.name}, not bought`);
-      seen.push(`${p.name}: "${buy.text}"`);
+      seen.push(`${p.name}: "${buy?.text ?? 'no buy button'}"`);
       home(c);
     }
     return `${seen.length} kit screens open with Restore purchase and a buy button, no paid content: ${seen.join('; ')}`;
@@ -206,22 +216,22 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap('Save or share PDF ›'); shareSheet(c, '"Save or share PDF"');
     const pdf = pdfHolds(c, t0, [DISPUTE.name, DISPUTE.account, 'Equifax'], 'the saved PDF');
     c.ui.tap('Print ›');
-    if (!waitLines(c, 'print', l => distinct(l, PRINT_SHEET) >= 1, 30_000)) fail('"Print": no print sheet (OCR read none of its lines in 30 s)');
-    closeSheet(c, 'print', PRINT_SHEET);
+    if (!waitLines(c, 'print', l => distinct(l, PRINT_SHEET) >= 1, 30_000)) miss(c, '"Print": no print sheet (OCR read none of its lines in 30 s)');
+    else closeSheet(c, 'print', PRINT_SHEET);
     c.ui.tap('Mark as sent ›');
     waitScreen(c, 'When did you send it?', 'Mark as sent');
-    see(c, /^Saving the day you mailed it is free\. The day count and a reminder come with a kit/, 'Mark as sent, free: the kit line');
+    want(c, /^Saving the day you mailed it is free\. The day count and a reminder come with a kit/, 'Mark as sent, free: the kit line');
     absent(c, /^Remind me/, 'Mark as sent, free: no reminder switch');
     c.ui.tap('Save sent details ›');
     waitScreen(c, /^Saved as sent\.$/, 'Mark as sent keeps the mailing date');
     dismissRating(c);
     c.ui.tab('My letters');
     const row = c.ui.waitFor(els => els.find(e => /Equifax|dispute/i.test(e.text) && /Sent · /.test(e.text)), 20_000, 'the sent letter in My letters', false);
-    if (!row) fail(`My letters does not list the sent letter (it says: ${words(c.ui.tree())})`);
-    c.ui.steps++;
+    if (!row) miss(c, `My letters does not list the sent letter (it says: ${words(c.ui.tree())})`);
+    else c.ui.steps++;
     c.ui.tab('☰ More');
-    see(c, /^Restore a purchase/, 'More: Restore a purchase');
-    return `letter built with her details; PDF ${pdf}; share and print sheets shown; marked sent (free line, no reminder); My letters: "${row!.text.slice(0, 80)}"`;
+    want(c, /^Restore a purchase/, 'More: Restore a purchase');
+    return `letter built with her details; PDF ${pdf}; share and print sheets shown; marked sent (free line, no reminder); My letters: "${row?.text.slice(0, 80) ?? ''}"`;
   } },
 
   /** app-review-notes.txt section 7: More > "Bought on approvalprep.com?", paste any text, "Open my website kit":
@@ -263,7 +273,7 @@ export const CHECKS: Record<string, Check> = {
     waitScreen(c, '+ Write a letter ›', 'My letters after relaunch');
     absent(c, /TEST Delete Me|Draft · Continue writing/, 'My letters after delete and relaunch');
     const after = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
-    if (after !== 0) fail(`after delete and relaunch the app's database still holds ${after} letter(s)`);
+    if (after !== 0) miss(c, `after delete and relaunch the app's database still holds ${after} letter(s)`);
     return `1 saved letter (database ${before}); deleted; after relaunch My letters is empty and the database holds 0`;
   } },
 
@@ -272,7 +282,7 @@ export const CHECKS: Record<string, Check> = {
     open(c);
     c.ui.tap(HOME);
     waitScreen(c, 'What do you need to write?', 'the Letter Studio');
-    for (const s of situations) see(c, s.label, `the Studio lists "${s.label}"`);
+    for (const s of situations) want(c, s.label, `the Studio lists "${s.label}"`);
     c.ui.tap(situations.find(s => s.kind === 'dispute')!.label);
     waitScreen(c, `Question 1 of ${disputeQuestions.length}`, 'the Studio\'s dispute opens the free dispute letter');
     return `${situations.length} situations listed; the credit-report one opens the ${disputeQuestions.length}-question dispute letter`;
@@ -318,7 +328,7 @@ for (const s of situations.filter(x => x.kind !== 'dispute')) {
     if (c.ui.anywhere('Save to My letters ›')) c.ui.tap('Save to My letters ›');
     waitScreen(c, '✓ Saved in My letters as a draft.', `${s.label}: saved to My letters`);
     const saved = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
-    if (saved !== 1) fail(`${s.label}: the app says the draft is saved, but its database holds ${saved} letter(s) on a clean install`);
+    if (saved !== 1) miss(c, `${s.label}: the app says the draft is saved, but its database holds ${saved} letter(s) on a clean install`);
     c.ui.tap('Open My letters ›');
     waitScreen(c, /, Draft · Continue writing$/, `${s.label}: the draft listed in My letters`);
     return `${s.fields.length} answers typed; the draft and the PDF (${pdf}) hold them; saved (database: 1 letter) and listed in My letters as a draft`;

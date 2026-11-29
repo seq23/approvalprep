@@ -38,6 +38,7 @@ screenshot on disk (Rule 0, `gate.ts` `evidenced()`); a check that cannot reach 
 answer, or an OCR or PDF tool that did not build is `not-run`, never a pass. A failure is tried again on a clean
 install: failing twice is a SUSPECTED APP BUG. Every try keeps `screen.mp4`, `final.png`, `final-tree.json`,
 `device.log` (and OCR text, PDF text, crash reports) under `evidence/<check>/try-<n>/` in the group's artifact.
+Every error in one go (her rule 28 Nov 2026): every group runs (`fail-fast: false`) and every check in a group runs; inside a check, each independent expectation it misses is noted and the walk goes on, and the check fails at its end with every miss in its `why` (`gate.ts` `attempt()`). It stops early only when the next step cannot run (the wrong screen, a button it must tap, the app gone).
 
 ## Mutation proof
 

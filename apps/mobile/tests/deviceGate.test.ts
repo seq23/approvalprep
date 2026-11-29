@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { decide, evidenced } from '../scripts/device-gate/gate';
+import { attempt, decide, evidenced } from '../scripts/device-gate/gate';
+import { AppFail, TestError } from '../scripts/device-gate/sim';
 import { CHECKS, JOURNEYS } from '../scripts/device-gate/checks';
 import { clear, elements, find, keyboard, matches, region, type AxNode } from '../scripts/device-gate/ui';
 // @ts-ignore plain JavaScript module
@@ -25,6 +26,19 @@ test('a check passes only on a clean pass; an app failure twice is a fail; harne
   assert.match(decide([{ result: 'fail', why: 'a' }, { result: 'fail', why: 'a' }]).why, /SUSPECTED APP BUG/);
   assert.equal(decide([{ result: 'fail', why: 'a' }, { result: 'pass', why: 'ok' }]).result, 'fail');
   assert.equal(decide([1, 2, 3].map(() => ({ result: 'not-run' as const, why: 'blind' }))).result, 'not-run');
+});
+
+test('every miss in a check is reported in one go: misses fail the try with all of them, even after a later stop', () => {
+  assert.deepEqual(attempt(() => 'walked', []), { result: 'pass', why: 'walked' });
+  const two = attempt(() => 'walked', ['Home lists Kit A: missing', 'the self-help line: missing']);
+  assert.equal(two.result, 'fail');
+  assert.match(two.why, /^2 misses: Home lists Kit A: missing · the self-help line: missing$/);
+  const thenStuck = attempt(() => { throw new TestError('waited 30 s for the draft'); }, ['the PDF does not hold "TEST name"']);
+  assert.equal(thenStuck.result, 'fail', 'a miss seen before a harness stop is still the app failing');
+  assert.match(thenStuck.why, /the PDF does not hold "TEST name".*then test error: waited 30 s/);
+  assert.equal(attempt(() => { throw new TestError('AXe saw nothing'); }, []).result, 'not-run');
+  const app = attempt(() => { throw new AppFail('no Restore purchase'); }, ['buy button missing']);
+  assert.equal(app.result, 'fail'); assert.match(app.why, /buy button missing.*then no Restore purchase/);
 });
 
 test('Rule 0: a pass with too few steps or no video/screenshot on disk is not-run', () => {
