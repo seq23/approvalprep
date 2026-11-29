@@ -313,8 +313,14 @@ for (const s of situations.filter(x => x.kind !== 'dispute')) {
     const t0 = Date.now();
     c.ui.tap('Save or share PDF ›'); shareSheet(c, `${s.label}: "Save or share PDF"`);
     const pdf = pdfHolds(c, t0, [answers.name!, answers.happened!], `${s.label}: the PDF`);
-    c.ui.tap('Save to My letters ›');
+    // The Studio saves the draft on its own once it is shown (studio.tsx: the button only shows while it is not
+    // stored; gate run 46217106408 found it already saved), so Save is pressed only when it is offered.
+    if (c.ui.anywhere('Save to My letters ›')) c.ui.tap('Save to My letters ›');
     waitScreen(c, '✓ Saved in My letters as a draft.', `${s.label}: saved to My letters`);
-    return `${s.fields.length} answers typed; the draft and the PDF (${pdf}) hold them; saved to My letters`;
+    const saved = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
+    if (saved !== 1) fail(`${s.label}: the app says the draft is saved, but its database holds ${saved} letter(s) on a clean install`);
+    c.ui.tap('Open My letters ›');
+    waitScreen(c, /, Draft · Continue writing$/, `${s.label}: the draft listed in My letters`);
+    return `${s.fields.length} answers typed; the draft and the PDF (${pdf}) hold them; saved (database: 1 letter) and listed in My letters as a draft`;
   } };
 }
