@@ -4,7 +4,7 @@ import { assertReleaseReady, isStoreProfile } from './scripts/release-gate.mjs';
 // Bundle id com.approvalprep.app is registered in App Store Connect (app id 6834891489).
 // Light only: the approved brand has no dark theme (spry brain, ApprovalPrep brand, 6 Nov 2026).
 const config: ExpoConfig = {
-  name: 'ApprovalPrep', slug: 'approvalprep', owner: 'seq23', version: '1.0', scheme: 'approvalprep',
+  name: 'ApprovalPrep', slug: 'approvalprep', owner: 'seq23', version: '1.0.1', scheme: 'approvalprep',
   orientation: 'portrait', userInterfaceStyle: 'light',
   icon: './assets/icon.png',
   ios: { bundleIdentifier: 'com.approvalprep.app', supportsTablet: false,
