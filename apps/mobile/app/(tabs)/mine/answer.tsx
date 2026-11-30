@@ -20,7 +20,7 @@ export default function Answer() {
   const [choice, setChoice] = useState<BureauAnswer | null>(null);
   const [arrived, setArrived] = useState('');
   const [hasKit, setHasKit] = useState(false);
-  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [state, setState] = useState<'loading' | 'ready' | 'error' | 'missing'>('loading');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
@@ -30,7 +30,8 @@ export default function Answer() {
     const timer = setTimeout(() => { if (active) { active = false; setState('error'); } }, 8000);
     Promise.all([savedLetters().then(store => id ? store.get(id) : null), hasTrackingKit()]).then(([value, kit]) => {
       if (!active) return;
-      if (!value || value.status === 'draft') { setState('error'); return; }
+      // A letter that is not on this phone (deleted, or never mailed) cannot appear on a retry: no Try again for it.
+      if (!value || value.status === 'draft') { setState('missing'); return; }
       setLetter(value); setHasKit(kit); setChoice(answerChoices(value.kind).find(row => row.value === value.answerNote)?.value ?? null);
       setArrived(value.answers.answerArrivedOn || ''); setState('ready');
     }).catch(() => { if (active) setState('error'); }).finally(() => clearTimeout(timer));
@@ -50,6 +51,7 @@ export default function Answer() {
   const due = bureau && letter ? dueDate(letter) : null;
   return <Screen route="/mine/answer" label="Your saved letter" title={letter ? letterTitle(letter) : 'What did they answer?'}>
     {state === 'loading' ? <Text style={type.sub}>Opening your letter…</Text> : null}
+    {state === 'missing' ? <><Text style={type.body}>This mailed letter is no longer on this phone.</Text><Button label="My letters ›" onPress={() => router.replace('/mine')} /></> : null}
     {state === 'error' ? <><Text style={type.body}>Your mailed letter could not be opened.</Text><Button label="Try again ›" onPress={() => setRetry(value => value + 1)} /><Button label="My letters ›" onPress={() => router.replace('/mine')} /></> : null}
     {state === 'ready' && letter ? <>
       <Text style={type.letter}>Mailed on {showDate(new Date(`${letter.sentDate}T12:00:00`))}.{due ? ` Day 30 ${due > new Date() ? 'is' : 'was'} ${showDate(due)}.` : ''}</Text>
