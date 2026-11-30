@@ -39,10 +39,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SITE, loadPinfeed, loadQueue, chicagoDate, addDays, dueEntries, renderFeedAt, renderBoardFeedAt, pinBoards, unreleasedCount, needsRefill, variantLink } from "../../src/lib/pinfeed.mjs";
-import { decidePace, applyFallback, applyPause } from "../pinterest/pace.mjs";
+import { decidePace, applyFallback, applyPause, newFormat } from "../pinterest/pace.mjs";
+import { FORMAT_OF } from "../pinterest/paper_layouts.mjs";
 import { LAYOUTS, PALETTES, ANGLES } from "../pinterest/variants.mjs";
 import { appendBatch, pinPages, releaseHeld, isHeld, gatePages, discoveryPins, LETTER_REGISTRIES, pinTitles } from "../pinterest/refill_queue.mjs";
-import { dHash, distance, headlineIssue, thumbnailIssue, gateQueue, auditQueue, MIN_DISTANCE, pinIssue, photoIssue } from "../pinterest/quality.mjs";
+import { dHash, distance, headlineIssue, thumbnailIssue, gateQueue, auditQueue, MIN_DISTANCE, pinIssue, photoIssue, boxIssue } from "../pinterest/quality.mjs";
 import { SPREAD_MAX, SPREAD_DAYS, scheduleVariants } from "../../src/lib/pinfeed-core.mjs";
 import { windowStart } from "../pinterest/measure_window.mjs";
 import sharp from "sharp";
@@ -299,6 +300,32 @@ for (const b of boards.BOARDS.slice(1)) if (!guids(renderBoardFeedAt(feed, queue
     applyPause(q, "2026-12-27", d2.reason);
     if (q.items.length !== before || q.items.some((v) => v.releaseDate > "2026-12-27")) fail("pause must keep every released pin and drop only future dates");
   }
+}
+
+// 6d. The stop rule's new format reaches the pins (30 Nov 2026: the first fallback named
+// product-box layouts, the paper gate rebuilt every one, and no pin ever changed). The live
+// queue's fallback layouts must pass the paper gate's box check, and a pin moved to them must
+// keep that layout through the gate and render.
+{
+  const pagesBySlug = new Map(gatePages().map((p) => [p.slug, p]));
+  const pageFor = (v) => pagesBySlug.get(v.slug) || null;
+  const q = JSON.parse(JSON.stringify(queue));
+  const day = "2030-01-01";
+  q.config.PACE = { ...q.config.PACE, fell_back_at: null, paused_at: null, log: [], parked: [] };
+  const sorted = q.items.filter((v) => v.format === "paper" && pageFor(v) && ["list", "letter"].includes(FORMAT_OF[v.layout])).slice(-40);
+  // Two letters, two checklists and a question page, dated after `day` with nothing released before them.
+  const pick = [...sorted.filter((v) => FORMAT_OF[v.layout] === "letter").slice(0, 2), ...sorted.filter((v) => FORMAT_OF[v.layout] === "list" && !v.slug.startsWith("q-")).slice(0, 2), ...q.items.filter((v) => v.slug.startsWith("q-") && pageFor(v)).slice(0, 1)];
+  q.items = pick.map((v, i) => ({ ...v, layout: { letter: "paper-letter", list: v.slug.startsWith("q-") ? "paper-questions" : "paper-list" }[FORMAT_OF[v.layout]], releaseDate: addDays(day, 1 + i) }));
+  q.held = [];
+  if (pick.length < 4) fail(`new-format fixture: only ${pick.length} paper pins to move`);
+  for (const l of q.config.PACE.fallback.layouts) if (boxIssue({ layout: l })) fail(`stop-rule fallback layout ${l}: ${boxIssue({ layout: l })}`);
+  applyFallback(q, day, "fixture");
+  const want = new Map(q.items.map((v) => [v.id, v.layout]));
+  for (const v of q.items) if (!q.config.PACE.fallback.layouts.includes(v.layout)) fail(`new format: ${v.id} kept ${v.layout}, not a fallback layout`);
+  await gateQueue(q, day, { pageFor, restyle: (v) => newFormat(q.config, v) });
+  const kept = q.items.filter((v) => q.config.PACE.fallback.layouts.includes(v.layout));
+  if (kept.length < pick.length - 1) fail(`new format: the gate turned ${pick.length - kept.length} of ${pick.length} fallback pins back (${q.items.map((v) => `${v.id}:${want.get(v.id)}->${v.layout}`).join(", ")})`);
+  for (const v of kept) { const png = await renderVariant(v); const m = await sharp(png).metadata(); if (m.width !== 1000 || m.height !== 1500) fail(`new format: ${v.id} rendered ${m.width}x${m.height}`); }
 }
 
 // 7. Refill rule.

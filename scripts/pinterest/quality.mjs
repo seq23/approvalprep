@@ -211,7 +211,7 @@ const batchOf = (x) => Math.ceil(vnum(x) / 6);
  * A product-box pin is redrawn on paper; a pin that fails tries the page's other titles and
  * looks; if none passes it is dropped. Returns { kept, reworked, held }.
  */
-async function gateList(list, context, { pageFor, render }) {
+async function gateList(list, context, { pageFor, render, restyle = (v) => v }) {
   const hashes = new Map();
   const hashOf = async (v) => { const k = JSON.stringify([v.layout, v.palette, v.headline, v.items, v.letter, v.imageSku, v.subhead, v.bullets]); if (!hashes.has(k)) hashes.set(k, await dHash(await render(v))); return hashes.get(k); };
   const kept = [], reworked = [], held = [];
@@ -226,6 +226,9 @@ async function gateList(list, context, { pageFor, render }) {
       const copy = paperCopyFor(page), slots = paperSlots(page);
       for (let ti = 0; ti < copy.titles.length; ti++) for (const slot of slots) cands.push({ ...base, ...paperFields(page, ti, slot) });
     }
+    // While the stop rule's new format is on, every version is tried in it first; the plain
+    // paper versions stay last so a page whose posters all fail still gets a pin.
+    cands.unshift(...cands.map(restyle).filter((c, i) => c !== cands[i]));
     const siblings = [...done, ...kept].filter((x) => x.slug === v0.slug && x.id !== v0.id);
     let chosen = null;
     for (const c of cands) {
@@ -250,12 +253,12 @@ async function gateList(list, context, { pageFor, render }) {
  * never touched). Returns { reworked: [{id, from, to}], held: [{id, reason}] } — "held" here
  * means dropped: no version passed.
  */
-export async function gateQueue(queue, today, { pageFor = () => null, render = renderVariant } = {}) {
+export async function gateQueue(queue, today, { pageFor = () => null, render = renderVariant, restyle } = {}) {
   const sorted = [...queue.items].sort(byDate);
   const released = sorted.filter((v) => v.releaseDate <= today);
   const later = sorted.filter((v) => v.releaseDate > today);
-  const a = await gateList(later, released, { pageFor, render });
-  const b = await gateList(queue.held || [], [...released, ...a.kept], { pageFor, render });
+  const a = await gateList(later, released, { pageFor, render, restyle });
+  const b = await gateList(queue.held || [], [...released, ...a.kept], { pageFor, render, restyle });
   const order = new Map(queue.items.map((v, i) => [v.id, i]));
   queue.items = [...released, ...a.kept].sort((x, y) => order.get(x.id) - order.get(y.id));
   if (queue.held) queue.held = b.kept;
