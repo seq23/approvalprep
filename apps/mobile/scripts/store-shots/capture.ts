@@ -57,7 +57,8 @@ function session(name: string, walk: () => void) {
   try { walk(); } catch (e) { missed.push(`${name} stopped: ${(e as Error).message.slice(0, 300)}`); log(`STOPPED ${name}: ${(e as Error).message}`); }
   finally { sim.terminate(); }
 }
-const fill = (label: Match, text: string) => ui.type(label, text);
+/** Types an answer; one retry when a loaded CI Simulator garbles the box (run 46328524510: "...May 2026paid off"). */
+const fill = (label: Match, text: string) => { try { ui.type(label, text); } catch (e) { log(`retry typing into ${String(label)}: ${(e as Error).message.slice(0, 160)}`); ui.type(label, text); } };
 const next = () => ui.tap('Next question ›');
 
 const ME = { name: 'Jordan Avery', address: '12 Elm Street, Springfield, IL 62701' };
@@ -69,8 +70,10 @@ session('free dispute letter', () => {
   ui.tab('Write a letter'); see('Which letter do you need?'); snap('write-a-letter');
   ui.tab('Home'); see(HOME);
   ui.tap('Thinking of paying a credit repair company?'); see(/^Before you pay a credit repair company$/); snap('ftc-sheet');
-  ui.tap('Write the free dispute letter ›');
-  see(/^Question 1 of 7/);
+  // The sheet's own button sits below the fold of a sheet that does not scroll on CI (run 46328524510): close it and
+  // start the same letter from Home.
+  ui.tap('✕ Close'); see(HOME);
+  ui.tap('Free credit bureau dispute letter ›'); see(/^Question 1 of 7/);
   fill('Your full name', ME.name); fill('Your mailing address', ME.address); snap('dispute-q1');
   next(); see(/^Question 2 of 7/);
   fill('Date of birth (optional)', 'March 14, 1990'); fill(/^Last 4 digits of your Social Security number/, '7364');
@@ -115,10 +118,9 @@ session('letter studio', () => {
     if (i === 7) snap('rental-q8-now');
     ui.tap(i < answers.length - 1 ? 'Next question ›' : 'Read my draft ›');
   });
+  // The draft's first screen already shows the letter from the top (the letter is one block, so it cannot be scrolled
+  // to by its words: run 46328524510).
   see('Your first-pass draft', 60_000); snap('rental-draft-top');
-  scrollTo(/Oak Park Apartments leasing office/, 40); snap('rental-draft-letter');
-  scrollTo(/between jobs/, 40); snap('rental-draft-body');
-  scrollTo('Save or share PDF ›', 200); snap('rental-draft-actions');
 });
 
 // ── C: the sample letters and the pretend kits (preview build only): what the Credit Letter Kit adds ─────────────

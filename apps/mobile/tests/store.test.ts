@@ -38,13 +38,26 @@ test('Android build blocks permissions the app never uses (Play declarations sta
     assert.ok(blocked.includes(`android.permission.${p}`), `${p} must be blocked`);
 });
 
-test('App Store screenshots are 6.9-inch PNGs (1320 x 2868), at least three', () => {
-  const dir = path.join(__dirname, '../store/app-store');
-  const shots = fs.readdirSync(dir).filter((f) => f.endsWith('.png'));
-  assert.ok(shots.length >= 3, `only ${shots.length} App Store screenshots`);
-  for (const f of shots) {
-    const png = fs.readFileSync(path.join(dir, f));
-    assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG', `${f} is not a PNG`);
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1320, 2868], `${f} size`);
-  }
+// Every slot the stores allow is filled (her rule 29 Nov 2026), at the exact size, with no alpha channel (App Store
+// Connect refuses transparency; Play wants 24-bit PNG). iPhone only (supportsTablet: false), English only.
+for (const [what, dir, size, count] of [
+  ['App Store screenshots (6.9-inch iPhone)', '../store/app-store', [1320, 2868], 10],
+  ['Google Play phone screenshots', '../store/google-play/screenshots', [1080, 1920], 8],
+] as const) {
+  test(`${what}: all ${count} slots filled, ${size.join(' x ')} RGB PNGs`, () => {
+    const d = path.join(__dirname, dir);
+    const shots = fs.readdirSync(d).filter((f) => f.endsWith('.png'));
+    assert.equal(shots.length, count, `${shots.length} ${what}, the store takes ${count}`);
+    for (const f of shots) {
+      const png = fs.readFileSync(path.join(d, f));
+      assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG', `${f} is not a PNG`);
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [...size], `${f} size`);
+      assert.equal(png[25], 2, `${f} has an alpha channel or is not RGB (colour type ${png[25]})`);
+    }
+  });
+}
+test('Google Play feature graphic is a 1024 x 500 RGB PNG', () => {
+  const png = fs.readFileSync(path.join(__dirname, '../store/google-play/feature-graphic.png'));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1024, 500]);
+  assert.equal(png[25], 2, `colour type ${png[25]}`);
 });

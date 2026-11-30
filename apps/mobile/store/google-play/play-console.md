@@ -16,11 +16,12 @@ Wording follows risk rule R-ADV-13 (self-help templates only). `tests/store.test
 | Tags | | Productivity, Personal finance tools. No hashtags in any field (never `#creditrepair`). |
 | Privacy policy | | https://approvalprep.com/privacy/ |
 
-## Graphics (made by `npm run play:assets`, see `scripts/make-play-assets.mjs`)
+## Graphics (made by `npm run store:images`, see `../SCREENSHOTS.md`)
 
 - `icon-512.png`: 512 x 512, from `assets/icon.png`.
-- `feature-graphic.png`: 1024 x 500, tagline "Dispute it yourself. Skip the monthly fee." with the self-help line.
-- `screenshots/*.png`: five 1080 x 1920 phone screenshots of the real app (web build, sample letters loaded).
+- `feature-graphic.png`: 1024 x 500, tagline "Dispute it yourself. Skip the monthly fee." beside the real finished letter.
+- `screenshots/*.png`: all eight 1080 x 1920 phone screenshots Play allows, from the real app on a Simulator
+  (sample letters loaded), in the order of `scripts/store-shots/storyboard.json`.
 - Adaptive icon: already set in `app.config.ts` (`assets/adaptive-icon.png` on #FF7A3D).
 
 ## In-app products (the shared `~/bin/play-products` tool, catalog `scripts/store/play-products.mjs`)
