@@ -2,10 +2,12 @@
 // the app's databases, its PDF folder and deep links added).
 // THE DEVICE GATE's Simulator hands (scripts/device-gate/gate.ts): install, wipe, the app's container, links, video.
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const BID = 'com.approvalprep.app';
+/** The folders of the app's data container it writes in (the container's own metadata file at its top stays). */
+export const DATA = ['Documents', 'Library', 'tmp'];
 export const PROCESS = 'ApprovalPrep';
 /** A harness or system problem (a tap that cannot be made clear, a Simulator that does not answer): the check is
  *  not-run with this reason, never passed and never called an app failure. */
@@ -46,10 +48,26 @@ export class Sim {
     this.simctl(['shutdown', this.udid], false); this.simctl(['boot', this.udid]); this.simctl(['bootstatus', this.udid, '-b'], true, 300_000);
   }
   launch() { this.simctl(['launch', this.udid, BID]); }
-  /** A clean app state: the app deleted (its letters, kits and PDFs with it), the build installed. */
+  /** The build installed from nothing: the app deleted (its letters, kits and PDFs with it), then installed. Made ONCE
+   *  per Simulator boot (checks.ts settle): every uninstall sets iOS's daemons re-registering the app for a minute or
+   *  more (tccd, appprotectiond, linkd, storekitd), and a check walked inside that storm was judged on the host, not
+   *  the app (gate run 46375413631: the Home tap reached the app at 08:11:05 and the Studio drew at 08:12:17, while
+   *  storekitd was still handling the install; the same tap drew in 0.23 s on try 3). */
   freshInstall(app: string) {
     this.terminate(); this.simctl(['uninstall', this.udid, BID], false);
     this.install(app);
+  }
+  /** A clean app state for one check, without reinstalling: the app closed, every file it wrote deleted (its letters
+   *  database under Documents/SQLite, its PDFs under Library/Caches, its settings and caches under Library, tmp), and
+   *  its privacy answers reset: what an uninstall removes, without the install storm (see freshInstall). Folders stay,
+   *  as a fresh install has them. A file left behind is a TestError: a check never starts on a state it cannot prove. */
+  cleanState() {
+    this.terminate();
+    const c = this.container(), wiped = () => DATA.flatMap(d => filesUnder(join(c, d), 32));
+    for (const f of wiped()) { try { rmSync(f, { force: true }); } catch { /* proven below */ } }
+    const left = wiped();
+    if (left.length) throw new TestError(`the app's data could not be wiped: ${left.length} file(s) left, first ${left[0]}`);
+    this.simctl(['privacy', this.udid, 'reset', 'all', BID]);
   }
   install(app: string) { if (!existsSync(app)) throw new TestError(`no app at ${app}`); this.simctl(['install', this.udid, app]); }
   /** A link into the app, as a person's tap on an approvalprep:// link would open it. */

@@ -4,7 +4,7 @@
 // THE DEVICE GATE on an iOS Simulator (.github/workflows/device-gate.yml, docs/device-gate.md): runs checks of
 // scripts/device-gate/checks.ts and writes <out>/checks.tsv (check, result, evidence) for result.mjs.
 //   tsx scripts/device-gate/gate.ts --udid <udid> --app <ApprovalPrep.app> --out <dir> (--group <A-E> | --checks <a,b>) [--expect-fail]
-// Each check runs on a clean install of its own, with a screen video, the last screen tree, a screenshot and the
+// Each check runs on a clean app state of its own (the build installed once per boot, then wiped per try), with a screen video, the last screen tree, a screenshot and the
 // device log saved per try under <out>/evidence/<check>/try-<n>/. Every check runs to its end whatever another did.
 // Results: pass | fail | not-run. not-run = the harness or the Simulator could not do its part (never a pass).
 // A failure is tried again on a clean state: failing twice is a SUSPECTED APP BUG (see decide()).
@@ -16,7 +16,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { run, Sim } from './sim';
 import { Ui, BLIND } from './ui';
-import { CHECKS, coldBoot, warmUp, settle, NotReady, type Ctx } from './checks';
+import { CHECKS, coldBoot, settle, NotReady, type Ctx } from './checks';
 
 export type Result = 'pass' | 'fail' | 'not-run';
 export interface Attempt { result: Result; why: string }
@@ -100,11 +100,10 @@ function main() {
   const sim = new Sim(udid, log);
   (async () => {
     const final: Record<string, { result: Result; why: string }> = {}, allTries: Record<string, Attempt[]> = {};
-    // The warm-up walk, then the ready signal (checks.ts settle): no check is judged on a Simulator still cleaning up
-    // after its first uninstall. Never settled = NAMED STOP, the run judged nothing (fail closed).
+    // The build's one install and the ready signal (checks.ts settle): no check is judged on a Simulator still
+    // re-registering the app. Never settled = NAMED STOP, the run judged nothing (fail closed).
     const warm = () => { const work = join(out, 'evidence', '_warm-up'); mkdirSync(work, { recursive: true });
       const ctx: Ctx = { sim, ui: new Ui(sim, join(work, 'flows'), log), app: resolve(app), work, log, ocr, pdftext, misses: [] };
-      log(warmUp(ctx));
       try { log(settle(ctx)); }
       catch (e) { if (!(e instanceof NotReady)) throw e; console.log(e.message); appendFileSync(logFile, e.message + '\n'); process.exit(2); } };
     warm();
