@@ -281,6 +281,10 @@ for (const b of boards.BOARDS.slice(1)) if (!guids(renderBoardFeedAt(feed, queue
   const wk = (d, v) => ({ weekEnding: d, pinterestViews: v });
   const zeros = ["2026-11-07", "2026-11-14", "2026-11-21", "2026-11-28"].map((d) => wk(d, 0));
   const q = JSON.parse(JSON.stringify(queue));
+  // A fixed rule, never the live one: the day the real stop rule fires, the refill
+  // writes fell_back_at into the queue, and a test reading that would fail the run
+  // that applied it (29 Nov 2026). The live queue's layouts still feed applyFallback.
+  q.config.PACE = { ...q.config.PACE, since: "2026-11-01", review_after_days: 28, fell_back_at: null, paused_at: null, log: [], parked: [] };
   if (decidePace(q.config, { state: "MEASURED", weeks: zeros }, "2026-11-28").action !== "keep") fail("stop rule acted before 4 weeks");
   if (decidePace(q.config, { state: "MEASURED", weeks: [...zeros.slice(0, 3), wk("2026-11-28", 1)] }, "2026-11-30").action !== "keep") fail("stop rule acted despite a visit");
   if (decidePace(q.config, { state: "NAMED_STOP", weeks: zeros }, "2026-11-30").action !== "keep") fail("a named stop was read as zero visits");
