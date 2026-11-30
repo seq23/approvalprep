@@ -43,6 +43,40 @@ export function warmUp(c: Ctx): string {
   } catch (e) { return `warm-up stopped (not judged): ${(e as Error).message}`; }
   finally { c.sim.terminate(); }
 }
+/** How fast a settled Simulator answers the Home → Studio tap: the render came 0.2–0.5 s after the tap in every
+ *  passing try of gate run 46330347142, and AXe reads the screen about once a second. */
+export const READY_TAP_MS = 5_000;
+/** How long the Simulator may take to settle before the run stops (iOS's clean-up after that run's first uninstall
+ *  lasted ~70 s in gate run 46330347142). */
+export const READY_DEADLINE_MS = 300_000;
+/** The Simulator never settled: the run stops with nothing judged (NAMED STOP), never a pass. */
+export class NotReady extends Error {}
+/** The ready signal after the warm-up, before any judged check (ap-studio-first-open, gate run 46330347142): the first
+ *  uninstall after a boot sets iOS cleaning up for about a minute (searchd "Apps changed", assetsd, linkd, healthd,
+ *  suggestd), and a tap in that window waited 45–55 s for the Studio while every later tap took under 0.5 s. So the
+ *  warm-up makes that first uninstall itself (one clean install, as a check does), then relaunches the app and taps
+ *  Home → Studio until the Studio answers within READY_TAP_MS: the measured signal that iOS is done. Each probe is a
+ *  relaunch, never another uninstall (that would start the clean-up again). Not settled by READY_DEADLINE_MS =
+ *  NotReady. The checks' own limits and tries are unchanged: a slow screen after this is still the app's. */
+export function settle(c: Ctx, now: () => number = Date.now, deadline = READY_DEADLINE_MS): string {
+  const start = now(), seen: string[] = [];
+  c.sim.freshInstall(c.app);
+  for (let n = 1; ; n++) {
+    try {
+      c.sim.launch();
+      if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) seen.push(`probe ${n}: Home never showed`);
+      else {
+        c.ui.tap(HOME); const t0 = now();
+        if (c.ui.waitFor(els => find(els, 'What do you need to write?'), READY_TAP_MS, 'the Letter Studio (ready probe)', false))
+          return `ready: the Studio answered the tap in ${((now() - t0) / 1000).toFixed(1)} s on probe ${n}, ${Math.round((now() - start) / 1000)} s after the clean install`;
+        seen.push(`probe ${n}: the Studio did not answer within ${READY_TAP_MS / 1000} s`);
+      }
+    } catch (e) { seen.push(`probe ${n}: ${(e as Error).message}`); }
+    finally { c.sim.terminate(); }
+    c.log(`not settled yet: ${seen.at(-1)}`);
+    if (now() - start > deadline) throw new NotReady(`NAMED STOP [GATE_SIM_NOT_READY] the Simulator did not settle in ${Math.round(deadline / 1000)} s after the clean install; nothing was judged: ${seen.slice(-3).join(' · ')}`);
+  }
+}
 /** Opens one of the app's links as another app would. iOS first asks "Open in “ApprovalPrep”?" (gate run 46207052435):
  *  that is iOS's prompt, not the app, so the harness answers Open; a prompt with no Open button is a TestError. */
 function openLink(c: Ctx, url: string) {
