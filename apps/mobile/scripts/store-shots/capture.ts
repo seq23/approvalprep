@@ -88,9 +88,9 @@ session('free dispute letter', () => {
   next(); see(/^Question 7 of 7/);
   fill('Copies, never originals (optional)', 'My March 2026 bank statement and a copy of my ID'); snap('dispute-q7-proof');
   ui.tap('Read my draft ›'); see('Read it before you mail it', 60_000);
+  // The letter is one block of text, so it cannot be scrolled to by its words (run 46332837950); the draft's first
+  // screen already shows it from the address down.
   snap('dispute-draft-top');
-  scrollTo(/Equifax Information Services/, 40); snap('dispute-draft-letter');
-  scrollTo(/^Re:|^RE:|Dispute of|I am writing/i, 40); snap('dispute-draft-body');
   scrollTo('Save or share PDF ›', 300); snap('dispute-draft-actions');
   ui.tap('Print ›'); pause(9000); snap('dispute-print-sheet');
   sim.terminate(); sim.launch(); see(HOME, 60_000);
@@ -146,11 +146,13 @@ session('kit and sample letters', () => {
   ui.tab('Home'); see(HOME);
   ui.tap('Free credit bureau dispute letter ›'); see(/^Question 1 of 7/);
   fill('Your full name', ME.name); fill('Your mailing address', ME.address);
-  next(); next(); ui.tap('TransUnion'); next();
+  // Each question is waited for before typing: typing into a question still sliding in mixed two answers in one box
+  // (run 46332837950: "Reported 60 days late in May 2026paid off").
+  next(); see(/^Question 2 of 7/); next(); see(/^Question 3 of 7/); ui.tap('TransUnion'); next(); see(/^Question 4 of 7/);
   fill('Company name and last four account digits', 'Store card ending in 0937');
-  next(); fill('The entry you believe is wrong', 'Reported 60 days late in May 2026');
-  next(); fill('The true facts, in your own words', 'This account was paid in full in April 2026.');
-  next(); ui.tap('Read my draft ›'); see('Read it before you mail it', 60_000);
+  next(); see(/^Question 5 of 7/); fill('The entry you believe is wrong', 'Reported 60 days late in May 2026');
+  next(); see(/^Question 6 of 7/); fill('The true facts, in your own words', 'This account was paid in full in April 2026.');
+  next(); see(/^Question 7 of 7/); ui.tap('Read my draft ›'); see('Read it before you mail it', 60_000);
   ui.tap('Mark as sent ›'); see('When did you send it?'); snap('mark-sent-kit');
   scrollTo(/^Remind me|Answer date/, 120); snap('mark-sent-kit-reminder');
 });
