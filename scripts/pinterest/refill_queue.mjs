@@ -32,7 +32,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadPinfeed, loadQueue, QUEUE_FILE, chicagoDate, addDays, scheduleVariants, unreleasedCount, needsRefill, previewImagePath, pinBoards } from "../../src/lib/pinfeed.mjs";
-import { applyFallback, applyPause, decidePace } from "./pace.mjs";
+import { applyFallback, applyPause, decidePace, newFormat, restyleLater } from "./pace.mjs";
 import { paidSkusFrom } from "../../src/lib/skuForRoute.mjs";
 import { buildVariant, VARIANTS_PER_PAGE_PER_BATCH } from "./variants.mjs";
 import { PAPER_TEXT, QUESTION_LAYOUTS, wrapPx } from "./paper_layouts.mjs";
@@ -318,7 +318,7 @@ export async function gateAndReschedule(queue, today) {
   const pages = new Map(gatePages().map((p) => [p.slug, p]));
   const all = { reworked: [], held: [] };
   for (let pass = 0; pass < 3; pass++) {
-    const r = await gateQueue(queue, today, { pageFor: (v) => pages.get(v.slug) || null });
+    const r = await gateQueue(queue, today, { pageFor: (v) => pages.get(v.slug) || null, restyle: (v) => newFormat(queue.config, v) });
     all.reworked.push(...r.reworked); all.held.push(...r.held);
     if (!r.held.length) break;
     redateLater(queue, today);
@@ -384,6 +384,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (process.env.GITHUB_ACTIONS) console.log(`::warning title=PINTEREST_PAUSED::${pace.reason}`);
   }
   const paused = pace.action === "pause";
+  // The new format holds for every pin scheduled while it is on, new batches included.
+  if (!paused) { const n = restyleLater(queue, today); if (n) { changed = true; console.log(`[pinterest-refill] PACE new format on ${n} unreleased pin(s): ${queue.config.PACE.fallback.layouts.join("/")}`); } }
   // --start-today: re-date the unreleased pins at the current pace from today.
   if (args.has("--start-today")) {
     const boards = pinBoards(readJson("data/pinterest/boards.json"));

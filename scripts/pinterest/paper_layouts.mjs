@@ -27,8 +27,20 @@ export const ACCENTS = {
   ledger: { hex: "#2B4A7A", tint: "#C5D1E6" },
 };
 
-export const PAPER_LAYOUTS = ["paper-list", "paper-list-band", "paper-letter", "paper-letter-low", "photo-band", "paper-questions", "paper-questions-band"];
-export const FORMAT_OF = { "paper-list": "list", "paper-list-band": "list", "paper-letter": "letter", "paper-letter-low": "letter", "photo-band": "photo", "paper-questions": "list", "paper-questions-band": "list" };
+export const PAPER_LAYOUTS = ["paper-list", "paper-list-band", "paper-letter", "paper-letter-low", "photo-band", "paper-questions", "paper-questions-band", "poster-letter", "poster-list", "poster-questions"];
+export const FORMAT_OF = { "paper-list": "list", "paper-list-band": "list", "paper-letter": "letter", "paper-letter-low": "letter", "photo-band": "photo", "paper-questions": "list", "paper-questions-band": "list", "poster-letter": "letter", "poster-list": "list", "poster-questions": "list" };
+// The stop rule's new format (30 Nov 2026, scripts/pinterest/pace.mjs): a type-led poster. The
+// whole pin is the board's accent tint, one big headline fills the top, and the page itself
+// comes in tilted from the lower right, cropped by the pin's edge (a close-up of the real
+// document, not a framed sheet). The paper layouts above are cream with a straight white sheet
+// filling the frame; at feed size the poster reads as a colour block with three big lines.
+export const POSTER_LAYOUTS = ["poster-letter", "poster-list", "poster-questions"];
+const QUESTION_FAMILY = new Set(["paper-questions", "paper-questions-band", "poster-questions"]);
+/** The poster layout that shows the same card (letter, checklist or a question page's list) as `layout`, or null. */
+export function posterFor(layout, posters = POSTER_LAYOUTS) {
+  if (posters.includes(layout)) return layout;
+  return posters.find((l) => FORMAT_OF[l] === FORMAT_OF[layout] && FORMAT_OF[l] !== "photo" && QUESTION_FAMILY.has(l) === QUESTION_FAMILY.has(layout)) || null;
+}
 // The layouts a kit or guide page rotates through (a page may name its own set: variants.mjs paperSlots).
 export const DEFAULT_LAYOUTS = ["paper-list", "paper-list-band", "paper-letter", "paper-letter-low", "photo-band"];
 // A /questions/ page's list is its own sub-questions, longer than a kit's checklist lines, so it
@@ -47,6 +59,11 @@ export const PAPER_TEXT = {
   "photo-band": { headline: { width: 860, lines: 3, size: 84, face: "head" } },
   "paper-questions": { headline: { width: 840, lines: 3, size: 76, face: "head" }, body: { width: 740, lines: 2, size: 44, face: "bold", minItems: 4, maxItems: 8, budget: 14 } },
   "paper-questions-band": { headline: { width: 860, lines: 3, size: 76, face: "head" }, body: { width: 760, lines: 2, size: 44, face: "bold", minItems: 4, maxItems: 8, budget: 14 } },
+  // Posters: the page is cropped by the pin's edge on purpose, so a checklist shows its first
+  // rows whole and the rest run off the bottom (budget = every line wrapped, never cut mid-row).
+  "poster-letter": { headline: { width: 860, lines: 4, size: 104, face: "head" }, body: { width: 720, lines: 14, size: 44, face: "body", minLines: 6 } },
+  "poster-list": { headline: { width: 860, lines: 4, size: 104, face: "head" }, body: { width: 640, lines: 2, size: 50, face: "bold", minItems: 5, maxItems: 8, budget: 16 } },
+  "poster-questions": { headline: { width: 860, lines: 4, size: 104, face: "head" }, body: { width: 660, lines: 2, size: 44, face: "bold", minItems: 4, maxItems: 8, budget: 16 } },
 };
 
 // Text is drawn as vector paths from the bundled OFL fonts (scripts/pinterest/fonts), so a
@@ -185,6 +202,73 @@ const LAYOUT = {
     return `<rect y="${bandTop}" width="1000" height="${1500 - bandTop}" fill="${PAPER}"/><rect y="${bandTop}" width="1000" height="14" fill="${a.hex}"/>${lines}${footer(a, 1462)}`;
   },
 };
+
+/** Headline lines, big and left-set, on the poster ground. Returns { svg, bottom }. */
+function posterHeadline(text, spec, accent, y0) {
+  const ls = wrapPx(text, spec.size, spec.width, spec.face).slice(0, spec.lines);
+  const lh = Math.round(spec.size * 1.08);
+  const svg = ls.map((l, i) => t(70, y0 + i * lh, l, { size: spec.size, face: spec.face })).join("");
+  const bottom = y0 + (ls.length - 1) * lh + spec.size * 0.25;
+  return { svg: `${svg}<rect x="72" y="${bottom + 34}" width="120" height="14" fill="${accent.hex}"/>`, bottom: bottom + 48 };
+}
+const posterLabel = (label) => {
+  const w = textWidth(label, 30, "mono") + 44;
+  return `<rect x="${930 - w}" y="74" width="${w}" height="54" rx="27" fill="${CARBON}"/>${t(930 - w / 2, 112, label, { size: 30, face: "mono", fill: SHEET, anchor: "middle" })}`;
+};
+const posterMark = (accent) => `<rect x="70" y="80" width="40" height="40" rx="7" fill="${SHEET}" stroke="${CARBON}" stroke-width="5"/><path d="M79 100 l9 9 l16 -20" stroke="${accent === ACCENTS.highlighter ? CARBON : accent.hex}" stroke-width="7" fill="none" stroke-linecap="round"/>${t(126, 112, "approvalprep.com", { size: 32, face: "mono" })}`;
+// The page: a white sheet turned -5 degrees, top-left corner in view, right and bottom edges past the pin.
+const POSTER_TILT = -5;
+function posterSheet(top, inner) {
+  const x = 130, w = 1000;
+  return `<g transform="rotate(${POSTER_TILT} ${x} ${top})"><rect x="${x + 14}" y="${top + 16}" width="${w}" height="${1700 - top}" fill="${CARBON}" opacity="0.16"/><rect x="${x}" y="${top}" width="${w}" height="${1700 - top}" fill="${SHEET}"/>${inner(x + 70, top)}</g>`;
+}
+function poster(v, a, key) {
+  const s = PAPER_TEXT[key];
+  const fmt = FORMAT_OF[key];
+  const label = fmt === "letter" ? "LETTER TEMPLATE" : key === "poster-questions" ? "QUESTIONS ANSWERED" : "CHECKLIST";
+  const hb = posterHeadline(v.headline, s.headline, a, 270);
+  const top = Math.max(hb.bottom + 90, 760);
+  let inner;
+  if (fmt === "letter") {
+    inner = (x, y) => {
+      const lh = Math.round(s.body.size * 1.3);
+      let out = t(x, y + 90, "[Date]", { size: 32, face: "mono" });
+      // Whole paragraphs only: the letter stops at the last paragraph that ends above the pin's edge.
+      const all = letterLines(v.letter, s.body);
+      let ly = y + 170, keep = 0;
+      for (let i = 0, yy = ly; i < all.length; i++) {
+        if (all[i].gap) { keep = i; yy += lh * 0.45; continue; }
+        if (yy > 1430) break;
+        yy += lh;
+        if (i === all.length - 1) keep = all.length;
+      }
+      for (const l of all.slice(0, keep)) {
+        if (l.gap) { ly += lh * 0.45; continue; }
+        if (l.highlight) out += `<rect x="${x - 6}" y="${ly - s.body.size * 0.8}" width="${textWidth(l.text, s.body.size, "body") + 12}" height="${s.body.size * 1.05}" fill="${ACCENTS.highlighter.tint}"/>`;
+        out += t(x, ly, l.text, { size: s.body.size, face: l.bold ? "bold" : "body" });
+        ly += lh;
+      }
+      return out;
+    };
+  } else {
+    inner = (x, y) => {
+      const b = s.body, lh = Math.round(b.size * 1.18);
+      let out = "", ly = y + 80 + b.size;
+      v.items.forEach((it, i) => {
+        const w = wrapPx(it, b.size, b.width, b.face).slice(0, b.lines);
+        if (ly + (w.length - 1) * lh > 1440) return;
+        out += `<rect x="${x}" y="${ly - b.size * 0.85}" width="54" height="54" rx="9" fill="${SHEET}" stroke="${CARBON}" stroke-width="5"/>`;
+        if (i < 2) out += `<path d="M${x + 10} ${ly - b.size * 0.85 + 29} l12 12 l24 -30" stroke="${a === ACCENTS.highlighter ? CARBON : a.hex}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+        w.forEach((line, j) => { out += t(x + 84, ly + j * lh, line, { size: b.size, face: b.face }); });
+        ly += w.length * lh + 46;
+        out += `<rect x="${x}" y="${ly - b.size - 22}" width="${b.width + 84}" height="2" fill="${RULE}"/>`;
+      });
+      return out;
+    };
+  }
+  return `<rect width="1000" height="1500" fill="${a.tint}"/>${posterMark(a)}${posterLabel(label)}${hb.svg}${posterSheet(top, inner)}`;
+}
+for (const k of POSTER_LAYOUTS) LAYOUT[k] = (v, a) => poster(v, a, k);
 
 export const isPaper = (v) => PAPER_LAYOUTS.includes(v?.layout);
 
