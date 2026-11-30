@@ -132,3 +132,47 @@ test('non-bureau letters save neutral answers and reject bureau-only outcomes', 
     assert.equal(waiting.answers.answerArrivedOn, '');
   }
 });
+
+test('a letter that is not on this phone shows no Try again (it could never work), only the way back to My letters', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const ts = await import('typescript');
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const element = (type: unknown, props: any) => ({ type, props });
+  const compiled = ts.transpileModule(readFileSync(new URL('../app/(tabs)/mine/answer.tsx', import.meta.url), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText;
+  const walk = (node: any): any[] => !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(walk) : [node, ...walk(node.props?.children)];
+  // Deleted from More while this screen sat in the Mine tab, a draft, or a link with no id.
+  for (const [id, stored] of [[sent.id, null], [sent.id, { ...sent, status: 'draft' }], [undefined, sent]] as const) {
+    const values: unknown[] = [];
+    let index = 0;
+    let effect: (() => void) | undefined;
+    let replaced = '';
+    const exports: any = {};
+    runInNewContext(compiled, { exports, Date, setTimeout: () => 0, clearTimeout: () => {}, require: (name: string) => {
+      if (name === 'react/jsx-runtime') return { jsx: element, jsxs: element };
+      if (name === 'react') return { useCallback: (fn: unknown) => fn, useState: (initial: unknown) => { const slot = index++; if (!(slot in values)) values[slot] = initial; return [values[slot], (v: unknown) => { values[slot] = typeof v === 'function' ? (v as (x: unknown) => unknown)(values[slot]) : v; }]; } };
+      if (name === 'expo-router') return { router: { replace: (to: string) => { replaced = to; } }, useLocalSearchParams: () => ({ id }), useFocusEffect: (fn: () => void) => { effect = fn; } };
+      if (name === 'react-native') return { Text: 'Text' };
+      if (name.endsWith('/ui')) return { Screen: 'Screen', Button: 'Button', Row: 'Row', Sheet: 'Sheet' };
+      if (name.endsWith('/theme')) return { type: {} };
+      if (name.endsWith('/MailingDateField')) return { MailingDateField: 'Date' };
+      if (name.endsWith('/savedLetters')) return { savedLetters: async () => ({ get: async (key: string) => key === sent.id ? stored : null }) };
+      if (name.endsWith('/kitTemplates')) return { hasTrackingKit: async () => false };
+      if (name.endsWith('/localReminders')) return { localReminders: {} };
+      if (name.endsWith('/kit')) return { KIT_SALES_ENABLED: true };
+      if (name.endsWith('/nav')) return { openFrom: () => {} };
+      return require(name.replace('../../../src/', '../src/'));
+    } });
+    const render = () => { index = 0; return exports.default(); };
+    render(); effect!();
+    await new Promise(resolve => setImmediate(resolve));
+    const nodes = walk(render());
+    const labels = nodes.filter(node => node.type === 'Button').map(node => node.props.label);
+    assert.deepEqual(labels, ['My letters ›'], `id=${id} stored=${stored?.status}`);
+    assert.ok(JSON.stringify(nodes).includes('no longer on this phone'));
+    nodes.find(node => node.props?.label === 'My letters ›').props.onPress();
+    assert.equal(replaced, '/mine');
+  }
+});
