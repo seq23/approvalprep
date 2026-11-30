@@ -1,9 +1,9 @@
 # The device gate (iOS Simulator)
 
-ApprovalPrep's real iPhone app, built in Release for the iOS Simulator from the pull request's commit, walked by a
+ApprovalPrep's real iPhone app, built in Release for the iOS Simulator from main's commit, walked by a
 robot through every journey a person uses. It runs free on GitHub's macOS runners:
-`.github/workflows/device-gate.yml`, on every pull request to main that touches the app (and by hand once the file is
-on main). The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
+`.github/workflows/device-gate.yml`, nightly on main at 02:00 CST and by hand before each store build, never on every pull
+request (30 Nov 2026). The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
 `apps/mobile/scripts/device-gate/`.
 
 ## What is built, and what it is not

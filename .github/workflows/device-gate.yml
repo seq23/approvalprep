@@ -1,6 +1,6 @@
 # Copied from: keepmyproof .github/workflows/device-gate.yml @ 50a866b. Changed: one Release build (ApprovalPrep has
-# no gate seam: the app is driven only through its screens), the app lives in apps/mobile, and the gate runs on every
-# pull request to main that touches the app, and again on main once merged.
+# no gate seam: the app is driven only through its screens), the app lives in apps/mobile, and the gate runs nightly on
+# main and by hand before each store build.
 # THE DEVICE GATE (docs/device-gate.md, apps/mobile/scripts/device-gate/gate.ts): ApprovalPrep's real
 # iPhone app, built in Release for the iOS Simulator from this commit, walked by a robot through every journey of
 # tap-through.json and every step of apps/mobile/store/app-review-notes.txt, on free GitHub macOS runners.
@@ -12,9 +12,11 @@
 # app per patch and passes only if every broken app makes its checks FAIL.
 name: Device gate (Simulator)
 on:
-  pull_request:
-    branches: [main]
-    paths: ['apps/mobile/**', 'src/lib/**', 'src/data/**', 'tap-through.json', '.github/workflows/device-gate.yml', '.github/actions/device-gate-setup/**']
+  # Nightly on main and by hand before each store build, never on every PR or merge (her words 30 Nov 2026: "no u
+  # need to change it now , no reviewer just land it"): on each PR a one-line fix waited 20-40 min for a Mac plus a
+  # 45-90 min run; fixes land on the fast checks, and a red nightly holds the next store build.
+  schedule:
+    - cron: '0 8 * * *'   # 02:00 CST / 03:00 CDT (runs on GitHub, not the Mac)
   workflow_dispatch:
     inputs:
       group:
@@ -31,8 +33,8 @@ on:
         required: false
         default: 'false'
   push:
-    # main: the merged app is walked again, so the gate's own result on main is what proves it (PR #223 Outcome).
-    branches: [main, 'device-gate/mutate**']
+    # main is walked nightly (schedule above), not on every merge.
+    branches: ['device-gate/mutate**']
     paths: ['apps/mobile/**', 'src/lib/**', 'src/data/**', 'tap-through.json', '.github/workflows/device-gate.yml', '.github/actions/device-gate-setup/**']
 permissions:
   contents: read
