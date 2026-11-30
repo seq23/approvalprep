@@ -5,12 +5,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync, mkdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, decide, evidenced, notCaught, patchNames, type Attempt } from '../scripts/device-gate/gate';
-import { AppFail, TestError } from '../scripts/device-gate/sim';
-import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, warmUp, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
+import { AppFail, Sim, TestError, DATA, filesUnder } from '../scripts/device-gate/sim';
+import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
 import { Ui, clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -180,7 +180,7 @@ class FakeUi {
 }
 function fakeCtx(next: ConstructorParameters<typeof FakeUi>[0], extra: Partial<Record<string, unknown>> = {}) {
   const ui = new FakeUi(next), work = mkdtempSync(join(tmpdir(), 'gate-test-'));
-  const sim = { freshInstall() {}, launch() { ui.show('launch', ''); }, terminate() {}, openUrl(u: string) { ui.show('link', u); },
+  const sim = { freshInstall() {}, cleanState() {}, launch() { ui.show('launch', ''); }, terminate() {}, openUrl(u: string) { ui.show('link', u); },
     screenshot(f: string) { writeFileSync(f, 'png'); }, pdfsSince: () => [] as string[], count: () => 1, ...extra };
   return { ctx: { sim, ui, app: 'x.app', work, log: () => {}, ocr: '', pdftext: '/bin/cat', misses: [] } as unknown as Ctx, ui, work };
 }
@@ -304,26 +304,63 @@ test('no share sheet: the app still making the first PDF since boot is the Simul
   assert.equal(firstPdfSinceBoot(), true, 'a reboot makes the next PDF the first again');
 });
 
-test('after each Simulator boot one warm-up walk Home → Letter Studio runs before any check, and is never judged (gate run 46271888155)', () => {
+test('a check starts on a clean app state made without reinstalling: the build is installed once per boot (gate runs 46369587559, 46375413631)', () => {
+  // Every check opens through open(): it wipes, never uninstalls. An uninstall per try set iOS re-registering the app
+  // for over a minute, and studio-credit, the first check after the ready signal, was walked inside that storm.
   const calls: string[] = [];
-  const fake = (studio: boolean, launch: () => void = () => {}) => ({
-    sim: { freshInstall: () => calls.push('install'), launch: () => { calls.push('launch'); launch(); }, terminate: () => calls.push('terminate') },
-    ui: { waitFor: (pick: (els: unknown[]) => unknown) => pick([{ text: HOME, role: 'button' }, ...(studio ? [{ text: 'What do you need to write?' }] : [])]) ?? null,
-      tap: (m: unknown) => calls.push(`tap ${String(m)}`), tree: () => [] },
-    app: 'x.app', work: '', log: () => {}, ocr: '', pdftext: '', misses: [] as string[] }) as unknown as Ctx;
-  assert.match(warmUp(fake(true)), /^warm: /);
-  assert.deepEqual(calls, ['install', 'launch', `tap ${HOME}`, 'terminate'], 'it opens Home, taps into the Studio, then closes the app');
-  calls.length = 0;
-  assert.match(warmUp(fake(false)), /not judged/, 'a warm-up that never reaches the Studio is logged, never a fail');
-  calls.length = 0;
-  assert.match(warmUp(fake(true, () => { throw new TestError('simctl launch failed'); })), /warm-up stopped \(not judged\): simctl launch failed/);
-  assert.equal(calls.at(-1), 'terminate', 'the app is closed even when the warm-up stops');
+  const { ctx } = fakeCtx(() => undefined, { freshInstall: () => calls.push('install'), cleanState: () => calls.push('clean'), launch: () => calls.push('launch') });
+  attempt(() => CHECKS['studio-credit']!.run(ctx), ctx.misses);
+  assert.deepEqual(calls.slice(0, 2), ['clean', 'launch'], 'the check wipes the app, then opens it');
+  assert.ok(!calls.includes('install'), 'a check never reinstalls the app');
+  const checks = readFileSync(join(__dirname, '../scripts/device-gate/checks.ts'), 'utf8');
+  assert.equal((checks.match(/freshInstall\(/g) ?? []).length, 1, 'the one install is the ready signal\'s (settle)');
+  assert.ok(checks.indexOf('c.sim.freshInstall(') > checks.indexOf('export function settle('));
   const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
-  assert.ok(gate.indexOf('    warm();') > 0 && gate.indexOf('    warm();') < gate.indexOf('for (const name of names)'), 'the warm-up runs before the first check');
+  assert.ok(gate.indexOf('    warm();') > 0 && gate.indexOf('    warm();') < gate.indexOf('for (const name of names)'), 'the install and ready signal come before the first check');
   assert.match(gate, /sim\.reboot\(\); coldBoot\(\); warm\(\);/, 'and again after every reboot');
 });
 
-test('ready signal: after the warm-up, one clean install, then relaunch probes until the Studio answers a tap fast; never settled is a NAMED STOP (ap-studio-first-open)', () => {
+test('cleanState deletes every file the app wrote, keeps the folders and the container metadata, never reinstalls, and refuses a state it cannot prove', () => {
+  const root = mkdtempSync(join(tmpdir(), 'gate-container-'));
+  const put = (rel: string) => { mkdirSync(join(root, rel, '..'), { recursive: true }); writeFileSync(join(root, rel), 'x'); };
+  ['Documents/SQLite/approvalprep.db', 'Documents/SQLite/approvalprep.db-wal', 'Library/Caches/letters/A late payment.pdf',
+    'Library/Preferences/com.approvalprep.app.plist', 'Library/Application Support/RCTAsyncLocalStorage/manifest.json', 'tmp/share.pdf',
+    '.com.apple.mobile_container_manager.metadata.plist'].forEach(put);
+  const calls: string[][] = [];
+  const sim = new Sim('UDID');
+  sim.simctl = ((args: string[]) => { calls.push(args); return { status: 0, out: '', err: '' }; }) as never;
+  sim.container = () => root;
+  sim.cleanState();
+  assert.deepEqual(DATA.flatMap(d => filesUnder(join(root, d), 32)), [], 'no file the app wrote is left');
+  assert.ok(existsSync(join(root, 'Documents/SQLite')) && existsSync(join(root, 'Library/Caches/letters')), 'the folders stay, as a fresh install has them');
+  assert.ok(existsSync(join(root, '.com.apple.mobile_container_manager.metadata.plist')), 'the container\'s own metadata stays');
+  assert.deepEqual(calls.map(c => c[0]), ['terminate', 'privacy'], 'the app is closed first, its privacy answers reset, nothing uninstalled or installed');
+  // A file that cannot be deleted is a harness stop, never a check run on an old state.
+  const stuck = new Sim('UDID'); put('Documents/SQLite/approvalprep.db');
+  stuck.simctl = (() => ({ status: 0, out: '', err: '' })) as never; stuck.container = () => root;
+  chmodSync(join(root, 'Documents/SQLite'), 0o500);
+  try { assert.throws(() => stuck.cleanState(), (e: Error) => e instanceof TestError && /could not be wiped: 1 file/.test(e.message)); }
+  finally { chmodSync(join(root, 'Documents/SQLite'), 0o700); }
+});
+
+test('typing leaves the box open: no end-typing tap after the keys, so nothing can race the Next tap (gate run 46369587559)', () => {
+  let value = ''; const acts: string[] = [];
+  const ui = new Ui({ udid: 'U' } as never, join(mkdtempSync(join(tmpdir(), 'gate-')), 'try-1'), () => {});
+  (ui as unknown as { axe: (a: string[]) => unknown }).axe = (args: string[]) => {
+    if (args[0] === 'describe-ui') return { status: 0, err: '', out: JSON.stringify([{ type: 'Application', AXLabel: 'ApprovalPrep', frame: { x: 0, y: 0, width: 402, height: 874 }, children: [
+      { type: 'Heading', AXLabel: 'Your full name', frame: { x: 16, y: 120, width: 370, height: 30 } },
+      { type: 'TextField', AXLabel: 'Your full name', AXValue: value, frame: { x: 16, y: 200, width: 370, height: 48 } },
+      { type: 'Button', AXLabel: 'Next question ›', frame: { x: 16, y: 300, width: 370, height: 48 } }] }]) };
+    acts.push(args[0]!);
+    if (args[0] === 'type') value += args[1];
+    return { status: 0, out: '', err: '' };
+  };
+  ui.type('Your full name', 'TEST Jordan Avery');
+  assert.equal(value, 'TEST Jordan Avery', 'the box holds exactly what was typed');
+  assert.deepEqual(acts, ['tap', 'type', 'type'], 'one tap to focus the box, the keys, and no tap after them');
+});
+
+test('ready signal: one clean install per boot, then relaunch probes until the Studio answers a tap fast; never settled is a NAMED STOP (ap-studio-first-open)', () => {
   // Fake Simulator: each probe costs 20 s; the Studio answers within the probe limit only from probe `readyAt` on.
   const make = (readyAt: number) => {
     let t = 0, probe = 0; const calls: string[] = [], limits: number[] = [];
@@ -351,7 +388,7 @@ test('ready signal: after the warm-up, one clean install, then relaunch probes u
   const broken = make(1); (broken.c.sim as { launch: () => void }).launch = () => { throw new TestError('simctl launch failed'); };
   let t = 0; assert.throws(() => settle(broken.c, () => (t += 30_000)), /GATE_SIM_NOT_READY.*simctl launch failed/);
   const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
-  assert.match(gate, /log\(warmUp\(ctx\)\);\s*try \{ log\(settle\(ctx\)\); \}/, 'the gate waits for the ready signal right after the warm-up walk');
+  assert.match(gate, /const warm = \(\) => \{[^]*?try \{ log\(settle\(ctx\)\); \}/, 'the gate waits for the ready signal before any check');
   assert.match(gate, /e instanceof NotReady\)\) throw e; console\.log\(e\.message\);[^\n]*process\.exit\(2\)/, 'never settled = the run exits 2 with the NAMED STOP');
 });
 

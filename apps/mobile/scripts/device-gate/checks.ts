@@ -1,6 +1,6 @@
 // THE DEVICE GATE's checks (scripts/device-gate/gate.ts, docs/device-gate.md at the repo root): ApprovalPrep's Release build on an
 // iPhone Simulator, walked the way a person walks it, one check per journey of tap-through.json and per step of
-// apps/mobile/store/app-review-notes.txt. Each check starts from a clean install and ends on what a person sees (and,
+// apps/mobile/store/app-review-notes.txt. Each check starts from a clean app state and ends on what a person sees (and,
 // for a letter, the PDF the app wrote; for a delete, the app's own database after a relaunch).
 // What each check expects comes from the app's own modules (the products, the letters, the Studio's questions and its
 // letter builder), never a copy: a renamed kit or question changes the check with it.
@@ -25,23 +25,11 @@ const fail = (why: string): never => { throw new AppFail(why); };
 const words = (els: El[]) => els.map(e => e.text).filter(Boolean).slice(0, 40).join(' | ').slice(0, 600);
 
 export const HOME = 'Open the free Letter Studio ›';
-/** A clean install, opened: Home must show within 90 s (first launch loads its fonts). */
+/** A clean app state (sim.ts cleanState: every file the app wrote deleted, no reinstall), opened: Home must show
+ *  within 90 s (first launch loads its fonts). */
 function open(c: Ctx) {
-  c.sim.freshInstall(c.app); c.sim.launch();
+  c.sim.cleanState(); c.sim.launch();
   if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
-}
-/** One walk Home → Letter Studio after each Simulator boot, before any check, never judged. The first tap after a boot
- *  makes iOS load its accessibility code from a cold disk in the app's process: in gate run 46271888155 (group C,
- *  studio-credit try 1) the touch went down at 14:52:40, "Loading PDFKit" was logged on the app's main thread, the
- *  touch came up at 14:52:45 ("System gesture gate timed out"), and the tap became a long press, so the Studio never
- *  opened; try 2 on the same Simulator opened it in 6 s. A warm Simulator is what a person's phone is. */
-export function warmUp(c: Ctx): string {
-  try {
-    open(c); c.ui.tap(HOME);
-    const ok = c.ui.waitFor(els => find(els, 'What do you need to write?'), 120_000, 'the Letter Studio', false);
-    return ok ? 'warm: Home and the Letter Studio opened' : `warm-up never reached the Letter Studio (not judged): ${words(c.ui.tree())}`;
-  } catch (e) { return `warm-up stopped (not judged): ${(e as Error).message}`; }
-  finally { c.sim.terminate(); }
 }
 /** How fast a settled Simulator answers the Home → Studio tap: the render came 0.2–0.5 s after the tap in every
  *  passing try of gate run 46330347142, and AXe reads the screen about once a second. */
@@ -51,12 +39,12 @@ export const READY_TAP_MS = 5_000;
 export const READY_DEADLINE_MS = 300_000;
 /** The Simulator never settled: the run stops with nothing judged (NAMED STOP), never a pass. */
 export class NotReady extends Error {}
-/** The ready signal after the warm-up, before any judged check (ap-studio-first-open, gate run 46330347142): the first
- *  uninstall after a boot sets iOS cleaning up for about a minute (searchd "Apps changed", assetsd, linkd, healthd,
- *  suggestd), and a tap in that window waited 45–55 s for the Studio while every later tap took under 0.5 s. So the
- *  warm-up makes that first uninstall itself (one clean install, as a check does), then relaunches the app and taps
- *  Home → Studio until the Studio answers within READY_TAP_MS: the measured signal that iOS is done. Each probe is a
- *  relaunch, never another uninstall (that would start the clean-up again). Not settled by READY_DEADLINE_MS =
+/** The ready signal, once per Simulator boot, before any judged check (ap-studio-first-open, gate run 46330347142): the
+ *  build's one real install, then the app relaunched and Home → Studio tapped until the Studio answers within
+ *  READY_TAP_MS: the measured signal that iOS has finished re-registering the app (searchd, assetsd, linkd, healthd,
+ *  storekitd: about a minute after an uninstall) and that the first tap after a boot (iOS loading its accessibility
+ *  code and PDFKit from a cold disk, gate run 46271888155) is behind us. Each probe is a relaunch, and the checks after
+ *  it never reinstall (sim.ts cleanState), so nothing starts that clean-up again. Not settled by READY_DEADLINE_MS =
  *  NotReady. The checks' own limits and tries are unchanged: a slow screen after this is still the app's. */
 export function settle(c: Ctx, now: () => number = Date.now, deadline = READY_DEADLINE_MS): string {
   const start = now(), seen: string[] = [];
@@ -444,7 +432,7 @@ for (const s of situations.filter(x => x.kind !== 'dispute')) {
     if (c.ui.anywhere('Save to My letters ›')) c.ui.tap('Save to My letters ›');
     waitScreen(c, '✓ Saved in My letters as a draft.', `${s.label}: saved to My letters`);
     const saved = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
-    if (saved !== 1) miss(c, `${s.label}: the app says the draft is saved, but its database holds ${saved} letter(s) on a clean install`);
+    if (saved !== 1) miss(c, `${s.label}: the app says the draft is saved, but its database holds ${saved} letter(s) on a clean state`);
     c.ui.tap('Open My letters ›');
     waitScreen(c, /, Draft · Continue writing$/, `${s.label}: the draft listed in My letters`);
     return `${s.fields.length} answers typed; the draft and the PDF (${pdf}) hold all ${s.fields.length}; saved (database: 1 letter) and listed in My letters as a draft`;

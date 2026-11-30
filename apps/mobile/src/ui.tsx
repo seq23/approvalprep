@@ -15,8 +15,11 @@ import { ssnInput } from './letterStorage';
 export function Screen({ route, title, label, children }: { route: string; title: string; label?: string; children?: ReactNode }) {
   const spec = byRoute(route);
   useBackKeys(route);
+  // "handled": a tap on a button while a box is open goes to the button (Next, Save, Send finish the box's editing
+  // first: flushFields). React Native's default spends that first tap on closing the keyboard, so a person typing an
+  // answer had to tap Next twice.
   const body = (
-    <ScrollView contentContainerStyle={s.body}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.body}>
       {label ? <Text style={type.label}>{label}</Text> : null}
       <Text style={type.title} accessibilityRole="header">{title}</Text>
       {children}

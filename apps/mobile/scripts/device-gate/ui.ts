@@ -124,9 +124,12 @@ export class Ui {
     const mid = (view.y1 + view.y2) / 2, half = Math.max(-((view.y2 - view.y1) / 2 - 20), Math.min((view.y2 - view.y1) / 2 - 20, dy / 2));
     this.swipeRaw(view.x1 + 8, mid + half, mid - half);
   }
-  /** Ends typing: a tap in the page margin, outside any button (React Native's scroll view then blurs the box and
-   *  closes the keyboard). Always tapped, keyboard or not: while a box has focus, that scroll view swallows the next
-   *  tap, so a button pressed after typing would do nothing. Then proves no keyboard is on screen. */
+  /** Closes an on-screen keyboard that covers the next target (clearPoint): a tap in the page margin, outside any
+   *  button (the page's scroll view blurs the box), then proves no keyboard is on screen. Never tapped after typing
+   *  as a habit: a person taps Next with the box still open, and the app's pages take that tap (src/ui.tsx Screen,
+   *  keyboardShouldPersistTaps). The old end-typing tap raced the Next tap on a loaded host (gate run 46369587559:
+   *  both reached the app 30 ms apart at 07:13:49, 9 s after AXe sent the second, and Next landed while the box
+   *  was still open, so the page ate it and "Question 3 of 9" never showed). */
   closeKeyboard() {
     for (let k = 0; k < 3; k++) {
       const view = region(this.tree());
@@ -156,7 +159,8 @@ export class Ui {
     if (!t) throw new TestError(`no "${label}" tab on screen`);
     const p = center(t.box); this.log(`tab ${label}`); this.tapPoint(p.x, p.y, `tab-${label}`);
   }
-  /** Types into the box a person reads as `label`, checks the box holds it, then ends typing (closeKeyboard).
+  /** Types into the box a person reads as `label` and checks the box holds it; the box stays open, as a person leaves
+   *  it before tapping Next (the app's Next finishes the box's editing first: src/ui.tsx flushFields).
    *  One tap gives the box focus; the on-screen keyboard is not waited for: once AXe has typed, iOS treats the
    *  Simulator as having a hardware keyboard and stops showing it (gate run 46215500755: the box had its cursor and
    *  no keyboard came; a second tap only raised iOS's AutoFill menu). What the box holds afterwards is the proof. */
@@ -177,7 +181,6 @@ export class Ui {
     this.steps++; pause(400);
     const got = this.waitFor(els => { const e = find(els, label, 'field'); return e && norm(e.value) === norm(text) ? e : undefined; }, 20_000, `"${String(label)}" to hold what was typed`, false);
     if (!got) throw new TestError(`"${String(label)}": the box does not hold what was typed (it shows "${find(this.tree(), label, 'field')?.value ?? '—'}")`);
-    this.closeKeyboard();
   }
   /** Polls the screen until `pick` returns something; undefined after `ms` (or a TestError when `must`). */
   waitFor<T>(pick: (els: El[]) => T | undefined | false | null, ms: number, what: string, must = true): T | undefined {

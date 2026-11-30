@@ -18,7 +18,10 @@ the PDFs by PDFKit (`pdftext.swift`), and the letters' database with the system 
 
 ## The checks (`apps/mobile/scripts/device-gate/checks.ts`)
 
-Every check starts from a clean install. What it expects comes from the app's own modules (`src/offers.ts`
+Every check starts from a clean app state: the build is installed once per Simulator boot (then the ready signal,
+`checks.ts settle`), and each try wipes every file the app wrote instead of reinstalling it (`sim.ts cleanState`),
+because an uninstall sets iOS re-registering the app for over a minute and a check walked inside that was judged on
+the host, not the app (gate runs 46369587559, 46375413631). What it expects comes from the app's own modules (`src/offers.ts`
 products, `src/letters.ts` letters, the Studio's situations and its shared letter builder), so a renamed kit or
 question changes the check with it. Every value typed is marked TEST.
 
