@@ -16,7 +16,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { run, Sim } from './sim';
 import { Ui, BLIND } from './ui';
-import { CHECKS, coldBoot, warmUp, type Ctx } from './checks';
+import { CHECKS, coldBoot, warmUp, settle, NotReady, type Ctx } from './checks';
 
 export type Result = 'pass' | 'fail' | 'not-run';
 export interface Attempt { result: Result; why: string }
@@ -100,8 +100,13 @@ function main() {
   const sim = new Sim(udid, log);
   (async () => {
     const final: Record<string, { result: Result; why: string }> = {}, allTries: Record<string, Attempt[]> = {};
+    // The warm-up walk, then the ready signal (checks.ts settle): no check is judged on a Simulator still cleaning up
+    // after its first uninstall. Never settled = NAMED STOP, the run judged nothing (fail closed).
     const warm = () => { const work = join(out, 'evidence', '_warm-up'); mkdirSync(work, { recursive: true });
-      log(warmUp({ sim, ui: new Ui(sim, join(work, 'flows'), log), app: resolve(app), work, log, ocr, pdftext, misses: [] })); };
+      const ctx: Ctx = { sim, ui: new Ui(sim, join(work, 'flows'), log), app: resolve(app), work, log, ocr, pdftext, misses: [] };
+      log(warmUp(ctx));
+      try { log(settle(ctx)); }
+      catch (e) { if (!(e instanceof NotReady)) throw e; console.log(e.message); appendFileSync(logFile, e.message + '\n'); process.exit(2); } };
     warm();
     for (const name of names) {
       const tries: Attempt[] = [];

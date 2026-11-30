@@ -47,7 +47,7 @@ const editorial = JSON.parse(fs.readFileSync("src/data/editorial.json", "utf8"))
 const parent = JSON.parse(fs.readFileSync("src/data/entity.json", "utf8")).parentOrganization;
 const AUTHOR = {
   "@type": "Organization", name: editorial.name, url: `https://approvalprep.com${editorial.aboutPath}`,
-  parentOrganization: { "@type": "Organization", "@id": parent["@id"], name: parent.name, url: parent.url },
+  parentOrganization: { "@type": "Organization", "@id": parent["@id"], name: parent.name, legalName: parent.legalName, url: parent.url },
 };
 const BOUNDARY = /<section[^>]*data-boundary-block[\s\S]*?<\/aside>\s*<\/div>\s*<\/section>|<section[^>]*data-boundary-block[\s\S]*?<\/section>/i;
 // Head tags are rebuilt in the site's own attribute order (the site's validators read
