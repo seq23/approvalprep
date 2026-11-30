@@ -47,7 +47,6 @@ from the `GOOGLE_PLAY_UPLOAD_SA_JSON` secret and deleted in an `always()` step. 
 
 App Store files (27 Nov 2026): `store/app-review-notes.txt` is the App Review Information > Notes text
 (`tests/appReviewNotes.test.ts`: at most 4,000 characters, every quoted label is on a screen). `store/app-store/` holds the
-three 6.9-inch screenshots (1320 x 2868), remade from the live app preview with
-`node scripts/app-store-shots-capture.mjs https://approvalprep-app-preview.pages.dev <dir>` then
-`node scripts/app-store-shots-compose.mjs <dir> store/app-store` (needs playwright and Chrome). Remake them whenever a
-pictured screen changes; `tests/store.test.ts` checks their size.
+ten 6.9-inch screenshots (1320 x 2868) and `store/google-play/` the eight Play phone screenshots and the feature graphic,
+all from the real iPhone app: see `store/SCREENSHOTS.md` (capture on a GitHub Simulator, compose on the Mac). Remake them
+whenever a pictured screen changes; `tests/store.test.ts` checks every slot is filled at its exact size.
