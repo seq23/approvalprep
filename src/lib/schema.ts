@@ -51,7 +51,7 @@ export const canonicalUrl = (input: string) => {
 // The Spry Labs parent, by @id, so an engine joins ApprovalPrep to the one Spry
 // Labs entity on billionairehighperformancecoach.com/spry-labs rather than to a
 // second, unnamed "Spry Labs". src/data/entity.json is its one source.
-export const parentOrganizationNode = () => ({ "@type": "Organization", "@id": entity.parentOrganization["@id"], name: entity.parentOrganization.name, url: entity.parentOrganization.url });
+export const parentOrganizationNode = () => ({ "@type": "Organization", "@id": entity.parentOrganization["@id"], name: entity.parentOrganization.name, legalName: entity.parentOrganization.legalName, url: entity.parentOrganization.url });
 
 export const editorialAuthor = () => ({ "@type": "Organization", name: editorial.name, url: canonicalUrl(editorial.aboutPath), parentOrganization: parentOrganizationNode() });
 

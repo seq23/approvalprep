@@ -10,7 +10,7 @@ const legalComponent = fs.readFileSync("src/components/LegalPolicyPage.astro", "
 for (const token of ["LegalPolicyPage", "!isLegal && <FinalCTA", "Plain-English summary"]) {
   if (!page.includes(token) && !legalComponent.includes(token)) fail(`[legal] missing legal layout token: ${token}`);
 }
-for (const token of ["not legal advice", "No attorney-client", "not a credit repair company", "does not store letter answers", "info@approvalprep.com"]) {
+for (const token of ["not legal advice", "No attorney-client", "not a credit repair company", "does not store letter answers", "info@approvalprep.com", "Spry Labs, the trade name of Redwood Reserve Holdings LLC, a Wyoming limited liability company", "Spry Labs (Redwood Reserve Holdings LLC), 30 N. Gould St, Ste R, Sheridan, WY 82801, USA"]) {
   if (!legalComponent.toLowerCase().includes(token.toLowerCase())) fail(`[legal] missing professional boundary token: ${token}`);
 }
 const contact = fs.readFileSync("src/pages/contact.astro", "utf8");
