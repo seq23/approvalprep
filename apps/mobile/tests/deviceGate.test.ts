@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, decide, evidenced, notCaught, patchNames, type Attempt } from '../scripts/device-gate/gate';
 import { AppFail, TestError } from '../scripts/device-gate/sim';
-import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, warmUp, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, warmUp, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
 import { Ui, clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -321,6 +321,38 @@ test('after each Simulator boot one warm-up walk Home → Letter Studio runs bef
   const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
   assert.ok(gate.indexOf('    warm();') > 0 && gate.indexOf('    warm();') < gate.indexOf('for (const name of names)'), 'the warm-up runs before the first check');
   assert.match(gate, /sim\.reboot\(\); coldBoot\(\); warm\(\);/, 'and again after every reboot');
+});
+
+test('ready signal: after the warm-up, one clean install, then relaunch probes until the Studio answers a tap fast; never settled is a NAMED STOP (ap-studio-first-open)', () => {
+  // Fake Simulator: each probe costs 20 s; the Studio answers within the probe limit only from probe `readyAt` on.
+  const make = (readyAt: number) => {
+    let t = 0, probe = 0; const calls: string[] = [], limits: number[] = [];
+    const c = {
+      sim: { freshInstall: () => calls.push('install'), launch: () => { probe++; t += 20_000; calls.push('launch'); }, terminate: () => calls.push('terminate') },
+      ui: { waitFor: (pick: (els: unknown[]) => unknown, ms: number) => { limits.push(ms);
+          return pick([{ text: HOME, role: 'button' }, ...(probe >= readyAt ? [{ text: 'What do you need to write?' }] : [])]) ?? undefined; },
+        tap: (m: unknown) => calls.push(`tap ${String(m)}`), tree: () => [] },
+      app: 'x.app', work: '', log: () => {}, ocr: '', pdftext: '', misses: [] as string[] } as unknown as Ctx;
+    return { c, calls, limits, now: () => t };
+  };
+  const ok = make(3);
+  assert.match(settle(ok.c, ok.now), /^ready: .* on probe 3/);
+  assert.equal(ok.calls.filter(x => x === 'install').length, 1, 'one clean install, then relaunches only: another uninstall would start iOS\'s clean-up again');
+  assert.equal(ok.calls[0], 'install');
+  assert.equal(ok.calls.filter(x => x === 'launch').length, 3);
+  assert.equal(ok.calls.at(-1), 'terminate', 'the app is closed before the first check');
+  assert.ok(ok.limits.includes(READY_TAP_MS) && Math.max(...ok.limits.filter(l => l !== 90_000)) === READY_TAP_MS, 'the Studio must answer within the ready limit, never a longer wait');
+  assert.ok(READY_TAP_MS <= 5_000, 'a settled Simulator answers in under a second; the ready limit stays tight');
+  // Fail closed: a Simulator that never settles stops the run, it never passes on into the checks.
+  const never = make(Infinity);
+  assert.throws(() => settle(never.c, never.now), (e: Error) => e instanceof NotReady && /^NAMED STOP \[GATE_SIM_NOT_READY\]/.test(e.message) && /did not answer within 5 s/.test(e.message));
+  assert.ok(never.now() > READY_DEADLINE_MS && never.now() <= READY_DEADLINE_MS + 40_000, 'it gives up just past the deadline, not forever');
+  // A probe the harness could not make is not a ready signal either.
+  const broken = make(1); (broken.c.sim as { launch: () => void }).launch = () => { throw new TestError('simctl launch failed'); };
+  let t = 0; assert.throws(() => settle(broken.c, () => (t += 30_000)), /GATE_SIM_NOT_READY.*simctl launch failed/);
+  const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
+  assert.match(gate, /log\(warmUp\(ctx\)\);\s*try \{ log\(settle\(ctx\)\); \}/, 'the gate waits for the ready signal right after the warm-up walk');
+  assert.match(gate, /e instanceof NotReady\)\) throw e; console\.log\(e\.message\);[^\n]*process\.exit\(2\)/, 'never settled = the run exits 2 with the NAMED STOP');
 });
 
 test('a slow sample of the app never eats the wait: the screen that came meanwhile is read and found', () => {
