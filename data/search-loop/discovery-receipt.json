@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "approvalprep.com",
-  "week": "2026-W48",
-  "generated_at": "2026-11-23T22:35:28.453Z",
+  "week": "2026-W49",
+  "generated_at": "2026-12-01T00:02:11.969Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
     "searchconsole.googleapis.com": {
-      "calls": 1,
-      "ok": 1,
+      "calls": 2,
+      "ok": 2,
       "failed": 0,
       "cost_usd": 0
     },
@@ -19,52 +19,59 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 80,
-      "ok": 80,
+      "calls": 157,
+      "ok": 157,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 80,
-      "ok": 80,
-      "failed": 0,
+      "calls": 3,
+      "ok": 0,
+      "failed": 3,
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 15,
-      "ok": 15,
+      "calls": 5,
+      "ok": 5,
       "failed": 0,
       "cost_usd": 0
     }
   },
   "sources": {
-    "search_console": "ok: 14 rows",
-    "bing_webmaster": "ok: 14 rows",
+    "search_console": "ok: 12 rows",
+    "comparison_pull": "ok: 0 row(s)",
+    "bing_webmaster": "ok: 17 rows",
     "easy_wins": "ok: 2 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 126 of 150 (free model)",
-    "top10": "ok: 15 top-10 read(s) via brave"
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 128 of 150 (free model)",
+    "top10": "ok: 5 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 265,
-    "asked": 80,
+    "planned": 264,
+    "asked": 157,
     "topics": 30,
     "topics_asked": 30,
     "priority_topics": 12,
-    "priority_targets": 70
+    "priority_targets": 46
   },
   "notes": [
-    "autocomplete stopped at its budget of 160 calls (80 of 265 planned questions asked)"
+    "autocomplete stopped at its budget of 160 calls (157 of 264 planned questions asked)"
   ],
-  "competition": "ok: 15 top-10 read(s) via brave",
+  "competition": "ok: 5 top-10 read(s) via brave",
+  "comparison": {
+    "pulled": "ok: 0 row(s)",
+    "candidates": 0,
+    "confirmed": 0,
+    "queued": []
+  },
   "lanes": {
     "ratio": {
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 20,
-    "striking": 106,
+    "can_be_one": 19,
+    "striking": 109,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -73,9 +80,13 @@
     }
   },
   "counts": {
-    "candidates": 706,
-    "targets": 126,
-    "strengthen_candidates": 21,
+    "candidates": 417,
+    "targets": 128,
+    "strengthen_candidates": 7,
     "dropped_shared_audience": 0
+  },
+  "seeds_given": {
+    "configured": 10,
+    "queued": 9
   }
 }

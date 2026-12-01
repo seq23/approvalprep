@@ -1,68 +1,20 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W48",
+  "week": "2026-W49",
   "site": "approvalprep.com",
-  "generated_at": "2026-11-29T19:11:04.709Z",
+  "generated_at": "2026-12-01T00:02:11.969Z",
   "state": "running",
-  "published": 3,
+  "published": 1,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 205,
+  "ai_bot_hits": 199,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 0,
+  "held_by_cap": 10,
   "redirected": [
-    {
-      "query": "is credit repair worth it",
-      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
-      "matched_by": "same 3 intent words plus modifiers",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "can you dispute credit report online",
-      "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "how to dispute credit report for free",
-      "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "diy credit repair free",
-      "strengthen": "https://approvalprep.com/questions/diy-credit-repair-kit/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "diy credit repair pdf",
-      "strengthen": "https://approvalprep.com/questions/diy-credit-repair-kit/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "credit repair do it yourself",
-      "strengthen": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "is credit repair company worth it",
-      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "is credit repair services worth it",
-      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
-      "matched_by": "same 3 intent words plus modifiers",
-      "at": "2026-11-23"
-    },
     {
       "query": "are credit repair people worth it",
       "strengthen": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
@@ -173,14 +125,15 @@
     }
   ],
   "cap": {
-    "max_live_pages": 32,
+    "max_live_pages": 28,
     "live": 31,
-    "room": 1,
-    "why": "down from 36 to 32: Google impressions fell to 34 in the last 28 days from 45 in the 28 before"
+    "room": 0,
+    "why": "down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before"
   },
   "notes": [
-    "BUILD distinct gate: 5 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "cap: down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before",
+    "BUILD held by the cap: 31 live engine page(s), cap 28 (down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -195,7 +148,7 @@
     },
     "striking": {
       "pages": 31,
-      "measured": 24,
+      "measured": 26,
       "top3": 0,
       "hit_rate": 0
     },
@@ -206,7 +159,7 @@
       "demand": 10
     },
     "weight_changes": [],
-    "competition": "ok: 15 top-10 read(s) via brave"
+    "competition": "ok: 5 top-10 read(s) via brave"
   },
   "ai_misses": {
     "read": "ok",
@@ -245,57 +198,63 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 5
+    "could_not_tell": 4
   },
-  "comparison": "not read: FIND has not run since v1.16.0",
+  "comparison": {
+    "pulled": "ok: 0 row(s)",
+    "candidates": 0,
+    "confirmed": 0,
+    "queued": []
+  },
   "seeds": {
     "configured": 10,
     "built": [],
     "strengthened": [],
     "answered_by": [],
-    "refused": [],
-    "queued": [
+    "refused": [
       {
         "query": "app to write credit dispute letters",
-        "reason": "FIND has not read this seed yet"
-      },
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      }
+    ],
+    "queued": [
       {
         "query": "free credit dispute letter generator that works",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "credit dispute letter app with no monthly subscription",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "how to dispute an item on experian or equifax by mail with a letter",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "help with a rental application when you have bad credit",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "how to write a credit report dispute letter yourself sample",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "debt validation letter template for debt i dont recognize",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "documents and letters to prepare for apartment application with bad credit",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "what to do when credit bureau verifies disputed item",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "one time credit checklist before applying for car loan or mortgage",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46299408034"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46541716246"
 }
