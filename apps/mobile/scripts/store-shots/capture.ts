@@ -8,14 +8,13 @@
 import { mkdirSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { Sim, run, pause } from '../device-gate/sim';
-import { Ui, find, region, norm, type El, type Match } from '../device-gate/ui';
+import { Sim, run, pause, Ui, find, region, norm, type El, type Match } from '@seq23/device-gate';
 
 const { values: a } = parseArgs({ options: { udid: { type: 'string' }, app: { type: 'string' }, out: { type: 'string' } } });
 if (!a.udid || !a.app || !a.out) { console.error('usage: capture.ts --udid <udid> --app <ApprovalPrep.app> --out <dir>'); process.exit(2); }
 const out = resolve(a.out); mkdirSync(out, { recursive: true });
 const log = (s: string) => console.log(`${new Date().toISOString().slice(11, 19)} ${s}`);
-const sim = new Sim(a.udid, log);
+const sim = new Sim(a.udid, { bundleId: 'com.approvalprep.app', process: 'ApprovalPrep' }, log);
 const ui = new Ui(sim, join(out, '.flows'), log);
 const app = resolve(a.app);
 const HOME = 'Open the free Letter Studio ›';

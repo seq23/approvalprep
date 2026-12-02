@@ -6,16 +6,16 @@
   "real_telemetry": false,
   "may_be_used_for_growth_claims": false,
   "manualReady": true,
-  "scheduled": false,
+  "scheduled": true,
   "pushTriggered": true,
-  "pullRequestTriggered": true,
-  "hasCheckout": true,
-  "hasNodeSetup": true,
+  "pullRequestTriggered": false,
+  "hasCheckout": false,
+  "hasNodeSetup": false,
   "nodeVersionOk": true,
   "runnerPinned": true,
   "timeoutSet": true,
   "usesNpmInstall": false,
-  "usesNpmCi": true,
+  "usesNpmCi": false,
   "buildsProject": false,
   "requiresDependencyInstall": false,
   "installDependencyReason": null,
@@ -61,5 +61,5 @@
     }
   ],
   "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-  "traceId": "608d1bc1ba71a58c"
+  "traceId": "3aa87d1ddd41ab29"
 }

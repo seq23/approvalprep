@@ -7,8 +7,11 @@
 // Throws AppFail when the app does the wrong thing, TestError when the harness or the Simulator could not do its part.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AppFail, run, TestError, type Sim } from './sim';
-import { find, norm, type El, type Match, type Ui } from './ui';
+import { AppFail, run, TestError, find, norm, type Layout, type Sim, type El, type Match, type Ui } from '@seq23/device-gate';
+
+import { TABS } from '../../src/screens';
+// The tab bar comes from the app's own TABS, never a copy: a tab added or renamed changes the gate with it.
+export const LAYOUT: Layout = { tabs: TABS.map(t => t.label), header: /^(←\s*)?Back$/ };
 import { PRODUCTS } from '../../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../../src/letters';
 import { situations, studioDraft } from '../../src/studio';
@@ -25,9 +28,18 @@ const fail = (why: string): never => { throw new AppFail(why); };
 const words = (els: El[]) => els.map(e => e.text).filter(Boolean).slice(0, 40).join(' | ').slice(0, 600);
 
 export const HOME = 'Open the free Letter Studio ›';
+/** Whether this Simulator has already run the one-time settle() install + probe since boot. */
+let settled = false;
+export function markSettled(v = true) { settled = v; }
 /** A clean app state (sim.ts cleanState: every file the app wrote deleted, no reinstall), opened: Home must show
- *  within 90 s (first launch loads its fonts). */
+ *  within 90 s (first launch loads its fonts). On the first check of a Simulator boot, runs settle(c) once so the
+ *  app is installed and iOS's post-install clean-up is finished before any check is judged. */
 function open(c: Ctx) {
+  if (!settled) {
+    c.log(settle(c));
+    c.ui.steps = 0;
+    settled = true;
+  }
   c.sim.cleanState(); c.sim.launch();
   if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
 }
@@ -147,7 +159,7 @@ export function shareState(lines: Line[]): 'sheet' | 'opening' | 'none' {
  *  processes took 3.3 s to launch (0.9 s on try 2), the page got its navigation decision 39 s after the load began, and
  *  the app still said "Opening PDF…" at 72 s; try 2 on the same Simulator had the sheet in 4 s. */
 let pdfSinceBoot = false;
-export function coldBoot() { pdfSinceBoot = false; }
+export function coldBoot() { pdfSinceBoot = false; settled = false; }
 /** True for this Simulator's first PDF since boot, false for every later one. */
 export function firstPdfSinceBoot(): boolean { const first = !pdfSinceBoot; pdfSinceBoot = true; return first; }
 /** The sheet never came. The app still making the PDF on this Simulator's first PDF since boot is the Simulator warming
