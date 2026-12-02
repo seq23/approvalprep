@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync, mkdir
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, caught, decide, evidenced, AppFail, Sim, TestError, filesUnder, Ui, clear, elements, find, keyboard, matches, region, type Attempt, type AxNode, type El, type Match } from '@seq23/device-gate';
-import { CHECKS, JOURNEYS, LAYOUT, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, LAYOUT, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
 import { situations, studioDraft } from '../src/studio';
@@ -180,6 +180,7 @@ class FakeUi {
   tapPoint() {} touchPoint() {} swipeRaw() {}
 }
 function fakeCtx(next: ConstructorParameters<typeof FakeUi>[0], extra: Partial<Record<string, unknown>> = {}) {
+  markSettled(true);
   const ui = new FakeUi(next), work = mkdtempSync(join(tmpdir(), 'gate-test-'));
   const sim = { freshInstall() {}, cleanState() {}, launch() { ui.show('launch', ''); }, terminate() {}, openUrl(u: string) { ui.show('link', u); },
     screenshot(f: string) { writeFileSync(f, 'png'); }, pdfsSince: () => [] as string[], count: () => 1, ...extra };
@@ -311,6 +312,19 @@ test('a check starts on a clean app state made without reinstalling: the build i
   const checks = readFileSync(join(__dirname, '../scripts/device-gate/checks.ts'), 'utf8');
   assert.equal((checks.match(/freshInstall\(/g) ?? []).length, 1, 'the one install is the ready signal\'s (settle)');
   assert.ok(checks.indexOf('c.sim.freshInstall(') > checks.indexOf('export function settle('));
+  // On a cold Simulator boot, the first check installs & settles once, then subsequent checks only clean + launch.
+  coldBoot();
+  const coldCalls: string[] = [];
+  const cold = fakeCtx(how => how === 'launch' ? [el(HOME)] : [el('What do you need to write?')],
+    { freshInstall: () => coldCalls.push('install'), cleanState: () => coldCalls.push('clean') });
+  const origLaunch = cold.ctx.sim.launch;
+  (cold.ctx.sim as { launch: () => void }).launch = () => { coldCalls.push('launch'); origLaunch(); };
+  markSettled(false);
+  attempt(() => CHECKS['studio-credit']!.run(cold.ctx), cold.ctx.misses);
+  const afterFirst = [...coldCalls];
+  assert.equal(afterFirst.filter(x => x === 'install').length, 1, 'cold boot installs once via settle()');
+  attempt(() => CHECKS['studio-credit']!.run(cold.ctx), cold.ctx.misses);
+  assert.equal(coldCalls.filter(x => x === 'install').length, 1, 'second check on same boot never reinstalls');
 });
 
 test('cleanState deletes every file the app wrote, keeps the container metadata, and never reinstalls', () => {
