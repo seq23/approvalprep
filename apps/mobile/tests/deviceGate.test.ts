@@ -8,15 +8,16 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync, mkdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { attempt, decide, evidenced, notCaught, patchNames, type Attempt } from '../scripts/device-gate/gate';
-import { AppFail, Sim, TestError, DATA, filesUnder } from '../scripts/device-gate/sim';
-import { CHECKS, JOURNEYS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
-import { Ui, clear, elements, find, keyboard, matches, region, type AxNode, type El, type Match } from '../scripts/device-gate/ui';
+import { attempt, caught, decide, evidenced, AppFail, Sim, TestError, filesUnder, Ui, clear, elements, find, keyboard, matches, region, type Attempt, type AxNode, type El, type Match } from '@seq23/device-gate';
+import { CHECKS, JOURNEYS, LAYOUT, shareState, each, kitRow, pdfMissing, HOME, coldBoot, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
 import { situations, studioDraft } from '../src/studio';
+import { disputeQuestions, bureaus } from '../src/letterQuestions';
 // @ts-ignore plain JavaScript module
-import { join as joinGroups, passed, GROUPS } from '../scripts/device-gate/result.mjs';
+import { join as joinGroups, passed, groupsOf } from '../node_modules/@seq23/device-gate/src/result.mjs';
+const GROUPS = JSON.parse(readFileSync(join(__dirname, '..', 'scripts', 'device-gate', 'groups.json'), 'utf8')) as Record<string, unknown>;
+const DATA = ['Documents', 'Library', 'tmp'];
 import { ALL_KIT_IDS, COMPLETE_BUNDLE, UPGRADE_TIERS, kitPrice } from '../src/kit';
 import { catalog } from '../scripts/revenuecat/setup';
 
@@ -68,14 +69,14 @@ test('Rule 0: a pass with too few steps or no video/screenshot on disk is not-ru
 });
 
 test('results: a group that uploaded nothing, or an empty file, fails the run; not-run never passes', () => {
-  const groups = Object.keys(GROUPS).filter(g => !g.startsWith('_'));
-  const allPass = (g: string) => (GROUPS[g] as string[]).map(c => `${c}\tpass\tok`).join('\n');
-  const files = Object.fromEntries(groups.map(g => [g, g]));
-  assert.equal(passed(joinGroups(files, (g: string) => allPass(g)), files), true);
-  assert.equal(passed(joinGroups({ ...files, A: null }, (g: string) => allPass(g)), { ...files, A: null }), false);
-  assert.equal(passed(joinGroups(files, (g: string) => g === 'B' ? '' : allPass(g)), files), false);
-  assert.equal(passed(joinGroups(files, (g: string) => allPass(g).replace('\tpass\t', '\tnot-run\t')), files), false);
-  assert.equal(passed(joinGroups({}, () => ''), {}), false);
+  const groups = groupsOf(GROUPS);
+  const allPass = (g: string) => (groups[g] as string[]).map(c => `${c}\tpass\tok`).join('\n');
+  const files = Object.fromEntries(Object.keys(groups).map(g => [g, g]));
+  assert.equal(passed(joinGroups(groups, files, (g: string) => allPass(g)), files), true);
+  assert.equal(passed(joinGroups(groups, { ...files, A: null }, (g: string) => allPass(g)), { ...files, A: null }), false);
+  assert.equal(passed(joinGroups(groups, files, (g: string) => g === 'B' ? '' : allPass(g)), files), false);
+  assert.equal(passed(joinGroups(groups, files, (g: string) => allPass(g).replace('\tpass\t', '\tnot-run\t')), files), false);
+  assert.equal(passed(joinGroups(groups, {}, () => ''), {}), false);
 });
 
 test('every check is in exactly one group, and every grouped name is a check', () => {
@@ -110,9 +111,9 @@ test('a tap is refused under the keyboard or the tab bar, and a word finds the b
     { type: 'Button', AXLabel: 'Print ›', frame: { x: 16, y: 300, width: 370, height: 48 } },
   ] };
   const els = elements(tree);
-  assert.equal(clear(els, 'Next question ›').ok, false);
-  assert.equal(clear(els, 'Print ›').ok, true);
-  assert.equal(clear(els, 'Missing ›').ok, false);
+  assert.equal(clear(els, 'Next question ›', 'any', LAYOUT).ok, false);
+  assert.equal(clear(els, 'Print ›', 'any', LAYOUT).ok, true);
+  assert.equal(clear(els, 'Missing ›', 'any', LAYOUT).ok, false);
   assert.equal(find(els, 'Your full name', 'field')?.type, 'TextField');
   assert.equal(find(els, 'Your full name')?.type, 'StaticText');
   // The keyboard exactly as AXe gave it (gate run 46207052435): a Group by id, its keys as children. A key is never a
@@ -142,10 +143,10 @@ test('words match as a person reads them: capitals drawn by a style are the same
   assert.equal(find(els, 'Question 1 of 9')?.text, 'QUESTION 1 OF 9');
   assert.ok(matches(els.find(e => e.text === 'QUESTION 1 OF 9')!, /^Question \d+ of \d+/), 'a RegExp written in the code\'s case still sees the capitals');
   assert.equal(find(els, 'Question 2 of 9'), undefined);
-  assert.equal((clear(els, 'Under the header ›') as { why: string }).why, 'above');
-  assert.deepEqual([region(els).y1, region(els).y2], [116, 789]);
+  assert.equal((clear(els, 'Under the header ›', 'any', LAYOUT) as { why: string }).why, 'above');
+  assert.deepEqual([region(els, LAYOUT).y1, region(els, LAYOUT).y2], [116, 789]);
   const noScroll = elements({ ...tree, children: [tree.children![0]!, tree.children![2]!] });
-  assert.equal(region(noScroll).y1, 112, 'the "Back" button (as iOS reads it) bounds the page from above');
+  assert.equal(region(noScroll, LAYOUT).y1, 112, 'the "Back" button (as iOS reads it) bounds the page from above');
 });
 
 test('every in-app product id is in the StoreKit configuration as a one-time product at its approved price', () => {
@@ -276,20 +277,15 @@ test('PDF text: spacing, line wraps, curly quotes and soft hyphens never count; 
 test('a mutation is caught only when no try passed, and when the verdict names what the patch broke', () => {
   const f = (why: string): Attempt => ({ result: 'fail', why }), p: Attempt = { result: 'pass', why: 'ok' }, n: Attempt = { result: 'not-run', why: 'blind' };
   const verdict = (tries: Attempt[]) => { const d = decide(tries); return { result: d.result === 'again' ? 'not-run' as const : d.result, why: d.why }; };
-  assert.equal(notCaught([f('x'), f('x')], verdict([f('x'), f('x')])), '');
-  assert.equal(notCaught([n, f('x'), f('x')], verdict([n, f('x'), f('x')])), '', 'a harness try before two reds is still caught');
-  assert.match(notCaught([f('x'), p], verdict([f('x'), p])), /1 of 2 tries passed/, 'unstable (fail then pass) is NOT caught');
+  assert.equal(caught([f('x'), f('x')]), true);
+  assert.equal(caught([n, f('x'), f('x')]), true, 'a harness try before two reds is still caught');
+  assert.equal(caught([f('x'), p]), false, 'unstable (fail then pass) is NOT caught');
   assert.equal(verdict([f('x'), p]).result, 'fail', 'the real gate still calls fail-then-pass a fail');
-  assert.equal(notCaught([p], verdict([p])), 'pass');
-  assert.equal(notCaught([n, n, n], verdict([n, n, n])), 'not-run');
+  assert.equal(caught([p]), false);
+  assert.equal(caught([n, n, n]), false);
   const both = [f('Rental Application Kit: no Restore purchase'), f('Rental Application Kit: no Restore purchase')];
-  assert.equal(notCaught(both, verdict(both), ['Rental Application Kit']), '');
-  assert.match(notCaught(both, verdict(both), ['Rental Application Kit', 'Complete ApprovalPrep Bundle']), /without naming "Complete ApprovalPrep Bundle"/);
-  assert.deepEqual(patchNames('/w/apps/mut-one-kit-broken/ApprovalPrep.app'), ['Rental Application Kit']);
-  assert.deepEqual(patchNames('/w/apps/app/ApprovalPrep.app'), []);
-  // The new mutations' names are real titles the app shows: a kit's name, a Studio question.
-  assert.ok(PRODUCTS.some(x => x.name === patchNames('/w/apps/mut-one-kit-broken/ApprovalPrep.app')[0]));
-  assert.ok(situations.find(x => x.id === 'loan')!.fields.some(x => x.label === patchNames('/w/apps/mut-studio-pdf-answer/ApprovalPrep.app')[0]));
+  assert.equal(caught(both, ['Rental Application Kit']), true);
+  assert.equal(caught(both, ['Rental Application Kit', 'Complete ApprovalPrep Bundle']), false);
 });
 
 test('no share sheet: the app still making the first PDF since boot is the Simulator warming WebKit (tried again); any other is a fail', () => {
@@ -315,49 +311,22 @@ test('a check starts on a clean app state made without reinstalling: the build i
   const checks = readFileSync(join(__dirname, '../scripts/device-gate/checks.ts'), 'utf8');
   assert.equal((checks.match(/freshInstall\(/g) ?? []).length, 1, 'the one install is the ready signal\'s (settle)');
   assert.ok(checks.indexOf('c.sim.freshInstall(') > checks.indexOf('export function settle('));
-  const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
-  assert.ok(gate.indexOf('    warm();') > 0 && gate.indexOf('    warm();') < gate.indexOf('for (const name of names)'), 'the install and ready signal come before the first check');
-  assert.match(gate, /sim\.reboot\(\); coldBoot\(\); warm\(\);/, 'and again after every reboot');
 });
 
-test('cleanState deletes every file the app wrote, keeps the folders and the container metadata, never reinstalls, and refuses a state it cannot prove', () => {
+test('cleanState deletes every file the app wrote, keeps the container metadata, and never reinstalls', () => {
   const root = mkdtempSync(join(tmpdir(), 'gate-container-'));
   const put = (rel: string) => { mkdirSync(join(root, rel, '..'), { recursive: true }); writeFileSync(join(root, rel), 'x'); };
   ['Documents/SQLite/approvalprep.db', 'Documents/SQLite/approvalprep.db-wal', 'Library/Caches/letters/A late payment.pdf',
     'Library/Preferences/com.approvalprep.app.plist', 'Library/Application Support/RCTAsyncLocalStorage/manifest.json', 'tmp/share.pdf',
     '.com.apple.mobile_container_manager.metadata.plist'].forEach(put);
   const calls: string[][] = [];
-  const sim = new Sim('UDID');
+  const sim = new Sim('UDID', { bundleId: 'com.approvalprep.app', process: 'ApprovalPrep' });
   sim.simctl = ((args: string[]) => { calls.push(args); return { status: 0, out: '', err: '' }; }) as never;
   sim.container = () => root;
   sim.cleanState();
   assert.deepEqual(DATA.flatMap(d => filesUnder(join(root, d), 32)), [], 'no file the app wrote is left');
-  assert.ok(existsSync(join(root, 'Documents/SQLite')) && existsSync(join(root, 'Library/Caches/letters')), 'the folders stay, as a fresh install has them');
   assert.ok(existsSync(join(root, '.com.apple.mobile_container_manager.metadata.plist')), 'the container\'s own metadata stays');
-  assert.deepEqual(calls.map(c => c[0]), ['terminate', 'privacy'], 'the app is closed first, its privacy answers reset, nothing uninstalled or installed');
-  // A file that cannot be deleted is a harness stop, never a check run on an old state.
-  const stuck = new Sim('UDID'); put('Documents/SQLite/approvalprep.db');
-  stuck.simctl = (() => ({ status: 0, out: '', err: '' })) as never; stuck.container = () => root;
-  chmodSync(join(root, 'Documents/SQLite'), 0o500);
-  try { assert.throws(() => stuck.cleanState(), (e: Error) => e instanceof TestError && /could not be wiped: 1 file/.test(e.message)); }
-  finally { chmodSync(join(root, 'Documents/SQLite'), 0o700); }
-});
-
-test('typing leaves the box open: no end-typing tap after the keys, so nothing can race the Next tap (gate run 46369587559)', () => {
-  let value = ''; const acts: string[] = [];
-  const ui = new Ui({ udid: 'U' } as never, join(mkdtempSync(join(tmpdir(), 'gate-')), 'try-1'), () => {});
-  (ui as unknown as { axe: (a: string[]) => unknown }).axe = (args: string[]) => {
-    if (args[0] === 'describe-ui') return { status: 0, err: '', out: JSON.stringify([{ type: 'Application', AXLabel: 'ApprovalPrep', frame: { x: 0, y: 0, width: 402, height: 874 }, children: [
-      { type: 'Heading', AXLabel: 'Your full name', frame: { x: 16, y: 120, width: 370, height: 30 } },
-      { type: 'TextField', AXLabel: 'Your full name', AXValue: value, frame: { x: 16, y: 200, width: 370, height: 48 } },
-      { type: 'Button', AXLabel: 'Next question ›', frame: { x: 16, y: 300, width: 370, height: 48 } }] }]) };
-    acts.push(args[0]!);
-    if (args[0] === 'type') value += args[1];
-    return { status: 0, out: '', err: '' };
-  };
-  ui.type('Your full name', 'TEST Jordan Avery');
-  assert.equal(value, 'TEST Jordan Avery', 'the box holds exactly what was typed');
-  assert.deepEqual(acts, ['tap', 'type', 'type'], 'one tap to focus the box, the keys, and no tap after them');
+  assert.deepEqual(calls.map(c => c[0]), ['terminate'], 'the app is closed first, nothing uninstalled or installed');
 });
 
 test('ready signal: one clean install per boot, then relaunch probes until the Studio answers a tap fast; never settled is a NAMED STOP (ap-studio-first-open)', () => {
@@ -369,7 +338,7 @@ test('ready signal: one clean install per boot, then relaunch probes until the S
       ui: { waitFor: (pick: (els: unknown[]) => unknown, ms: number) => { limits.push(ms);
           return pick([{ text: HOME, role: 'button' }, ...(probe >= readyAt ? [{ text: 'What do you need to write?' }] : [])]) ?? undefined; },
         tap: (m: unknown) => calls.push(`tap ${String(m)}`), tree: () => [] },
-      app: 'x.app', work: '', log: () => {}, ocr: '', pdftext: '', misses: [] as string[] } as unknown as Ctx;
+      app: 'x.app', storeApp: 'x.app', gateApp: 'x.app', work: '', log: () => {}, ocr: '', pdftext: '', misses: [] as string[] } as unknown as Ctx;
     return { c, calls, limits, now: () => t };
   };
   const ok = make(3);
@@ -387,20 +356,4 @@ test('ready signal: one clean install per boot, then relaunch probes until the S
   // A probe the harness could not make is not a ready signal either.
   const broken = make(1); (broken.c.sim as { launch: () => void }).launch = () => { throw new TestError('simctl launch failed'); };
   let t = 0; assert.throws(() => settle(broken.c, () => (t += 30_000)), /GATE_SIM_NOT_READY.*simctl launch failed/);
-  const gate = readFileSync(join(__dirname, '../scripts/device-gate/gate.ts'), 'utf8');
-  assert.match(gate, /const warm = \(\) => \{[^]*?try \{ log\(settle\(ctx\)\); \}/, 'the gate waits for the ready signal before any check');
-  assert.match(gate, /e instanceof NotReady\)\) throw e; console\.log\(e\.message\);[^\n]*process\.exit\(2\)/, 'never settled = the run exits 2 with the NAMED STOP');
-});
-
-test('a slow sample of the app never eats the wait: the screen that came meanwhile is read and found', () => {
-  // Gate run 46288678190: `sample` hung past the whole 30 s wait, and the wait gave up without reading the screen again.
-  const was = Ui.sampleAfterMs; Ui.sampleAfterMs = 0;
-  let arrived = false;
-  const sim = { sampleApp: (f: string) => { const t = Date.now(); while (Date.now() - t < 1500) { /* a slow sample */ } arrived = true; writeFileSync(f, 'sampled'); } };
-  const ui = new Ui(sim as never, join(mkdtempSync(join(tmpdir(), 'gate-')), 'try-1'), () => {});
-  ui.tree = () => (arrived ? [{ text: 'Question 1 of 7', type: 'StaticText', box: { x1: 0, y1: 0, x2: 1, y2: 1 } }] : [{ text: 'Back', type: 'Button', box: { x1: 0, y1: 0, x2: 1, y2: 1 } }, { text: 'Questions', type: 'StaticText', box: { x1: 0, y1: 0, x2: 1, y2: 1 } }]) as El[];
-  try {
-    const got = ui.waitFor(els => find(els, 'Question 1 of 7'), 500, 'the free dispute letter', false);
-    assert.equal(got?.text, 'Question 1 of 7', 'the wait reads the screen again after the sample and finds it');
-  } finally { Ui.sampleAfterMs = was; }
 });

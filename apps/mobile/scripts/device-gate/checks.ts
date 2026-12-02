@@ -7,8 +7,9 @@
 // Throws AppFail when the app does the wrong thing, TestError when the harness or the Simulator could not do its part.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AppFail, run, TestError, type Sim } from './sim';
-import { find, norm, type El, type Match, type Ui } from './ui';
+import { AppFail, run, TestError, find, norm, type Layout, type Sim, type El, type Match, type Ui } from '@seq23/device-gate';
+
+export const LAYOUT: Layout = { tabs: ['Home', '☰ More'], header: /^(←\s*)?Back$/ };
 import { PRODUCTS } from '../../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../../src/letters';
 import { situations, studioDraft } from '../../src/studio';
