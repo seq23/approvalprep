@@ -1,14 +1,14 @@
 {
   "schemaVersion": "4.4.0",
-  "generatedAt": "2026-11-30T00:22:31.313Z",
+  "generatedAt": "2026-12-02T23:46:55.880Z",
   "status": "COMPLETE_FIXTURE_TRACE",
-  "workflowCount": 33,
-  "manualReadyCount": 33,
-  "scheduledCount": 20,
-  "pushTriggeredCount": 5,
-  "pullRequestTriggeredCount": 6,
+  "workflowCount": 32,
+  "manualReadyCount": 32,
+  "scheduledCount": 21,
+  "pushTriggeredCount": 4,
+  "pullRequestTriggeredCount": 5,
   "mainWriterCount": 18,
-  "fauxScenarioCount": 252,
+  "fauxScenarioCount": 246,
   "allManualReady": true,
   "allHaveFixtureTraceInput": true,
   "allUsePinnedRunner": true,
@@ -1176,16 +1176,16 @@
       "real_telemetry": false,
       "may_be_used_for_growth_claims": false,
       "manualReady": true,
-      "scheduled": false,
+      "scheduled": true,
       "pushTriggered": true,
-      "pullRequestTriggered": true,
-      "hasCheckout": true,
-      "hasNodeSetup": true,
+      "pullRequestTriggered": false,
+      "hasCheckout": false,
+      "hasNodeSetup": false,
       "nodeVersionOk": true,
       "runnerPinned": true,
       "timeoutSet": true,
       "usesNpmInstall": false,
-      "usesNpmCi": true,
+      "usesNpmCi": false,
       "buildsProject": false,
       "requiresDependencyInstall": false,
       "installDependencyReason": null,
@@ -1231,7 +1231,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "608d1bc1ba71a58c"
+      "traceId": "3aa87d1ddd41ab29"
     },
     {
       "workflow": "email-nurture.yml",
@@ -2665,70 +2665,6 @@
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
       "traceId": "f856176d44c66cfb"
-    },
-    {
-      "workflow": "store-shots.yml",
-      "traceMode": "FIXTURE_TRACE_WITH_TRANSITIVE_PACKAGE_RESOLUTION_NOT_PRODUCTION_TELEMETRY",
-      "proof_type": "fixture",
-      "real_telemetry": false,
-      "may_be_used_for_growth_claims": false,
-      "manualReady": true,
-      "scheduled": false,
-      "pushTriggered": true,
-      "pullRequestTriggered": false,
-      "hasCheckout": true,
-      "hasNodeSetup": true,
-      "nodeVersionOk": true,
-      "runnerPinned": true,
-      "timeoutSet": true,
-      "usesNpmInstall": false,
-      "usesNpmCi": true,
-      "buildsProject": false,
-      "requiresDependencyInstall": false,
-      "installDependencyReason": null,
-      "dependencyInstallPolicyOk": true,
-      "fixtureTraceInput": true,
-      "secretRefs": [],
-      "npmScripts": [],
-      "transitiveNpmScripts": [],
-      "missingNpmScripts": [],
-      "expectedDataTouches": [],
-      "mainWriter": false,
-      "sharedWriterConcurrency": true,
-      "fullMainCheckout": true,
-      "preparesLatestMain": true,
-      "safePushHelper": true,
-      "directUnsafePush": false,
-      "fauxScenarios": [
-        {
-          "id": "manual_fixture_dispatch",
-          "status": "PASS"
-        },
-        {
-          "id": "known_command_resolution",
-          "status": "PASS"
-        },
-        {
-          "id": "transitive_dependency_install",
-          "status": "PASS",
-          "requires_dependency_install": false,
-          "reason": null
-        },
-        {
-          "id": "pinned_runtime_and_timeout",
-          "status": "PASS"
-        },
-        {
-          "id": "secret_boundary",
-          "status": "NOT_APPLICABLE"
-        },
-        {
-          "id": "no_direct_main_write",
-          "status": "PASS"
-        }
-      ],
-      "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "d3f4320bccb6183e"
     },
     {
       "workflow": "threads-posts.yml",
