@@ -9,7 +9,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AppFail, run, TestError, find, norm, type Layout, type Sim, type El, type Match, type Ui } from '@seq23/device-gate';
 
-export const LAYOUT: Layout = { tabs: ['Home', '☰ More'], header: /^(←\s*)?Back$/ };
+import { TABS } from '../../src/screens';
+// The tab bar comes from the app's own TABS, never a copy: a tab added or renamed changes the gate with it.
+export const LAYOUT: Layout = { tabs: TABS.map(t => t.label), header: /^(←\s*)?Back$/ };
 import { PRODUCTS } from '../../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../../src/letters';
 import { situations, studioDraft } from '../../src/studio';
