@@ -2,25 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-01T00:02:11.969Z",
+  "generated_at": "2026-12-02T08:54:22.992Z",
   "state": "running",
-  "published": 1,
+  "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 199,
+  "ai_bot_hits": 137,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 10,
+  "held_by_cap": 20,
   "redirected": [
-    {
-      "query": "are credit repair people worth it",
-      "strengthen": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-24"
-    },
     {
       "query": "credit repair scams",
       "strengthen": "https://approvalprep.com/questions/are-credit-repair-people-scams/",
@@ -131,9 +125,9 @@
     "why": "down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before"
   },
   "notes": [
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "cap: down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before",
-    "BUILD held by the cap: 31 live engine page(s), cap 28 (down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W48 (status not_read)); could not tell this run",
+    "BUILD held by the cap: 31 live engine page(s), cap 28 (down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 5 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -148,7 +142,7 @@
     },
     "striking": {
       "pages": 31,
-      "measured": 26,
+      "measured": 27,
       "top3": 0,
       "hit_rate": 0
     },
@@ -162,9 +156,9 @@
     "competition": "ok: 5 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W48 (status not_read)",
     "week": "2026-W48",
-    "misses": 6,
+    "misses": 0,
     "strengthened": [
       {
         "id": "98e0e41c769feb763a2508b39dd1c3b5f334ec5a",
@@ -198,7 +192,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 4
+    "could_not_tell": 3
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -256,5 +250,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46541716246"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46845630770"
 }
