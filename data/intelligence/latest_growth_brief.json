@@ -1,167 +1,166 @@
 {
   "schemaVersion": "4.2.0",
-  "generatedAt": "2026-11-28T19:08:18.026Z",
+  "generatedAt": "2026-12-02T09:25:32.928Z",
   "sourceStatus": [
     {
-      "id": "374cdffe-00e6-4b29-990b-c026b059c71d",
-      "connectorId": "page_action_recommendation",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:17.980Z",
-      "recordsImported": 5435
-    },
-    {
-      "id": "fba1d1c6-8649-4e9a-a110-e0d26ff0b244",
+      "id": "19c478bb-d622-407c-90e5-2a76982129b3",
       "connectorId": "authority_requirement_analysis",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:17.928Z",
+      "ranAt": "2026-12-02T09:25:32.808Z",
       "recordsImported": 81
     },
     {
-      "id": "2835b211-24d0-4612-83f6-4402663cb426",
+      "id": "5654474b-bda7-4f02-832e-ed17ab3550ff",
       "connectorId": "growth_maintenance_analysis",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:17.899Z",
+      "ranAt": "2026-12-02T09:25:32.605Z",
       "recordsImported": 81
     },
     {
-      "id": "32cedd50-e16b-48f0-8fc6-43b51a47da91",
-      "connectorId": "content_opportunity_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:17.868Z",
-      "recordsImported": 5435
+      "id": "d0e90797-3c36-46e2-814b-c719959f6b48",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-02T08:58:20.700Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
     },
     {
-      "id": "52d01f9b-ab86-4a63-9e57-6dae717b4578",
+      "id": "aa0f73c5-2171-4931-b2bc-23a7e54a37bc",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-02T08:58:20.584Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 81
+    },
+    {
+      "id": "7977d266-b1fc-486e-8930-e5206698e126",
       "connectorId": "official_source_fetcher",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:16.646Z",
+      "ranAt": "2026-12-02T06:57:30.646Z",
       "recordsImported": 12
     },
     {
-      "id": "48d46a46-5049-4c4a-8e33-9640d4dd5000",
+      "id": "4c7b9708-1166-4d58-9bc0-cda290c266cb",
       "connectorId": "manual_social_signal_import",
       "status": "NO_DATA",
-      "ranAt": "2026-11-28T19:08:15.316Z",
+      "ranAt": "2026-12-02T06:57:29.177Z",
       "reason": "No social signal import found at data/imports/social-signals.json.",
       "recordsImported": 0
     },
     {
-      "id": "e8fb32bf-0379-4fea-ab15-febc36b78a9b",
+      "id": "23419c96-d97f-4879-9791-3ea237338508",
       "connectorId": "manual_serp_csv",
       "status": "NO_DATA",
-      "ranAt": "2026-11-28T19:08:15.285Z",
+      "ranAt": "2026-12-02T06:57:29.079Z",
       "reason": "No SERP CSV found at data/imports/serp.csv.",
       "recordsImported": 0
     },
     {
-      "id": "2e0c8c9a-a697-4feb-8dd7-93441726c039",
+      "id": "aabaf30a-5b4f-499b-b7bd-60acb27705e5",
       "connectorId": "competitor_public_crawler",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:15.256Z",
+      "ranAt": "2026-12-02T06:57:28.979Z",
       "recordsImported": 2
     },
     {
-      "id": "377a0532-a69c-4483-95d9-5c3d86800c36",
+      "id": "fec73d3b-f801-4512-91f9-c51791b9fcd8",
       "connectorId": "competitor_sitemap_discovery",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:15.101Z",
+      "ranAt": "2026-12-02T06:57:28.751Z",
       "recordsImported": 2
     },
     {
-      "id": "d17697ee-3311-411b-ba20-cc01065a0c53",
+      "id": "9b660e21-d5c7-48b5-94ad-1b6b48fb3370",
       "connectorId": "owned_site_crawler",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:14.610Z",
+      "ranAt": "2026-12-02T06:57:27.948Z",
       "recordsImported": 109
     },
     {
-      "id": "4667fc0f-f3a0-4ffb-a91b-9608af589231",
+      "id": "06943bdc-76bf-4f15-94b2-13e614cc5bbd",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-28T19:08:14.581Z",
+      "ranAt": "2026-12-02T06:57:27.847Z",
       "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
       "recordsImported": 0
     },
     {
-      "id": "021526b2-7e23-4f97-b626-577c1469050d",
+      "id": "463b08a3-cf82-4f38-bcb2-133eec94c73e",
       "connectorId": "google_url_inspection",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:08:14.550Z",
+      "ranAt": "2026-12-02T06:57:27.746Z",
       "mode": "live",
       "recordsImported": 25
     },
     {
-      "id": "3cd06395-13e6-4175-9ddd-540398872332",
+      "id": "2aff1fc7-1d7d-4774-aea5-3021b4e9a8c5",
       "connectorId": "google_search_console_search_analytics",
       "status": "COMPLETE",
-      "ranAt": "2026-11-28T19:05:36.010Z",
+      "ranAt": "2026-12-02T06:54:45.367Z",
       "mode": "live",
-      "recordsImported": 12
+      "recordsImported": 10
     },
     {
-      "id": "2ef3a738-baed-4847-9e2c-1cd710e222bc",
+      "id": "580dc09e-4243-49c0-9170-af764a5bd02d",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-28T18:57:02.388Z",
+      "ranAt": "2026-12-01T00:07:08.642Z",
       "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
       "recordsImported": 0
     },
     {
-      "id": "aee7895d-934e-4d17-84af-a9d8c6caa341",
+      "id": "4aa4a3db-3f1a-4577-aeef-200544594c44",
       "connectorId": "indexnow",
       "status": "NO_DATA",
-      "ranAt": "2026-11-28T18:57:02.268Z",
+      "ranAt": "2026-12-01T00:07:08.494Z",
       "mode": "live",
       "recordsImported": 0,
       "preparedUrlCount": 81
     },
     {
-      "id": "8f456770-976f-43bc-9137-9f63c72188d7",
+      "id": "22672420-88d2-4b6b-860a-cc2692f27f2b",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-27T19:59:43.807Z",
+      "ranAt": "2026-11-29T19:15:55.113Z",
       "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
       "recordsImported": 0
     },
     {
-      "id": "e1ec10a9-f705-4a81-8c6f-4c3350d06bc9",
+      "id": "90151c15-af7c-48d1-a4bd-80dccd06af50",
       "connectorId": "indexnow",
       "status": "NO_DATA",
-      "ranAt": "2026-11-27T19:59:43.693Z",
+      "ranAt": "2026-11-29T19:15:54.983Z",
       "mode": "live",
       "recordsImported": 0,
       "preparedUrlCount": 81
     },
     {
-      "id": "23222167-08bf-4abf-a032-cc334424f681",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-27T18:13:02.339Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
+      "id": "a4d7e83f-6a61-4b09-9aa6-f2abbac30be9",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-11-28T20:11:35.822Z",
+      "recordsImported": 2
     },
     {
-      "id": "5b10106f-b260-42a4-9138-bfc7cc1af7da",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-11-27T18:13:02.201Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 81
+      "id": "37a9b400-4cb9-478e-b090-d983ae9ddf5b",
+      "connectorId": "competitor_sitemap_discovery",
+      "status": "COMPLETE",
+      "ranAt": "2026-11-28T20:11:35.537Z",
+      "recordsImported": 2
     },
     {
-      "id": "32a3aba8-fdb6-47f5-9ea2-c86c0d495e7c",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-27T17:53:43.622Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "id": "1c0fec51-3a3a-43eb-8ebf-07a6c613c85a",
+      "connectorId": "retest_outcome_evaluator",
+      "status": "COMPLETE",
+      "ranAt": "2026-11-28T19:08:18.144Z",
       "recordsImported": 0
     }
   ],
   "topContentOpportunities": [
     {
-      "id": "brief_maxfanout_025001_05d1d94de3",
-      "query": "what is letter of explanation for young professionals plain english",
+      "id": "brief_maxfanout_035001_ace023b0e3",
+      "query": "what is letter of explanation for consumers rebuilding credit self service",
       "route": null,
       "pageFamily": "letter-of-explanation",
       "searchOpportunityScore": 0,
@@ -169,19 +168,19 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 80,
-      "complianceRiskScore": 20,
+      "complianceRiskScore": 65,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": false,
+      "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.805Z"
+      "createdAt": "2026-11-30T23:30:11.201Z"
     },
     {
-      "id": "brief_maxfanout_025005_78faaf2d0f",
-      "query": "what is self employed income documents for young professionals plain english",
+      "id": "brief_maxfanout_035005_84c0384e5e",
+      "query": "what is self employed income documents for consumers rebuilding credit self service",
       "route": null,
       "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
@@ -197,11 +196,91 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.805Z"
+      "createdAt": "2026-11-30T23:30:11.201Z"
     },
     {
-      "id": "brief_maxfanout_025016_db297dacab",
-      "query": "what is gift letter explanation for young professionals plain english",
+      "id": "brief_maxfanout_035006_308f2104f7",
+      "query": "what is auto loan documents for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "auto-loan-documents",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.201Z"
+    },
+    {
+      "id": "brief_maxfanout_035009_20d9942b60",
+      "query": "what is business loan documents for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "business-loan-documents",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.201Z"
+    },
+    {
+      "id": "brief_maxfanout_035014_4ca62007b0",
+      "query": "what is collections documentation for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "collections-documentation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "faq_or_section",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.201Z"
+    },
+    {
+      "id": "brief_maxfanout_035015_7b319255a5",
+      "query": "what is debt documentation for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "debt-documentation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "faq_or_section",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.201Z"
+    },
+    {
+      "id": "brief_maxfanout_035016_4fe4d82c00",
+      "query": "what is gift letter explanation for consumers rebuilding credit self service",
       "route": null,
       "pageFamily": "gift-letter-explanation",
       "searchOpportunityScore": 0,
@@ -209,19 +288,79 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 80,
-      "complianceRiskScore": 20,
+      "complianceRiskScore": 65,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": false,
+      "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.805Z"
+      "createdAt": "2026-11-30T23:30:11.201Z"
     },
     {
-      "id": "brief_maxfanout_025026_f1bb5c4151",
-      "query": "what is apartment application documents for young professionals plain english",
+      "id": "brief_maxfanout_035021_51dd70b5c4",
+      "query": "what is source of funds documentation for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "source-of-funds-documentation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "faq_or_section",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.201Z"
+    },
+    {
+      "id": "brief_maxfanout_035023_d125853af4",
+      "query": "what is underwriting document checklist for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "underwriting-document-checklist",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.201Z"
+    },
+    {
+      "id": "brief_maxfanout_035025_380b0fadbe",
+      "query": "what is first time homebuyer documents for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "first-time-homebuyer-documents",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.202Z"
+    },
+    {
+      "id": "brief_maxfanout_035026_c90dcbadaa",
+      "query": "what is apartment application documents for consumers rebuilding credit self service",
       "route": null,
       "pageFamily": "apartment-application-documents",
       "searchOpportunityScore": 0,
@@ -229,19 +368,59 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 30,
-      "complianceRiskScore": 20,
+      "complianceRiskScore": 65,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
+      "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.805Z"
+      "createdAt": "2026-11-30T23:30:11.202Z"
     },
     {
-      "id": "brief_maxfanout_025030_89e406c9ec",
-      "query": "what is document discrepancy explanation for young professionals plain english",
+      "id": "brief_maxfanout_035027_a7953806bb",
+      "query": "what is LLC funding documents for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "llc-funding-documents",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.202Z"
+    },
+    {
+      "id": "brief_maxfanout_035028_b56855afd8",
+      "query": "what is financial document organization for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "financial-document-organization",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "faq_or_section",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.202Z"
+    },
+    {
+      "id": "brief_maxfanout_035030_47269d60d9",
+      "query": "what is document discrepancy explanation for consumers rebuilding credit self service",
       "route": null,
       "pageFamily": "document-discrepancy-explanation",
       "searchOpportunityScore": 0,
@@ -249,41 +428,21 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 30,
-      "complianceRiskScore": 20,
+      "complianceRiskScore": 65,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": false,
+      "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.806Z"
+      "createdAt": "2026-11-30T23:30:11.202Z"
     },
     {
-      "id": "brief_maxfanout_025041_b5cee9e814",
-      "query": "how to prepare letter of explanation for young professionals plain english",
+      "id": "brief_maxfanout_035031_cca9f83ced",
+      "query": "what is identity and address documents for consumers rebuilding credit self service",
       "route": null,
-      "pageFamily": "letter-of-explanation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "faq_or_section",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.806Z"
-    },
-    {
-      "id": "brief_maxfanout_025045_e975fcd45f",
-      "query": "how to prepare self employed income documents for young professionals plain english",
-      "route": null,
-      "pageFamily": "self-employed-income-documents",
+      "pageFamily": "identity-and-address-documents",
       "searchOpportunityScore": 0,
       "citationOpportunityScore": 50,
       "competitorGapScore": 0,
@@ -297,267 +456,107 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.806Z"
+      "createdAt": "2026-11-30T23:30:11.202Z"
     },
     {
-      "id": "brief_maxfanout_025056_64522c405b",
-      "query": "how to prepare gift letter explanation for young professionals plain english",
+      "id": "brief_maxfanout_035032_1677913638",
+      "query": "what is supporting evidence checklist for consumers rebuilding credit self service",
       "route": null,
-      "pageFamily": "gift-letter-explanation",
+      "pageFamily": "supporting-evidence-checklist",
       "searchOpportunityScore": 0,
       "citationOpportunityScore": 50,
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 80,
-      "complianceRiskScore": 20,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.202Z"
+    },
+    {
+      "id": "brief_maxfanout_035033_285a7a0be9",
+      "query": "what is application cover letter for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "application-cover-letter",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": false,
+      "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.806Z"
+      "createdAt": "2026-11-30T23:30:11.202Z"
     },
     {
-      "id": "brief_maxfanout_025066_db728f23d9",
-      "query": "how to prepare apartment application documents for young professionals plain english",
+      "id": "brief_maxfanout_035038_6d30ad4000",
+      "query": "what is loan application checklist for consumers rebuilding credit self service",
       "route": null,
-      "pageFamily": "apartment-application-documents",
+      "pageFamily": "loan-application-checklist",
       "searchOpportunityScore": 0,
       "citationOpportunityScore": 50,
       "competitorGapScore": 0,
       "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 20,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
+      "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.806Z"
+      "createdAt": "2026-11-30T23:30:11.202Z"
     },
     {
-      "id": "brief_maxfanout_025070_e08c314ab1",
-      "query": "how to prepare document discrepancy explanation for young professionals plain english",
+      "id": "brief_maxfanout_035039_1c2aee9a86",
+      "query": "what is business funding checklist for consumers rebuilding credit self service",
       "route": null,
-      "pageFamily": "document-discrepancy-explanation",
+      "pageFamily": "business-funding-checklist",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-11-30T23:30:11.202Z"
+    },
+    {
+      "id": "brief_maxfanout_035040_c2d6eb4453",
+      "query": "what is consumer finance documentation for consumers rebuilding credit self service",
+      "route": null,
+      "pageFamily": "consumer-finance-documentation",
       "searchOpportunityScore": 0,
       "citationOpportunityScore": 50,
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 30,
-      "complianceRiskScore": 20,
+      "complianceRiskScore": 65,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.806Z"
-    },
-    {
-      "id": "brief_maxfanout_025081_9cefcfee91",
-      "query": "letter of explanation checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "letter-of-explanation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "improve_existing_page",
-      "admissionStatus": "indexable_utility_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Existing route can satisfy intent with improvements.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025083_586715b1b4",
-      "query": "rental application preparation checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "rental-application-preparation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025084_ef7a0e4678",
-      "query": "proof of income checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "proof-of-income",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "improve_existing_page",
-      "admissionStatus": "indexable_utility_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Existing route can satisfy intent with improvements.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025085_326dd4b47f",
-      "query": "self employed income documents checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "self-employed-income-documents",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025090_721e744971",
-      "query": "credit report understanding checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "credit-report-understanding",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025091_1e90ad4b36",
-      "query": "credit dispute self service checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "credit-dispute-self-service",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025092_8091e1acc5",
-      "query": "credit utilization checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "credit-utilization",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025096_f3ff0fc576",
-      "query": "gift letter explanation checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "gift-letter-explanation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025098_d933e795dc",
-      "query": "address history explanation checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "address-history-explanation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "improve_existing_page",
-      "admissionStatus": "indexable_utility_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Existing route can satisfy intent with improvements.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
-    },
-    {
-      "id": "brief_maxfanout_025099_b8f14f2825",
-      "query": "income change explanation checklist for young professionals plain english",
-      "route": null,
-      "pageFamily": "income-change-explanation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-28T19:08:17.807Z"
+      "createdAt": "2026-11-30T23:30:11.203Z"
     }
   ],
   "rankingBasis": {
@@ -581,7 +580,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/blog",
@@ -597,7 +596,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/resources",
@@ -613,7 +612,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/pricing",
@@ -629,7 +628,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/letter-of-explanation/credit",
@@ -645,7 +644,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/letter-of-explanation/eviction",
@@ -661,7 +660,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/letter-of-explanation/income",
@@ -677,7 +676,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/letter-of-explanation/employment-gap",
@@ -693,7 +692,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/employment-verification-letter",
@@ -709,7 +708,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/609-dispute-letter",
@@ -725,7 +724,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/letter-of-explanation/late-payment",
@@ -741,7 +740,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/letter-of-explanation/large-deposit",
@@ -757,7 +756,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/proof-of-income-letter",
@@ -773,7 +772,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/credit-dispute-letter",
@@ -789,7 +788,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/apartment-application",
@@ -805,7 +804,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/rental-application-checklist",
@@ -821,7 +820,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/auto-loan-documents",
@@ -837,7 +836,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/car-loan-checklist",
@@ -853,7 +852,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/documents-needed-for-car-loan",
@@ -869,7 +868,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     },
     {
       "route": "/business-loan-documents",
@@ -885,7 +884,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-11-28T19:08:17.897Z"
+      "createdAt": "2026-12-02T09:25:32.603Z"
     }
   ],
   "hardTruth": "Low ranking potential never blocks useful onsite content. It only changes indexing, priority, and authority strategy."

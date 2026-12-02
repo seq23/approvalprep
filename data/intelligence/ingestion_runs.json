@@ -2,6 +2,27 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "7d432b69-110f-4bb5-9085-740938a8fcb4",
+      "connectorId": "growth_brief_generation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-02T09:25:32.930Z",
+      "recordsImported": 40
+    },
+    {
+      "id": "19c478bb-d622-407c-90e5-2a76982129b3",
+      "connectorId": "authority_requirement_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-02T09:25:32.808Z",
+      "recordsImported": 81
+    },
+    {
+      "id": "5654474b-bda7-4f02-832e-ed17ab3550ff",
+      "connectorId": "growth_maintenance_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-02T09:25:32.605Z",
+      "recordsImported": 81
+    },
+    {
       "id": "d0e90797-3c36-46e2-814b-c719959f6b48",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
@@ -1886,30 +1907,6 @@
       "status": "COMPLETE",
       "ranAt": "2026-11-10T11:46:05.452Z",
       "recordsImported": 72
-    },
-    {
-      "id": "d9700717-f9ba-485b-9014-e444c2c9be96",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-10T11:17:35.997Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "b89b121a-4e6e-4ab1-b42b-c8ff559b2dd5",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-11-10T11:17:35.818Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 72
-    },
-    {
-      "id": "5232fa23-2cdb-48d4-82ae-c57d2d586295",
-      "connectorId": "official_source_fetcher",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-10T09:22:33.479Z",
-      "recordsImported": 12
     }
   ]
 }
