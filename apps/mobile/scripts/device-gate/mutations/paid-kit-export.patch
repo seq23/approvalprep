@@ -1,0 +1,15 @@
+# check: paid-kit-export
+# breaks: a paid kit letter's PDF drops the Account reference answer while the draft on screen still holds it
+# names: Account reference
+diff --git a/apps/mobile/app/(tabs)/letters/draft.tsx b/apps/mobile/app/(tabs)/letters/draft.tsx
+--- a/apps/mobile/app/(tabs)/letters/draft.tsx
++++ b/apps/mobile/app/(tabs)/letters/draft.tsx
+@@ -44,7 +44,7 @@ export default function Draft() {
+   const output = async (action: 'save' | 'print') => {
+     if (!rendered || !letter || busy) return;
+     setBusy(true); setExportMessage('');
+-    try { await saveOrPrintLetter(letterHtml(rendered.text, letter.kind === 'bureau-dispute', letterTypeName(letter.kind)), action, letterTypeName(letter.kind)); }
++    try { await saveOrPrintLetter(letterHtml(paid && letter.answers.account ? rendered.text.split(letter.answers.account).join('') : rendered.text, letter.kind === 'bureau-dispute', letterTypeName(letter.kind)), action, letterTypeName(letter.kind)); }
+     catch (error) { setExportMessage(error instanceof Error ? error.message : 'Your PDF could not be opened. Please try again.'); }
+     finally { setBusy(false); }
+   };

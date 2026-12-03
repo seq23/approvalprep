@@ -35,6 +35,7 @@ question changes the check with it. Every value typed is marked TEST.
 | settings-and-delete | settings-and-delete, really | a letter saved (the database counts it), More › Delete all my letters › Yes, delete, the app relaunched: My letters is empty and the database holds 0 letters |
 | studio-list | letter-studio | the Studio lists all 9 situations; the credit-report one opens the free dispute letter |
 | studio-&lt;situation&gt; (8) | letter-studio | each question answered; the draft holds every answer as the shared builder writes it; the PDF holds her name and story; saved to My letters |
+| paid-kit-export | credit-kit (unlocked) | seeds a TEST Credit Letter Kit into `Documents/SQLite/approvalprep-kit.db` (no gate seam in the app); verifies unlocked kit screen (buy button gone), unlocked letters in Write a letter, Goodwill letter answered and rendered, real PDF on disk holding every answer, native iOS Share + Print sheets, and unlocked reminder switch on Mark as sent |
 
 Results are `pass`, `fail` or `not-run`. A pass needs its minimum steps walked and a screen video and final
 screenshot on disk (Rule 0, `gate.ts` `evidenced()`); a check that cannot reach its target, a Simulator that does not
@@ -74,7 +75,7 @@ a Simulator today:
 | Free: the Letter Studio, a quick first draft for any of 9 situations | studio-list, studio-* |
 | Eight products, each paid once | first-open, kits-open-unpaid |
 | Each kit opens the website kit's PDF guide and editable Word file | Not built (needs a purchase) |
-| goodwill, debt validation, settlement terms and follow-up letters, and nine explanation letters | Not built unlocked (needs a purchase); locked unpaid by paid-unreachable |
+| goodwill, debt validation, settlement terms and follow-up letters, and nine explanation letters | Credit Letter Kit unlocked via seeded DB (paid-kit-export); locked unpaid by paid-unreachable; live IAP purchase Not built |
 | Mark each letter as sent and My letters keeps the date | review-notes-free-letter |
 | Already own a kit? The bundle upgrade means you never pay for it twice | Not built (needs a purchase) |
 | No account and no upload. Your answers stay on this phone | first-open (no account); "no upload" Not built (no network capture) |
