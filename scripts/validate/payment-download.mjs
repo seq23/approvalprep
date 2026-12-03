@@ -48,8 +48,11 @@ const layout = fs.readFileSync(path.join(root, "src/layouts/BaseLayout.astro"), 
   for (const attr of ["data-download-panel", "data-download-status", "data-download-links"]) {
     if (!slugHtml.includes(attr)) fail(`[payment] checkout success page missing required container attribute ${attr}`);
   }
-  const scripts = [...layout.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const panelScript = scripts.find((s) => s.includes("data-download-panel"));
+  const marker = layout.indexOf("data-download-panel");
+  const openStart = marker >= 0 ? layout.lastIndexOf("<script", marker) : -1;
+  const openEnd = openStart >= 0 ? layout.indexOf(">", openStart) : -1;
+  const closeStart = marker >= 0 ? layout.indexOf("</script>", marker) : -1;
+  const panelScript = openStart >= 0 && closeStart > openEnd ? layout.slice(openEnd + 1, closeStart) : "";
   if (!panelScript) fail("[payment] BaseLayout.astro must include the download-panel client script");
   const makeEl = (tag) => {
     const el = {
