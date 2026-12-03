@@ -3540,33 +3540,104 @@
       ]
     },
     {
-      "id": "life-admin-letter-kit-v8",
-      "slug": "life-admin-letter-kit",
-      "path": "/life-admin-letter-kit/",
+      "id": "rental-application-kit-v8",
+      "slug": "rental-application-kit",
+      "path": "/rental-application-kit/",
       "kind": "kit",
-      "imageSku": "life-admin-letter-kit",
-      "angle": "letter-first",
-      "layout": "poster-letter",
-      "palette": "orange",
-      "headline": "Records Request Letter Template",
-      "subhead": "Re: Records request for [your name]",
+      "imageSku": "rental-application-kit",
+      "angle": "list-first",
+      "layout": "poster-list",
+      "palette": "green",
+      "headline": "Rental Application Cover Letter",
+      "subhead": "Photo ID",
       "bullets": [
-        "Address verification letter",
-        "Proof of residency letter",
-        "Records request letter"
+        "Proof of income checklist",
+        "Rental history letter",
+        "Rental cover letter"
       ],
-      "title": "Letter template to request records from a school or employer",
-      "description": "Everyday paperwork letter templates: proof of residency, address verification, a name or address explanation and a records request to a school or employer. You fill them in and send them yourself. See the full template and what to fill in.",
+      "title": "Rental application cover letter template",
+      "description": "An apartment application checklist and rental cover letter template: photo ID, proof of income, bank statements, rental history and references in one packet before the viewing. See the full template and what to fill in.",
       "releaseDate": "2026-12-09",
       "format": "paper",
       "letter": {
-        "re": "Re: Records request for [your name]",
-        "greeting": "Dear [Records office],",
+        "re": "Re: Application for [address, unit]",
+        "greeting": "Dear [Landlord or property manager],",
         "body": [
-          "I am requesting a copy of my [records] from [dates].",
-          "My name at the time was [name], and my [student or employee] number was [number]."
+          "I am applying for [unit] and would like to move in on [date].",
+          "I earn [monthly income] as a [job] at [employer], and proof is attached.",
+          "I have rented at [address] since [year]; my landlord can be reached at [contact]."
+        ]
+      },
+      "items": [
+        "Photo ID",
+        "Recent pay stubs or offer letter",
+        "Two months of bank statements",
+        "Rental history and landlord contact",
+        "References lined up",
+        "A short cover letter",
+        "Notes on anything that stands out"
+      ]
+    },
+    {
+      "id": "loan-prep-letter-kit-v8",
+      "slug": "loan-prep-letter-kit",
+      "path": "/loan-prep-letter-kit/",
+      "kind": "kit",
+      "imageSku": "loan-prep-letter-kit",
+      "angle": "letter-first",
+      "layout": "poster-letter",
+      "palette": "highlighter",
+      "headline": "Mortgage Explanation Letter",
+      "subhead": "Re: Change of employer, [month, year]",
+      "bullets": [
+        "Income explanation",
+        "Credit explanation",
+        "Bank statement explanation"
+      ],
+      "title": "Mortgage explanation letter template for a job change",
+      "description": "Loan explanation letter templates for the questions lenders ask: a large deposit, a job change, a gap in income or a credit item. Fill in your own facts and attach the record that shows each one. See the full template and what to fill in.",
+      "releaseDate": "2026-12-10",
+      "format": "paper",
+      "letter": {
+        "re": "Re: Change of employer, [month, year]",
+        "greeting": "Dear Underwriter,",
+        "body": [
+          "I changed jobs on [date], from [old employer] to [new employer].",
+          "My new role is [job title] at [salary or pay rate].",
+          "My offer letter and first pay stub are attached."
         ]
       }
+    },
+    {
+      "id": "sba-loan-checklist-v8",
+      "slug": "sba-loan-checklist",
+      "path": "/sba-loan-checklist/",
+      "kind": "guide",
+      "imageSku": "business-funding-prep-kit",
+      "angle": "list-first",
+      "layout": "poster-list",
+      "palette": "ledger",
+      "headline": "SBA Loan Application Checklist",
+      "subhead": "SBA Form 1919",
+      "bullets": [
+        "Tax returns",
+        "Financial statements",
+        "Use of funds"
+      ],
+      "title": "SBA loan documents checklist on one page",
+      "description": "An SBA loan checklist: the borrower form, a personal financial statement for each owner of 20% or more, business and personal tax returns, a profit and loss statement and balance sheet, a debt schedule, ownership papers and a written use of funds. Read the guide for the full checklist.",
+      "releaseDate": "2026-12-10",
+      "format": "paper",
+      "items": [
+        "SBA Form 1919",
+        "Personal financial statement",
+        "Business and personal tax returns",
+        "Profit and loss statement",
+        "Balance sheet",
+        "Schedule of business debts",
+        "Ownership and license papers",
+        "A written use of funds"
+      ]
     },
     {
       "id": "business-funding-prep-kit-v7",
@@ -3616,7 +3687,7 @@
       ],
       "title": "How to get approved for an apartment: what to prepare",
       "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-10",
+      "releaseDate": "2026-12-11",
       "format": "paper",
       "letter": {
         "re": "Re: Application for [address, unit]",
@@ -3634,106 +3705,6 @@
         "Photo ID",
         "A past landlord's contact",
         "A short letter for anything unusual"
-      ]
-    },
-    {
-      "id": "rental-application-kit-v8",
-      "slug": "rental-application-kit",
-      "path": "/rental-application-kit/",
-      "kind": "kit",
-      "imageSku": "rental-application-kit",
-      "angle": "list-first",
-      "layout": "poster-list",
-      "palette": "green",
-      "headline": "Rental Application Cover Letter",
-      "subhead": "Photo ID",
-      "bullets": [
-        "Proof of income checklist",
-        "Rental history letter",
-        "Rental cover letter"
-      ],
-      "title": "Rental application cover letter template",
-      "description": "An apartment application checklist and rental cover letter template: photo ID, proof of income, bank statements, rental history and references in one packet before the viewing. See the full template and what to fill in.",
-      "releaseDate": "2026-12-10",
-      "format": "paper",
-      "letter": {
-        "re": "Re: Application for [address, unit]",
-        "greeting": "Dear [Landlord or property manager],",
-        "body": [
-          "I am applying for [unit] and would like to move in on [date].",
-          "I earn [monthly income] as a [job] at [employer], and proof is attached.",
-          "I have rented at [address] since [year]; my landlord can be reached at [contact]."
-        ]
-      },
-      "items": [
-        "Photo ID",
-        "Recent pay stubs or offer letter",
-        "Two months of bank statements",
-        "Rental history and landlord contact",
-        "References lined up",
-        "A short cover letter",
-        "Notes on anything that stands out"
-      ]
-    },
-    {
-      "id": "loan-prep-letter-kit-v8",
-      "slug": "loan-prep-letter-kit",
-      "path": "/loan-prep-letter-kit/",
-      "kind": "kit",
-      "imageSku": "loan-prep-letter-kit",
-      "angle": "letter-first",
-      "layout": "poster-letter",
-      "palette": "highlighter",
-      "headline": "Mortgage Explanation Letter",
-      "subhead": "Re: Change of employer, [month, year]",
-      "bullets": [
-        "Income explanation",
-        "Credit explanation",
-        "Bank statement explanation"
-      ],
-      "title": "Mortgage explanation letter template for a job change",
-      "description": "Loan explanation letter templates for the questions lenders ask: a large deposit, a job change, a gap in income or a credit item. Fill in your own facts and attach the record that shows each one. See the full template and what to fill in.",
-      "releaseDate": "2026-12-11",
-      "format": "paper",
-      "letter": {
-        "re": "Re: Change of employer, [month, year]",
-        "greeting": "Dear Underwriter,",
-        "body": [
-          "I changed jobs on [date], from [old employer] to [new employer].",
-          "My new role is [job title] at [salary or pay rate].",
-          "My offer letter and first pay stub are attached."
-        ]
-      }
-    },
-    {
-      "id": "sba-loan-checklist-v8",
-      "slug": "sba-loan-checklist",
-      "path": "/sba-loan-checklist/",
-      "kind": "guide",
-      "imageSku": "business-funding-prep-kit",
-      "angle": "list-first",
-      "layout": "poster-list",
-      "palette": "ledger",
-      "headline": "SBA Loan Application Checklist",
-      "subhead": "SBA Form 1919",
-      "bullets": [
-        "Tax returns",
-        "Financial statements",
-        "Use of funds"
-      ],
-      "title": "SBA loan documents checklist on one page",
-      "description": "An SBA loan checklist: the borrower form, a personal financial statement for each owner of 20% or more, business and personal tax returns, a profit and loss statement and balance sheet, a debt schedule, ownership papers and a written use of funds. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-11",
-      "format": "paper",
-      "items": [
-        "SBA Form 1919",
-        "Personal financial statement",
-        "Business and personal tax returns",
-        "Profit and loss statement",
-        "Balance sheet",
-        "Schedule of business debts",
-        "Ownership and license papers",
-        "A written use of funds"
       ]
     },
     {
@@ -3784,7 +3755,7 @@
       ],
       "title": "Employment verification letter: a sample opening",
       "description": "What an employment verification letter includes: the employee's legal name, the employer and a contact, the job title, the start date and current status. Pay only when the employee authorizes it. A plain guide with a free template. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-12",
+      "releaseDate": "2026-12-11",
       "format": "paper",
       "letter": {
         "re": "Re: Employment verification for [employee name]",
@@ -3875,7 +3846,7 @@
       ],
       "title": "Credit dispute letter template for a report error",
       "description": "Credit letter templates you fill in and send yourself: a dispute letter for one specific error, a goodwill letter about a late payment and a debt validation request. Disputing accurate information will not remove it. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. See the full template and what to fill in.",
-      "releaseDate": "2026-12-13",
+      "releaseDate": "2026-12-12",
       "format": "paper",
       "letter": {
         "re": "Re: Dispute of [account name], report [number]",
@@ -3966,7 +3937,7 @@
       ],
       "title": "609 dispute letter: what to include",
       "description": "A 609 letter cites Section 609 of the Fair Credit Reporting Act, which gives you the right to ask a credit bureau for the information in your file and its sources. It does not make accurate items disappear. What to include and what Section 609 does not do. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-14",
+      "releaseDate": "2026-12-13",
       "format": "paper",
       "letter": {
         "re": "Re: Request under FCRA Section 609",
@@ -4056,7 +4027,7 @@
       ],
       "title": "Proof of employment letter: a sample opening",
       "description": "What a proof of employment letter should include: your legal name as payroll has it, the employer's legal name, job title and hire date, current status, and gross pay when it is asked for. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-15",
+      "releaseDate": "2026-12-14",
       "format": "paper",
       "letter": {
         "re": "Re: Proof of employment for [employee name]",
@@ -4099,75 +4070,7 @@
       }
     },
     {
-      "id": "business-funding-prep-kit-v8",
-      "slug": "business-funding-prep-kit",
-      "path": "/business-funding-prep-kit/",
-      "kind": "kit",
-      "imageSku": "business-funding-prep-kit",
-      "angle": "list-first",
-      "layout": "poster-list",
-      "palette": "ledger",
-      "headline": "SBA Loan Documents to Gather",
-      "subhead": "Business and personal tax returns",
-      "bullets": [
-        "SBA document checklist",
-        "Use of funds explanation",
-        "Cash flow explanation"
-      ],
-      "title": "SBA loan checklist template for business owners",
-      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2026-12-15",
-      "format": "paper",
-      "items": [
-        "Business and personal tax returns",
-        "Profit and loss statement",
-        "Balance sheet",
-        "Business bank statements",
-        "Schedule of business debts",
-        "Ownership and license papers",
-        "A written use of funds"
-      ]
-    },
-    {
-      "id": "how-to-get-approved-for-an-apartment-v9",
-      "slug": "how-to-get-approved-for-an-apartment",
-      "path": "/how-to-get-approved-for-an-apartment/",
-      "kind": "guide",
-      "imageSku": "rental-application-kit",
-      "angle": "letter-first",
-      "layout": "poster-letter",
-      "palette": "green",
-      "headline": "How to Get Approved for an Apartment",
-      "subhead": "Re: Application for [address, unit]",
-      "bullets": [
-        "Income",
-        "Rental history",
-        "Credit and references"
-      ],
-      "title": "Apartment application tips for first-time renters",
-      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-16",
-      "format": "paper",
-      "items": [
-        "Pull your own credit report",
-        "Two recent pay stubs",
-        "Two months of bank statements",
-        "Photo ID",
-        "A past landlord's contact",
-        "A short letter for anything unusual"
-      ],
-      "letter": {
-        "re": "Re: Application for [address, unit]",
-        "greeting": "Dear [Property manager],",
-        "body": [
-          "I am applying for [unit]. My credit report shows [issue] from [year].",
-          "It was resolved on [date], and I have paid rent on time since.",
-          "My pay stubs and a reference from [landlord] are attached."
-        ]
-      }
-    },
-    {
-      "id": "life-admin-letter-kit-v9",
+      "id": "life-admin-letter-kit-v8",
       "slug": "life-admin-letter-kit",
       "path": "/life-admin-letter-kit/",
       "kind": "kit",
@@ -4175,32 +4078,23 @@
       "angle": "letter-first",
       "layout": "poster-letter",
       "palette": "orange",
-      "headline": "Proof of Address Letter Template",
-      "subhead": "Re: Proof of residency for [resident name]",
+      "headline": "Records Request Letter Template",
+      "subhead": "Re: Records request for [your name]",
       "bullets": [
         "Address verification letter",
         "Proof of residency letter",
         "Records request letter"
       ],
-      "title": "Proof of residency letter template from a landlord or host",
+      "title": "Letter template to request records from a school or employer",
       "description": "Everyday paperwork letter templates: proof of residency, address verification, a name or address explanation and a records request to a school or employer. You fill them in and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2026-12-16",
+      "releaseDate": "2026-12-15",
       "format": "paper",
-      "items": [
-        "A utility bill",
-        "A lease or mortgage statement",
-        "A bank statement",
-        "A pay stub with your address",
-        "Government mail",
-        "A proof of residency letter"
-      ],
       "letter": {
-        "re": "Re: Proof of residency for [resident name]",
-        "greeting": "To whom it may concern,",
+        "re": "Re: Records request for [your name]",
+        "greeting": "Dear [Records office],",
         "body": [
-          "This letter confirms that [resident name] has lived at [address] since [date].",
-          "I am the [landlord or homeowner] at this address.",
-          "I can be reached at [phone or email]."
+          "I am requesting a copy of my [records] from [dates].",
+          "My name at the time was [name], and my [student or employee] number was [number]."
         ]
       }
     },
@@ -4222,7 +4116,7 @@
       ],
       "title": "Rental application letter template for a rental history gap",
       "description": "An apartment application checklist and rental cover letter template: photo ID, proof of income, bank statements, rental history and references in one packet before the viewing. See the full template and what to fill in.",
-      "releaseDate": "2026-12-16",
+      "releaseDate": "2026-12-15",
       "format": "paper",
       "items": [
         "Photo ID",
@@ -4261,7 +4155,7 @@
       ],
       "title": "Letter of explanation template for a large deposit",
       "description": "Loan explanation letter templates for the questions lenders ask: a large deposit, a job change, a gap in income or a credit item. Fill in your own facts and attach the record that shows each one. See the full template and what to fill in.",
-      "releaseDate": "2026-12-17",
+      "releaseDate": "2026-12-16",
       "format": "paper",
       "items": [
         "Pay stubs, last 30 days",
@@ -4299,7 +4193,7 @@
       ],
       "title": "SBA loan checklist: does the SBA check bank statements?",
       "description": "An SBA loan checklist: the borrower form, a personal financial statement for each owner of 20% or more, business and personal tax returns, a profit and loss statement and balance sheet, a debt schedule, ownership papers and a written use of funds. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-17",
+      "releaseDate": "2026-12-16",
       "format": "paper",
       "items": [
         "SBA Form 1919",
@@ -4311,6 +4205,74 @@
         "Ownership and license papers",
         "A written use of funds"
       ]
+    },
+    {
+      "id": "business-funding-prep-kit-v8",
+      "slug": "business-funding-prep-kit",
+      "path": "/business-funding-prep-kit/",
+      "kind": "kit",
+      "imageSku": "business-funding-prep-kit",
+      "angle": "list-first",
+      "layout": "poster-list",
+      "palette": "ledger",
+      "headline": "SBA Loan Documents to Gather",
+      "subhead": "Business and personal tax returns",
+      "bullets": [
+        "SBA document checklist",
+        "Use of funds explanation",
+        "Cash flow explanation"
+      ],
+      "title": "SBA loan checklist template for business owners",
+      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
+      "releaseDate": "2026-12-16",
+      "format": "paper",
+      "items": [
+        "Business and personal tax returns",
+        "Profit and loss statement",
+        "Balance sheet",
+        "Business bank statements",
+        "Schedule of business debts",
+        "Ownership and license papers",
+        "A written use of funds"
+      ]
+    },
+    {
+      "id": "how-to-get-approved-for-an-apartment-v9",
+      "slug": "how-to-get-approved-for-an-apartment",
+      "path": "/how-to-get-approved-for-an-apartment/",
+      "kind": "guide",
+      "imageSku": "rental-application-kit",
+      "angle": "letter-first",
+      "layout": "poster-letter",
+      "palette": "green",
+      "headline": "How to Get Approved for an Apartment",
+      "subhead": "Re: Application for [address, unit]",
+      "bullets": [
+        "Income",
+        "Rental history",
+        "Credit and references"
+      ],
+      "title": "Apartment application tips for first-time renters",
+      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
+      "releaseDate": "2026-12-17",
+      "format": "paper",
+      "items": [
+        "Pull your own credit report",
+        "Two recent pay stubs",
+        "Two months of bank statements",
+        "Photo ID",
+        "A past landlord's contact",
+        "A short letter for anything unusual"
+      ],
+      "letter": {
+        "re": "Re: Application for [address, unit]",
+        "greeting": "Dear [Property manager],",
+        "body": [
+          "I am applying for [unit]. My credit report shows [issue] from [year].",
+          "It was resolved on [date], and I have paid rent on time since.",
+          "My pay stubs and a reference from [landlord] are attached."
+        ]
+      }
     },
     {
       "id": "complete-approvalprep-bundle-v8",
@@ -4360,7 +4322,7 @@
       ],
       "title": "Employment verification letter: employer vs employee version",
       "description": "What an employment verification letter includes: the employee's legal name, the employer and a contact, the job title, the start date and current status. Pay only when the employee authorizes it. A plain guide with a free template. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-18",
+      "releaseDate": "2026-12-17",
       "format": "paper",
       "items": [
         "Employee legal name",
@@ -4450,7 +4412,7 @@
       ],
       "title": "Goodwill letter template for a late payment",
       "description": "Credit letter templates you fill in and send yourself: a dispute letter for one specific error, a goodwill letter about a late payment and a debt validation request. Disputing accurate information will not remove it. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. See the full template and what to fill in.",
-      "releaseDate": "2026-12-19",
+      "releaseDate": "2026-12-18",
       "format": "paper",
       "items": [
         "Your name and current address",
@@ -4548,7 +4510,7 @@
       ],
       "title": "609 letter: what it can and cannot do",
       "description": "A 609 letter cites Section 609 of the Fair Credit Reporting Act, which gives you the right to ask a credit bureau for the information in your file and its sources. It does not make accurate items disappear. What to include and what Section 609 does not do. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-20",
+      "releaseDate": "2026-12-19",
       "format": "paper",
       "items": [
         "Your full name and address",
@@ -4635,7 +4597,7 @@
       ],
       "title": "Proof of employment letter checklist for a rental",
       "description": "What a proof of employment letter should include: your legal name as payroll has it, the employer's legal name, job title and hire date, current status, and gross pay when it is asked for. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-21",
+      "releaseDate": "2026-12-20",
       "format": "paper",
       "items": [
         "Legal name as payroll has it",
@@ -4676,102 +4638,33 @@
       ]
     },
     {
-      "id": "business-funding-prep-kit-v9",
-      "slug": "business-funding-prep-kit",
-      "path": "/business-funding-prep-kit/",
-      "kind": "kit",
-      "imageSku": "business-funding-prep-kit",
-      "angle": "letter-first",
-      "layout": "paper-letter",
-      "palette": "ledger",
-      "headline": "Use of Funds Letter Template",
-      "subhead": "Re: Use of funds, [business name]",
-      "bullets": [
-        "SBA document checklist",
-        "Use of funds explanation",
-        "Cash flow explanation"
-      ],
-      "title": "Use of funds letter template for an SBA loan",
-      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2026-12-21",
-      "format": "paper",
-      "items": [
-        "Business and personal tax returns",
-        "Profit and loss statement",
-        "Balance sheet",
-        "Business bank statements",
-        "Schedule of business debts",
-        "Ownership and license papers",
-        "A written use of funds"
-      ],
-      "letter": {
-        "re": "Re: Use of funds, [business name]",
-        "greeting": "Dear [Lender] loan officer,",
-        "body": [
-          "[Business name] is requesting [loan amount] to [purpose].",
-          "We will use the funds as follows: [item and amount], [item and amount].",
-          "Our quotes and current statements are attached."
-        ]
-      }
-    },
-    {
-      "id": "how-to-get-approved-for-an-apartment-v10",
-      "slug": "how-to-get-approved-for-an-apartment",
-      "path": "/how-to-get-approved-for-an-apartment/",
-      "kind": "guide",
-      "imageSku": "rental-application-kit",
-      "angle": "list-first",
-      "layout": "poster-list",
-      "palette": "green",
-      "headline": "Apartment Application: Bring These",
-      "subhead": "Pull your own credit report",
-      "bullets": [
-        "Income",
-        "Rental history",
-        "Credit and references"
-      ],
-      "title": "Apartment application checklist: have these on day one",
-      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-22",
-      "format": "paper",
-      "letter": {
-        "re": "Re: Application for [address, unit]",
-        "greeting": "Dear [Property manager],",
-        "body": [
-          "I am applying for [unit]. My credit report shows [issue] from [year].",
-          "It was resolved on [date], and I have paid rent on time since.",
-          "My pay stubs and a reference from [landlord] are attached."
-        ]
-      },
-      "items": [
-        "Pull your own credit report",
-        "Two recent pay stubs",
-        "Two months of bank statements",
-        "Photo ID",
-        "A past landlord's contact",
-        "A short letter for anything unusual"
-      ]
-    },
-    {
-      "id": "life-admin-letter-kit-v10",
+      "id": "life-admin-letter-kit-v9",
       "slug": "life-admin-letter-kit",
       "path": "/life-admin-letter-kit/",
       "kind": "kit",
       "imageSku": "life-admin-letter-kit",
-      "angle": "list-first",
-      "layout": "poster-list",
+      "angle": "letter-first",
+      "layout": "poster-letter",
       "palette": "orange",
-      "headline": "Proof of Residency Checklist",
-      "subhead": "A utility bill",
+      "headline": "Proof of Address Letter Template",
+      "subhead": "Re: Proof of residency for [resident name]",
       "bullets": [
         "Address verification letter",
         "Proof of residency letter",
         "Records request letter"
       ],
-      "title": "Proof of residency letter template: what counts as proof",
+      "title": "Proof of residency letter template from a landlord or host",
       "description": "Everyday paperwork letter templates: proof of residency, address verification, a name or address explanation and a records request to a school or employer. You fill them in and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2026-12-22",
+      "releaseDate": "2026-12-21",
       "format": "paper",
+      "items": [
+        "A utility bill",
+        "A lease or mortgage statement",
+        "A bank statement",
+        "A pay stub with your address",
+        "Government mail",
+        "A proof of residency letter"
+      ],
       "letter": {
         "re": "Re: Proof of residency for [resident name]",
         "greeting": "To whom it may concern,",
@@ -4780,15 +4673,7 @@
           "I am the [landlord or homeowner] at this address.",
           "I can be reached at [phone or email]."
         ]
-      },
-      "items": [
-        "A utility bill",
-        "A lease or mortgage statement",
-        "A bank statement",
-        "A pay stub with your address",
-        "Government mail",
-        "A proof of residency letter"
-      ]
+      }
     },
     {
       "id": "rental-application-kit-v10",
@@ -4808,7 +4693,7 @@
       ],
       "title": "Apartment application checklist and cover letter template",
       "description": "An apartment application checklist and rental cover letter template: photo ID, proof of income, bank statements, rental history and references in one packet before the viewing. See the full template and what to fill in.",
-      "releaseDate": "2026-12-22",
+      "releaseDate": "2026-12-21",
       "format": "paper",
       "letter": {
         "re": "Re: Application for [address, unit]",
@@ -4847,7 +4732,7 @@
       ],
       "title": "Letter of explanation template for a car loan",
       "description": "Loan explanation letter templates for the questions lenders ask: a large deposit, a job change, a gap in income or a credit item. Fill in your own facts and attach the record that shows each one. See the full template and what to fill in.",
-      "releaseDate": "2026-12-23",
+      "releaseDate": "2026-12-22",
       "format": "paper",
       "letter": {
         "re": "Re: Deposit of [amount] on [date]",
@@ -4885,7 +4770,7 @@
       ],
       "title": "SBA loan application checklist for first-time applicants",
       "description": "An SBA loan checklist: the borrower form, a personal financial statement for each owner of 20% or more, business and personal tax returns, a profit and loss statement and balance sheet, a debt schedule, ownership papers and a written use of funds. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-23",
+      "releaseDate": "2026-12-22",
       "format": "paper",
       "items": [
         "SBA Form 1919",
@@ -4896,6 +4781,83 @@
         "Schedule of business debts",
         "Ownership and license papers",
         "A written use of funds"
+      ]
+    },
+    {
+      "id": "business-funding-prep-kit-v9",
+      "slug": "business-funding-prep-kit",
+      "path": "/business-funding-prep-kit/",
+      "kind": "kit",
+      "imageSku": "business-funding-prep-kit",
+      "angle": "letter-first",
+      "layout": "paper-letter",
+      "palette": "ledger",
+      "headline": "Use of Funds Letter Template",
+      "subhead": "Re: Use of funds, [business name]",
+      "bullets": [
+        "SBA document checklist",
+        "Use of funds explanation",
+        "Cash flow explanation"
+      ],
+      "title": "Use of funds letter template for an SBA loan",
+      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
+      "releaseDate": "2026-12-22",
+      "format": "paper",
+      "items": [
+        "Business and personal tax returns",
+        "Profit and loss statement",
+        "Balance sheet",
+        "Business bank statements",
+        "Schedule of business debts",
+        "Ownership and license papers",
+        "A written use of funds"
+      ],
+      "letter": {
+        "re": "Re: Use of funds, [business name]",
+        "greeting": "Dear [Lender] loan officer,",
+        "body": [
+          "[Business name] is requesting [loan amount] to [purpose].",
+          "We will use the funds as follows: [item and amount], [item and amount].",
+          "Our quotes and current statements are attached."
+        ]
+      }
+    },
+    {
+      "id": "how-to-get-approved-for-an-apartment-v10",
+      "slug": "how-to-get-approved-for-an-apartment",
+      "path": "/how-to-get-approved-for-an-apartment/",
+      "kind": "guide",
+      "imageSku": "rental-application-kit",
+      "angle": "list-first",
+      "layout": "poster-list",
+      "palette": "green",
+      "headline": "Apartment Application: Bring These",
+      "subhead": "Pull your own credit report",
+      "bullets": [
+        "Income",
+        "Rental history",
+        "Credit and references"
+      ],
+      "title": "Apartment application checklist: have these on day one",
+      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
+      "releaseDate": "2026-12-23",
+      "format": "paper",
+      "letter": {
+        "re": "Re: Application for [address, unit]",
+        "greeting": "Dear [Property manager],",
+        "body": [
+          "I am applying for [unit]. My credit report shows [issue] from [year].",
+          "It was resolved on [date], and I have paid rent on time since.",
+          "My pay stubs and a reference from [landlord] are attached."
+        ]
+      },
+      "items": [
+        "Pull your own credit report",
+        "Two recent pay stubs",
+        "Two months of bank statements",
+        "Photo ID",
+        "A past landlord's contact",
+        "A short letter for anything unusual"
       ]
     },
     {
@@ -4946,7 +4908,7 @@
       ],
       "title": "Employment verification letter checklist for landlords",
       "description": "What an employment verification letter includes: the employee's legal name, the employer and a contact, the job title, the start date and current status. Pay only when the employee authorizes it. A plain guide with a free template. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-24",
+      "releaseDate": "2026-12-23",
       "format": "paper",
       "letter": {
         "re": "Re: Employment verification for [employee name]",
@@ -5045,7 +5007,7 @@
       ],
       "title": "Debt validation letter template to send a collector",
       "description": "Credit letter templates you fill in and send yourself: a dispute letter for one specific error, a goodwill letter about a late payment and a debt validation request. Disputing accurate information will not remove it. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. See the full template and what to fill in.",
-      "releaseDate": "2026-12-25",
+      "releaseDate": "2026-12-24",
       "format": "paper",
       "items": [
         "Your name and current address",
@@ -5143,7 +5105,7 @@
       ],
       "title": "609 dispute letter: a sample opening",
       "description": "A 609 letter cites Section 609 of the Fair Credit Reporting Act, which gives you the right to ask a credit bureau for the information in your file and its sources. It does not make accurate items disappear. What to include and what Section 609 does not do. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-26",
+      "releaseDate": "2026-12-25",
       "format": "paper",
       "letter": {
         "re": "Re: Request under FCRA Section 609",
@@ -5233,7 +5195,7 @@
       ],
       "title": "Proof of employment letter: the six details reviewers check",
       "description": "What a proof of employment letter should include: your legal name as payroll has it, the employer's legal name, job title and hire date, current status, and gross pay when it is asked for. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-27",
+      "releaseDate": "2026-12-26",
       "format": "paper",
       "letter": {
         "re": "Re: Proof of employment for [employee name]",
@@ -5276,100 +5238,25 @@
       }
     },
     {
-      "id": "business-funding-prep-kit-v10",
-      "slug": "business-funding-prep-kit",
-      "path": "/business-funding-prep-kit/",
-      "kind": "kit",
-      "imageSku": "business-funding-prep-kit",
-      "angle": "letter-first",
-      "layout": "paper-letter",
-      "palette": "ledger",
-      "headline": "Cash Flow Explanation Letter",
-      "subhead": "Re: Cash flow, [month] to [month, year]",
-      "bullets": [
-        "SBA document checklist",
-        "Use of funds explanation",
-        "Cash flow explanation"
-      ],
-      "title": "Small business loan letter template: cash flow explanation",
-      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2026-12-27",
-      "format": "paper",
-      "letter": {
-        "re": "Re: Cash flow, [month] to [month, year]",
-        "greeting": "Dear [Lender] loan officer,",
-        "body": [
-          "Our revenue dipped in [months] because [plain cause].",
-          "It recovered in [month], and our bank statements for [period] are attached."
-        ]
-      }
-    },
-    {
-      "id": "how-to-get-approved-for-an-apartment-v11",
-      "slug": "how-to-get-approved-for-an-apartment",
-      "path": "/how-to-get-approved-for-an-apartment/",
-      "kind": "guide",
-      "imageSku": "rental-application-kit",
-      "angle": "letter-first",
-      "layout": "poster-letter",
-      "palette": "green",
-      "headline": "Apartment Application: Bring These",
-      "subhead": "Re: Application for [address, unit]",
-      "bullets": [
-        "Income",
-        "Rental history",
-        "Credit and references"
-      ],
-      "title": "How to get approved for an apartment with thin credit",
-      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-28",
-      "format": "paper",
-      "items": [
-        "Pull your own credit report",
-        "Two recent pay stubs",
-        "Two months of bank statements",
-        "Photo ID",
-        "A past landlord's contact",
-        "A short letter for anything unusual"
-      ],
-      "letter": {
-        "re": "Re: Application for [address, unit]",
-        "greeting": "Dear [Property manager],",
-        "body": [
-          "I am applying for [unit]. My credit report shows [issue] from [year].",
-          "It was resolved on [date], and I have paid rent on time since.",
-          "My pay stubs and a reference from [landlord] are attached."
-        ]
-      }
-    },
-    {
-      "id": "life-admin-letter-kit-v11",
+      "id": "life-admin-letter-kit-v10",
       "slug": "life-admin-letter-kit",
       "path": "/life-admin-letter-kit/",
       "kind": "kit",
       "imageSku": "life-admin-letter-kit",
-      "angle": "letter-first",
-      "layout": "paper-letter",
+      "angle": "list-first",
+      "layout": "poster-list",
       "palette": "orange",
-      "headline": "Proof of Residency Letter Template",
-      "subhead": "Re: Proof of residency for [resident name]",
+      "headline": "Proof of Residency Checklist",
+      "subhead": "A utility bill",
       "bullets": [
         "Address verification letter",
         "Proof of residency letter",
         "Records request letter"
       ],
-      "title": "Proof of residency letter template for school enrollment",
+      "title": "Proof of residency letter template: what counts as proof",
       "description": "Everyday paperwork letter templates: proof of residency, address verification, a name or address explanation and a records request to a school or employer. You fill them in and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2026-12-28",
+      "releaseDate": "2026-12-27",
       "format": "paper",
-      "items": [
-        "A utility bill",
-        "A lease or mortgage statement",
-        "A bank statement",
-        "A pay stub with your address",
-        "Government mail",
-        "A proof of residency letter"
-      ],
       "letter": {
         "re": "Re: Proof of residency for [resident name]",
         "greeting": "To whom it may concern,",
@@ -5378,7 +5265,15 @@
           "I am the [landlord or homeowner] at this address.",
           "I can be reached at [phone or email]."
         ]
-      }
+      },
+      "items": [
+        "A utility bill",
+        "A lease or mortgage statement",
+        "A bank statement",
+        "A pay stub with your address",
+        "Government mail",
+        "A proof of residency letter"
+      ]
     },
     {
       "id": "rental-application-kit-v11",
@@ -5398,7 +5293,7 @@
       ],
       "title": "Rental application cover letter template for a first apartment",
       "description": "An apartment application checklist and rental cover letter template: photo ID, proof of income, bank statements, rental history and references in one packet before the viewing. See the full template and what to fill in.",
-      "releaseDate": "2026-12-28",
+      "releaseDate": "2026-12-27",
       "format": "paper",
       "items": [
         "Photo ID",
@@ -5437,7 +5332,7 @@
       ],
       "title": "Bank statement explanation letter template",
       "description": "Loan explanation letter templates for the questions lenders ask: a large deposit, a job change, a gap in income or a credit item. Fill in your own facts and attach the record that shows each one. See the full template and what to fill in.",
-      "releaseDate": "2026-12-29",
+      "releaseDate": "2026-12-28",
       "format": "paper",
       "items": [
         "Pay stubs, last 30 days",
@@ -5475,7 +5370,7 @@
       ],
       "title": "SBA loan checklist: tax returns, statements and use of funds",
       "description": "An SBA loan checklist: the borrower form, a personal financial statement for each owner of 20% or more, business and personal tax returns, a profit and loss statement and balance sheet, a debt schedule, ownership papers and a written use of funds. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-29",
+      "releaseDate": "2026-12-28",
       "format": "paper",
       "items": [
         "SBA Form 1919",
@@ -5487,6 +5382,73 @@
         "Ownership and license papers",
         "A written use of funds"
       ]
+    },
+    {
+      "id": "business-funding-prep-kit-v10",
+      "slug": "business-funding-prep-kit",
+      "path": "/business-funding-prep-kit/",
+      "kind": "kit",
+      "imageSku": "business-funding-prep-kit",
+      "angle": "letter-first",
+      "layout": "paper-letter",
+      "palette": "ledger",
+      "headline": "Cash Flow Explanation Letter",
+      "subhead": "Re: Cash flow, [month] to [month, year]",
+      "bullets": [
+        "SBA document checklist",
+        "Use of funds explanation",
+        "Cash flow explanation"
+      ],
+      "title": "Small business loan letter template: cash flow explanation",
+      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
+      "releaseDate": "2026-12-28",
+      "format": "paper",
+      "letter": {
+        "re": "Re: Cash flow, [month] to [month, year]",
+        "greeting": "Dear [Lender] loan officer,",
+        "body": [
+          "Our revenue dipped in [months] because [plain cause].",
+          "It recovered in [month], and our bank statements for [period] are attached."
+        ]
+      }
+    },
+    {
+      "id": "how-to-get-approved-for-an-apartment-v11",
+      "slug": "how-to-get-approved-for-an-apartment",
+      "path": "/how-to-get-approved-for-an-apartment/",
+      "kind": "guide",
+      "imageSku": "rental-application-kit",
+      "angle": "letter-first",
+      "layout": "poster-letter",
+      "palette": "green",
+      "headline": "Apartment Application: Bring These",
+      "subhead": "Re: Application for [address, unit]",
+      "bullets": [
+        "Income",
+        "Rental history",
+        "Credit and references"
+      ],
+      "title": "How to get approved for an apartment with thin credit",
+      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
+      "releaseDate": "2026-12-29",
+      "format": "paper",
+      "items": [
+        "Pull your own credit report",
+        "Two recent pay stubs",
+        "Two months of bank statements",
+        "Photo ID",
+        "A past landlord's contact",
+        "A short letter for anything unusual"
+      ],
+      "letter": {
+        "re": "Re: Application for [address, unit]",
+        "greeting": "Dear [Property manager],",
+        "body": [
+          "I am applying for [unit]. My credit report shows [issue] from [year].",
+          "It was resolved on [date], and I have paid rent on time since.",
+          "My pay stubs and a reference from [landlord] are attached."
+        ]
+      }
     },
     {
       "id": "complete-approvalprep-bundle-v11",
@@ -5536,7 +5498,7 @@
       ],
       "title": "Letter of verification of employment: the fields to fill",
       "description": "What an employment verification letter includes: the employee's legal name, the employer and a contact, the job title, the start date and current status. Pay only when the employee authorizes it. A plain guide with a free template. Read the guide for the full checklist.",
-      "releaseDate": "2026-12-30",
+      "releaseDate": "2026-12-29",
       "format": "paper",
       "items": [
         "Employee legal name",
@@ -5645,7 +5607,7 @@
       ],
       "title": "Credit dispute letter template checklist before you mail it",
       "description": "Credit letter templates you fill in and send yourself: a dispute letter for one specific error, a goodwill letter about a late payment and a debt validation request. Disputing accurate information will not remove it. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. See the full template and what to fill in.",
-      "releaseDate": "2026-12-31",
+      "releaseDate": "2026-12-30",
       "format": "paper",
       "items": [
         "Your name and current address",
@@ -5734,7 +5696,7 @@
       ],
       "title": "609 letter template checklist before you send it",
       "description": "A 609 letter cites Section 609 of the Fair Credit Reporting Act, which gives you the right to ask a credit bureau for the information in your file and its sources. It does not make accurate items disappear. What to include and what Section 609 does not do. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. Read the guide for the full checklist.",
-      "releaseDate": "2027-01-01",
+      "releaseDate": "2026-12-31",
       "format": "paper",
       "items": [
         "Your full name and address",
@@ -5821,7 +5783,7 @@
       ],
       "title": "Employment verification letter or proof of employment letter?",
       "description": "What a proof of employment letter should include: your legal name as payroll has it, the employer's legal name, job title and hire date, current status, and gross pay when it is asked for. Read the guide for the full checklist.",
-      "releaseDate": "2027-01-02",
+      "releaseDate": "2027-01-01",
       "format": "paper",
       "items": [
         "Legal name as payroll has it",
@@ -5862,75 +5824,7 @@
       ]
     },
     {
-      "id": "business-funding-prep-kit-v11",
-      "slug": "business-funding-prep-kit",
-      "path": "/business-funding-prep-kit/",
-      "kind": "kit",
-      "imageSku": "business-funding-prep-kit",
-      "angle": "letter-first",
-      "layout": "paper-letter-low",
-      "palette": "ledger",
-      "headline": "Use of Funds Letter Template",
-      "subhead": "Re: Use of funds, [business name]",
-      "bullets": [
-        "SBA document checklist",
-        "Use of funds explanation",
-        "Cash flow explanation"
-      ],
-      "title": "Use of funds letter template: the opening lines",
-      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2027-01-02",
-      "format": "paper",
-      "letter": {
-        "re": "Re: Use of funds, [business name]",
-        "greeting": "Dear [Lender] loan officer,",
-        "body": [
-          "[Business name] is requesting [loan amount] to [purpose].",
-          "We will use the funds as follows: [item and amount], [item and amount].",
-          "Our quotes and current statements are attached."
-        ]
-      }
-    },
-    {
-      "id": "how-to-get-approved-for-an-apartment-v12",
-      "slug": "how-to-get-approved-for-an-apartment",
-      "path": "/how-to-get-approved-for-an-apartment/",
-      "kind": "guide",
-      "imageSku": "rental-application-kit",
-      "angle": "list-first",
-      "layout": "paper-list",
-      "palette": "green",
-      "headline": "Apartment Application Tips",
-      "subhead": "Pull your own credit report",
-      "bullets": [
-        "Income",
-        "Rental history",
-        "Credit and references"
-      ],
-      "title": "Apartment application tips: income, credit, history, ID",
-      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
-      "releaseDate": "2027-01-03",
-      "format": "paper",
-      "letter": {
-        "re": "Re: Application for [address, unit]",
-        "greeting": "Dear [Property manager],",
-        "body": [
-          "I am applying for [unit]. My credit report shows [issue] from [year].",
-          "It was resolved on [date], and I have paid rent on time since.",
-          "My pay stubs and a reference from [landlord] are attached."
-        ]
-      },
-      "items": [
-        "Pull your own credit report",
-        "Two recent pay stubs",
-        "Two months of bank statements",
-        "Photo ID",
-        "A past landlord's contact",
-        "A short letter for anything unusual"
-      ]
-    },
-    {
-      "id": "life-admin-letter-kit-v12",
+      "id": "life-admin-letter-kit-v11",
       "slug": "life-admin-letter-kit",
       "path": "/life-admin-letter-kit/",
       "kind": "kit",
@@ -5938,23 +5832,32 @@
       "angle": "letter-first",
       "layout": "paper-letter",
       "palette": "orange",
-      "headline": "Records Request Letter Template",
-      "subhead": "Re: Records request for [your name]",
+      "headline": "Proof of Residency Letter Template",
+      "subhead": "Re: Proof of residency for [resident name]",
       "bullets": [
         "Address verification letter",
         "Proof of residency letter",
         "Records request letter"
       ],
-      "title": "Letter template for a records request",
+      "title": "Proof of residency letter template for school enrollment",
       "description": "Everyday paperwork letter templates: proof of residency, address verification, a name or address explanation and a records request to a school or employer. You fill them in and send them yourself. See the full template and what to fill in.",
-      "releaseDate": "2027-01-03",
+      "releaseDate": "2027-01-02",
       "format": "paper",
+      "items": [
+        "A utility bill",
+        "A lease or mortgage statement",
+        "A bank statement",
+        "A pay stub with your address",
+        "Government mail",
+        "A proof of residency letter"
+      ],
       "letter": {
-        "re": "Re: Records request for [your name]",
-        "greeting": "Dear [Records office],",
+        "re": "Re: Proof of residency for [resident name]",
+        "greeting": "To whom it may concern,",
         "body": [
-          "I am requesting a copy of my [records] from [dates].",
-          "My name at the time was [name], and my [student or employee] number was [number]."
+          "This letter confirms that [resident name] has lived at [address] since [date].",
+          "I am the [landlord or homeowner] at this address.",
+          "I can be reached at [phone or email]."
         ]
       }
     },
@@ -5976,7 +5879,7 @@
       ],
       "title": "Rental application template: income explanation letter",
       "description": "An apartment application checklist and rental cover letter template: photo ID, proof of income, bank statements, rental history and references in one packet before the viewing. See the full template and what to fill in.",
-      "releaseDate": "2027-01-03",
+      "releaseDate": "2027-01-02",
       "format": "paper",
       "letter": {
         "re": "Re: Application for [address, unit]",
@@ -6015,7 +5918,7 @@
       ],
       "title": "Letter of explanation template for a new job before closing",
       "description": "Loan explanation letter templates for the questions lenders ask: a large deposit, a job change, a gap in income or a credit item. Fill in your own facts and attach the record that shows each one. See the full template and what to fill in.",
-      "releaseDate": "2027-01-04",
+      "releaseDate": "2027-01-03",
       "format": "paper",
       "letter": {
         "re": "Re: Change of employer, [month, year]",
@@ -6045,7 +5948,7 @@
       ],
       "title": "SBA loan documents checklist for a 7(a) loan",
       "description": "An SBA loan checklist: the borrower form, a personal financial statement for each owner of 20% or more, business and personal tax returns, a profit and loss statement and balance sheet, a debt schedule, ownership papers and a written use of funds. Read the guide for the full checklist.",
-      "releaseDate": "2027-01-04",
+      "releaseDate": "2027-01-03",
       "format": "paper",
       "items": [
         "SBA Form 1919",
@@ -6056,6 +5959,74 @@
         "Schedule of business debts",
         "Ownership and license papers",
         "A written use of funds"
+      ]
+    },
+    {
+      "id": "business-funding-prep-kit-v11",
+      "slug": "business-funding-prep-kit",
+      "path": "/business-funding-prep-kit/",
+      "kind": "kit",
+      "imageSku": "business-funding-prep-kit",
+      "angle": "letter-first",
+      "layout": "paper-letter-low",
+      "palette": "ledger",
+      "headline": "Use of Funds Letter Template",
+      "subhead": "Re: Use of funds, [business name]",
+      "bullets": [
+        "SBA document checklist",
+        "Use of funds explanation",
+        "Cash flow explanation"
+      ],
+      "title": "Use of funds letter template: the opening lines",
+      "description": "Business loan letter templates and an SBA document checklist: a use of funds explanation, a cash flow explanation, a business bank statement explanation and a lender follow-up letter. You prepare and send them yourself. See the full template and what to fill in.",
+      "releaseDate": "2027-01-03",
+      "format": "paper",
+      "letter": {
+        "re": "Re: Use of funds, [business name]",
+        "greeting": "Dear [Lender] loan officer,",
+        "body": [
+          "[Business name] is requesting [loan amount] to [purpose].",
+          "We will use the funds as follows: [item and amount], [item and amount].",
+          "Our quotes and current statements are attached."
+        ]
+      }
+    },
+    {
+      "id": "how-to-get-approved-for-an-apartment-v12",
+      "slug": "how-to-get-approved-for-an-apartment",
+      "path": "/how-to-get-approved-for-an-apartment/",
+      "kind": "guide",
+      "imageSku": "rental-application-kit",
+      "angle": "list-first",
+      "layout": "paper-list",
+      "palette": "green",
+      "headline": "Apartment Application Tips",
+      "subhead": "Pull your own credit report",
+      "bullets": [
+        "Income",
+        "Rental history",
+        "Credit and references"
+      ],
+      "title": "Apartment application tips: income, credit, history, ID",
+      "description": "How to get approved for an apartment: most landlords check income (often about 2.5 to 3 times the rent), credit and rental history, and identity. Have pay stubs, bank statements, photo ID and a past landlord's contact ready on day one. Read the guide for the full checklist.",
+      "releaseDate": "2027-01-04",
+      "format": "paper",
+      "letter": {
+        "re": "Re: Application for [address, unit]",
+        "greeting": "Dear [Property manager],",
+        "body": [
+          "I am applying for [unit]. My credit report shows [issue] from [year].",
+          "It was resolved on [date], and I have paid rent on time since.",
+          "My pay stubs and a reference from [landlord] are attached."
+        ]
+      },
+      "items": [
+        "Pull your own credit report",
+        "Two recent pay stubs",
+        "Two months of bank statements",
+        "Photo ID",
+        "A past landlord's contact",
+        "A short letter for anything unusual"
       ]
     },
     {
@@ -6106,7 +6077,7 @@
       ],
       "title": "Employment verification letter: when pay belongs in it",
       "description": "What an employment verification letter includes: the employee's legal name, the employer and a contact, the job title, the start date and current status. Pay only when the employee authorizes it. A plain guide with a free template. Read the guide for the full checklist.",
-      "releaseDate": "2027-01-05",
+      "releaseDate": "2027-01-04",
       "format": "paper",
       "letter": {
         "re": "Re: Employment verification for [employee name]",
@@ -6215,7 +6186,7 @@
       ],
       "title": "Credit dispute letter template you mail yourself",
       "description": "Credit letter templates you fill in and send yourself: a dispute letter for one specific error, a goodwill letter about a late payment and a debt validation request. Disputing accurate information will not remove it. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. See the full template and what to fill in.",
-      "releaseDate": "2027-01-06",
+      "releaseDate": "2027-01-05",
       "format": "paper",
       "letter": {
         "re": "Re: Dispute of [account name], report [number]",
@@ -6306,7 +6277,7 @@
       ],
       "title": "609 dispute letter vs a regular credit dispute letter",
       "description": "A 609 letter cites Section 609 of the Fair Credit Reporting Act, which gives you the right to ask a credit bureau for the information in your file and its sources. It does not make accurate items disappear. What to include and what Section 609 does not do. Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. Read the guide for the full checklist.",
-      "releaseDate": "2027-01-07",
+      "releaseDate": "2027-01-06",
       "format": "paper",
       "letter": {
         "re": "Re: Request under FCRA Section 609",
@@ -6396,7 +6367,7 @@
       ],
       "title": "Proof of employment letter for a mortgage application",
       "description": "What a proof of employment letter should include: your legal name as payroll has it, the employer's legal name, job title and hire date, current status, and gross pay when it is asked for. Read the guide for the full checklist.",
-      "releaseDate": "2027-01-08",
+      "releaseDate": "2027-01-07",
       "format": "paper",
       "letter": {
         "re": "Re: Proof of employment for [employee name]",
@@ -6437,6 +6408,35 @@
           "I earn [monthly income], and my pay stubs are attached."
         ]
       }
+    },
+    {
+      "id": "life-admin-letter-kit-v12",
+      "slug": "life-admin-letter-kit",
+      "path": "/life-admin-letter-kit/",
+      "kind": "kit",
+      "imageSku": "life-admin-letter-kit",
+      "angle": "letter-first",
+      "layout": "paper-letter",
+      "palette": "orange",
+      "headline": "Records Request Letter Template",
+      "subhead": "Re: Records request for [your name]",
+      "bullets": [
+        "Address verification letter",
+        "Proof of residency letter",
+        "Records request letter"
+      ],
+      "title": "Letter template for a records request",
+      "description": "Everyday paperwork letter templates: proof of residency, address verification, a name or address explanation and a records request to a school or employer. You fill them in and send them yourself. See the full template and what to fill in.",
+      "releaseDate": "2027-01-08",
+      "format": "paper",
+      "letter": {
+        "re": "Re: Records request for [your name]",
+        "greeting": "Dear [Records office],",
+        "body": [
+          "I am requesting a copy of my [records] from [dates].",
+          "My name at the time was [name], and my [student or employee] number was [number]."
+        ]
+      }
     }
   ],
   "held": [],
@@ -6457,7 +6457,7 @@
       "path": "/questions/diy-credit-repair-kit/",
       "id": "q-diy-credit-repair-kit-v1",
       "reason": "sales words on the pin (\"Kit\" in \"Diy Credit Repair Kit\")",
-      "heldOn": "2026-12-02"
+      "heldOn": "2026-12-03"
     }
   ]
 }
