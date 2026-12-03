@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { root, exists, fail } from "./_common.mjs";
 
 if (exists("src/pages/api/create-checkout-session.ts") || exists("src/pages/api/verify-download.ts") || exists("src/pages/api/resend-download-email.ts")) {
@@ -39,7 +40,110 @@ if (!checkout.includes("discount_code") || !checkout.includes("promotion_codes")
 const webhook = fs.readFileSync(path.join(root, "functions/api/stripe-webhook.js"), "utf8");
 if (!webhook.includes("stripe-signature") || !webhook.includes("STRIPE_WEBHOOK_SECRET")) fail("[payment] Stripe webhook must verify signatures");
 const layout = fs.readFileSync(path.join(root, "src/layouts/BaseLayout.astro"), "utf8");
-if (!layout.includes("Return to pricing and complete checkout") || !layout.includes("Your files open here once Stripe confirms the payment")) fail("[payment] checkout success UI must explain unconfirmed sessions and send customers back to checkout or support");
+// Rendered success-page check: run the actual BaseLayout download-panel script in a minimal DOM harness.
+// An unpaid session must render a checkout link and zero file links; a verified session must render the
+// file links (with PDF/Word labels) plus the optional Studio link.
+{
+  const slugHtml = fs.readFileSync(path.join(root, "src/pages/[...slug].astro"), "utf8");
+  for (const attr of ["data-download-panel", "data-download-status", "data-download-links"]) {
+    if (!slugHtml.includes(attr)) fail(`[payment] checkout success page missing required container attribute ${attr}`);
+  }
+  const marker = layout.indexOf("data-download-panel");
+  const openStart = marker >= 0 ? layout.lastIndexOf("<script", marker) : -1;
+  const openEnd = openStart >= 0 ? layout.indexOf(">", openStart) : -1;
+  const closeStart = marker >= 0 ? layout.indexOf("</script>", marker) : -1;
+  const panelScript = openStart >= 0 && closeStart > openEnd ? layout.slice(openEnd + 1, closeStart) : "";
+  if (!panelScript) fail("[payment] BaseLayout.astro must include the download-panel client script");
+  const makeEl = (tag) => {
+    const el = {
+      tagName: tag.toUpperCase(),
+      className: "",
+      href: "",
+      type: "",
+      disabled: false,
+      attrs: {},
+      children: [],
+      _text: "",
+      get textContent() { return this._text; },
+      set textContent(v) { this._text = String(v ?? ""); },
+      get innerHTML() { return ""; },
+      set innerHTML(v) { if (v === "") { this.children = []; this._text = ""; } },
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      addEventListener() {},
+      appendChild(c) { this.children.push(c); return c; },
+      append(...items) { for (const i of items) this.children.push(typeof i === "string" ? { tagName: "#TEXT", _text: i, children: [] } : i); },
+      querySelector() { return null; },
+    };
+    return el;
+  };
+  const collectAnchors = (node, out = []) => {
+    if (!node) return out;
+    if (node.tagName === "A") out.push(node);
+    for (const c of node.children || []) collectAnchors(c, out);
+    return out;
+  };
+  const renderPanel = async (search, fetchResponse) => {
+    const status = makeEl("p");
+    const links = makeEl("div");
+    const panel = {
+      querySelector(sel) {
+        if (sel === "[data-download-status]") return status;
+        if (sel === "[data-download-links]") return links;
+        return null;
+      },
+    };
+    const listeners = [];
+    const ctx = {
+      URL,
+      URLSearchParams,
+      encodeURIComponent,
+      setTimeout,
+      Promise,
+      window: { location: { origin: "https://approvalprep.com", search, pathname: "/credit-letter-kit-download" } },
+      document: {
+        createElement: makeEl,
+        querySelector: (sel) => (sel === "[data-download-panel]" ? panel : null),
+        querySelectorAll: () => [],
+        addEventListener: (evt, fn) => { if (evt === "DOMContentLoaded") listeners.push(fn); },
+      },
+      fetch: async () => fetchResponse,
+    };
+    vm.runInNewContext(panelScript, ctx);
+    for (const fn of listeners) await fn();
+    return { status, links, anchors: collectAnchors(links) };
+  };
+
+  // 1. Unpaid session: shows a checkout link (/pricing) and NO file link.
+  const unpaid = await renderPanel("?session_id=cs_unpaid_1&sku=credit-letter-kit", {
+    ok: false,
+    status: 403,
+    json: async () => ({ status: "PAYMENT_NOT_COMPLETED", message: "Payment is not completed." }),
+  });
+  const hasCheckoutLink = unpaid.anchors.some((a) => /^\/pricing\b/.test(a.href));
+  const unpaidFileLinks = unpaid.anchors.filter((a) => /\/api\/download-file|\/downloads\/|\.(pdf|docx)(\?|$)/i.test(a.href));
+  if (!hasCheckoutLink) fail("[payment] unpaid success-page render must show a checkout link (/pricing)");
+  if (unpaidFileLinks.length > 0) fail("[payment] unpaid success-page render must show no file link, got: " + unpaidFileLinks.map((a) => a.href).join(", "));
+  if (!unpaid.status.textContent.trim()) fail("[payment] unpaid success-page render must display a status message");
+
+  // 2. Verified session: shows protected file links (PDF + Word) and the optional Studio link.
+  const verified = await renderPanel("?session_id=cs_paid_1&sku=credit-letter-kit", {
+    ok: true,
+    status: 200,
+    json: async () => ({
+      status: "VERIFIED",
+      files: [
+        "/api/download-file?session_id=cs_paid_1&type=pdf",
+        "/api/download-file?session_id=cs_paid_1&type=docx",
+      ],
+    }),
+  });
+  const pdfLink = verified.anchors.find((a) => a.href.includes("type=pdf"));
+  const docxLink = verified.anchors.find((a) => a.href.includes("type=docx"));
+  const studioLink = verified.anchors.find((a) => a.href.startsWith("/letter-writing-studio"));
+  if (!pdfLink || !/pdf/i.test(pdfLink.textContent)) fail("[payment] verified success-page render must label the PDF download link as PDF");
+  if (!docxLink || !/word|docx/i.test(docxLink.textContent)) fail("[payment] verified success-page render must label the DOCX download link as Word");
+  if (!studioLink) fail("[payment] verified success-page render must include the optional Studio prefill link");
+}
 // Buy buttons: the promo code is sent, and coming Back from Stripe leaves the button ready again.
 {
   const { beginCheckout, restoreCheckoutButtons, OPENING_LABEL } = await import("../../src/lib/checkoutButtons.mjs");
@@ -63,22 +167,8 @@ if (!layout.includes("Return to pricing and complete checkout") || !layout.inclu
   if (refused !== "That promo code is not active.") fail("[payment] the server's own checkout message must reach the customer");
   if (await openCheckout(async () => ({ ok: true, json: async () => ({ checkoutUrl: "https://checkout.stripe.com/x" }) }), {}) !== "https://checkout.stripe.com/x") fail("[payment] a good checkout must return Stripe's page");
 }
-if (!layout.includes("Optional: prefill a draft in the Studio") || !layout.includes("Download editable Word document")) fail("[payment] verified checkout UI must offer both direct template download and optional browser-only prefill path");
-// The verified page labels each file by the URL verify-download returns (/api/download-file?...&type=).
-// Both used to read "Download editable Word document" because the URL does not end in ".pdf".
-{
-  const rule = layout.match(/const isPdf = (.+);/);
-  if (!rule) fail("[payment] verified checkout UI must decide the PDF label from the download URL");
-  else {
-    const isPdf = new Function("file", "window", `return ${rule[1]};`);
-    const win = { location: { origin: "https://approvalprep.com" } };
-    if (!isPdf("/api/download-file?session_id=cs_test_x&type=pdf", win)) fail("[payment] the PDF download link must be labelled as the PDF guide");
-    if (isPdf("/api/download-file?session_id=cs_test_x&type=docx", win)) fail("[payment] the DOCX download link must be labelled as the Word document");
-  }
-  if (!layout.includes('fetch("/api/resend-download-email"')) fail("[payment] the verified download page must offer to email the download link again");
-}
+if (!layout.includes('fetch("/api/resend-download-email"')) fail("[payment] the verified download page must offer to email the download link again");
 const slugPage = fs.readFileSync(path.join(root, "src/pages/[...slug].astro"), "utf8");
-if (!slugPage.includes("If Stripe has not confirmed this checkout as paid") || !slugPage.includes("download the blank, editable templates")) fail("[payment] checkout success page must explain paid-download versus optional prefill choice");
 if (!slugPage.includes("data-discount-code")) fail("[payment] pricing page must keep the promo code field");
 // Money leak guard: no test or 100%-off code is ever printed to customers. Scans every source that
 // can reach a page or an API response, and the built site when it exists.
@@ -179,7 +269,6 @@ const homepage = fs.readFileSync(path.join(root, "src/pages/index.astro"), "utf8
 for (const token of ["After checkout, you choose", "Option A: Download now", "Option B: Use the free Studio", "replace the placeholders with your true facts"]) {
   if (!homepage.includes(token)) fail("[payment] homepage must clearly explain direct download versus Studio prefill option: " + token);
 }
-if (!slugPage.includes("Success! Your checkout is complete.") || !slugPage.includes("Your download options") || !slugPage.includes("What happens next:")) fail("[payment] checkout success page must look and read like a successful checkout screen");
 
 if (!verify.includes("no_payment_required") || !verify.includes("stripe_zero_dollar_promotion")) fail("[payment] verify endpoint must treat completed 100% off Stripe sessions as valid download unlocks");
 const smoke = fs.readFileSync(path.join(root, "scripts/ops/stripe-test-checkout-smoke.mjs"), "utf8");
