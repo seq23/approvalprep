@@ -5,7 +5,7 @@
 // What each check expects comes from the app's own modules (the products, the letters, the Studio's questions and its
 // letter builder), never a copy: a renamed kit or question changes the check with it.
 // Throws AppFail when the app does the wrong thing, TestError when the harness or the Simulator could not do its part.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AppFail, run, TestError, find, norm, type Layout, type Sim, type El, type Match, type Ui } from '@seq23/device-gate';
 
@@ -17,6 +17,7 @@ import { LETTERS, EXPLANATION_LETTERS } from '../../src/letters';
 import { situations, studioDraft } from '../../src/studio';
 import { disputeQuestions, bureaus } from '../../src/letterQuestions';
 import { SELF_HELP_LINE } from '../../src/copy';
+import { KIT_ID, KIT_KINDS, parseKitTemplates, type KitTemplates } from '../../src/kitTemplates';
 
 export interface Ctx { sim: Sim; ui: Ui; app: string; work: string; log: (s: string) => void; ocr: string; pdftext: string;
   /** Expectations missed on a screen the walk could go on from (her rule 28 Nov 2026: get every error in one go). The
@@ -34,13 +35,15 @@ export function markSettled(v = true) { settled = v; }
 /** A clean app state (sim.ts cleanState: every file the app wrote deleted, no reinstall), opened: Home must show
  *  within 90 s (first launch loads its fonts). On the first check of a Simulator boot, runs settle(c) once so the
  *  app is installed and iOS's post-install clean-up is finished before any check is judged. */
-function open(c: Ctx) {
+function open(c: Ctx, beforeLaunch?: () => void) {
   if (!settled) {
     c.log(settle(c));
     c.ui.steps = 0;
     settled = true;
   }
-  c.sim.cleanState(); c.sim.launch();
+  c.sim.cleanState();
+  beforeLaunch?.();
+  c.sim.launch();
   if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
 }
 /** How fast a settled Simulator answers the Home → Studio tap: the render came 0.2–0.5 s after the tap in every
@@ -260,8 +263,44 @@ function writeDispute(c: Ctx, a: Partial<typeof DISPUTE> = DISPUTE, read = true)
 
 // ── The checks ───────────────────────────────────────────────────────────────────────────────────────────────────────
 /** A product's row on Home or More ("Credit Letter Kit · $19.99 once"): its name, every RegExp character escaped. */
-export const kitRow = (name: string) => new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} · `);
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const kitRow = (name: string) => new RegExp(`^${escapeRe(name)} · `);
 const KIT_LETTERS = [...LETTERS, ...EXPLANATION_LETTERS].filter(l => l.access === 'kit');
+/** TEST-only Credit Letter Kit payload matching parseKitTemplates(), seeded into the app's own SQLite DB
+ *  (Documents/SQLite/approvalprep-kit.db) for paid-kit-export. Contains no real paid template copy. */
+export const SEEDED_CREDIT_KIT: KitTemplates = {
+  version: 1,
+  kit: KIT_ID,
+  letters: KIT_KINDS.map(kind => ({
+    kind,
+    name: LETTERS.find(l => l.kind === kind)!.name,
+    questions: [
+      { title: 'Who is writing?', fields: [{ name: 'sender', label: 'Your full name' }] },
+      { title: 'Who receives this letter?', fields: [{ name: 'creditor', label: 'Creditor name' }] },
+      { title: 'Which account?', fields: [{ name: 'account', label: 'Account reference' }] },
+      { title: 'What happened?', fields: [{ name: 'reason', label: 'Brief explanation', multiline: true }] },
+    ],
+    template: '{{today}}\nFrom: {{sender|Your full name}}\nTo: {{creditor|Creditor name}}\nAccount: {{account|Account reference}}\n\nTEST seeded kit letter for device gate verification.\nDetails: {{reason|Brief explanation}}',
+    honestLine: 'TEST seeded kit letter: they may say no.',
+  })),
+};
+export const PAID_KIT_ANSWERS = {
+  sender: 'TEST Jordan Avery',
+  creditor: 'TEST Oakwood Card Services',
+  account: 'TEST Acct ending 9876',
+  reason: 'TEST one late payment after a hospital stay',
+} as const;
+/** Seeds the app's own delivered_kits table before launch, using the exact SQLite DB path expo-sqlite reads. */
+export function seedCreditKit(c: Ctx) {
+  const body = JSON.stringify(SEEDED_CREDIT_KIT);
+  if (!parseKitTemplates(body)) throw new TestError('seeded Credit Letter Kit fixture failed parseKitTemplates');
+  const dir = join(c.sim.container(), 'Documents', 'SQLite');
+  mkdirSync(dir, { recursive: true });
+  const db = join(dir, 'approvalprep-kit.db');
+  const sql = `CREATE TABLE IF NOT EXISTS delivered_kits (kit TEXT PRIMARY KEY NOT NULL, body TEXT NOT NULL);\nINSERT INTO delivered_kits (kit, body) VALUES ('${KIT_ID}', '${body.replace(/'/g, "''")}') ON CONFLICT(kit) DO UPDATE SET body = excluded.body;\n`;
+  const r = run('sqlite3', [db], { input: sql });
+  if (r.status !== 0) throw new TestError(`sqlite3 could not seed ${db}: ${(r.err || r.out).trim().slice(0, 200)}`);
+}
 /** The file kits and the bundle, each with its own screen a link opens (the two letter kits open the letters above). */
 const LINKED_KITS = PRODUCTS.filter(x => x.screen !== '/letters/unlock');
 /** Rule 0 floors for the kit loops, from tap-through.json's kit journeys (JOURNEYS below) and the two letter kits. */
@@ -404,6 +443,48 @@ export const CHECKS: Record<string, Check> = {
     waitScreen(c, `Question 1 of ${disputeQuestions.length}`, 'the Studio\'s dispute opens the free dispute letter');
     return `${situations.length} situations listed; the credit-report one opens the ${disputeQuestions.length}-question dispute letter`;
   } },
+
+  /** Seeded paid Credit Letter Kit: unlocked kit screen (buy button gone, Write a kit letter shown), unlocked kit
+   *  letters in Write a letter, Goodwill letter answered and rendered, real PDF on disk holding every answer, native
+   *  iOS Share + Print sheets, and unlocked reminder switch on Mark as sent. */
+  'paid-kit-export': { min: 24, run(c) {
+    open(c, () => seedCreditKit(c));
+    c.ui.tap(kitRow('Credit Letter Kit'));
+    waitScreen(c, 'Your kit is on this phone', 'Credit Letter Kit unlocked');
+    want(c, 'Write a kit letter ›', 'Credit Letter Kit unlocked: Write a kit letter');
+    want(c, 'Your files: the Credit Letter Kit', 'Credit Letter Kit unlocked: Your files');
+    absent(c, /^(Get this kit, |Store price unavailable$)/, 'Credit Letter Kit unlocked: no buy button');
+    absent(c, 'Four more letters, paid once', 'Credit Letter Kit unlocked: unpaid title gone');
+    c.ui.tap('Write a kit letter ›');
+    waitScreen(c, 'Which letter do you need?', 'Write a letter (unlocked)');
+    const creditLetters = LETTERS.filter(l => l.access === 'kit');
+    for (const l of creditLetters) want(c, new RegExp(`^${escapeRe(l.name)}, In your kit · `), `${l.name} unlocked`);
+    const goodwill = SEEDED_CREDIT_KIT.letters.find(l => l.kind === 'goodwill')!;
+    c.ui.tap(new RegExp(`^${escapeRe(goodwill.name)}, In your kit · `));
+    waitScreen(c, `Question 1 of ${goodwill.questions.length}`, 'unlocked Goodwill letter');
+    absent(c, /^See the Credit Letter Kit ›$/, 'unlocked Goodwill letter: not locked');
+    goodwill.questions.forEach((q, i) => {
+      waitScreen(c, `Question ${i + 1} of ${goodwill.questions.length}`, `Goodwill question ${i + 1}`);
+      for (const f of q.fields) c.ui.type(f.label, PAID_KIT_ANSWERS[f.name as keyof typeof PAID_KIT_ANSWERS]);
+      c.ui.tap(i < goodwill.questions.length - 1 ? 'Next question ›' : 'Read my draft ›');
+    });
+    waitScreen(c, 'Read it before you mail it', 'unlocked Goodwill draft');
+    letterOnScreen(c, Object.values(PAID_KIT_ANSWERS), 'the paid kit draft');
+    const t0 = Date.now();
+    c.ui.tap('Save or share PDF ›'); shareSheet(c, 'paid kit "Save or share PDF"');
+    const must = Object.fromEntries(goodwill.questions.flatMap(q => q.fields.map(f => [f.label, PAID_KIT_ANSWERS[f.name as keyof typeof PAID_KIT_ANSWERS]])));
+    const pdf = pdfHolds(c, t0, must, 'the paid kit PDF');
+    c.ui.tap('Print ›');
+    if (!waitLines(c, 'print', l => distinct(l, PRINT_SHEET) >= 1, 30_000)) miss(c, 'paid kit "Print": no print sheet (OCR read none of its lines in 30 s)');
+    else closeSheet(c, 'print', PRINT_SHEET);
+    c.ui.tap('Mark as sent ›');
+    waitScreen(c, 'When did you send it?', 'paid kit Mark as sent');
+    want(c, /^Remind me to follow up/, 'paid kit Mark as sent: reminder switch unlocked');
+    absent(c, /^Saving the day you mailed it is free/, 'paid kit Mark as sent: free upsell gone');
+    const saved = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
+    if (saved !== 1) miss(c, `paid kit draft: expected 1 saved letter in database, got ${saved}`);
+    return `Credit Letter Kit unlocked (${creditLetters.length} letters); Goodwill letter built with all ${goodwill.questions.length} answers; PDF ${pdf}; share and print sheets shown; paid reminder switch unlocked`;
+  } },
 };
 
 /** Which checks walk each journey of tap-through.json natively (tests/deviceGate.test.ts: every journey is here and
@@ -412,7 +493,7 @@ export const JOURNEYS: Record<string, string[]> = {
   'first-open': ['first-open'],
   'main-task': ['review-notes-free-letter'],
   'letter-studio': ['studio-list', ...situations.filter(x => x.kind !== 'dispute').map(x => `studio-${x.id}`)],
-  ...Object.fromEntries(KIT_JOURNEYS.map(j => [j, ['kits-open-unpaid', 'paid-unreachable']])),
+  ...Object.fromEntries(KIT_JOURNEYS.map(j => [j, j === 'credit-kit' ? ['kits-open-unpaid', 'paid-unreachable', 'paid-kit-export'] : ['kits-open-unpaid', 'paid-unreachable']])),
   'my-letters': ['review-notes-free-letter'],
   'settings-and-delete': ['settings-and-delete'],
 };

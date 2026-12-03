@@ -9,7 +9,8 @@ import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync, mkdir
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, caught, decide, evidenced, AppFail, Sim, TestError, filesUnder, Ui, clear, elements, find, keyboard, matches, region, type Attempt, type AxNode, type El, type Match } from '@seq23/device-gate';
-import { CHECKS, JOURNEYS, LAYOUT, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
+import { parseKitTemplates, renderKitLetter } from '../src/kitTemplates';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
 import { situations, studioDraft } from '../src/studio';
@@ -266,6 +267,44 @@ test('the Studio check reads every answer from the PDF: one middle answer missin
   assert.ok(noDates.why.includes(`the answer to "${dates.label}" ("${answers.dates}")`), noDates.why);
   const two = walk(draft.split(answers.dates!).join('').split(answers.now!).join(''));
   assert.ok(two.why.includes(dates.label) && two.why.includes(now.label), `both missing answers are named: ${two.why}`);
+});
+
+test('paid-kit-export: seeds a valid Credit Letter Kit in approvalprep-kit.db, verifies unlocked PDF answers, and names a missing answer', () => {
+  assert.ok(parseKitTemplates(SEEDED_CREDIT_KIT), 'SEEDED_CREDIT_KIT passes the app validator');
+  const goodwill = SEEDED_CREDIT_KIT.letters.find(l => l.kind === 'goodwill')!;
+  const rendered = renderKitLetter(goodwill, PAID_KIT_ANSWERS).text;
+  const walk = (pdfText: string) => {
+    const dir = mkdtempSync(join(tmpdir(), 'gate-paid-')), pdf = join(dir, 'letter.pdf'), ocr = join(dir, 'ocr');
+    writeFileSync(pdf, `%PDF\nPAGES 1\n${pdfText}`);
+    // 1st OCR read: share sheet; 2nd: share closed; 3rd: print sheet; 4th: print closed.
+    writeFileSync(ocr, `#!/bin/sh
+f="${dir}/n"; n=$(cat "$f" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$f"
+case "$n" in
+  1) printf '0.1 0.1 0.2 0.05\\tCopy\\n0.1 0.2 0.2 0.05\\tSave to Files\\n' ;;
+  3) printf '0.1 0.1 0.2 0.05\\tPrinter\\n0.1 0.2 0.2 0.05\\tPrint Options\\n' ;;
+esac
+`);
+    chmodSync(ocr, 0o755);
+    const creditLetters = LETTERS.filter(l => l.access === 'kit');
+    const screen = [
+      el(HOME), el('Credit Letter Kit · $19.99 once'), el('Your kit is on this phone'),
+      el('Write a kit letter ›'), el('Your files: the Credit Letter Kit'), el('Which letter do you need?'),
+      ...creditLetters.map(l => el(`${l.name}, In your kit · ${l.when}`)),
+      ...goodwill.questions.map((_, i) => el(`Question ${i + 1} of ${goodwill.questions.length}`)),
+      el('Next question ›'), el('Read my draft ›'), el('Read it before you mail it'), el(rendered),
+      el('Save or share PDF ›'), el('Print ›'), el('Mark as sent ›'), el('When did you send it?'),
+      el('Remind me to follow up on May 1'),
+    ];
+    const { ctx } = fakeCtx(() => screen, { container: () => dir, pdfsSince: () => [pdf] });
+    (ctx as { ocr: string }).ocr = ocr;
+    return { res: run('paid-kit-export', ctx), dir };
+  };
+  const ok = walk(rendered);
+  assert.equal(ok.res.result, 'pass', ok.res.why);
+  assert.ok(existsSync(join(ok.dir, 'Documents', 'SQLite', 'approvalprep-kit.db')), 'seeded SQLite DB created at expo-sqlite path');
+  const missingAcct = walk(rendered.split(PAID_KIT_ANSWERS.account).join(''));
+  assert.equal(missingAcct.res.result, 'fail');
+  assert.ok(missingAcct.res.why.includes('Account reference'), missingAcct.res.why);
 });
 
 test('PDF text: spacing, line wraps, curly quotes and soft hyphens never count; a missing answer is named', () => {
