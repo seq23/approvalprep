@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-02T08:54:22.992Z",
+  "generated_at": "2026-12-03T13:18:15.999Z",
   "state": "running",
   "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 137,
+  "ai_bot_hits": 185,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 20,
+  "held_by_cap": 30,
   "redirected": [
     {
       "query": "credit repair scams",
@@ -125,9 +125,11 @@
     "why": "down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before"
   },
   "notes": [
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W48 (status not_read)); could not tell this run",
     "BUILD held by the cap: 31 live engine page(s), cap 28 (down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 5 page(s) due, 1 checked, 0 changed"
+    "strengthen of /questions/how-to-send-letters-to-credit-bureaus/: the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"disputing an error is free under federal law meaning you never need to...\", the page does not)",
+    "AI misses: strengthened /questions/is-paying-for-credit-repair-worth-it/ for 1 AI answer miss(es)",
+    "strengthen of /questions/what-documents-do-mortgage-lenders-require/ failed the gate, left as it was: shape: the body needs at least one list or table (give one section \"bullets\")",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 12 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -156,9 +158,9 @@
     "competition": "ok: 5 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W48 (status not_read)",
-    "week": "2026-W48",
-    "misses": 0,
+    "read": "ok",
+    "week": "2026-W49",
+    "misses": 6,
     "strengthened": [
       {
         "id": "98e0e41c769feb763a2508b39dd1c3b5f334ec5a",
@@ -174,6 +176,11 @@
         "id": "eed8e17c33ae5d08ed4ea3560efd711e8b10f270",
         "page_url": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
         "at": "2026-11-27"
+      },
+      {
+        "id": "b3dcc11bf8e3261882fc19ebc870bf6059b1e922",
+        "page_url": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
+        "at": "2026-12-03"
       }
     ],
     "new_candidates": [],
@@ -189,10 +196,30 @@
       {
         "id": "c7de7b1ad278040989bf0ac062dd739d86a5c6bd",
         "reason": "failed the gate, left as it was: shape: the body needs at least one list or table (give one section \"bullets\")"
+      },
+      {
+        "id": "4c1457c1b5378f29ac2b0704f4872ecea53d0bd8",
+        "reason": "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"disputing an error is free under federal law meaning you never need to...\", the page does not)"
+      },
+      {
+        "id": "c7de7b1ad278040989bf0ac062dd739d86a5c6bd",
+        "reason": "failed the gate, left as it was: shape: the body needs at least one list or table (give one section \"bullets\")"
+      },
+      {
+        "id": "90e8a5abc7b8336645db99a065b923e65f444765",
+        "reason": "a strengthen on this page from 2026-11-27 is still settling (at most one per page per 14 days)"
+      },
+      {
+        "id": "eed8e17c33ae5d08ed4ea3560efd711e8b10f270",
+        "reason": "a strengthen on this page from 2026-11-27 is still settling (at most one per page per 14 days)"
+      },
+      {
+        "id": "98e0e41c769feb763a2508b39dd1c3b5f334ec5a",
+        "reason": "a strengthen on this page from 2026-11-27 is still settling (at most one per page per 14 days)"
       }
     ],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -250,5 +277,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/46845630770"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/47114224399"
 }
