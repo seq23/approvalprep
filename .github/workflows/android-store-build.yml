@@ -75,9 +75,21 @@ jobs:
         env:
           PLAY_SA_JSON: ${{ secrets.GOOGLE_PLAY_UPLOAD_SA_JSON }}
         run: (umask 077 && printf '%s' "$PLAY_SA_JSON" > play-sa.json)
-      - name: Submit to the Play internal track as a draft
+      # Straight to Google's Android Publisher API with the same upload service account, never
+      # through EAS Submit's queue: on 4 Dec 2026 the EAS submission sat "Submitting" for 100 min
+      # (FINISHED 15:53 UTC) and this job was cancelled at its timeout with the upload unseen.
+      # One edit (bundle + internal track, status draft), committed in seconds; the check below
+      # still proves where it landed.
+      - name: Upload to the Play internal track as a draft
         if: inputs.fixture_trace != 'true'
-        run: npx -y eas-cli@latest submit --platform android --profile internal --path "$RUNNER_TEMP/app.aab" --non-interactive
+        timeout-minutes: 15
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJson: apps/mobile/play-sa.json
+          packageName: ${{ env.PACKAGE }}
+          releaseFiles: ${{ runner.temp }}/app.aab
+          track: internal
+          status: draft
       - name: Prove the draft reached the internal track (and no other)
         if: inputs.fixture_trace != 'true'
         run: node scripts/play-internal-check.mjs "$PACKAGE" "${{ steps.aab.outputs.version_code }}"
