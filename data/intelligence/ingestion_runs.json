@@ -2,6 +2,27 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "83435605-fb4b-473f-9be8-0dd4bdc8346e",
+      "connectorId": "growth_brief_generation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-04T07:24:20.443Z",
+      "recordsImported": 40
+    },
+    {
+      "id": "9eda60ba-e30b-46f3-9d82-f82ae364d5fe",
+      "connectorId": "authority_requirement_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-04T07:24:20.316Z",
+      "recordsImported": 81
+    },
+    {
+      "id": "e72c2225-bf8f-4d98-b3c4-fe5675509b8b",
+      "connectorId": "growth_maintenance_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-04T07:24:19.967Z",
+      "recordsImported": 81
+    },
+    {
       "id": "3aade402-6c8c-4c91-9641-e4642e80e282",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
@@ -1887,29 +1908,6 @@
       "ranAt": "2026-11-11T09:24:39.205Z",
       "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
       "recordsImported": 0
-    },
-    {
-      "id": "5d41f60b-018a-40c3-a3d2-2c7bd72a7a13",
-      "connectorId": "google_url_inspection",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-11T09:24:39.061Z",
-      "mode": "live",
-      "recordsImported": 25
-    },
-    {
-      "id": "8b2741d5-0668-416d-8953-25dae9f9bc4a",
-      "connectorId": "google_search_console_search_analytics",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-11T09:21:58.813Z",
-      "mode": "live",
-      "recordsImported": 16
-    },
-    {
-      "id": "7a61d5d6-d2df-4196-8a2c-c382418639ff",
-      "connectorId": "growth_brief_generation",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-10T11:46:05.787Z",
-      "recordsImported": 40
     }
   ]
 }
