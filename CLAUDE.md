@@ -10,9 +10,10 @@ Read `~/Brains/approvalprep.md` (this app's facts, priorities, voice and settled
 ## Nothing paid
 
 **Nothing paid.** No model call, search call or provider call in this repository may cost money.
-Every model call goes through the free router, `scripts/llm/free_router.mjs`, which reads
-`config/llm_routing.json` where `max_cost_usd` is `0` and every model id ends in `:free`. If no
-free model answers, the router returns a named stop and generates nothing — it never falls back
+Every model call goes through the free router, `scripts/llm/free_router.mjs`. It asks the model
+plan (boss-os `src/shared/models/chains.json`, kind 4) through the shared reader
+`search-loop/free-reader`, $0 lanes only; `config/llm_routing.json` keeps `max_cost_usd` at `0`
+and lists no models of its own. If no free model answers, the router returns a named stop and generates nothing — it never falls back
 to a paid model.
 
 The one paid lane that exists, the citation probe, is on no schedule. It runs only on a hand

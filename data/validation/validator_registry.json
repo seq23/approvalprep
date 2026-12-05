@@ -34,7 +34,7 @@
       "blockReason": "owner policy 2026-10-11 'nothing should be paid': a paid model call on a schedule, a paid model in the routing list, or a router that falls back to paid spends money nobody approved",
       "owner": "approvalprep-growth",
       "group": "growth-critical",
-      "scope": "config/llm_routing.json is $0-only with a snapshot date; no provider call outside scripts/llm/free_router.mjs or a declared paid lane; no scheduled workflow reaches a paid lane; paid lanes dispatch-only behind confirm_paid; router behaviour under a stubbed provider"
+      "scope": "config/llm_routing.json is $0-only and lists no models (they come from the model plan via search-loop/free-reader); no provider call outside scripts/llm/free_router.mjs or a declared paid lane; no scheduled workflow reaches a paid lane; paid lanes dispatch-only behind confirm_paid; router behaviour under a stubbed provider"
     },
     {
       "id": "route-manifest",
