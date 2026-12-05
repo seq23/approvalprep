@@ -1,7 +1,144 @@
 {
   "schemaVersion": "4.2.0",
-  "generatedAt": "2026-12-04T07:24:20.441Z",
+  "generatedAt": "2026-12-05T19:32:50.564Z",
   "sourceStatus": [
+    {
+      "id": "d27f4ca2-ce3c-45fa-9a05-162402657ec9",
+      "connectorId": "page_action_recommendation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:50.503Z",
+      "recordsImported": 5435
+    },
+    {
+      "id": "c478d853-9b66-42d0-bd8b-64c57ddffb9b",
+      "connectorId": "authority_requirement_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:50.433Z",
+      "recordsImported": 81
+    },
+    {
+      "id": "65e1cb71-4bcd-489c-8be0-48ab59822982",
+      "connectorId": "growth_maintenance_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:50.394Z",
+      "recordsImported": 81
+    },
+    {
+      "id": "150b6f30-19a0-43bd-a320-af0295ae33c8",
+      "connectorId": "content_opportunity_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:50.352Z",
+      "recordsImported": 5435
+    },
+    {
+      "id": "41bbbe3a-2fa9-436a-93a3-96ac136f88ff",
+      "connectorId": "official_source_fetcher",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:48.670Z",
+      "recordsImported": 12
+    },
+    {
+      "id": "0cf61021-fc1c-4c2a-b720-afa5349c992d",
+      "connectorId": "manual_social_signal_import",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-05T19:32:45.783Z",
+      "reason": "No social signal import found at data/imports/social-signals.json.",
+      "recordsImported": 0
+    },
+    {
+      "id": "1301f056-8a44-4b1f-8131-301671ded59c",
+      "connectorId": "manual_serp_csv",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-05T19:32:45.747Z",
+      "reason": "No SERP CSV found at data/imports/serp.csv.",
+      "recordsImported": 0
+    },
+    {
+      "id": "2598d26f-4c95-4334-ab46-202c3ee9de38",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:45.708Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "964a7330-8467-4744-a6ba-071095910c91",
+      "connectorId": "competitor_sitemap_discovery",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:45.518Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "f721cb84-a0c9-48a7-accb-3294941f29f1",
+      "connectorId": "owned_site_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:44.706Z",
+      "recordsImported": 109
+    },
+    {
+      "id": "5908a83f-172b-4849-bd7b-26364346d7d9",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-05T19:32:44.664Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "e1c1348f-d88a-4a73-9f28-d0da1f85a3d1",
+      "connectorId": "google_url_inspection",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:32:44.625Z",
+      "mode": "live",
+      "recordsImported": 25
+    },
+    {
+      "id": "c233ec27-6144-4518-86f5-a6d9681d2a52",
+      "connectorId": "google_search_console_search_analytics",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-05T19:30:10.300Z",
+      "mode": "live",
+      "recordsImported": 9
+    },
+    {
+      "id": "d19149aa-2fde-40f2-a019-aed5d3aa2264",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-05T19:16:42.000Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "7061c402-8468-45d9-b41b-fd5dadd97fe0",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-05T19:16:41.874Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 81
+    },
+    {
+      "id": "7fc928dd-8c1f-45dc-84fa-0588fd2dc11a",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-04T19:46:27.723Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "f4358816-1b62-4725-afd5-6744a16d6aca",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-04T19:46:27.605Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 81
+    },
+    {
+      "id": "83435605-fb4b-473f-9be8-0dd4bdc8346e",
+      "connectorId": "growth_brief_generation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-04T07:24:20.443Z",
+      "recordsImported": 40
+    },
     {
       "id": "9eda60ba-e30b-46f3-9d82-f82ae364d5fe",
       "connectorId": "authority_requirement_analysis",
@@ -15,152 +152,12 @@
       "status": "COMPLETE",
       "ranAt": "2026-12-04T07:24:19.967Z",
       "recordsImported": 81
-    },
-    {
-      "id": "3aade402-6c8c-4c91-9641-e4642e80e282",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-03T13:22:17.591Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "a461a81d-3459-4b63-a357-ba3e2699b0b1",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-03T13:22:17.405Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 81
-    },
-    {
-      "id": "7d432b69-110f-4bb5-9085-740938a8fcb4",
-      "connectorId": "growth_brief_generation",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T09:25:32.930Z",
-      "recordsImported": 40
-    },
-    {
-      "id": "19c478bb-d622-407c-90e5-2a76982129b3",
-      "connectorId": "authority_requirement_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T09:25:32.808Z",
-      "recordsImported": 81
-    },
-    {
-      "id": "5654474b-bda7-4f02-832e-ed17ab3550ff",
-      "connectorId": "growth_maintenance_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T09:25:32.605Z",
-      "recordsImported": 81
-    },
-    {
-      "id": "d0e90797-3c36-46e2-814b-c719959f6b48",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-02T08:58:20.700Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "aa0f73c5-2171-4931-b2bc-23a7e54a37bc",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-02T08:58:20.584Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 81
-    },
-    {
-      "id": "7977d266-b1fc-486e-8930-e5206698e126",
-      "connectorId": "official_source_fetcher",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T06:57:30.646Z",
-      "recordsImported": 12
-    },
-    {
-      "id": "4c7b9708-1166-4d58-9bc0-cda290c266cb",
-      "connectorId": "manual_social_signal_import",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-02T06:57:29.177Z",
-      "reason": "No social signal import found at data/imports/social-signals.json.",
-      "recordsImported": 0
-    },
-    {
-      "id": "23419c96-d97f-4879-9791-3ea237338508",
-      "connectorId": "manual_serp_csv",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-02T06:57:29.079Z",
-      "reason": "No SERP CSV found at data/imports/serp.csv.",
-      "recordsImported": 0
-    },
-    {
-      "id": "aabaf30a-5b4f-499b-b7bd-60acb27705e5",
-      "connectorId": "competitor_public_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T06:57:28.979Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "fec73d3b-f801-4512-91f9-c51791b9fcd8",
-      "connectorId": "competitor_sitemap_discovery",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T06:57:28.751Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "9b660e21-d5c7-48b5-94ad-1b6b48fb3370",
-      "connectorId": "owned_site_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T06:57:27.948Z",
-      "recordsImported": 109
-    },
-    {
-      "id": "06943bdc-76bf-4f15-94b2-13e614cc5bbd",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-02T06:57:27.847Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "463b08a3-cf82-4f38-bcb2-133eec94c73e",
-      "connectorId": "google_url_inspection",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T06:57:27.746Z",
-      "mode": "live",
-      "recordsImported": 25
-    },
-    {
-      "id": "2aff1fc7-1d7d-4774-aea5-3021b4e9a8c5",
-      "connectorId": "google_search_console_search_analytics",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-02T06:54:45.367Z",
-      "mode": "live",
-      "recordsImported": 10
-    },
-    {
-      "id": "580dc09e-4243-49c0-9170-af764a5bd02d",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-01T00:07:08.642Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "4aa4a3db-3f1a-4577-aeef-200544594c44",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-01T00:07:08.494Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 81
     }
   ],
   "topContentOpportunities": [
     {
-      "id": "brief_maxfanout_035001_ace023b0e3",
-      "query": "what is letter of explanation for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060001_0a389fc7d3",
+      "query": "what is letter of explanation for small business owners after a denial",
       "route": null,
       "pageFamily": "letter-of-explanation",
       "searchOpportunityScore": 0,
@@ -168,19 +165,19 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 80,
-      "complianceRiskScore": 65,
+      "complianceRiskScore": 20,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
+      "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
+      "createdAt": "2026-12-05T19:32:50.276Z"
     },
     {
-      "id": "brief_maxfanout_035005_84c0384e5e",
-      "query": "what is self employed income documents for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060005_beaf331fab",
+      "query": "what is self employed income documents for small business owners after a denial",
       "route": null,
       "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
@@ -196,91 +193,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
+      "createdAt": "2026-12-05T19:32:50.276Z"
     },
     {
-      "id": "brief_maxfanout_035006_308f2104f7",
-      "query": "what is auto loan documents for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "auto-loan-documents",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
-    },
-    {
-      "id": "brief_maxfanout_035009_20d9942b60",
-      "query": "what is business loan documents for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "business-loan-documents",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
-    },
-    {
-      "id": "brief_maxfanout_035014_4ca62007b0",
-      "query": "what is collections documentation for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "collections-documentation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
-    },
-    {
-      "id": "brief_maxfanout_035015_7b319255a5",
-      "query": "what is debt documentation for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "debt-documentation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
-    },
-    {
-      "id": "brief_maxfanout_035016_4fe4d82c00",
-      "query": "what is gift letter explanation for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060016_6a4df43518",
+      "query": "what is gift letter explanation for small business owners after a denial",
       "route": null,
       "pageFamily": "gift-letter-explanation",
       "searchOpportunityScore": 0,
@@ -288,79 +205,19 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 80,
-      "complianceRiskScore": 65,
+      "complianceRiskScore": 20,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
+      "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
+      "createdAt": "2026-12-05T19:32:50.276Z"
     },
     {
-      "id": "brief_maxfanout_035021_51dd70b5c4",
-      "query": "what is source of funds documentation for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "source-of-funds-documentation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
-    },
-    {
-      "id": "brief_maxfanout_035023_d125853af4",
-      "query": "what is underwriting document checklist for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "underwriting-document-checklist",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.201Z"
-    },
-    {
-      "id": "brief_maxfanout_035025_380b0fadbe",
-      "query": "what is first time homebuyer documents for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "first-time-homebuyer-documents",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
-    },
-    {
-      "id": "brief_maxfanout_035026_c90dcbadaa",
-      "query": "what is apartment application documents for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060026_5707debb79",
+      "query": "what is apartment application documents for small business owners after a denial",
       "route": null,
       "pageFamily": "apartment-application-documents",
       "searchOpportunityScore": 0,
@@ -368,59 +225,19 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 30,
-      "complianceRiskScore": 65,
+      "complianceRiskScore": 20,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
+      "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
+      "createdAt": "2026-12-05T19:32:50.276Z"
     },
     {
-      "id": "brief_maxfanout_035027_a7953806bb",
-      "query": "what is LLC funding documents for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "llc-funding-documents",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
-    },
-    {
-      "id": "brief_maxfanout_035028_b56855afd8",
-      "query": "what is financial document organization for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "financial-document-organization",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
-    },
-    {
-      "id": "brief_maxfanout_035030_47269d60d9",
-      "query": "what is document discrepancy explanation for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060030_eadb51d03d",
+      "query": "what is document discrepancy explanation for small business owners after a denial",
       "route": null,
       "pageFamily": "document-discrepancy-explanation",
       "searchOpportunityScore": 0,
@@ -428,21 +245,41 @@
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 30,
-      "complianceRiskScore": 65,
+      "complianceRiskScore": 20,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
+      "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
+      "createdAt": "2026-12-05T19:32:50.276Z"
     },
     {
-      "id": "brief_maxfanout_035031_cca9f83ced",
-      "query": "what is identity and address documents for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060041_796b1fe49c",
+      "query": "how to prepare letter of explanation for small business owners after a denial",
       "route": null,
-      "pageFamily": "identity-and-address-documents",
+      "pageFamily": "letter-of-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "faq_or_section",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060045_42c9b0548d",
+      "query": "how to prepare self employed income documents for small business owners after a denial",
+      "route": null,
+      "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
       "citationOpportunityScore": 50,
       "competitorGapScore": 0,
@@ -456,107 +293,267 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
+      "createdAt": "2026-12-05T19:32:50.278Z"
     },
     {
-      "id": "brief_maxfanout_035032_1677913638",
-      "query": "what is supporting evidence checklist for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060056_b20d5add48",
+      "query": "how to prepare gift letter explanation for small business owners after a denial",
       "route": null,
-      "pageFamily": "supporting-evidence-checklist",
+      "pageFamily": "gift-letter-explanation",
       "searchOpportunityScore": 0,
       "citationOpportunityScore": 50,
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
-    },
-    {
-      "id": "brief_maxfanout_035033_285a7a0be9",
-      "query": "what is application cover letter for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "application-cover-letter",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
+      "complianceRiskScore": 20,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
-      "adminReviewRequired": true,
+      "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
+      "createdAt": "2026-12-05T19:32:50.278Z"
     },
     {
-      "id": "brief_maxfanout_035038_6d30ad4000",
-      "query": "what is loan application checklist for consumers rebuilding credit self service",
+      "id": "brief_maxfanout_060066_37015a3394",
+      "query": "how to prepare apartment application documents for small business owners after a denial",
       "route": null,
-      "pageFamily": "loan-application-checklist",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
-    },
-    {
-      "id": "brief_maxfanout_035039_1c2aee9a86",
-      "query": "what is business funding checklist for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "business-funding-checklist",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 80,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.202Z"
-    },
-    {
-      "id": "brief_maxfanout_035040_c2d6eb4453",
-      "query": "what is consumer finance documentation for consumers rebuilding credit self service",
-      "route": null,
-      "pageFamily": "consumer-finance-documentation",
+      "pageFamily": "apartment-application-documents",
       "searchOpportunityScore": 0,
       "citationOpportunityScore": 50,
       "competitorGapScore": 0,
       "userUtilityScore": 80,
       "productSupportScore": 30,
-      "complianceRiskScore": 65,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060070_88380db1a2",
+      "query": "how to prepare document discrepancy explanation for small business owners after a denial",
+      "route": null,
+      "pageFamily": "document-discrepancy-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 20,
       "authorityRequirementScore": 25,
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
       "bestFormat": "faq_or_section",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060081_9529adb9a2",
+      "query": "letter of explanation checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "letter-of-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "improve_existing_page",
+      "admissionStatus": "indexable_utility_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Existing route can satisfy intent with improvements.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060083_d5f592a7c1",
+      "query": "rental application preparation checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "rental-application-preparation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060084_2af704abeb",
+      "query": "proof of income checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "proof-of-income",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "improve_existing_page",
+      "admissionStatus": "indexable_utility_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Existing route can satisfy intent with improvements.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060085_2af5499db7",
+      "query": "self employed income documents checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "self-employed-income-documents",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-11-30T23:30:11.203Z"
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060090_a08a7c93ac",
+      "query": "credit report understanding checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "credit-report-understanding",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060091_7fd4dd7557",
+      "query": "credit dispute self service checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "credit-dispute-self-service",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060092_7358223324",
+      "query": "credit utilization checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "credit-utilization",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060096_83355b3eee",
+      "query": "gift letter explanation checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "gift-letter-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060098_544574bfed",
+      "query": "address history explanation checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "address-history-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "improve_existing_page",
+      "admissionStatus": "indexable_utility_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Existing route can satisfy intent with improvements.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
+    },
+    {
+      "id": "brief_maxfanout_060099_0b0f820f7f",
+      "query": "income change explanation checklist for small business owners after a denial",
+      "route": null,
+      "pageFamily": "income-change-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2026-12-05T19:32:50.278Z"
     }
   ],
   "rankingBasis": {
@@ -580,7 +577,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/blog",
@@ -596,7 +593,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/resources",
@@ -612,7 +609,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/pricing",
@@ -628,7 +625,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/letter-of-explanation/credit",
@@ -644,7 +641,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/letter-of-explanation/eviction",
@@ -660,7 +657,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/letter-of-explanation/income",
@@ -676,7 +673,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/letter-of-explanation/employment-gap",
@@ -692,7 +689,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/employment-verification-letter",
@@ -708,7 +705,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/609-dispute-letter",
@@ -724,7 +721,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/letter-of-explanation/late-payment",
@@ -740,7 +737,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/letter-of-explanation/large-deposit",
@@ -756,7 +753,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/proof-of-income-letter",
@@ -772,7 +769,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/credit-dispute-letter",
@@ -788,7 +785,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/apartment-application",
@@ -804,7 +801,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/rental-application-checklist",
@@ -820,7 +817,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/auto-loan-documents",
@@ -836,7 +833,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/car-loan-checklist",
@@ -852,7 +849,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/documents-needed-for-car-loan",
@@ -868,7 +865,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     },
     {
       "route": "/business-loan-documents",
@@ -884,7 +881,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-04T07:24:19.965Z"
+      "createdAt": "2026-12-05T19:32:50.392Z"
     }
   ],
   "hardTruth": "Low ranking potential never blocks useful onsite content. It only changes indexing, priority, and authority strategy."
