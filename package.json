@@ -143,7 +143,7 @@
     "ux:browserless-report": "node scripts/ux/build-browserless-ux-report.mjs",
     "validate": "npm run validate:all",
     "validate:admin": "node scripts/validate/admin.mjs",
-    "validate:all": "node scripts/validate/run-all.mjs",
+    "validate:all": "node scripts/validate/run-all.mjs && node node_modules/search-loop/bin/model-call-check.mjs",
     "validate:promise-truth": "node scripts/validate/promise-truth.mjs",
     "validate:amazon-book-landing-pages": "node scripts/validate/amazon-book-landing-pages.mjs",
     "validate:automation-safety": "node scripts/validate/automation-safety.mjs",
