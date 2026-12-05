@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "orchestratorSource": "_repo_validation_registry.json",
-  "validatorCount": 63,
-  "hardFailCount": 62,
+  "validatorCount": 67,
+  "hardFailCount": 66,
   "strongWarningCount": 1,
   "validators": [
     {
@@ -511,6 +511,15 @@
     },
     {
       "order": 57,
+      "id": "promise-truth",
+      "npmScript": "validate:promise-truth",
+      "entrypoint": "scripts/validate/promise-truth.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "group": "ux-critical"
+    },
+    {
+      "order": 58,
       "id": "pinterest-drip",
       "npmScript": "validate:pinterest-drip",
       "entrypoint": "scripts/validate/pinterest-drip.mjs",
@@ -519,7 +528,16 @@
       "group": "growth-critical"
     },
     {
-      "order": 58,
+      "order": 59,
+      "id": "linkedin-poster",
+      "npmScript": "validate:linkedin-poster",
+      "entrypoint": "scripts/validate/linkedin-poster.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "group": "growth-critical"
+    },
+    {
+      "order": 60,
       "id": "brand-social",
       "npmScript": "validate:brand-social",
       "entrypoint": "scripts/validate/brand-social.mjs",
@@ -528,7 +546,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 59,
+      "order": 61,
       "id": "threads-loop",
       "npmScript": "validate:threads-loop",
       "entrypoint": "scripts/validate/threads-loop.mjs",
@@ -537,7 +555,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 60,
+      "order": 62,
       "id": "email-nurture",
       "npmScript": "validate:email-nurture",
       "entrypoint": "scripts/validate/email-nurture.mjs",
@@ -546,7 +564,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 61,
+      "order": 63,
       "id": "resend-download-email",
       "npmScript": "validate:resend-download-email",
       "entrypoint": "scripts/validate/resend-download-email.mjs",
@@ -555,7 +573,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 62,
+      "order": 64,
       "id": "track-event-limits",
       "npmScript": "validate:track-event-limits",
       "entrypoint": "scripts/validate/track-event-limits.mjs",
@@ -564,7 +582,25 @@
       "group": "growth-critical"
     },
     {
-      "order": 63,
+      "order": 65,
+      "id": "checkout-promo-limits",
+      "npmScript": "validate:checkout-promo-limits",
+      "entrypoint": "scripts/validate/checkout-promo-limits.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "group": "growth-critical"
+    },
+    {
+      "order": 66,
+      "id": "admin-upload-bytes",
+      "npmScript": "validate:admin-upload-bytes",
+      "entrypoint": "scripts/validate/admin-upload-bytes.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "group": "growth-critical"
+    },
+    {
+      "order": 67,
       "id": "endpoint-auth",
       "npmScript": "validate:endpoint-auth",
       "entrypoint": "scripts/validate/endpoint-auth.mjs",

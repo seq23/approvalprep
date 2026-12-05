@@ -3,7 +3,7 @@
 //
 // Fails when:
 //   1. config/llm_routing.json is not a $0-only policy (max_cost_usd 0, no paid
-//      fallback, 3-4 models each priced "0", a pricing snapshot date);
+//      fallback, no model list of its own: models come from the model plan);
 //   2. any code file calls a model/search provider endpoint other than the free
 //      router or a declared paid lane (config.paid_lanes[].scripts);
 //   3. any scheduled workflow reaches a paid-lane script (through `node`, `bash`
@@ -20,7 +20,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { policyErrors, readConfig, routeChat, loadPolicy, PaidCostError, describeKey } from './free_router.mjs';
+import { policyErrors, readConfig, routeChat, loadPolicy, PaidCostError, describeKey, checkLivePricing, PLAN_KIND } from './free_router.mjs';
+import { resetFreeReader } from 'search-loop/free-reader';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
@@ -181,45 +182,54 @@ for (const lane of lanes) {
   } else errors.push(`paid lane ${lane.id}: no entry declared to prove the refusal`);
 }
 
-// 6. Router behaviour against a stubbed provider --------------------------------
+// 6. Router behaviour: the real shared reader, a stub plan, a stubbed provider ---
+// Models come only from the model plan (boss-os chains.json); these cases pass a
+// stub plan so they never depend on the network, and walk the real reader path.
 const policy = (() => { try { return loadPolicy(config); } catch { return null; } })();
 if (policy) {
-  const ids = policy.models.map((m) => m.id);
+  const FREE = 'test/free-model:free';
+  const plan = {
+    version: 1, cooldownMinutes: 1, geminiKeyPool: ['ZP_TEST_GEMINI_KEY'],
+    models: { gemini_free: ['gemini-test'], openrouter_free: [FREE], workers_ai: '@cf/test' },
+    lanes: { gemini_free: { pay: 'free' }, openrouter_free: { pay: 'free' }, claude_api: { pay: 'capped' } },
+    kinds: { 4: { name: 'public_bulk', order: [{ lane: 'gemini_free' }, { lane: 'openrouter_free' }, { lane: 'claude_api' }] } },
+  };
+  const env = { OPENROUTER_API_KEY: 'k' };
   const msg = [{ role: 'user', content: 'x' }];
-  const resp = (status, body) => async () => ({ ok: status < 300, status, json: async () => body });
+  const resp = (status, body) => async () => ({ ok: status < 300, status, headers: new Headers(), json: async () => body, text: async () => JSON.stringify(body) });
+  const run = async (o) => { resetFreeReader(); return routeChat({ messages: msg, config, plan, env, ...o }); };
   const calls = [];
-  const failing = async (url, init) => { calls.push(JSON.parse(init.body).model); return { ok: false, status: 503, json: async () => ({ error: { message: 'down' } }) }; };
-  const r1 = await routeChat({ messages: msg, apiKey: 'k', fetchImpl: failing, config });
-  if (r1.status !== 'NAMED_STOP' || r1.stop !== 'NO_FREE_MODEL_ANSWERED' || r1.generated !== false) errors.push('router: all free models down did not end in NAMED_STOP NO_FREE_MODEL_ANSWERED');
-  if (calls.join() !== ids.join()) errors.push(`router: tried ${calls.join()} instead of exactly the free list in order`);
+  const failing = async (url, init) => { calls.push(String(url)); return { ok: false, status: 503, headers: new Headers(), json: async () => ({ error: { message: 'down' } }), text: async () => '{}' }; };
+  const r1 = await run({ fetchImpl: failing });
+  if (r1.status !== 'NAMED_STOP' || r1.stop !== 'NO_FREE_MODEL' || r1.generated !== false) errors.push(`router: every free model down did not end in NAMED_STOP NO_FREE_MODEL (got ${r1.status} ${r1.stop})`);
+  if (calls.some((u) => !u.includes('openrouter.ai'))) errors.push(`router: called something other than the plan's $0 lane: ${calls.join(', ')}`);
   let threw = false;
-  try { await routeChat({ messages: msg, apiKey: 'k', config, fetchImpl: resp(200, { model: ids[0], choices: [{ message: { content: 'hi' } }], usage: { cost: 0.0003 } }) }); } catch (e) { threw = e instanceof PaidCostError; }
+  try { await run({ fetchImpl: resp(200, { model: FREE, choices: [{ message: { content: 'hi' } }], usage: { cost: 0.0003 } }) }); } catch (e) { threw = e instanceof PaidCostError; }
   if (!threw) errors.push('router: a non-zero reported cost did not throw PaidCostError');
   threw = false;
-  try { await routeChat({ messages: msg, apiKey: 'k', config, fetchImpl: resp(200, { model: 'openai/gpt-4o-mini', choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) }); } catch (e) { threw = e instanceof PaidCostError; }
-  if (!threw) errors.push('router: an answer from a model off the $0 list did not throw');
-  const ok = await routeChat({ messages: msg, apiKey: 'k', config, fetchImpl: resp(200, { model: ids[0], choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) });
-  if (ok.status !== 'OK' || ok.model !== ids[0] || ok.cost_usd !== 0) errors.push('router: a $0 answer was not returned as OK');
-  const refused = [];
-  const r401 = await routeChat({ messages: msg, apiKey: 'k', config, fetchImpl: async (u, i) => { refused.push(1); return { ok: false, status: 401, json: async () => ({ error: { message: 'User not found.' } }) }; } });
-  if (r401.stop !== 'CREDENTIAL_REFUSED' || refused.length !== 1) errors.push('router: a refused key did not stop at once as CREDENTIAL_REFUSED');
-  const walked = [];
-  const r403 = await routeChat({ messages: msg, apiKey: 'k', config, fetchImpl: async (u, i) => { const model = JSON.parse(i.body).model; walked.push(model); return walked.length === 1 ? { ok: false, status: 403, json: async () => ({ error: { message: `${model} is only available on agentic harnesses` } }) } : { ok: true, status: 200, json: async () => ({ model, choices: [{ message: { content: 'ok' } }], usage: { cost: 0 } }) }; } });
-  if (r403.status !== 'OK' || walked.length !== 2) errors.push('router: a model-specific 403 stopped the walk instead of trying the next free model');
+  try { await run({ fetchImpl: resp(200, { model: 'openai/gpt-4o-mini', choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) }); } catch (e) { threw = e instanceof PaidCostError; }
+  if (!threw) errors.push('router: an answer from a model off the plan did not throw');
+  const ok = await run({ fetchImpl: resp(200, { model: FREE, choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) });
+  if (ok.status !== 'OK' || ok.model !== FREE || ok.lane !== 'openrouter_free' || ok.content !== 'hi' || ok.cost_usd !== 0) errors.push('router: a $0 answer from the plan was not returned as OK');
   let fetched = false;
-  const nokey = await routeChat({ messages: msg, apiKey: '', config, fetchImpl: async () => { fetched = true; return {}; } });
-  if (nokey.stop !== 'NO_FREE_MODEL_KEY' || fetched) errors.push('router: no key did not end in NAMED_STOP without a network call');
-  for (const bad of [{ ...config, policy: { ...config.policy, max_cost_usd: 0.01 } }, { ...config, policy: { ...config.policy, paid_fallback: true } }, { ...config, models: [...config.models.slice(0, 2), { id: 'openai/gpt-4o-mini', context_length: 128000, pricing: { prompt: '0.00000015', completion: '0.0000006' } }] }]) {
+  const nokey = await run({ env: {}, fetchImpl: async () => { fetched = true; return {}; } });
+  if (nokey.status !== 'NAMED_STOP' || nokey.stop !== 'FREE_MODEL_KEY_MISSING' || fetched) errors.push(`router: no key did not end in NAMED_STOP FREE_MODEL_KEY_MISSING without a network call (got ${nokey.stop}, fetched=${fetched})`);
+  resetFreeReader({ plan: true });
+  const noplan = await routeChat({ messages: msg, config, env, fetchImpl: async () => { throw new Error('offline'); } });
+  if (noplan.status !== 'NAMED_STOP' || noplan.stop !== 'MODEL_PLAN_UNREADABLE') errors.push(`router: an unreadable model plan did not end in NAMED_STOP MODEL_PLAN_UNREADABLE (got ${noplan.status} ${noplan.stop})`);
+  const priced = await checkLivePricing({ check: async () => { throw new Error('offline'); } });
+  if (priced.state !== 'FAIL') errors.push('router: an unreadable pricing check counted as free');
+  for (const bad of [{ ...config, policy: { ...config.policy, max_cost_usd: 0.01 } }, { ...config, policy: { ...config.policy, paid_fallback: true } }, { ...config, models: [{ id: 'openai/gpt-4o-mini' }] }]) {
     let refusedLoad = false;
-    try { await routeChat({ messages: msg, apiKey: 'k', config: bad, fetchImpl: failing }); } catch (e) { refusedLoad = e.code === 'POLICY_REFUSED'; }
-    if (!refusedLoad) errors.push('router: a non-$0 policy was loaded instead of refused');
+    try { await routeChat({ messages: msg, apiKey: 'k', config: bad, plan, env, fetchImpl: failing }); } catch (e) { refusedLoad = e.code === 'POLICY_REFUSED'; }
+    if (!refusedLoad) errors.push('router: a non-$0 policy, or a config with its own model list, was loaded instead of refused');
   }
   const secret = 'sk-or-v1-validator-secret-0123456789';
   const kinfo = await describeKey({ apiKey: secret, fetchImpl: resp(200, { data: { label: 'sk-or-v1-val...789', limit: 0, usage: 0, is_free_tier: false, limit_remaining: 0, extra: secret } }) });
   if (kinfo.key_label !== 'sk-or-v1-val...789' || JSON.stringify(kinfo).includes(secret)) errors.push('router: describeKey did not return the label alone, or leaked the key');
   const kref = await describeKey({ apiKey: secret, fetchImpl: resp(401, { error: { message: 'disabled' } }) });
   if (kref.key_state !== 'REFUSED') errors.push('router: a refused key was not described as REFUSED');
-  notes.push(`router behaviour: 11 cases`);
+  notes.push(`router behaviour: 12 cases on the shared reader, kind ${PLAN_KIND}`);
 }
 
 // 7. The rule is written where the next agent reads it ------------------------
@@ -244,4 +254,4 @@ if (errors.length) {
   for (const e of errors) console.error(` - ${e}`);
   process.exit(1);
 }
-console.log(`zero-paid-llm: PASS — ${policy.models.length} $0 models (snapshot ${config.pricing_snapshot.date}), ${codeFiles.length} code files scanned, provider callers: ${callers.join(', ')}; ${scheduledCount} scheduled workflows clear, ${routerSteps} free-router step(s); ${lanes.length} paid lane(s) dispatch-only behind confirm_paid and refusing without it; ${notes.join('; ')}`);
+console.log(`zero-paid-llm: PASS — models from the model plan (kind ${PLAN_KIND}), ${codeFiles.length} code files scanned, provider callers: ${callers.join(', ')}; ${scheduledCount} scheduled workflows clear, ${routerSteps} free-router step(s); ${lanes.length} paid lane(s) dispatch-only behind confirm_paid and refusing without it; ${notes.join('; ')}`);
