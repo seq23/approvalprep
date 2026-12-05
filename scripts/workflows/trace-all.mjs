@@ -51,7 +51,9 @@ const traces = files.map(file => {
   // checks out the default branch before it publishes; what this repo hands it is
   // post_build_command and commit_command. Those scripts are folded in as run: steps, so
   // their npm scripts are resolved and their push is judged like any other main writer.
-  const searchLoopCaller = /uses:\s*seq23\/search-loop\/\.github\/workflows\/search-loop\.yml@[a-f0-9]{40}\s*$/m.test(text) && /engine_ref:\s*v1\s*$/m.test(text);
+  // Pinned exactly (5 Dec 2026): the wrapper by its full commit, the engine by its release tag (v1.18.0),
+  // never the floating v1 that moves under the site unseen.
+  const searchLoopCaller = /uses:\s*seq23\/search-loop\/\.github\/workflows\/search-loop\.yml@[a-f0-9]{40}\s*$/m.test(text) && /engine_ref:\s*v\d+\.\d+\.\d+\s*$/m.test(text);
   // A caller of a shared seq23 workflow (search-loop, seq-bin's ship-ready-baseline, device-gate) runs on the shared
   // workflow's runner, node and timeout; it is judged on what it hands that workflow.
   const sharedCaller = searchLoopCaller
