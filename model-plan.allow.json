@@ -1,0 +1,10 @@
+{
+  "allow": [
+    { "glob": "config/llm_routing.json", "group": "R", "reason": "the $0 routing policy the free router reads; its models come from the plan" },
+    { "glob": "scripts/llm/free_router.mjs", "group": "R", "reason": "thin reader over search-loop/free-reader: kind 4 lanes from chains.json" },
+    { "glob": "scripts/llm/validate_zero_paid_llm.mjs", "group": "D", "reason": "the zero-paid guard: its patterns and fixtures name models" },
+    { "glob": "scripts/llm_citation_probe.mjs", "group": "C", "reason": "citation probe: asks an answer engine and records whether it cites us; the engine is what is measured" },
+    { "glob": "data/signals/llm_citation_observations.json", "group": "D", "reason": "recorded probe observations: data naming the engine asked, not a caller" },
+    { "glob": "data/queries/evidence/evidence_queries.json", "group": "D", "reason": "recorded evidence queries: data naming the engine asked, not a caller" }
+  ]
+}
