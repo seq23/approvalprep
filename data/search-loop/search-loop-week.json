@@ -2,50 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-05T19:12:45.321Z",
+  "generated_at": "2026-12-06T19:14:29.703Z",
   "state": "running",
   "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 196,
+  "ai_bot_hits": 242,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 50,
-  "redirected": [
-    {
-      "query": "credit repair cost per month",
-      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-29"
-    },
-    {
-      "query": "credit repair price list",
-      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
-      "matched_by": "same 4 intent words plus modifiers",
-      "at": "2026-11-29"
-    },
-    {
-      "query": "are credit repair companies worth it",
-      "strengthen": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-29"
-    },
-    {
-      "query": "how much is credit repair",
-      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-29"
-    },
-    {
-      "query": "does credit repair really cost money",
-      "strengthen": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-29"
-    }
-  ],
+  "held_by_cap": 60,
+  "redirected": [],
   "cap": {
     "max_live_pages": 28,
     "live": 31,
@@ -54,7 +23,7 @@
   },
   "notes": [
     "BUILD held by the cap: 31 live engine page(s), cap 28 (down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 12 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 11 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -126,7 +95,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 10,
+    "configured": 14,
     "built": [],
     "strengthened": [],
     "answered_by": [],
@@ -172,8 +141,24 @@
       {
         "query": "one time credit checklist before applying for car loan or mortgage",
         "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "where to mail credit dispute letter to each credit bureau",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "credit bureau verified dispute but account is wrong what next",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "credit report checklist before applying for a mortgage",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "rental application denied due to credit report how to dispute",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/47558238039"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/47690169187"
 }
