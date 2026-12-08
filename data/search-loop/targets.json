@@ -1,17 +1,17 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "approvalprep.com",
-  "week": "2026-W49",
-  "generated_at": "2026-12-01T00:02:11.969Z",
+  "week": "2026-W50",
+  "generated_at": "2026-12-08T00:28:52.838Z",
   "sources": {
-    "search_console": "ok: 12 rows",
+    "search_console": "ok: 11 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 17 rows",
-    "easy_wins": "ok: 2 easy win(s) in Search Console",
+    "bing_webmaster": "ok: 22 rows",
+    "easy_wins": "ok: 3 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 128 of 150 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "relevance_screen": "ok: kept 131 of 150 (free model)",
+    "top10": "ok: 15 top-10 read(s) via brave"
   },
   "targets": [
     {
@@ -105,6 +105,36 @@
       ]
     },
     {
+      "query": "where to mail credit dispute letter to each credit bureau",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "where to mail credit dispute letter to each credit bureau",
+        "wants": [
+          "mailing address",
+          "what to include",
+          "free"
+        ],
+        "key": "bureau credit credit dispute each lett mail where"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
       "query": "free credit dispute letter generator that works",
       "variants": [],
       "signals": {
@@ -120,34 +150,6 @@
           "no signup"
         ],
         "key": "credit dispute free generator lett work"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "credit dispute letter app with no monthly subscription",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": false,
-        "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "seed": {
-        "query": "credit dispute letter app with no monthly subscription",
-        "wants": [
-          "one-time payment"
-        ],
-        "key": "app credit dispute lett monthly no subscription"
       },
       "scores": {
         "striking": 10,
@@ -275,6 +277,98 @@
       "lane": "striking",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "credit bureau verified dispute but account is wrong what next",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "credit bureau verified dispute but account is wrong what next",
+        "wants": [
+          "second dispute letter",
+          "dispute with lender",
+          "free"
+        ],
+        "key": "account bureau but credit dispute next verifi wrong"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "credit report checklist before applying for a mortgage",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "credit report checklist before applying for a mortgage",
+        "wants": [
+          "checklist",
+          "fix errors",
+          "free"
+        ],
+        "key": "apply before checklist credit mortgage report"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "rental application denied due to credit report how to dispute",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "dispute credit report yourself",
+      "seed": {
+        "query": "rental application denied due to credit report how to dispute",
+        "wants": [
+          "dispute letter",
+          "free report",
+          "no subscription"
+        ],
+        "key": "application credit deni dispute due rental report"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
       ]
     },
@@ -1255,7 +1349,7 @@
       ]
     },
     {
-      "query": "credit repair letters",
+      "query": "credit repair fraud",
       "variants": [],
       "signals": {
         "words": 3,
@@ -1277,22 +1371,16 @@
       ]
     },
     {
-      "query": "letter of explanation why no itr",
+      "query": "what is a letter of explanation for address",
       "variants": [],
       "signals": {
-        "words": 6,
-        "question": false,
+        "words": 8,
+        "question": true,
         "google_suggest": true,
         "neighbour": {
-          "sim": 0.5,
+          "sim": 0.67,
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 2,
-          "parts_rows": 1
         },
         "top10": {
           "provider": "brave",
@@ -1300,47 +1388,81 @@
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 2,
+            "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 2,
+            "thin_or_old": 3,
             "exact_answer": 4
           },
           "reasons": [
-            "top 10: 0 directories, 2 forums, 0 off-target national, 2 thin or old, 4 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 4 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 25,
-        "can_be_one": 66.7
+        "striking": 30,
+        "can_be_one": 42.7
       },
-      "score": 66.7,
+      "score": 42.7,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 2",
-        "weak top 10 (0.23): 0 directories, 2 forums, 0 off-target national, 2 thin or old, 4 answer the exact question",
+        "weak top 10 (0.23): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 4 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "letter of explanation for address variation",
+      "query": "what is letter of explanation address verification",
       "variants": [],
       "signals": {
-        "words": 6,
-        "question": false,
+        "words": 7,
+        "question": true,
         "google_suggest": true,
         "neighbour": {
           "sim": 0.5,
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
         },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 2,
-          "parts_rows": 1
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.31,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 3,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 39.9
+      },
+      "score": 39.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0.31): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "letter of explanation credit",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "what is letter of explanation",
+          "why": "top 2 with 1 impressions"
         },
         "top10": {
           "provider": "brave",
@@ -1348,42 +1470,40 @@
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 0,
+            "forums": 1,
             "off_target_national": 0,
-            "thin_or_old": 4,
-            "exact_answer": 4
+            "thin_or_old": 0,
+            "exact_answer": 5
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 4 thin or old, 4 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
           ]
         }
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 63.5
+        "can_be_one": 39.5
       },
-      "score": 63.5,
+      "score": 39.5,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 2",
-        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 4 thin or old, 4 answer the exact question",
+        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 5 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "credit report explanation letter sample",
+      "query": "letter of explanation template",
       "variants": [],
       "signals": {
-        "words": 5,
+        "words": 4,
         "question": false,
         "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 2,
-          "parts_rows": 1
+        "neighbour": {
+          "sim": 0.67,
+          "of": "what is letter of explanation",
+          "why": "top 2 with 1 impressions"
         },
         "top10": {
           "provider": "brave",
@@ -1394,65 +1514,105 @@
             "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 1,
-            "exact_answer": 1
+            "exact_answer": 4
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 4 answer the exact question"
           ]
         }
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 43.2
+        "can_be_one": 36.7
       },
-      "score": 43.2,
+      "score": 36.7,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 2",
-        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
+        "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 4 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "letter of explanation credit inquiry template",
+      "query": "letter of explanation format",
       "variants": [],
       "signals": {
-        "words": 6,
+        "words": 4,
         "question": false,
         "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 2,
-          "parts_rows": 1
+        "neighbour": {
+          "sim": 0.67,
+          "of": "what is letter of explanation",
+          "why": "top 2 with 1 impressions"
         },
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.08,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 3
+            "thin_or_old": 1,
+            "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 3 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 40
+        "can_be_one": 36.7
       },
-      "score": 40,
+      "score": 36.7,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 2",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 3 answer the exact question",
+        "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to make letter of explanation",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "what is letter of explanation",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 36.7
+      },
+      "score": 36.7,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1511,7 +1671,21 @@
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 30,
@@ -1522,32 +1696,7 @@
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "letter of explanation template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "what is letter of explanation",
-          "why": "top 2 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1563,7 +1712,21 @@
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 25,
@@ -1574,32 +1737,7 @@
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to make letter of explanation",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "what is letter of explanation",
-          "why": "top 2 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1615,7 +1753,21 @@
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 6
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 6 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 30,
@@ -1626,14 +1778,15 @@
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 6 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "what is a credit letter of explanation",
+      "query": "how to reply letter of explanation",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 6,
         "question": true,
         "google_suggest": true,
         "neighbour": {
@@ -1641,7 +1794,21 @@
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 2,
+            "exact_answer": 5
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 5 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 30,
@@ -1652,6 +1819,7 @@
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 5 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1667,7 +1835,21 @@
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 25,
@@ -1678,6 +1860,48 @@
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what is a letter of explanation for derogatory credit",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "what is letter of explanation",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 5
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 5 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 1 thin or old, 5 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1699,7 +1923,21 @@
           "of": "admin letter",
           "why": "top 1 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 10
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 10 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 30,
@@ -1710,14 +1948,15 @@
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"admin letter\" (top 1 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 10 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "what is a letter of explanation for derogatory credit",
+      "query": "what is letter of explanation credit inquiry",
       "variants": [],
       "signals": {
-        "words": 9,
+        "words": 7,
         "question": true,
         "google_suggest": true,
         "neighbour": {
@@ -1725,7 +1964,21 @@
           "of": "what is letter of explanation",
           "why": "top 2 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 1
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 1 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 30,
@@ -1736,6 +1989,7 @@
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"what is letter of explanation\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 1 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1852,6 +2106,34 @@
       ]
     },
     {
+      "query": "loan letters",
+      "variants": [
+        "what is loan letter"
+      ],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "admin letter",
+          "why": "top 1 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"admin letter\" (top 1 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
       "query": "how to write letter of explanation for mortgage",
       "variants": [],
       "signals": {
@@ -1899,6 +2181,166 @@
     },
     {
       "query": "what documents do you need to apply for an apartment",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what does deposit mean on bank statement",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how do i get business funding",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to bring to an apartment application",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to get approved as a first time renter",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to get approved for an apartment as a first time renter",
+      "variants": [],
+      "signals": {
+        "words": 12,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to get references as a first time renter",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to get an apartment as a first time renter",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to get a rental as a first time renter",
       "variants": [],
       "signals": {
         "words": 10,
@@ -2783,234 +3225,9 @@
       "reasons": [
         "autocomplete demand (google/bing)"
       ]
-    },
-    {
-      "query": "how to write a hardship letter for mortgage",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to write a hardship letter for financial assistance",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to write a hardship letter for mortgage assistance",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to write a hardship letter for rental assistance",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to write a hardship letter for medical bills",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to show proof of income",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to provide proof of income",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to show proof of income if paid in cash",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to show proof of income without pay stubs",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to show proof of income for self employed",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
     }
   ],
   "strengthen": [
-    {
-      "query": "credit letters",
-      "variants": [
-        "what is credit letters"
-      ],
-      "signals": {
-        "words": 2,
-        "question": false,
-        "gsc_position": 22,
-        "gsc_impressions": 1,
-        "gsc_page": "https://approvalprep.com/credit-letter-kit/",
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "admin letter",
-          "why": "top 1 with 1 impressions"
-        }
-      },
-      "scores": {
-        "striking": 33.5,
-        "can_be_one": 27.5
-      },
-      "score": 33.5,
-      "page": "/questions/how-to-send-letters-to-credit-bureaus/"
-    },
     {
       "query": "is credit repair worth it",
       "variants": [],

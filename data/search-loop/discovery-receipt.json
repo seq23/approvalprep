@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "approvalprep.com",
-  "week": "2026-W49",
-  "generated_at": "2026-12-01T00:02:11.969Z",
+  "week": "2026-W50",
+  "generated_at": "2026-12-08T00:28:52.838Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -31,34 +31,34 @@
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 5,
-      "ok": 5,
+      "calls": 15,
+      "ok": 15,
       "failed": 0,
       "cost_usd": 0
     }
   },
   "sources": {
-    "search_console": "ok: 12 rows",
+    "search_console": "ok: 11 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 17 rows",
-    "easy_wins": "ok: 2 easy win(s) in Search Console",
+    "bing_webmaster": "ok: 22 rows",
+    "easy_wins": "ok: 3 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 128 of 150 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "relevance_screen": "ok: kept 131 of 150 (free model)",
+    "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 264,
+    "planned": 251,
     "asked": 157,
     "topics": 30,
     "topics_asked": 30,
     "priority_topics": 12,
-    "priority_targets": 46
+    "priority_targets": 47
   },
   "notes": [
-    "autocomplete stopped at its budget of 160 calls (157 of 264 planned questions asked)"
+    "autocomplete stopped at its budget of 160 calls (157 of 251 planned questions asked)"
   ],
-  "competition": "ok: 5 top-10 read(s) via brave",
+  "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
     "pulled": "ok: 0 row(s)",
     "candidates": 0,
@@ -70,8 +70,8 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 19,
-    "striking": 109,
+    "can_be_one": 21,
+    "striking": 110,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -80,13 +80,13 @@
     }
   },
   "counts": {
-    "candidates": 417,
-    "targets": 128,
-    "strengthen_candidates": 7,
+    "candidates": 411,
+    "targets": 131,
+    "strengthen_candidates": 6,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 10,
-    "queued": 9
+    "configured": 14,
+    "queued": 12
   }
 }

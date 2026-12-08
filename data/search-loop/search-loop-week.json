@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W49",
+  "week": "2026-W50",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-06T19:14:29.703Z",
+  "generated_at": "2026-12-08T00:28:52.838Z",
   "state": "running",
   "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 242,
+  "ai_bot_hits": 370,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -16,14 +16,16 @@
   "held_by_cap": 60,
   "redirected": [],
   "cap": {
-    "max_live_pages": 28,
+    "max_live_pages": 25,
     "live": 31,
     "room": 0,
-    "why": "down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before"
+    "why": "down from 28 to 25: Google impressions fell to 24 in the last 28 days from 57 in the 28 before"
   },
   "notes": [
-    "BUILD held by the cap: 31 live engine page(s), cap 28 (down from 32 to 28: Google impressions fell to 29 in the last 28 days from 49 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 11 page(s) due, 1 checked, 0 changed"
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "cap: down from 28 to 25: Google impressions fell to 24 in the last 28 days from 57 in the 28 before",
+    "BUILD held by the cap: 31 live engine page(s), cap 25 (down from 28 to 25: Google impressions fell to 24 in the last 28 days from 57 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 10 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -38,7 +40,7 @@
     },
     "striking": {
       "pages": 31,
-      "measured": 27,
+      "measured": 29,
       "top3": 0,
       "hit_rate": 0
     },
@@ -49,7 +51,7 @@
       "demand": 10
     },
     "weight_changes": [],
-    "competition": "ok: 5 top-10 read(s) via brave"
+    "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
     "read": "ok",
@@ -103,15 +105,15 @@
       {
         "query": "app to write credit dispute letters",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      },
+      {
+        "query": "credit dispute letter app with no monthly subscription",
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       }
     ],
     "queued": [
       {
         "query": "free credit dispute letter generator that works",
-        "reason": "on this week's list for BUILD"
-      },
-      {
-        "query": "credit dispute letter app with no monthly subscription",
         "reason": "on this week's list for BUILD"
       },
       {
@@ -144,21 +146,21 @@
       },
       {
         "query": "where to mail credit dispute letter to each credit bureau",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "credit bureau verified dispute but account is wrong what next",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "credit report checklist before applying for a mortgage",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "rental application denied due to credit report how to dispute",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/47690169187"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/47953992939"
 }
