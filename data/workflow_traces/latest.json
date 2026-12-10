@@ -1,12 +1,12 @@
 {
   "schemaVersion": "4.4.0",
-  "generatedAt": "2026-12-05T19:32:51.319Z",
+  "generatedAt": "2026-12-10T18:04:19.784Z",
   "status": "COMPLETE_FIXTURE_TRACE",
   "workflowCount": 32,
   "manualReadyCount": 32,
-  "scheduledCount": 21,
+  "scheduledCount": 20,
   "pushTriggeredCount": 4,
-  "pullRequestTriggeredCount": 5,
+  "pullRequestTriggeredCount": 6,
   "mainWriterCount": 18,
   "fauxScenarioCount": 246,
   "allManualReady": true,
@@ -1176,9 +1176,9 @@
       "real_telemetry": false,
       "may_be_used_for_growth_claims": false,
       "manualReady": true,
-      "scheduled": true,
+      "scheduled": false,
       "pushTriggered": true,
-      "pullRequestTriggered": false,
+      "pullRequestTriggered": true,
       "hasCheckout": false,
       "hasNodeSetup": false,
       "nodeVersionOk": true,
@@ -1231,7 +1231,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "3aa87d1ddd41ab29"
+      "traceId": "502a48234e53078c"
     },
     {
       "workflow": "email-nurture.yml",

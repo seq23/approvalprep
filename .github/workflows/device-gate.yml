@@ -1,10 +1,8 @@
 # THE DEVICE GATE (docs/device-gate.md, apps/mobile/scripts/device-gate/checks.ts): ApprovalPrep's real
 # iPhone app, built in Release for the iOS Simulator from this commit, walked via seq23/device-gate v1.1.0
-# on free GitHub macOS runners. Nightly on main, by hand before each store build, and on device-gate/mutate** branches.
+# on free GitHub macOS runners. When the app changes (PR or merge to main, paths below), by hand before each store build, and on device-gate/mutate** branches.
 name: Device gate (Simulator)
 on:
-  schedule:
-    - cron: '0 8 * * *'   # 02:00 CST / 03:00 CDT
   workflow_dispatch:
     inputs:
       group:
@@ -16,8 +14,38 @@ on:
         description: 'Mutation proof: a patch name in apps/mobile/scripts/device-gate/mutations/, all, or none (the real gate)'
         default: none
         type: string
+  # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
+  # a pull request or a merge to main that touches the app or this gate, a push to device-gate/mutate*, or by
+  # hand before each store build. paths = build-paths below + the gate's own folder + this file.
+  pull_request:
+    paths:
+      - 'apps/mobile/app/**'
+      - 'apps/mobile/src/**'
+      - 'apps/mobile/assets/**'
+      - 'apps/mobile/package-lock.json'
+      - 'apps/mobile/package.json'
+      - 'apps/mobile/app.config.ts'
+      - 'apps/mobile/metro.config.js'
+      - 'apps/mobile/tsconfig.json'
+      - 'src/lib/**'
+      - 'src/data/**'
+      - 'apps/mobile/scripts/device-gate/**'
+      - '.github/workflows/device-gate.yml'
   push:
-    branches: ['device-gate/mutate**']
+    branches: [main, 'device-gate/mutate**']
+    paths:
+      - 'apps/mobile/app/**'
+      - 'apps/mobile/src/**'
+      - 'apps/mobile/assets/**'
+      - 'apps/mobile/package-lock.json'
+      - 'apps/mobile/package.json'
+      - 'apps/mobile/app.config.ts'
+      - 'apps/mobile/metro.config.js'
+      - 'apps/mobile/tsconfig.json'
+      - 'src/lib/**'
+      - 'src/data/**'
+      - 'apps/mobile/scripts/device-gate/**'
+      - '.github/workflows/device-gate.yml'
 permissions:
   contents: read
   actions: read

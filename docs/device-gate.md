@@ -2,8 +2,7 @@
 
 ApprovalPrep's real iPhone app, built in Release for the iOS Simulator from main's commit, walked by a
 robot through every journey a person uses. It runs free on GitHub's macOS runners:
-`.github/workflows/device-gate.yml`, nightly on main at 02:00 CST and by hand before each store build, never on every pull
-request (30 Nov 2026). The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
+`.github/workflows/device-gate.yml`, when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code). The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
 `apps/mobile/scripts/device-gate/`.
 
 ## What is built, and what it is not
