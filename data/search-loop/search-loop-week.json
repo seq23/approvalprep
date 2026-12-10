@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-08T22:20:12.837Z",
+  "generated_at": "2026-12-10T01:27:04.951Z",
   "state": "running",
   "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 406,
+  "ai_bot_hits": 404,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -22,8 +22,9 @@
     "why": "down from 28 to 25: Google impressions fell to 24 in the last 28 days from 57 in the 28 before"
   },
   "notes": [
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
     "BUILD held by the cap: 31 live engine page(s), cap 25 (down from 28 to 25: Google impressions fell to 24 in the last 28 days from 57 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 9 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 8 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -52,9 +53,9 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
     "week": "2026-W49",
-    "misses": 6,
+    "misses": 0,
     "strengthened": [
       {
         "id": "b3dcc11bf8e3261882fc19ebc870bf6059b1e922",
@@ -71,18 +72,6 @@
       {
         "id": "c7de7b1ad278040989bf0ac062dd739d86a5c6bd",
         "reason": "failed the gate, left as it was: shape: the body needs at least one list or table (give one section \"bullets\")"
-      },
-      {
-        "id": "8dfdd5298e786aee4ffb237dc70cfc2be7751af9",
-        "reason": "a strengthen on this page from 2026-11-27 is still settling (at most one per page per 14 days)"
-      },
-      {
-        "id": "eed8e17c33ae5d08ed4ea3560efd711e8b10f270",
-        "reason": "a strengthen on this page from 2026-11-27 is still settling (at most one per page per 14 days)"
-      },
-      {
-        "id": "98e0e41c769feb763a2508b39dd1c3b5f334ec5a",
-        "reason": "a strengthen on this page from 2026-11-27 is still settling (at most one per page per 14 days)"
       }
     ],
     "rejected": [],
@@ -160,5 +149,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/48175186898"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/48448427974"
 }
