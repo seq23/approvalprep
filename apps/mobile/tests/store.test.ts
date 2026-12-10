@@ -61,3 +61,17 @@ test('Google Play feature graphic is a 1024 x 500 RGB PNG', () => {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1024, 500]);
   assert.equal(png[25], 2, `colour type ${png[25]}`);
 });
+
+// Apple 2.3.7 (ApprovalPrep 1.0.1 rejected 10 Dec 2026): screenshots and Apple metadata other than the description
+// name no price, fee, discount or "free". The screen list is the set captured without any price on screen.
+const PRICE = /\$|\bfree\b|\bprice|\bfees?\b|\bdiscount|\bcheap|\bpay\b|\bpaid\b/i;
+const PRICE_FREE_SCREENS = new Set(['dispute-q1', 'dispute-q3-bureau', 'dispute-q4-account', 'dispute-q5-shows', 'dispute-q6-why',
+  'dispute-q7-proof', 'dispute-draft-top', 'my-letters-kit', 'my-letters-sent-detail', 'answer-record']);
+test('store shots and Apple metadata carry no price reference (Apple 2.3.7)', async () => {
+  const board = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/store-shots/storyboard.json'), 'utf8'));
+  for (const shot of [...board.appstore, ...board.play, board.feature]) {
+    for (const text of [shot.kicker, shot.head, shot.sub].filter(Boolean)) assert.doesNotMatch(text, PRICE, `"${text}" names a price`);
+    assert.ok(PRICE_FREE_SCREENS.has(shot.screen), `${shot.screen} shows a price or "free" on screen`);
+  }
+  for (const k of ['name', 'subtitle', 'keywords', 'promotional_text'] as const) assert.doesNotMatch(listing[k], PRICE, `${k} names a price`);
+});
