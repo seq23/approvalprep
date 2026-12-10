@@ -38,7 +38,10 @@ wrong size. Play shots drop the iPhone status bar.
 ## 3. Wording
 
 Headlines follow R-ADV-13 (risk brain): self-help only, never "repair" or "fix", no promise of a removal or a score,
-no competitor named, nothing the built app does not do. Shot 1 is her pick of 14-15 Nov 2026: "Dispute credit report
+no competitor named, nothing the built app does not do. Apple 2.3.7 (1.0.1 rejected 10 Dec 2026): no shot names a price, a
+fee, a discount or "free", in its headline or on the screen itself, so only screens with none on them are used (the
+dispute questions, the letter, My letters, the answer); `tests/store.test.ts` holds that list. Prices and "free" go in
+the description only. Shot 1 is her pick of 14-15 Nov 2026: "Dispute credit report
 errors yourself. One question at a time."
 
 ## 4. Getting them to the stores (by hand, never by an agent without her yes)
