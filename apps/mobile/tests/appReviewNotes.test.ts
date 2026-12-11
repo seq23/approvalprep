@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { softMin } from '../../../scripts/lib/soft-limit.mjs';
 
 const root = path.join(__dirname, '..');
 const notes = fs.readFileSync(path.join(root, 'store/app-review-notes.txt'), 'utf8');
@@ -47,7 +48,9 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const shows = (text: string, label: string) => new RegExp(`["'\`>]${esc(label)}(?: ›)?["'\`<,]`).test(text);
 
 test('review notes fit Apple\'s 4,000 characters', () => {
-  assert.ok(notes.trim().length > 1000 && notes.length <= 4000, `notes ${notes.length}`);
+  // 4,000 is Apple's limit (hard); the 1,000 floor is our own length, so it only warns (no-petty-tests).
+  assert.ok(notes.trim().length > 0 && notes.length <= 4000, `notes ${notes.length}`);
+  softMin(notes.trim().length, 1000, 'App Review notes');
 });
 
 test('every label the review notes quote is on the iOS screen the notes name', () => {

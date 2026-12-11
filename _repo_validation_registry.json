@@ -745,6 +745,17 @@
       "owner": "approvalprep-ops",
       "group": "growth-critical",
       "scope": "functions/api/nurture-run.js (CI bearer NURTURE_RUN_SECRET, named stop when unset) and functions/_runtime/admin-lockout.js via /api/admin/login and the x-admin-password header (10 wrong per IP per 15 min)"
+    },
+    {
+      "id": "soft-limit",
+      "npmScript": "validate:soft-limit",
+      "entrypoint": "scripts/validate/soft-limit.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "no-petty-tests: the shared soft-limit helper must warn within 10% and past a limit and never fail, or a length of our own copy turns builds red again",
+      "owner": "approvalprep-platform",
+      "group": "test-hygiene",
+      "scope": "scripts/lib/soft-limit.mjs: softMax/softMin boundaries, unmeasured values warn, never throws"
     }
   ],
   "repairPolicy": "A validator may declare repairCommand only when that command repairs the same defect the validator detects. scripts/selfheal/heal-until-clean.mjs runs it on a blocking failure and re-validates."

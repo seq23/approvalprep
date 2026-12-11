@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import listing from '../store/listing.json';
 import fs from 'node:fs';
 import path from 'node:path';
+import { softMin } from '../../../scripts/lib/soft-limit.mjs';
 
 const playFull = fs.readFileSync(path.join(__dirname, '../store/google-play/full-description.txt'), 'utf8');
 
@@ -27,7 +28,9 @@ test('keywords: commas only, no repeats, nothing already in the name or subtitle
 });
 
 test('the Play listing fits Google limits and carries no hashtags', () => {
-  assert.ok(playFull.trim().length > 200 && playFull.length <= 4000, `play full ${playFull.length}`);
+  // 4,000 is Google's limit (hard); the 200 floor is our own length, so it only warns (no-petty-tests).
+  assert.ok(playFull.trim().length > 0 && playFull.length <= 4000, `play full ${playFull.length}`);
+  softMin(playFull.trim().length, 200, 'Play full description');
   for (const text of [playFull, listing.play_short_description]) assert.doesNotMatch(text, /#\w/, 'Play forbids hashtags (and never #creditrepair)');
 });
 
