@@ -56,11 +56,20 @@ export const READY_DEADLINE_MS = 300_000;
 export class NotReady extends Error {}
 /** The ready signal, once per Simulator boot, before any judged check (ap-studio-first-open, gate run 46330347142): the
  *  build's one real install, then the app relaunched and Home → Studio tapped until the Studio answers within
- *  READY_TAP_MS: the measured signal that iOS has finished re-registering the app (searchd, assetsd, linkd, healthd,
+ *  READY_TAP_MS (then types one answer and taps Next: READY_TYPE): the measured signal that iOS has finished re-registering the app (searchd, assetsd, linkd, healthd,
  *  storekitd: about a minute after an uninstall) and that the first tap after a boot (iOS loading its accessibility
  *  code and PDFKit from a cold disk, gate run 46271888155) is behind us. Each probe is a relaunch, and the checks after
  *  it never reinstall (sim.ts cleanState), so nothing starts that clean-up again. Not settled by READY_DEADLINE_MS =
  *  NotReady. The checks' own limits and tries are unchanged: a slow screen after this is still the app's. */
+/** The first typing after a boot is part of the ready signal too (gate run 48718553490, group D, studio-rental try 1):
+ *  iOS loads its keyboard stack cold on the boot's first text box. In that try alone the device log shows a UIKit fault
+ *  ("Keyboard queue task timeout detected"), the system gesture gate timing out twice and the app logging nothing for
+ *  10 s; the end-typing tap and the Next tap after it reached the app late, 0.2 s apart, and did nothing (the box kept
+ *  its cursor, Next never ran: no blur, no push), so "Question 2" never showed. The app holds nothing back: Next is never disabled, a blank is
+ *  allowed and the answer was "Saved on this phone". Try 2, studio-loan and studio-business, on the same boot with a
+ *  warm keyboard, show none of it and pass. So the probe also types one answer and needs Next to answer in READY_TAP_MS;
+ *  the judged checks then never meet the cold keyboard. A situation with a second question, never the dispute letter. */
+export const READY_TYPE = situations.find(x => x.kind !== 'dispute' && x.fields.length > 1)!;
 export function settle(c: Ctx, now: () => number = Date.now, deadline = READY_DEADLINE_MS): string {
   const start = now(), seen: string[] = [];
   c.sim.freshInstall(c.app);
@@ -70,9 +79,21 @@ export function settle(c: Ctx, now: () => number = Date.now, deadline = READY_DE
       if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) seen.push(`probe ${n}: Home never showed`);
       else {
         c.ui.tap(HOME); const t0 = now();
-        if (c.ui.waitFor(els => find(els, 'What do you need to write?'), READY_TAP_MS, 'the Letter Studio (ready probe)', false))
-          return `ready: the Studio answered the tap in ${((now() - t0) / 1000).toFixed(1)} s on probe ${n}, ${Math.round((now() - start) / 1000)} s after the clean install`;
-        seen.push(`probe ${n}: the Studio did not answer within ${READY_TAP_MS / 1000} s`);
+        if (!c.ui.waitFor(els => find(els, 'What do you need to write?'), READY_TAP_MS, 'the Letter Studio (ready probe)', false))
+          seen.push(`probe ${n}: the Studio did not answer within ${READY_TAP_MS / 1000} s`);
+        else {
+          const tap = (now() - t0) / 1000, s = READY_TYPE, q2 = `Question 2 of ${s.fields.length}`;
+          c.ui.tap(s.label);
+          if (!c.ui.waitFor(els => find(els, `Question 1 of ${s.fields.length}`), READY_TAP_MS, 'question 1 (ready probe)', false))
+            seen.push(`probe ${n}: ${s.label} did not open within ${READY_TAP_MS / 1000} s`);
+          else {
+            c.ui.type(s.fields[0]!.label, 'TEST ready probe');
+            c.ui.tap('Next question ›'); const t1 = now();
+            if (c.ui.waitFor(els => find(els, q2), READY_TAP_MS, 'question 2 (ready probe)', false))
+              return `ready: the Studio answered the tap in ${tap.toFixed(1)} s and Next after the first typing in ${((now() - t1) / 1000).toFixed(1)} s on probe ${n}, ${Math.round((now() - start) / 1000)} s after the clean install`;
+            seen.push(`probe ${n}: "${q2}" did not answer Next after the first typing within ${READY_TAP_MS / 1000} s`);
+          }
+        }
       }
     } catch (e) { seen.push(`probe ${n}: ${(e as Error).message}`); }
     finally { c.sim.terminate(); }
