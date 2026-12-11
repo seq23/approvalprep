@@ -7,6 +7,7 @@
 // Throws AppFail when the app does the wrong thing, TestError when the harness or the Simulator could not do its part.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawn } from 'node:child_process';
 import { AppFail, run, TestError, find, norm, type Layout, type Sim, type El, type Match, type Ui } from '@seq23/device-gate';
 
 import { TABS } from '../../src/screens';
@@ -40,11 +41,27 @@ function open(c: Ctx, beforeLaunch?: () => void) {
     c.log(settle(c));
     c.ui.steps = 0;
     settled = true;
+    stallWatch(c);
   }
   c.sim.cleanState();
   beforeLaunch?.();
   c.sim.launch();
   if (!c.ui.waitFor(els => find(els, HOME), 90_000, 'Home', false)) fail(`Home never showed after launch; the screen says: ${words(c.ui.tree())}`);
+}
+/** DIAGNOSTIC ONLY (branch diag/ap-studio-stall, never merged): for 330 s after settle, sample the app's threads
+ *  back to back (3 s each) and snapshot the host's busiest processes, so the studio-credit stall names its call. */
+function stallWatch(c: Ctx) {
+  const d = join(c.work, '..', '..', 'stall-watch'); mkdirSync(d, { recursive: true });
+  const sh = `end=$((SECONDS+330)); n=0
+while [ $SECONDS -lt $end ]; do n=$((n+1)); t=$(date +%H%M%S)
+  { echo "== $(date +%T.%N)"; top -l 1 -n 15 -o cpu -stats pid,command,cpu,threads,state,mem | sed -n '1,12p;13,40p'; vm_stat | head -8; } >> "$D/top.txt" 2>&1
+  pid=$(pgrep -n -f 'ApprovalPrep.app/ApprovalPrep')
+  if [ -n "$pid" ]; then sudo -n sample "$pid" 3 1 -mayDie -file "$D/sample-$(printf %03d $n)-$t.txt" >/dev/null 2>&1 || sample "$pid" 3 1 -mayDie -file "$D/sample-$(printf %03d $n)-$t.txt" >/dev/null 2>&1; else sleep 3; fi
+done
+xcrun simctl spawn booted log show --last 7m --style compact 2>/dev/null | grep -v 'runningboard' | gzip > "$D/system.log.gz"
+echo done > "$D/DONE"`;
+  spawn('bash', ['-c', sh], { detached: true, stdio: 'ignore', env: { ...process.env, D: d } }).unref();
+  c.log(`stall-watch started: ${d}`);
 }
 /** How fast a settled Simulator answers the Home → Studio tap: the render came 0.2–0.5 s after the tap in every
  *  passing try of gate run 46330347142, and AXe reads the screen about once a second. */
