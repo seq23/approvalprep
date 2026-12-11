@@ -27,6 +27,10 @@ on:
       - 'apps/mobile/app.config.ts'
       - 'apps/mobile/metro.config.js'
       - 'apps/mobile/tsconfig.json'
+      - 'apps/mobile/scripts/release-gate.mjs'
+      - 'apps/mobile/store/events/in-app-events.json'
+      - 'data/products/products.json'
+      - 'data/products/seed_product_registry.json'
       - 'src/lib/**'
       - 'src/data/**'
       - 'apps/mobile/scripts/device-gate/**'
@@ -42,6 +46,10 @@ on:
       - 'apps/mobile/app.config.ts'
       - 'apps/mobile/metro.config.js'
       - 'apps/mobile/tsconfig.json'
+      - 'apps/mobile/scripts/release-gate.mjs'
+      - 'apps/mobile/store/events/in-app-events.json'
+      - 'data/products/products.json'
+      - 'data/products/seed_product_registry.json'
       - 'src/lib/**'
       - 'src/data/**'
       - 'apps/mobile/scripts/device-gate/**'
@@ -58,6 +66,6 @@ jobs:
     with:
       app-name: ApprovalPrep
       app-dir: apps/mobile
-      build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/package-lock.json apps/mobile/package.json apps/mobile/app.config.ts apps/mobile/metro.config.js apps/mobile/tsconfig.json src/lib src/data
+      build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/package-lock.json apps/mobile/package.json apps/mobile/app.config.ts apps/mobile/metro.config.js apps/mobile/tsconfig.json apps/mobile/scripts/release-gate.mjs apps/mobile/store/events/in-app-events.json data/products/products.json data/products/seed_product_registry.json src/lib src/data
       mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
       group: ${{ github.event.inputs.group || 'all' }}
