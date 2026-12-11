@@ -390,6 +390,17 @@
       "scope": "$0 browser-only Letter Writing Studio"
     },
     {
+      "id": "letter-check",
+      "npmScript": "validate:letter-check",
+      "entrypoint": "scripts/validate/letter-check.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "prevents a free tool that leaks letter text, grades wrongly or promises an outcome",
+      "owner": "approvalprep-ops",
+      "group": "ux-critical",
+      "scope": "$0 browser-only dispute letter checker"
+    },
+    {
       "id": "content-approval-governance",
       "npmScript": "validate:content-approval-governance",
       "entrypoint": "scripts/validate/content-approval-governance.mjs",

@@ -1,0 +1,136 @@
+---
+// The free dispute-letter checker. Everything runs in the reader's browser: the grade comes from
+// src/lib/letterCheckCore.mjs, a pure function of the pasted text. There is no form element (so a page
+// with scripts off can never submit the letter in a URL), no network call, no storage of any kind,
+// and `data-no-session-recording` keeps the session recorder off the page
+// (scripts/install_clarity.mjs), so "nothing you paste is sent to us" stays true.
+// Held by scripts/validate/letter-check.mjs.
+import { productForSku } from "../data/content";
+import { SELF_HELP_LINE, SOURCES } from "../lib/letterCheckCore.mjs";
+const kit = productForSku("credit-letter-kit");
+const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
+---
+<section class="checker-shell" data-letter-checker data-no-session-recording>
+  <div class="card checker-input">
+    <p class="eyebrow">Step 1 · Paste your letter</p>
+    <label for="letter-text"><strong>Your dispute letter</strong></label>
+    <textarea id="letter-text" data-letter-text rows="14" spellcheck="false" autocomplete="off" placeholder="Paste the whole letter here, from your name and address to your signature."></textarea>
+    <p class="fine">Nothing you paste is sent to us or saved. The check runs in this browser tab and is gone when you close it.</p>
+    <div class="hero-actions">
+      <button class="button primary-button" type="button" data-check-letter>Check my letter</button>
+      <button class="link-button" type="button" data-clear-letter>Clear</button>
+    </div>
+    <noscript><p class="fine">The checker needs JavaScript, because it runs on your device instead of on our server.</p></noscript>
+  </div>
+  <div class="card checker-result" id="your-result">
+    <p class="eyebrow">Step 2 · What to fix</p>
+    <p class="checker-status" role="status" aria-live="polite" data-check-status>Paste your letter and press “Check my letter”. Your result appears here.</p>
+    <div data-check-output hidden>
+      <h2 class="checker-grade" data-grade></h2>
+      <p data-grade-summary></p>
+      <h3>The parts a dispute letter needs</h3>
+      <ul class="checker-list" data-parts></ul>
+      <div data-flags-wrap hidden>
+        <h3>Lines that work against you</h3>
+        <ul class="checker-list" data-flags></ul>
+      </div>
+      <div data-tone-wrap hidden>
+        <h3>Tone</h3>
+        <ul class="checker-list" data-tone></ul>
+      </div>
+      <div data-tips-wrap hidden>
+        <h3>Worth knowing</h3>
+        <ul class="checker-list" data-tips></ul>
+      </div>
+      <p class="checker-timing"><strong>Applying for a loan or a lease soon?</strong> A bureau generally has 30 days to look into a dispute once it gets your letter, so mail it soon. Send it certified mail with a return receipt, and keep copies of everything (<a href={SOURCES.ftcSample.url} rel="noopener">FTC</a>).</p>
+      <div class="checker-next">
+        <p><strong>Want every letter ready to fill in?</strong> The {kit.name} is one payment and covers every letter: the bureau dispute, the direct dispute to the lender, follow-ups and goodwill requests. You fill them in and mail them yourself.</p>
+        <div class="hero-actions">
+          <a class="button secondary-button" href="/pricing/#credit-letter-kit" data-sku-link="credit-letter-kit">{kitLabel}</a>
+          <a class="link-button" href="/letter-writing-studio/">Draft free in the Letter Studio ›</a>
+        </div>
+      </div>
+      <p class="fine">This check reads the words of your letter, not their meaning. If it missed something you did write, you can ignore that line. A complete letter is not a promise of any result: the bureau checks the facts.</p>
+    </div>
+    <p class="fine checker-boundary">{SELF_HELP_LINE}</p>
+  </div>
+</section>
+
+<script>
+  import { checkLetter } from "../lib/letterCheckCore.mjs";
+
+  const root = document.querySelector<HTMLElement>("[data-letter-checker]");
+  if (root) {
+    const input = root.querySelector<HTMLTextAreaElement>("[data-letter-text]")!;
+    const status = root.querySelector<HTMLElement>("[data-check-status]")!;
+    const output = root.querySelector<HTMLElement>("[data-check-output]")!;
+    const $ = (sel: string) => root.querySelector<HTMLElement>(sel)!;
+    const item = (cls: string, mark: string, title: string, note: string) => {
+      const li = document.createElement("li");
+      li.className = cls;
+      const m = document.createElement("span");
+      m.className = "checker-mark";
+      m.setAttribute("aria-hidden", "true");
+      m.textContent = mark;
+      const body = document.createElement("span");
+      if (title) { const b = document.createElement("strong"); b.textContent = title; body.append(b, note ? " " : ""); }
+      if (note) body.append(note);
+      li.append(m, body);
+      return li;
+    };
+    const fill = (sel: string, wrap: string | null, rows: HTMLLIElement[]) => {
+      $(sel).replaceChildren(...rows);
+      if (wrap) $(wrap).hidden = rows.length === 0;
+    };
+    const run = () => {
+      const r = checkLetter(input.value);
+      if (r.grade === "empty") {
+        output.hidden = true;
+        status.hidden = false;
+        status.textContent = r.summary;
+        return;
+      }
+      status.hidden = true;
+      output.hidden = false;
+      output.dataset.result = r.grade;
+      $("[data-grade]").textContent = r.label;
+      $("[data-grade-summary]").textContent = r.summary;
+      const parts = r.parts.map((p) => p.ok ? item("ok", "✓", p.label, "") : item("fix", "!", `${p.label}: not found.`, p.fix));
+      parts.push(r.law.ok ? item("ok", "✓", r.law.optional ? "The law (optional)." : "The law cited.", r.law.note) : item("fix", "!", "The law cited:", r.law.note));
+      fill("[data-parts]", null, parts);
+      fill("[data-flags]", "[data-flags-wrap]", r.flags.map((f) => item("flag", "×", "", f.note)));
+      fill("[data-tone]", "[data-tone-wrap]", r.tone.map((t) => item("tone", "~", "", t.note)));
+      fill("[data-tips]", "[data-tips-wrap]", r.tips.map((t) => item("tip", "i", "", t.note)));
+      if (window.matchMedia("(max-width: 860px)").matches) document.getElementById("your-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    $("[data-check-letter]").addEventListener("click", run);
+    $("[data-clear-letter]").addEventListener("click", () => {
+      input.value = "";
+      output.hidden = true;
+      status.hidden = false;
+      status.textContent = "Cleared. Paste a letter to check it.";
+      input.focus();
+    });
+  }
+</script>
+
+<style is:global>
+  .checker-shell { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 860px) { .checker-shell { grid-template-columns: 1fr; } }
+  .checker-input textarea { min-height: 320px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .9rem; line-height: 1.5; }
+  .checker-grade { margin: 4px 0 6px; }
+  [data-result="ready"] .checker-grade { color: var(--done); }
+  [data-result="close"] .checker-grade { color: var(--carbon); }
+  [data-result="close"] .checker-grade, [data-result="work"] .checker-grade { background: linear-gradient(transparent 55%, var(--highlighter) 55%); display: inline; }
+  [data-result="work"] .checker-grade { color: var(--stop); }
+  .checker-list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
+  .checker-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: start; overflow-wrap: anywhere; }
+  .checker-mark { display: inline-flex; width: 22px; height: 22px; border-radius: var(--radius-sm); align-items: center; justify-content: center; font-weight: 800; font-size: .85rem; border: 1px solid var(--rule); }
+  .checker-list .ok .checker-mark { background: var(--done-soft); color: var(--done); border-color: var(--done); }
+  .checker-list .fix .checker-mark { background: var(--highlighter); color: var(--carbon); border-color: var(--carbon); }
+  .checker-list .flag .checker-mark { background: var(--stop-soft); color: var(--stop); border-color: var(--stop); }
+  .checker-next { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 14px; }
+  .checker-timing { margin-top: 14px; }
+  .checker-boundary { margin-top: 14px; }
+  .link-button { background: none; border: 0; padding: 8px 4px; min-height: 44px; font: inherit; color: var(--carbon); text-decoration: underline; cursor: pointer; }
+</style>

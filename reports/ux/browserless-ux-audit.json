@@ -2,7 +2,7 @@
   "schemaVersion": "4.2.4",
   "proof_type": "browserless_static_substitute",
   "realBrowser": false,
-  "pagesChecked": 108,
+  "pagesChecked": 109,
   "productCount": 0,
   "requiredSections": [
     "Hero",
@@ -47,6 +47,17 @@
       "conversion_role": "primary",
       "cta_policy": "guide_to_purchase",
       "primary_cta": "Start for $0",
+      "cta_allowed": true,
+      "status": "BROWSERLESS_STATIC_CHECK_READY"
+    },
+    {
+      "path": "/dispute-letter-checker",
+      "index": true,
+      "indexing": "index",
+      "page_intent": "free_tool",
+      "conversion_role": "primary",
+      "cta_policy": "guide_to_purchase",
+      "primary_cta": "Check my letter",
       "cta_allowed": true,
       "status": "BROWSERLESS_STATIC_CHECK_READY"
     },
