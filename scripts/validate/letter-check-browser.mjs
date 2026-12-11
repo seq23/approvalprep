@@ -71,6 +71,8 @@ try {
     const badParts = await page.locator("[data-parts] li").count();
     const badFixes = await page.locator("[data-parts] li.fix").count();
     if (badParts !== 7 || badFixes !== 7) problems.push(`${width}px bad letter: expected 7 part lines all to fix, got ${badParts} lines, ${badFixes} to fix`);
+    const toFix = await page.locator("[data-parts] li.fix, [data-flags] li").count();
+    if (!new RegExp(`^${toFix} things to fix`, "m").test(bad)) problems.push(`${width}px bad letter: the count of things to fix does not match the ${toFix} lines shown`);
     if (!(await page.locator("[data-flags-wrap]").isVisible()) || (await page.locator("[data-flags] li").count()) < 3) problems.push(`${width}px bad letter: red flags not shown`);
     if (!/Section 609/.test(bad) || !/not a right to have items deleted/.test(bad)) problems.push(`${width}px bad letter: the 609 fix is not shown`);
     const kit = page.locator('a[href="/pricing/#credit-letter-kit"]');
@@ -84,9 +86,17 @@ try {
     if ((await page.locator("[data-parts] li.ok").count()) !== 7) problems.push(`${width}px good letter: not every part ticked`);
     if (await page.locator("[data-flags-wrap]").isVisible()) problems.push(`${width}px good letter: an empty red-flag list is shown`);
 
+    // The self-help line sits inside the result card, beside the grade (R-ADV-13).
+    if (!/Self-help templates\. Not legal or financial advice\. We do not contact bureaus or creditors for you\./.test(good)) problems.push(`${width}px: the self-help line is not beside the result`);
+    // Nothing kept on the device either: no storage or cookie holds any of the letter.
+    const kept = await page.evaluate(() => JSON.stringify({ l: { ...localStorage }, s: { ...sessionStorage }, c: document.cookie }));
+    if (SECRETS.test(kept)) problems.push(`${width}px: the letter was stored on the device`);
+
     await page.click("[data-clear-letter]");
     if (await page.locator("[data-check-output]").isVisible()) problems.push(`${width}px: Clear leaves the result on screen`);
 
+    // The leak check is not empty: the page's own analytics beacon was seen, and it is checked too.
+    if (!seen.some((s) => s.url.includes("/api/track-event"))) problems.push(`${width}px: no analytics beacon seen, so the leak check proved nothing`);
     const leaks = seen.filter((s) => SECRETS.test(s.body) || SECRETS.test(decodeURIComponent(s.url)));
     if (leaks.length) problems.push(`${width}px: letter text left the page: ${leaks.map((s) => s.url).join(", ")}`);
     // The site's fonts load from Google Fonts on every page (a GET for a stylesheet, before anything

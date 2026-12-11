@@ -46,7 +46,7 @@ const PARTS = [
     test: (t) => anySentence(t,
       /\b(inaccurate|incorrect|wrong|not mine|never (been |was )?late|on time|paid (in full|off)|was paid|duplicate|not my account|never opened|identity theft|fraudulent|error|mistake|should (show|read|say|be)|reported as|shows? (as|that|a|me)|listed as)\b/i,
       /(\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\b|\b\d{1,2}\/\d{1,2}|\b(19|20)\d{2}\b|\$\s?\d|\bshould (show|read|say|be)\b|\bnot mine\b|\bnever opened\b|\bduplicate\b)/i),
-    fix: "Say what the report shows and what is wrong with it, with the date or amount, and what it should say instead. One clear sentence per item.",
+    fix: "Say what the report shows, what is wrong with it and what it should say instead, with the date or amount. For example: \"The Capital One account ending in 4471 shows a 60-day late payment in March 2026. I paid on time on March 3, 2026, as my bank statement shows.\"",
   },
   {
     id: "ask",
@@ -167,5 +167,8 @@ export function checkLetter(input) {
   if (!BUREAU.test(text)) tips.push({ id: "no-bureau", note: "We did not find Equifax, Experian or TransUnion in the letter. If it goes to a bureau, address it to that bureau's dispute address. If it goes to the lender or collector, that is a direct dispute and fits too." });
   const missing = parts.filter((p) => !p.ok).length;
   const grade = flags.length || missing > 2 ? "work" : missing || !law.ok ? "close" : "ready";
-  return { grade, ...GRADES[grade], words, parts, law, flags, tone, tips };
+  // A count first, so a stressed reader on a phone knows how much is left before the list.
+  const fixes = missing + (law.ok ? 0 : 1) + flags.length; // one per line marked ! or × on screen
+  const summary = grade === "ready" ? GRADES.ready.summary : `${fixes} ${fixes === 1 ? "thing" : "things"} to fix, each with what to change, below.`;
+  return { grade, ...GRADES[grade], summary, fixes, words, parts, law, flags, tone, tips };
 }
