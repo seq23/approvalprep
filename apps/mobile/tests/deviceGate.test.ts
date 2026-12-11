@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync, mkdir
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, caught, decide, evidenced, AppFail, Sim, TestError, filesUnder, Ui, clear, elements, find, keyboard, matches, region, type Attempt, type AxNode, type El, type Match } from '@seq23/device-gate';
-import { CHECKS, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, READY_TYPE, type Ctx } from '../scripts/device-gate/checks';
 import { parseKitTemplates, renderKitLetter } from '../src/kitTemplates';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -354,7 +354,9 @@ test('a check starts on a clean app state made without reinstalling: the build i
   // On a cold Simulator boot, the first check installs & settles once, then subsequent checks only clean + launch.
   coldBoot();
   const coldCalls: string[] = [];
-  const cold = fakeCtx(how => how === 'launch' ? [el(HOME)] : [el('What do you need to write?')],
+  const n = READY_TYPE.fields.length;
+  const cold = fakeCtx((how, what) => how === 'launch' ? [el(HOME)] : what === HOME ? [el('What do you need to write?'), el(READY_TYPE.label)]
+    : what === READY_TYPE.label ? [el(`Question 1 of ${n}`), el('Next question ›')] : what === 'Next question ›' ? [el(`Question 2 of ${n}`)] : [el('What do you need to write?')],
     { freshInstall: () => coldCalls.push('install'), cleanState: () => coldCalls.push('clean') });
   const origLaunch = cold.ctx.sim.launch;
   (cold.ctx.sim as { launch: () => void }).launch = () => { coldCalls.push('launch'); origLaunch(); };
@@ -384,13 +386,22 @@ test('cleanState deletes every file the app wrote, keeps the container metadata,
 
 test('ready signal: one clean install per boot, then relaunch probes until the Studio answers a tap fast; never settled is a NAMED STOP (ap-studio-first-open)', () => {
   // Fake Simulator: each probe costs 20 s; the Studio answers within the probe limit only from probe `readyAt` on.
-  const make = (readyAt: number) => {
-    let t = 0, probe = 0; const calls: string[] = [], limits: number[] = [];
+  // The first typing answers Next only from probe `typedAt` on (a cold keyboard: gate run 48718553490, studio-rental try 1).
+  const make = (readyAt: number, typedAt = 1) => {
+    let t = 0, probe = 0, screen = 'home'; const calls: string[] = [], limits: number[] = [];
+    const q = READY_TYPE.fields.length;
     const c = {
-      sim: { freshInstall: () => calls.push('install'), launch: () => { probe++; t += 20_000; calls.push('launch'); }, terminate: () => calls.push('terminate') },
+      sim: { freshInstall: () => calls.push('install'), launch: () => { probe++; t += 20_000; screen = 'home'; calls.push('launch'); }, terminate: () => calls.push('terminate') },
       ui: { waitFor: (pick: (els: unknown[]) => unknown, ms: number) => { limits.push(ms);
-          return pick([{ text: HOME, role: 'button' }, ...(probe >= readyAt ? [{ text: 'What do you need to write?' }] : [])]) ?? undefined; },
-        tap: (m: unknown) => calls.push(`tap ${String(m)}`), tree: () => [] },
+          const els = screen === 'home' ? [{ text: HOME, role: 'button' }] : screen === 'studio' ? [{ text: 'What do you need to write?' }]
+            : [{ text: `Question ${screen === 'q2' ? 2 : 1} of ${q}` }];
+          return pick(els) ?? undefined; },
+        tap: (m: unknown) => { calls.push(`tap ${String(m)}`);
+          if (m === HOME && probe >= readyAt) screen = 'studio';
+          else if (m === READY_TYPE.label && screen === 'studio') screen = 'q1';
+          else if (m === 'Next question ›' && screen === 'q1' && calls.includes(`type ${READY_TYPE.fields[0]!.label}`) && probe >= typedAt) screen = 'q2'; },
+        type: (label: unknown, text: string) => { calls.push(`type ${String(label)}`); assert.match(text, /^TEST /, 'what the probe types is marked TEST'); },
+        tree: () => [] },
       app: 'x.app', storeApp: 'x.app', gateApp: 'x.app', work: '', log: () => {}, ocr: '', pdftext: '', misses: [] as string[] } as unknown as Ctx;
     return { c, calls, limits, now: () => t };
   };
@@ -406,6 +417,13 @@ test('ready signal: one clean install per boot, then relaunch probes until the S
   const never = make(Infinity);
   assert.throws(() => settle(never.c, never.now), (e: Error) => e instanceof NotReady && /^NAMED STOP \[GATE_SIM_NOT_READY\]/.test(e.message) && /did not answer within 5 s/.test(e.message));
   assert.ok(never.now() > READY_DEADLINE_MS && never.now() <= READY_DEADLINE_MS + 40_000, 'it gives up just past the deadline, not forever');
+  // The first typing is part of the signal: a Studio that answers while Next after the first typing does not is not ready.
+  const cold = make(1, 2);
+  assert.match(settle(cold.c, cold.now), /^ready: .*Next after the first typing.* on probe 2/);
+  assert.ok(cold.calls.includes(`type ${READY_TYPE.fields[0]!.label}`) && cold.calls.includes('tap Next question ›'));
+  assert.notEqual(READY_TYPE.kind, 'dispute'); assert.ok(READY_TYPE.fields.length > 1, 'the probe needs a second question to reach');
+  const neverTyped = make(1, Infinity);
+  assert.throws(() => settle(neverTyped.c, neverTyped.now), (e: Error) => e instanceof NotReady && /did not answer Next after the first typing within 5 s/.test(e.message));
   // A probe the harness could not make is not a ready signal either.
   const broken = make(1); (broken.c.sim as { launch: () => void }).launch = () => { throw new TestError('simctl launch failed'); };
   let t = 0; assert.throws(() => settle(broken.c, () => (t += 30_000)), /GATE_SIM_NOT_READY.*simctl launch failed/);
