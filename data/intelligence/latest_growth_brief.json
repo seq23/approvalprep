@@ -1,7 +1,62 @@
 {
   "schemaVersion": "4.2.0",
-  "generatedAt": "2026-12-08T22:37:16.243Z",
+  "generatedAt": "2026-12-11T04:45:11.226Z",
   "sourceStatus": [
+    {
+      "id": "f455bc4c-2038-4828-84ef-6c81ac97d8ad",
+      "connectorId": "authority_requirement_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-11T04:45:11.114Z",
+      "recordsImported": 81
+    },
+    {
+      "id": "f60ccb0d-e822-4273-8fd3-8c052bd8d8a6",
+      "connectorId": "growth_maintenance_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-11T04:45:11.006Z",
+      "recordsImported": 81
+    },
+    {
+      "id": "f8d616e1-7716-4cf1-b304-f1fab731a51b",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-11T04:24:53.848Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "849b1f05-af9e-4a0a-829b-8c4caa39e2b5",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-11T04:24:53.722Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 81
+    },
+    {
+      "id": "c6280063-cd79-4a7f-b91a-54fd5099aac7",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-10T01:31:16.767Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "7a14a08c-ffc2-484c-a654-9ed92d52e5ea",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-10T01:31:16.644Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 81
+    },
+    {
+      "id": "66864498-b96e-4ecb-bc50-bd90d97fe652",
+      "connectorId": "growth_brief_generation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-08T22:37:16.245Z",
+      "recordsImported": 40
+    },
     {
       "id": "cebd951f-122f-43db-aeac-3af2d465c9be",
       "connectorId": "authority_requirement_analysis",
@@ -100,61 +155,6 @@
       "ranAt": "2026-12-08T21:22:07.318Z",
       "mode": "live",
       "recordsImported": 9
-    },
-    {
-      "id": "8bf932be-6098-49c7-a29a-88d9fe549bfe",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-08T00:34:08.912Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "e06361b3-3b2f-447b-8d38-72a7be144a67",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-08T00:34:08.783Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 81
-    },
-    {
-      "id": "479714c2-8a1d-4dfe-830e-a33d8dae77ae",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-06T19:18:37.757Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "3e9aed8f-f165-4243-84a7-992d2b900820",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-06T19:18:37.621Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 81
-    },
-    {
-      "id": "4e65baf2-a429-45c9-8463-745aad03ea34",
-      "connectorId": "competitor_public_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-05T20:35:23.735Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "6e966db5-0710-4600-b145-7712b0c4f29e",
-      "connectorId": "competitor_sitemap_discovery",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-05T20:35:23.472Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "f077feb9-1a87-4d13-92b5-299e2e88b027",
-      "connectorId": "retest_outcome_evaluator",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-05T19:32:50.712Z",
-      "recordsImported": 0
     }
   ],
   "topContentOpportunities": [
@@ -580,7 +580,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/blog",
@@ -596,7 +596,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/resources",
@@ -612,7 +612,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/pricing",
@@ -628,7 +628,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/letter-of-explanation",
@@ -644,7 +644,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/letter-of-explanation/credit",
@@ -660,7 +660,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/letter-of-explanation/eviction",
@@ -676,7 +676,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/letter-of-explanation/income",
@@ -692,7 +692,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/letter-of-explanation/employment-gap",
@@ -708,7 +708,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/employment-verification-letter",
@@ -724,7 +724,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/609-dispute-letter",
@@ -740,7 +740,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/letter-of-explanation/late-payment",
@@ -756,7 +756,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/letter-of-explanation/large-deposit",
@@ -772,7 +772,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/proof-of-income-letter",
@@ -788,7 +788,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/credit-dispute-letter",
@@ -804,7 +804,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/rental-application-checklist",
@@ -820,7 +820,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/auto-loan-documents",
@@ -836,7 +836,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/car-loan-checklist",
@@ -852,7 +852,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/documents-needed-for-car-loan",
@@ -868,7 +868,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     },
     {
       "route": "/business-loan-documents",
@@ -884,7 +884,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-08T22:37:15.889Z"
+      "createdAt": "2026-12-11T04:45:11.005Z"
     }
   ],
   "hardTruth": "Low ranking potential never blocks useful onsite content. It only changes indexing, priority, and authority strategy."
