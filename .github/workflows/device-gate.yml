@@ -1,5 +1,5 @@
 # THE DEVICE GATE (docs/device-gate.md, apps/mobile/scripts/device-gate/checks.ts): ApprovalPrep's real
-# iPhone app, built in Release for the iOS Simulator from this commit, walked via seq23/device-gate v1.1.0
+# iPhone app, built in Release for the iOS Simulator from this commit, walked via seq23/device-gate v1.2.0
 # on free GitHub macOS runners. When the app changes (PR or merge to main, paths below), by hand before each store build, and on device-gate/mutate** branches.
 name: Device gate (Simulator)
 on:
@@ -54,7 +54,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   gate:
-    uses: seq23/device-gate/.github/workflows/gate.yml@fc27b091ed067249bd5b33ff67e18423f4cff006   # v1.1.0
+    uses: seq23/device-gate/.github/workflows/gate.yml@119764f37e7ce028b2b9fa28c6259c657036dc22   # v1.2.0
     with:
       app-name: ApprovalPrep
       app-dir: apps/mobile
