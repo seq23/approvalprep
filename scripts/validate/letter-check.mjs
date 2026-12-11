@@ -105,6 +105,13 @@ for (const [id, text] of Object.entries(flagged)) {
   const r = expectGrade(`flag ${id}`, text, "work");
   if (r.flags.map((f) => f.id).join() !== id) fail(`[letter-check] flag ${id}: expected only ${id}, got ${r.flags.map((f) => f.id).join(",")}`);
 }
+// Owning the account is not admitting the disputed item is accurate (Codex review, #253).
+expectGrade("own account, wrong late payment", GOOD.replace("I am writing", "Although this is my account, I am writing"), "ready");
+// Only the bureau's address, even a numbered street one, is not the sender's (Codex review, #253).
+const recipientOnly = without["name-address"].replace("Experian\nP.O. Box 4500\nAllen, TX 75013", "Experian\n475 Anton Blvd\nCosta Mesa, CA 92626");
+if (checkLetter(recipientOnly).parts.find((p) => p.id === "name-address").ok) fail("[letter-check] a letter with only the bureau's street address must be told to add its own");
+// The sender's address under the signature still counts.
+if (!checkLetter(without["name-address"] + "\n12 Oak St\nMemphis, TN 38104").parts.find((p) => p.id === "name-address").ok) fail("[letter-check] a sender address under the signature must count");
 // "copies, not originals" is the advice itself, never a flag.
 if (checkLetter(GOOD.replace("Enclosures:", "I am sending copies, not originals. Enclosures:")).flags.length) fail("[letter-check] \"copies, not originals\" must not be flagged");
 // A correct citation passes the law line; none is fine and says so.

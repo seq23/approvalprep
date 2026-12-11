@@ -20,12 +20,27 @@ const BUREAU = /\b(equifax|experian|trans\s?union)\b/i;
 const sentences = (text) => text.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
 const anySentence = (text, a, b) => sentences(text).some((s) => a.test(s) && b.test(s));
 
+// An address block is the sender's unless the lines naming it are a bureau or a company: a
+// letter that holds only the bureau's address must still be told to add its own.
+const RECIPIENT_NAME = /\b(equifax|experian|trans\s?union|llc|inc|corp(oration)?|bank|services|collections?|attn|attention|dispute (center|department)|credit (card|union))\b/i;
+function senderAddressFound(t) {
+  const lines = t.split("\n");
+  return lines.some((line, i) => {
+    if (!/\b\d{5}(?:-\d{4})?\b/.test(line)) return false;
+    let street = -1;
+    for (let k = i; k >= Math.max(0, i - 2); k--) if (/^\s*(\d+\s+\S+|p\.?\s?o\.?\s?box\b)/i.test(lines[k])) { street = k; break; }
+    if (street < 0) return false;
+    const names = lines.slice(Math.max(0, street - 3), street).join(" ");
+    return !RECIPIENT_NAME.test(names);
+  });
+}
+
 /** The parts every bureau dispute letter needs. Each test reads structure, never intent. */
 const PARTS = [
   {
     id: "name-address",
     label: "Your name and mailing address",
-    test: (t) => /\b\d{5}(?:-\d{4})?\b/.test(t) && /^\s*\d+\s+\S+.*$/m.test(t),
+    test: (t) => senderAddressFound(t),
     fix: "Put your full name and mailing address at the top, with the ZIP code. The bureau uses them to find your file and to write back.",
   },
   {
@@ -76,7 +91,7 @@ const FLAGS = [
   },
   {
     id: "accurate-item",
-    test: (t) => /\b(i know|i admit|i realize|although|even though|while)\b[^.\n]{0,60}\b(it is mine|is my account|was late|i was late|i owe|i did owe|is accurate|is correct)\b/i.test(t),
+    test: (t) => /\b(i know|i admit|i realize|although|even though|while)\b[^.\n]{0,60}\b(i was late|i paid late|i did pay late|i owe|i did owe|the (late payment|balance|item) is (accurate|correct)|it is accurate|it is correct)\b/i.test(t),
     note: "This line says the item is accurate. A dispute is for errors: accurate information can stay on your report. For a late payment you did make late, a goodwill letter to the lender is the honest route.",
   },
   {
