@@ -86,6 +86,7 @@ Scripts a job may run on the model's request, as `npm run <name> -- <args>` in t
 - `validate:runtime-product-admin` — `node scripts/validate/runtime-product-admin.mjs`
 - `validate:safe-harbor-autopublish` — `node scripts/validate/safe-harbor-autopublish.mjs`
 - `validate:schema-entity-graph` — `node scripts/validate/schema-entity-graph.mjs`
+- `validate:search-loop-product-facts` — `node scripts/validate/search-loop-product-facts.mjs`
 - `validate:security` — `node scripts/validate/security.mjs`
 - `validate:seo-hygiene:jsonld` — `node scripts/validate/seo-hygiene.mjs jsonld`
 - `validate:source-required-claims` — `node scripts/validate/source-required-claims.mjs`
