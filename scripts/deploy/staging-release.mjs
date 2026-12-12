@@ -17,7 +17,7 @@ import { decide, deployCredentials, deploymentUrlFrom, smoke, PROJECT, STAGING_B
 const stop = (code, why) => { console.error(`[staging] NAMED STOP [${code}] ${why}. Production is NOT deployed.`); process.exit(1); };
 
 const plan = decide(process.env, process.argv.slice(2));
-if (plan.action === 'skip') { if (process.env.CF_PAGES === '1') console.log(`[staging] PROBE build sees encrypted vars: ${process.env.STAGING_BUILD_PROBE ? 'yes' : 'no'}`); console.log(`[staging] skip: ${plan.reason}`); process.exit(0); }
+if (plan.action === 'skip') { console.log(`[staging] skip: ${plan.reason}`); process.exit(0); }
 if (plan.action === 'refuse') stop(plan.stop, plan.reason);
 
 const creds = deployCredentials(process.env, plan.where);
