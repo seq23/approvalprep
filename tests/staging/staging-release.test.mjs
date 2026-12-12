@@ -150,3 +150,16 @@ test('staging refuses every request when Stripe is live; production and TEST sta
     assert.match(await r.text(), /STAGING_STRIPE_NOT_TEST/);
   }
 });
+
+test('a route that answers 404 for a moment after deploy is tried again; a live checkout is never retried', async () => {
+  let coCalls = 0;
+  const flaky = fakeFetch({ '/api/create-checkout-session': () => (++coCalls === 1 ? page(404, '') : page(200, JSON.stringify({ ok: true, sessionId: 'cs_test_abc' }))) });
+  const r = await smoke('https://abc.approvalprep.pages.dev', { fetchImpl: flaky, tries: 3, pauseMs: 0 });
+  assert.equal(r.ok, true, JSON.stringify(r.checks));
+  assert.equal(coCalls, 2);
+  let liveCalls = 0;
+  const liveFetch = fakeFetch({ '/api/create-checkout-session': () => { liveCalls++; return page(200, JSON.stringify({ ok: true, sessionId: ['cs', 'live', 'x'].join('_') })); } });
+  const l = await smoke('https://abc.approvalprep.pages.dev', { fetchImpl: liveFetch, tries: 3, pauseMs: 0 });
+  assert.equal(l.stop, 'STAGING_LIVE_CHECKOUT');
+  assert.equal(liveCalls, 1);
+});

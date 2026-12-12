@@ -86,40 +86,48 @@ export async function smoke(baseUrl, { fetchImpl = fetch, tries = 6, pauseMs = 5
     }
   };
 
-  // 1. Home page: 200, a title, noindex. A fresh deployment can take a few seconds to answer.
-  let home;
-  for (let i = 0; i < tries; i++) {
-    home = await call('/', { redirect: 'manual' });
-    if (home.res?.status === 200) break;
-    if (i < tries - 1) await wait(pauseMs);
-  }
-  const robots = home.res?.headers.get('x-robots-tag') || '';
-  checks.push({
-    name: 'home',
-    ok: home.res?.status === 200 && /<title>[^<]+<\/title>/i.test(home.text || '') && /noindex/i.test(robots),
-    detail: home.error || `status ${home.res?.status}, title ${/<title>[^<]+<\/title>/i.test(home.text || '') ? 'yes' : 'no'}, x-robots-tag "${robots}"`,
-  });
+  // A fresh deployment can answer 404 on one route for a few seconds while another already works
+  // (seen 11 Dec 2026: home and catalog 200, checkout 404, then 200), so each check gets its own tries.
+  const retry = async (fn) => {
+    let r;
+    for (let i = 0; i < tries; i++) {
+      r = await fn();
+      if (r.ok) return r;
+      if (i < tries - 1) await wait(pauseMs);
+    }
+    return r;
+  };
+
+  // 1. Home page: 200, a title, noindex.
+  checks.push(await retry(async () => {
+    const home = await call('/', { redirect: 'manual' });
+    const robots = home.res?.headers.get('x-robots-tag') || '';
+    const title = /<title>[^<]+<\/title>/i.test(home.text || '');
+    return { name: 'home', ok: home.res?.status === 200 && title && /noindex/i.test(robots), detail: home.error || `status ${home.res?.status}, title ${title ? 'yes' : 'no'}, x-robots-tag "${robots}"` };
+  }));
 
   // 2. The catalog API answers from the staging bindings with live products.
-  const cat = await call('/api/products');
-  let count = 0;
-  try { count = (JSON.parse(cat.text || '{}').products || []).filter((p) => p.status === 'live').length; } catch {}
-  checks.push({ name: 'catalog', ok: cat.res?.status === 200 && count > 0, detail: cat.error || `status ${cat.res?.status}, ${count} live products` });
+  checks.push(await retry(async () => {
+    const cat = await call('/api/products');
+    let count = 0;
+    try { count = (JSON.parse(cat.text || '{}').products || []).filter((p) => p.status === 'live').length; } catch {}
+    return { name: 'catalog', ok: cat.res?.status === 200 && count > 0, detail: cat.error || `status ${cat.res?.status}, ${count} live products` };
+  }));
 
-  // 3. Checkout makes a Stripe TEST session. A live session is the worst answer there is.
-  const co = await call('/api/create-checkout-session', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-approvalprep-smoke': 'TEST staging release' },
-    body: JSON.stringify({ sku: SMOKE_SKU }),
-  });
-  let session = '';
-  try { session = String(JSON.parse(co.text || '{}').sessionId || ''); } catch {}
-  const live = session.startsWith('cs_live_');
-  checks.push({
-    name: 'checkout',
-    ok: co.res?.status === 200 && session.startsWith('cs_test_'),
-    detail: co.error || `status ${co.res?.status}, session ${session ? session.slice(0, 8) + '…' : 'none'}${live ? ' LIVE' : ''}`,
-  });
+  // 3. Checkout makes a Stripe TEST session. A live session is the worst answer there is: never retried.
+  let live = false;
+  checks.push(await retry(async () => {
+    if (live) return { name: 'checkout', ok: false, detail: 'LIVE session' };
+    const co = await call('/api/create-checkout-session', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-approvalprep-smoke': 'TEST staging release' },
+      body: JSON.stringify({ sku: SMOKE_SKU }),
+    });
+    let session = '';
+    try { session = String(JSON.parse(co.text || '{}').sessionId || ''); } catch {}
+    live = session.startsWith('cs_live_');
+    return { name: 'checkout', ok: co.res?.status === 200 && session.startsWith('cs_test_'), detail: co.error || `status ${co.res?.status}, session ${session ? session.slice(0, 8) + '…' : 'none'}${live ? ' LIVE' : ''}` };
+  }));
 
   const ok = checks.every((c) => c.ok);
   return { ok, stop: ok ? null : live ? 'STAGING_LIVE_CHECKOUT' : 'STAGING_SMOKE_RED', checks };
