@@ -40,10 +40,11 @@ Owner policy, 11 October 2026: *"nothing should be paid … cut the probes and m
 
 ## Staging before production
 
-Every production deploy runs on staging first: `npm run build` ends with
-`scripts/deploy/staging-release.mjs`, which in the Pages build of `main` migrates the staging D1,
-deploys to `https://staging.approvalprep.pages.dev` and runs a Stripe TEST smoke; any failure fails
-the build so production is never deployed. Branch previews use the staging D1/KV/R2, never
-production's. Never remove that step or point `[env.preview]` at a production binding. Held by
+Production is deployed only by `.github/workflows/release.yml`: it builds once, migrates the staging
+D1, deploys to `https://staging.approvalprep.pages.dev`, runs a Stripe TEST smoke, and only when that
+is green deploys the same build to production. Pages' automatic production builds are off and
+`npm run build` ends with `scripts/deploy/pages-build-guard.mjs`, which refuses a Pages build of
+`main`. Branch previews use the staging D1/KV/R2, never production's. The Cloudflare token lives only
+in GitHub secrets, never in a Pages or Worker variable. Held by
 `tests/staging/staging-release.test.mjs` (validator `staging-release`). How it works:
 [`docs/STAGING.md`](docs/STAGING.md).

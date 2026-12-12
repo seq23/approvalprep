@@ -3,16 +3,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { decide, deployCredentials, deploymentUrlFrom, isStagingHost, smoke } from '../../scripts/deploy/staging-lib.mjs';
+import { releasePlan, pagesBuildGuard, deployCredentials, deploymentUrlFrom, isStagingHost, smoke, liveCheck, productionIsAt } from '../../scripts/deploy/staging-lib.mjs';
 import { stagingStripeRefusal } from '../../functions/_middleware.js';
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const toml = fs.readFileSync('wrangler.toml', 'utf8');
+const workflow = fs.readFileSync('.github/workflows/release.yml', 'utf8');
+const release = fs.readFileSync('scripts/deploy/staging-release.mjs', 'utf8');
 
-test('the production build ends with the staging release, so Pages deploys only after staging is green', () => {
-  const steps = pkg.scripts.build.split('&&').map((s) => s.trim());
-  assert.equal(steps.at(-1), 'node scripts/deploy/staging-release.mjs');
-  assert.ok(steps[0].startsWith('astro build'));
+test('a Pages build of main is refused, so Pages can never deploy production around staging', () => {
+  const steps = pkg.scripts.build.split('&&').map((x) => x.trim());
+  assert.equal(steps.at(-1), 'node scripts/deploy/pages-build-guard.mjs');
+  assert.equal(pagesBuildGuard({ CF_PAGES: '1', CF_PAGES_BRANCH: 'main' }).stop, 'PAGES_PRODUCTION_BUILD_REFUSED');
+  assert.equal(pagesBuildGuard({ CF_PAGES: '1' }).stop, 'STAGING_BRANCH_UNKNOWN');
+  assert.equal(pagesBuildGuard({ CF_PAGES: '1', CF_PAGES_BRANCH: 'staging-env' }).ok, true);
+  assert.equal(pagesBuildGuard({}).ok, true);
+});
+
+test('the release workflow runs on every push to main and deploys production only through the staging release', () => {
+  assert.match(workflow, /push:\s*\n\s*branches: \[main\]/);
+  assert.match(workflow, /schedule:/);
+  assert.match(workflow, /run: node scripts\/deploy\/staging-release\.mjs --production/);
+  assert.match(workflow, /secrets\.CF_RELEASE_API_TOKEN/);
+  // Inside the release: staging deploy, then the TEST smoke and its stop, then production.
+  const staging = release.indexOf("'--branch', STAGING_BRANCH");
+  const smokeStop = release.indexOf("if (!result.ok) stop(");
+  const production = release.indexOf("'--branch', 'main'");
+  assert.ok(staging > 0 && smokeStop > staging && production > smokeStop, `order ${staging} ${smokeStop} ${production}`);
+  assert.ok(release.indexOf("if (!plan.production)") < production);
+});
+
+test('the Cloudflare token is never a Pages runtime value', () => {
+  assert.doesNotMatch(toml, /CLOUDFLARE_API_TOKEN|STAGING_DEPLOY_CF_API_TOKEN|CF_RELEASE/);
 });
 
 test('preview (staging) has its own D1, KV and R2, never production\'s, and Stripe TEST mode', () => {
@@ -27,20 +49,36 @@ test('preview (staging) has its own D1, KV and R2, never production\'s, and Stri
   assert.match(block('[env.preview.vars]'), /APP_ENV = "staging"/);
 });
 
-test('only the Pages build of main runs the release; unknown branch refuses, never skips', () => {
-  assert.equal(decide({ CF_PAGES: '1', CF_PAGES_BRANCH: 'main' }).action, 'run');
-  assert.equal(decide({ CF_PAGES: '1', CF_PAGES_BRANCH: 'staging-env' }).action, 'skip');
-  assert.equal(decide({}).action, 'skip');
-  assert.equal(decide({ CF_PAGES: '1' }).action, 'refuse');
-  assert.equal(decide({}, ['--local']).action, 'run');
+test('production deploys only from main in Actions; a Mac or another ref never deploys production', () => {
+  assert.deepEqual(releasePlan({ GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/main' }, ['--production']), { action: 'run', production: true, where: 'actions' });
+  assert.equal(releasePlan({ GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/x' }, ['--production']).stop, 'PRODUCTION_NOT_MAIN');
+  assert.equal(releasePlan({ GITHUB_ACTIONS: 'true' }, ['--production']).stop, 'PRODUCTION_NOT_MAIN');
+  assert.equal(releasePlan({}, ['--local', '--production']).stop, 'PRODUCTION_FROM_LOCAL');
+  assert.deepEqual(releasePlan({}, ['--local']), { action: 'run', production: false, where: 'local' });
+  assert.equal(releasePlan({}, []).stop, 'RELEASE_OUTSIDE_ACTIONS');
 });
 
-test('a missing token or account stops the release; a Pages build never borrows CLOUDFLARE_API_TOKEN', () => {
+test('a missing token or account stops the release', () => {
   assert.equal(deployCredentials({ CLOUDFLARE_ACCOUNT_ID: 'a' }).stop, 'STAGING_TOKEN_MISSING');
-  assert.equal(deployCredentials({ CLOUDFLARE_API_TOKEN: 't', CLOUDFLARE_ACCOUNT_ID: 'a' }, 'pages').ok, false);
-  assert.equal(deployCredentials({ STAGING_DEPLOY_CF_API_TOKEN: 't' }).stop, 'STAGING_TOKEN_MISSING');
-  assert.equal(deployCredentials({ STAGING_DEPLOY_CF_API_TOKEN: 't', CLOUDFLARE_ACCOUNT_ID: 'a' }).ok, true);
-  assert.equal(deployCredentials({ CLOUDFLARE_API_TOKEN: 't', CLOUDFLARE_ACCOUNT_ID: 'a' }, 'local').ok, true);
+  assert.equal(deployCredentials({ CLOUDFLARE_API_TOKEN: 't' }).stop, 'STAGING_TOKEN_MISSING');
+  assert.equal(deployCredentials({ CLOUDFLARE_API_TOKEN: 't', CLOUDFLARE_ACCOUNT_ID: 'a' }).ok, true);
+});
+
+test('the scheduled run skips only when production already serves this exact commit', () => {
+  const dep = (env, sha, status = 'success') => ({ environment: env, latest_stage: { status }, deployment_trigger: { metadata: { commit_hash: sha } } });
+  assert.equal(productionIsAt([dep('preview', 'a'), dep('production', 'a')], 'a'), true);
+  assert.equal(productionIsAt([dep('production', 'b')], 'a'), false);
+  assert.equal(productionIsAt([dep('production', 'a', 'failure'), dep('production', 'b')], 'a'), false);
+  assert.equal(productionIsAt([], 'a'), null);
+});
+
+test('the live check after a production deploy fails on an outage or an empty catalog, and never posts', async () => {
+  const methods = [];
+  const ok = async (url, init = {}) => { methods.push(init.method || 'GET'); return new URL(url).pathname === '/' ? new Response('<title>A</title>') : new Response(JSON.stringify({ products: [{ status: 'live' }] })); };
+  assert.equal((await liveCheck({ fetchImpl: ok, tries: 1, pauseMs: 0 })).ok, true);
+  assert.deepEqual([...new Set(methods)], ['GET']);
+  assert.equal((await liveCheck({ fetchImpl: async () => { throw new Error('down'); }, tries: 1, pauseMs: 0 })).ok, false);
+  assert.equal((await liveCheck({ fetchImpl: async (u) => new URL(u).pathname === '/' ? new Response('<title>A</title>') : new Response('{"products":[]}'), tries: 1, pauseMs: 0 })).ok, false);
 });
 
 test('the smoke only ever hits a staging deployment of this project', () => {

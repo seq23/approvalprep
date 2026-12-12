@@ -23,7 +23,7 @@
       "blockReason": "production would deploy without the staging release, previews would write to the production D1, or staging could take a live Stripe payment",
       "owner": "approvalprep-growth",
       "group": "growth-critical",
-      "scope": "build ends with scripts/deploy/staging-release.mjs; preview bindings are staging's own; the TEST smoke and the Stripe TEST guard refuse every broken answer (docs/STAGING.md)"
+      "scope": "release.yml deploys production only after the staging release and TEST smoke are green; a Pages build of main is refused; preview bindings are staging's own; the Cloudflare token is never a runtime value; the smoke and Stripe TEST guard refuse every broken answer (docs/STAGING.md)"
     },
     {
       "id": "workflow-yaml-parse",

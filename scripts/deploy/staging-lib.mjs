@@ -8,25 +8,48 @@ export const STAGING_ALIAS = `https://${STAGING_BRANCH}.${PROJECT}.pages.dev`;
 export const SMOKE_SKU = 'letter-of-explanation';
 
 /**
- * What this build must do. Only the Cloudflare Pages build of the production branch runs the staging
- * release (branch previews already run on the staging bindings); --local runs it from a Mac with a vault
- * token. A Pages build that cannot say which branch it is refuses: unknown is never "skip".
+ * What this run may do. The release runs in GitHub Actions (.github/workflows/release.yml), never in a
+ * Cloudflare runtime or build, so the Cloudflare token lives only in GitHub secrets. Production is
+ * deployed only from main with --production; --local (a Mac, vault token) deploys staging only.
+ * Anything else refuses: unknown is never "go".
  */
-export function decide(env = {}, argv = []) {
-  if (argv.includes('--local')) return { action: 'run', where: 'local' };
-  if (env.CF_PAGES !== '1') return { action: 'skip', reason: 'not a Cloudflare Pages build' };
-  const branch = String(env.CF_PAGES_BRANCH || '');
-  if (!branch) return { action: 'refuse', stop: 'STAGING_BRANCH_UNKNOWN', reason: 'CF_PAGES is set but CF_PAGES_BRANCH is empty' };
-  if (branch !== 'main') return { action: 'skip', reason: `branch preview (${branch}) already runs on the staging bindings` };
-  return { action: 'run', where: 'pages' };
+export function releasePlan(env = {}, argv = []) {
+  if (argv.includes('--local')) {
+    if (argv.includes('--production')) return { action: 'refuse', stop: 'PRODUCTION_FROM_LOCAL', reason: 'production is deployed only by the release workflow' };
+    return { action: 'run', production: false, where: 'local' };
+  }
+  if (env.GITHUB_ACTIONS !== 'true') return { action: 'refuse', stop: 'RELEASE_OUTSIDE_ACTIONS', reason: 'run it from the release workflow, or with --local for staging only' };
+  const production = argv.includes('--production');
+  if (production && env.GITHUB_REF !== 'refs/heads/main') return { action: 'refuse', stop: 'PRODUCTION_NOT_MAIN', reason: `production deploys only from main, not ${env.GITHUB_REF || 'an unknown ref'}` };
+  return { action: 'run', production, where: 'actions' };
 }
 
-/** The token the release deploys with. In a Pages build it is only STAGING_DEPLOY_CF_API_TOKEN. */
-export function deployCredentials(env = {}, where = 'pages') {
-  const token = where === 'local' ? (env.STAGING_DEPLOY_CF_API_TOKEN || env.CLOUDFLARE_API_TOKEN) : env.STAGING_DEPLOY_CF_API_TOKEN;
+/**
+ * The last step of `npm run build`. A Cloudflare Pages build of the production branch would deploy
+ * production without staging, so it is refused; branch previews (the staging environment) and every
+ * non-Pages build pass. A Pages build that cannot name its branch refuses.
+ */
+export function pagesBuildGuard(env = {}) {
+  if (env.CF_PAGES !== '1') return { ok: true, reason: 'not a Cloudflare Pages build' };
+  const branch = String(env.CF_PAGES_BRANCH || '');
+  if (!branch) return { ok: false, stop: 'STAGING_BRANCH_UNKNOWN', reason: 'CF_PAGES is set but CF_PAGES_BRANCH is empty' };
+  if (branch === 'main') return { ok: false, stop: 'PAGES_PRODUCTION_BUILD_REFUSED', reason: 'production is deployed only by the release workflow, after staging is green' };
+  return { ok: true, reason: `branch preview (${branch}) runs on the staging bindings` };
+}
+
+/** The token the release deploys with: GitHub secrets in Actions, the vault on a Mac. Never a runtime var. */
+export function deployCredentials(env = {}) {
+  const token = env.CLOUDFLARE_API_TOKEN;
   const account = env.CLOUDFLARE_ACCOUNT_ID;
-  if (!token || !account) return { ok: false, stop: 'STAGING_TOKEN_MISSING', reason: `missing ${!token ? 'STAGING_DEPLOY_CF_API_TOKEN' : 'CLOUDFLARE_ACCOUNT_ID'}` };
+  if (!token || !account) return { ok: false, stop: 'STAGING_TOKEN_MISSING', reason: `missing ${!token ? 'CLOUDFLARE_API_TOKEN' : 'CLOUDFLARE_ACCOUNT_ID'}` };
   return { ok: true, token, account };
+}
+
+/** Production is already serving this commit (the scheduled run then has nothing to do). */
+export function productionIsAt(deployments, sha) {
+  const prod = (deployments || []).find((d) => d.environment === 'production' && d.latest_stage?.status === 'success');
+  if (!prod) return null;
+  return prod.deployment_trigger?.metadata?.commit_hash === sha;
 }
 
 /** The deployment URL wrangler printed, only if it is a staging host of this project. */
@@ -100,4 +123,30 @@ export async function smoke(baseUrl, { fetchImpl = fetch, tries = 6, pauseMs = 5
 
   const ok = checks.every((c) => c.ok);
   return { ok, stop: ok ? null : live ? 'STAGING_LIVE_CHECKOUT' : 'STAGING_SMOKE_RED', checks };
+}
+
+export const PRODUCTION_URL = 'https://approvalprep.com';
+
+/**
+ * Read-only check of production after the deploy: the home page and the catalog answer. It never makes
+ * a checkout on the live site. Same rule as the smoke: an outage or a wrong answer is a failure.
+ */
+export async function liveCheck({ fetchImpl = fetch, tries = 6, pauseMs = 10000 } = {}) {
+  const checks = [];
+  for (const [name, path, test] of [
+    ['live home', '/', (res, text) => res.status === 200 && /<title>[^<]+<\/title>/i.test(text)],
+    ['live catalog', '/api/products', (res, text) => { try { return res.status === 200 && (JSON.parse(text).products || []).some((p) => p.status === 'live'); } catch { return false; } }],
+  ]) {
+    let ok = false; let detail = '';
+    for (let i = 0; i < tries && !ok; i++) {
+      try {
+        const res = await fetchImpl(`${PRODUCTION_URL}${path}`, { signal: AbortSignal.timeout(20000) });
+        const text = await res.text();
+        ok = test(res, text); detail = `status ${res.status}`;
+      } catch (e) { detail = String(e?.message || e); }
+      if (!ok && i < tries - 1) await new Promise((r) => setTimeout(r, pauseMs));
+    }
+    checks.push({ name, ok, detail });
+  }
+  return { ok: checks.every((c) => c.ok), checks };
 }

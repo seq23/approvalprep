@@ -1,0 +1,62 @@
+name: Release (staging, then production)
+
+# The only production deployer (docs/STAGING.md). Pages' automatic production builds are OFF and a
+# Pages build of main is refused (scripts/deploy/pages-build-guard.mjs). This job builds once, deploys
+# to staging, runs the TEST smoke, and only when that is green deploys the same build to production.
+# The Cloudflare token lives only in GitHub secrets (CF_RELEASE_API_TOKEN, CF_RELEASE_ACCOUNT_ID, set
+# from the vault by name); it is never put in a Pages or Worker runtime.
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Bot commits pushed with GITHUB_TOKEN start no workflow; this picks them up. A run whose commit
+    # production already serves stops after one read.
+    - cron: "*/30 * * * *"  # America/Chicago, all year
+      timezone: America/Chicago
+  workflow_dispatch:
+    inputs:
+      fixture_trace:
+        description: "Run fixture workflow data trace only"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: approvalprep-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.5
+          cache: npm
+      - name: Run fixture workflow trace
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.fixture_trace == 'true' }}
+        run: npm ci && npm run workflows:trace -- --workflow release.yml
+      - run: npm ci
+        if: ${{ github.event.inputs.fixture_trace != 'true' }}
+      - name: Is production already on this commit?
+        id: current
+        if: ${{ github.event.inputs.fixture_trace != 'true' }}
+        run: node scripts/deploy/staging-release.mjs --check-only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_RELEASE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_RELEASE_ACCOUNT_ID }}
+      - name: Build
+        if: ${{ github.event.inputs.fixture_trace != 'true' && !(github.event_name == 'schedule' && steps.current.outputs.current == 'true') }}
+        run: npm run build
+      - name: Staging, TEST smoke, then production
+        if: ${{ github.event.inputs.fixture_trace != 'true' && !(github.event_name == 'schedule' && steps.current.outputs.current == 'true') }}
+        run: node scripts/deploy/staging-release.mjs --production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_RELEASE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_RELEASE_ACCOUNT_ID }}
