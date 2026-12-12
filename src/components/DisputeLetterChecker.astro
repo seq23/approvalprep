@@ -1,19 +1,26 @@
 ---
-// The free dispute-letter checker. Everything runs in the reader's browser: the grade comes from
-// src/lib/letterCheckCore.mjs, a pure function of the pasted text. There is no form element (so a page
+// The free letter checker (dispute, goodwill, letter of explanation). Everything runs in the reader's
+// browser: the grade comes from src/lib/letterCheckCore.mjs, a pure function of the pasted text and type. There is no form element (so a page
 // with scripts off can never submit the letter in a URL), no network call, no storage of any kind,
 // and `data-no-session-recording` keeps the session recorder off the page
 // (scripts/install_clarity.mjs), so "nothing you paste is sent to us" stays true.
 // Held by scripts/validate/letter-check.mjs.
 import { productForSku } from "../data/content";
-import { SELF_HELP_LINE, SOURCES } from "../lib/letterCheckCore.mjs";
+import { SELF_HELP_LINE, SOURCES, LETTER_TYPES } from "../lib/letterCheckCore.mjs";
 const kit = productForSku("credit-letter-kit");
 const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
+const loeKit = productForSku("letter-of-explanation");
 ---
 <section class="checker-shell" data-letter-checker data-no-session-recording>
   <div class="card checker-input">
-    <p class="eyebrow">Step 1 · Paste your letter</p>
-    <label for="letter-text"><strong>Your dispute letter</strong></label>
+    <p class="eyebrow">Step 1 · Pick the letter, then paste it</p>
+    <fieldset class="checker-types">
+      <legend><strong>Which letter is it?</strong></legend>
+      {Object.entries(LETTER_TYPES).map(([value, t], i) => (
+        <label class="checker-type"><input type="radio" name="letter-type" value={value} checked={i === 0} data-letter-type /> <span><strong>{t.label}</strong> <span class="fine">{t.hint}</span></span></label>
+      ))}
+    </fieldset>
+    <label for="letter-text"><strong>Your letter</strong></label>
     <textarea id="letter-text" data-letter-text rows="14" spellcheck="false" autocomplete="off" placeholder="Paste the whole letter here, from your name and address to your signature."></textarea>
     <p class="fine">Nothing you paste is sent to us or saved. The check runs in this browser tab and is gone when you close it.</p>
     <div class="hero-actions">
@@ -28,7 +35,7 @@ const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
     <div data-check-output hidden>
       <h2 class="checker-grade" data-grade></h2>
       <p data-grade-summary></p>
-      <h3>The parts a dispute letter needs</h3>
+      <h3 data-parts-heading>The parts a dispute letter needs</h3>
       <ul class="checker-list" data-parts></ul>
       <div data-flags-wrap hidden>
         <h3>Lines that work against you</h3>
@@ -42,22 +49,29 @@ const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
         <h3>Worth knowing</h3>
         <ul class="checker-list" data-tips></ul>
       </div>
-      <p class="checker-timing"><strong>Applying for a loan or a lease soon?</strong> A bureau generally has 30 days to look into a dispute once it gets your letter, so mail it soon. Send it certified mail with a return receipt, and keep copies of everything (<a href={SOURCES.ftcSample.url} rel="noopener">FTC</a>).</p>
-      <div class="checker-next">
+      <p class="checker-timing" data-for-type="dispute"><strong>Applying for a loan or a lease soon?</strong> A bureau generally has 30 days to look into a dispute once it gets your letter, so mail it soon. Send it certified mail with a return receipt, and keep copies of everything (<a href={SOURCES.ftcSample.url} rel="noopener">FTC</a>).</p>
+      <div class="checker-next" data-for-type="dispute goodwill">
         <p><strong>Want every letter ready to fill in?</strong> The {kit.name} is one payment and covers every letter: the bureau dispute, the direct dispute to the lender, follow-ups and goodwill requests. You fill them in and mail them yourself.</p>
         <div class="hero-actions">
           <a class="button secondary-button" href="/pricing/#credit-letter-kit" data-sku-link="credit-letter-kit">{kitLabel}</a>
           <a class="link-button" href="/letter-writing-studio/">Draft free in the Letter Studio ›</a>
         </div>
       </div>
-      <p class="fine">This check reads the words of your letter, not their meaning. If it missed something you did write, you can ignore that line. A complete letter is not a promise of any result: the bureau checks the facts.</p>
+      <div class="checker-next" data-for-type="loe" hidden>
+        <p><strong>Want explanation letters ready to fill in?</strong> The {loeKit.name} is one payment and covers late payments, income or job gaps, address history, rental issues and bank statements. You fill them in and send them yourself.</p>
+        <div class="hero-actions">
+          <a class="button secondary-button" href="/pricing/#letter-of-explanation" data-sku-link="letter-of-explanation">{`Get explanation letters — ${loeKit.priceLabel}`}</a>
+          <a class="link-button" href="/letter-writing-studio/">Draft free in the Letter Studio ›</a>
+        </div>
+      </div>
+      <p class="fine">This check reads the words of your letter, not their meaning. If it missed something you did write, you can ignore that line. A complete letter is not a promise of any result: the person who reads it decides.</p>
     </div>
     <p class="fine checker-boundary">{SELF_HELP_LINE}</p>
   </div>
 </section>
 
 <script>
-  import { checkLetter } from "../lib/letterCheckCore.mjs";
+  import { checkLetter, LETTER_TYPES } from "../lib/letterCheckCore.mjs";
 
   const root = document.querySelector<HTMLElement>("[data-letter-checker]");
   if (root) {
@@ -65,7 +79,13 @@ const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
     const status = root.querySelector<HTMLElement>("[data-check-status]")!;
     const output = root.querySelector<HTMLElement>("[data-check-output]")!;
     const $ = (sel: string) => root.querySelector<HTMLElement>(sel)!;
-    const item = (cls: string, mark: string, title: string, note: string) => {
+    const radios = [...root.querySelectorAll<HTMLInputElement>("[data-letter-type]")];
+    const picked = new URLSearchParams(window.location.search).get("type");
+    const start = radios.find((r) => r.value === picked);
+    if (start) start.checked = true;
+    const letterType = () => (radios.find((r) => r.checked)?.value || "dispute") as keyof typeof LETTER_TYPES;
+    // A flagged line is quoted back, then why, then the fix: the reader sees the exact words to change.
+    const item = (cls: string, mark: string, title: string, note: string, quote = "", fix = "") => {
       const li = document.createElement("li");
       li.className = cls;
       const m = document.createElement("span");
@@ -73,17 +93,24 @@ const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
       m.setAttribute("aria-hidden", "true");
       m.textContent = mark;
       const body = document.createElement("span");
+      if (quote) { const q = document.createElement("q"); q.className = "checker-quote"; q.textContent = quote; body.append(q, " "); }
       if (title) { const b = document.createElement("strong"); b.textContent = title; body.append(b, note ? " " : ""); }
       if (note) body.append(note);
+      if (fix) { const b = document.createElement("strong"); b.textContent = " Fix: "; body.append(b, fix); }
       li.append(m, body);
       return li;
+    };
+    const showType = (type: string) => {
+      root.querySelectorAll<HTMLElement>("[data-for-type]").forEach((el) => { el.hidden = !(el.dataset.forType || "").split(" ").includes(type); });
+      $("[data-parts-heading]").textContent = `The parts a ${LETTER_TYPES[type as keyof typeof LETTER_TYPES].noun} needs`;
     };
     const fill = (sel: string, wrap: string | null, rows: HTMLLIElement[]) => {
       $(sel).replaceChildren(...rows);
       if (wrap) $(wrap).hidden = rows.length === 0;
     };
     const run = () => {
-      const r = checkLetter(input.value);
+      const r = checkLetter(input.value, letterType());
+      showType(r.type);
       if (r.grade === "empty") {
         output.hidden = true;
         status.hidden = false;
@@ -96,14 +123,16 @@ const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
       $("[data-grade]").textContent = r.label;
       $("[data-grade-summary]").textContent = r.summary;
       const parts = r.parts.map((p) => p.ok ? item("ok", "✓", p.label, "") : item("fix", "!", `${p.label}: not found.`, p.fix));
-      parts.push(r.law.ok ? item("ok", "✓", r.law.optional ? "The law (optional)." : "The law cited.", r.law.note) : item("fix", "!", "The law cited:", r.law.note));
+      if (r.law) parts.push(r.law.ok ? item("ok", "✓", r.law.optional ? "The law (optional)." : "The law cited.", r.law.note) : item("fix", "!", "The law cited:", r.law.note));
       fill("[data-parts]", null, parts);
-      fill("[data-flags]", "[data-flags-wrap]", r.flags.map((f) => item("flag", "×", "", f.note)));
-      fill("[data-tone]", "[data-tone-wrap]", r.tone.map((t) => item("tone", "~", "", t.note)));
+      fill("[data-flags]", "[data-flags-wrap]", r.flags.map((f) => item("flag", "×", "", f.note, f.quote, f.fix)));
+      fill("[data-tone]", "[data-tone-wrap]", r.tone.map((t) => item("tone", "~", "", t.note, t.quote)));
       fill("[data-tips]", "[data-tips-wrap]", r.tips.map((t) => item("tip", "i", "", t.note)));
       if (window.matchMedia("(max-width: 860px)").matches) document.getElementById("your-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     $("[data-check-letter]").addEventListener("click", run);
+    // Switching the type re-grades a letter already checked, so the result always matches the pick.
+    radios.forEach((r) => r.addEventListener("change", () => { if (!output.hidden) run(); }));
     $("[data-clear-letter]").addEventListener("click", () => {
       input.value = "";
       output.hidden = true;
@@ -119,6 +148,13 @@ const kitLabel = `Get DIY credit letters — ${kit.priceLabel}`;
   @media (max-width: 860px) { .checker-shell { grid-template-columns: 1fr; } }
   .checker-input textarea { min-height: 320px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .9rem; line-height: 1.5; }
   .checker-grade { margin: 4px 0 6px; }
+  .checker-types { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+  .checker-types legend { margin-bottom: 6px; padding: 0; }
+  .checker-type { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; min-height: 44px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--radius-sm); cursor: pointer; }
+  .checker-type input { margin: 3px 0 0; width: 18px; height: 18px; }
+  .checker-type .fine { display: block; margin: 2px 0 0; }
+  .checker-type:has(input:checked) { border-color: var(--carbon); background: var(--done-soft); }
+  .checker-quote { display: block; margin: 0 0 4px; padding-left: 10px; border-left: 3px solid var(--stop); font-style: italic; }
   [data-result="ready"] .checker-grade { color: var(--done); }
   [data-result="close"] .checker-grade { color: var(--carbon); }
   [data-result="close"] .checker-grade, [data-result="work"] .checker-grade { background: linear-gradient(transparent 55%, var(--highlighter) 55%); display: inline; }

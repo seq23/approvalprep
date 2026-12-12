@@ -6,12 +6,27 @@ import { SOURCES } from "../lib/letterCheckCore.mjs";
 
 const looksFor = [
   ["Your name and mailing address", "so the bureau can find your file and write back."],
+  ["The date", "on its own line, so you can show when you mailed it."],
   ["Details that find your file", "your date of birth and Social Security number, which the bureaus ask for."],
   ["The account", "the creditor and the account number, as they appear on your report."],
   ["What exactly is wrong", "what the report shows, with the date or amount, and what it should say."],
   ["What you are asking for", "that the bureau investigate the item and correct or remove it."],
   ["Copies of your proof", "listed at the end, copies only, never originals."],
   ["The law, if you cite one", "the dispute right is section 611 of the Fair Credit Reporting Act (15 U.S.C. § 1681i), not section 609."],
+];
+const looksForGoodwill = [
+  ["Your name, address and the date", "so the lender can match the letter to you."],
+  ["The account", "the account number, the last four digits are enough."],
+  ["What happened", "the event behind the late payment, in one or two plain sentences."],
+  ["Your on-time record", "how long you paid on time before it, and since."],
+  ["What you are asking for", "removal of the late payment as a courtesy, which is the lender's choice."],
+  ["Lines that work against you", "a line that admits you owe a debt, a pay-only-if-deleted offer, or a request to change your score."],
+];
+const looksForLoe = [
+  ["Your name, address and the date", "so the lender or landlord can match it to your application."],
+  ["When it happened", "the month and year, and when it was settled."],
+  ["What happened, and why", "the event, named in plain words."],
+  ["Where things stand now", "that it is paid or resolved, and what has been steady since."],
 ];
 const faq = [
   { q: "Is my letter sent anywhere?", a: "No. The check runs in your browser tab. Nothing you paste is sent to ApprovalPrep or saved, and it is gone when you close the tab." },
@@ -21,7 +36,7 @@ const faq = [
 ];
 const schema = [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
 ---
-<BaseLayout title="Free Credit Dispute Letter Checker - ApprovalPrep" description="Paste your credit dispute letter and see what is missing before you mail it: the parts a bureau needs, the right law, and lines that work against you. Runs in your browser; nothing is sent or saved." canonical="https://approvalprep.com/dispute-letter-checker" schema={schema}>
+<BaseLayout title="Free Credit Dispute Letter Checker - ApprovalPrep" description="Paste your credit dispute, goodwill or explanation letter and see what is missing before you mail it, and each line that works against you with a fix. Runs in your browser; nothing is sent or saved." canonical="https://approvalprep.com/dispute-letter-checker" schema={schema}>
   <section class="hero shell">
     <p class="eyebrow">Free dispute letter checker</p>
     <h1>Check your credit dispute letter before you mail it.</h1>
@@ -33,8 +48,17 @@ const schema = [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Qu
     <div>
       <h2>What the checker looks for</h2>
       <p>The parts of the <a href={SOURCES.ftcSample.url} rel="noopener">FTC's sample dispute letter</a>, plus the lines that most often weaken a dispute.</p>
+      <h3>Dispute letters</h3>
       <ul class="compact-list">
         {looksFor.map(([name, why]) => <li><strong>{name}:</strong> {why}</li>)}
+      </ul>
+      <h3>Goodwill letters</h3>
+      <ul class="compact-list">
+        {looksForGoodwill.map(([name, why]) => <li><strong>{name}:</strong> {why}</li>)}
+      </ul>
+      <h3>Letters of explanation</h3>
+      <ul class="compact-list">
+        {looksForLoe.map(([name, why]) => <li><strong>{name}:</strong> {why}</li>)}
       </ul>
       <p class="fine">Sources: <a href={SOURCES.ftcSample.url} rel="noopener">{SOURCES.ftcSample.label}</a> · <a href={SOURCES.cfpbDispute.url} rel="noopener">{SOURCES.cfpbDispute.label}</a></p>
     </div>

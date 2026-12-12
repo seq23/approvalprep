@@ -4,6 +4,8 @@
 // fits a 320px phone, and that nothing the person pasted leaves the page.
 //  - a bad letter shows "Needs work", every part line, its red flags and the kit link;
 //  - a complete letter shows "Ready to mail" with all parts ticked;
+//  - goodwill and letter-of-explanation samples (docs/samples) show their own parts, the flagged line
+//    quoted with its fix, and the right kit; switching the type re-grades; ?type= preselects it;
 //  - no request carries any of the letter's text, and nothing but the site's fonts loads from another site;
 //  - no sideways scroll at 320px or 390px.
 // Run after the build: `npm run build && npm run validate:letter-check-browser`.
@@ -33,6 +35,8 @@ const GOOD = `Jordan Lee
 Memphis, TN 38104
 Date of birth: April 2, 1990. Social Security number: 123-45-6789.
 
+November 10, 2026
+
 Experian
 P.O. Box 4500
 Allen, TX 75013
@@ -45,7 +49,10 @@ Enclosures: a copy of my bank statement for March 2026, a copy of my driver's li
 
 Sincerely,
 Jordan Lee`;
-const SECRETS = /Capital One|4471|123-45-6789|Jordan|wet ink|crooks/i;
+const sample = (name) => fs.readFileSync(`docs/samples/letter-check-${name}.md`, "utf8").match(/```text\n([\s\S]*?)```/)[1];
+const GOODWILL = sample("goodwill");
+const LOE = sample("loe");
+const SECRETS = /Capital One|4471|123-45-6789|Jordan|wet ink|crooks|Dana Brooks|Cedar Lane|Marcus Hill|Birch Street/i;
 
 const browser = await chromium.launch();
 const problems = [];
@@ -70,7 +77,7 @@ try {
     if (!/Needs work before you mail it/.test(bad)) problems.push(`${width}px bad letter: no "Needs work" grade`);
     const badParts = await page.locator("[data-parts] li").count();
     const badFixes = await page.locator("[data-parts] li.fix").count();
-    if (badParts !== 7 || badFixes !== 7) problems.push(`${width}px bad letter: expected 7 part lines all to fix, got ${badParts} lines, ${badFixes} to fix`);
+    if (badParts !== 8 || badFixes !== 8) problems.push(`${width}px bad letter: expected 8 part lines all to fix, got ${badParts} lines, ${badFixes} to fix`);
     const toFix = await page.locator("[data-parts] li.fix, [data-flags] li").count();
     if (!new RegExp(`^${toFix} things to fix`, "m").test(bad)) problems.push(`${width}px bad letter: the count of things to fix does not match the ${toFix} lines shown`);
     if (!(await page.locator("[data-flags-wrap]").isVisible()) || (await page.locator("[data-flags] li").count()) < 3) problems.push(`${width}px bad letter: red flags not shown`);
@@ -83,7 +90,7 @@ try {
     await page.click("[data-check-letter]");
     const good = await result.innerText();
     if (!/Ready to mail/.test(good) || !/not a promise of any result/.test(good)) problems.push(`${width}px good letter: no "Ready to mail" grade with its no-promise line`);
-    if ((await page.locator("[data-parts] li.ok").count()) !== 7) problems.push(`${width}px good letter: not every part ticked`);
+    if ((await page.locator("[data-parts] li.ok").count()) !== 8) problems.push(`${width}px good letter: not every part ticked`);
     if (await page.locator("[data-flags-wrap]").isVisible()) problems.push(`${width}px good letter: an empty red-flag list is shown`);
 
     // The self-help line sits inside the result card, beside the grade (R-ADV-13).
@@ -91,6 +98,30 @@ try {
     // Nothing kept on the device either: no storage or cookie holds any of the letter.
     const kept = await page.evaluate(() => JSON.stringify({ l: { ...localStorage }, s: { ...sessionStorage }, c: document.cookie }));
     if (SECRETS.test(kept)) problems.push(`${width}px: the letter was stored on the device`);
+
+    // Goodwill: its own parts, the debt line quoted with its fix, the credit kit (it holds the goodwill letter).
+    await page.check('[data-letter-type][value="goodwill"]');
+    await page.fill("[data-letter-text]", GOODWILL);
+    await page.click("[data-check-letter]");
+    const gw = await result.innerText();
+    if (!/The parts a goodwill letter needs/.test(gw)) problems.push(`${width}px goodwill: parts heading is not the goodwill one`);
+    if ((await page.locator("[data-parts] li").count()) !== 6 || (await page.locator("[data-parts] li.fix").count()) !== 1) problems.push(`${width}px goodwill: expected 6 parts with 1 to fix (the account)`);
+    const quote = page.locator("[data-flags] li q.checker-quote");
+    if ((await quote.count()) !== 1 || !/I know I owe this/.test(await quote.innerText()) || !/Fix:/.test(await page.locator("[data-flags] li").innerText())) problems.push(`${width}px goodwill: the debt line is not quoted with its fix`);
+    if (!(await kit.isVisible()) || await page.locator('a[href="/pricing/#letter-of-explanation"]').isVisible()) problems.push(`${width}px goodwill: the wrong kit is shown`);
+    if (await page.locator(".checker-timing").isVisible()) problems.push(`${width}px goodwill: the bureau 30-day note is shown on a goodwill letter`);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) problems.push(`${width}px goodwill: the page scrolls sideways`);
+
+    // Letter of explanation: switching the type re-grades the same box at once.
+    await page.fill("[data-letter-text]", LOE);
+    await page.click("[data-check-letter]");
+    await page.check('[data-letter-type][value="loe"]');
+    const loe = await result.innerText();
+    if (!/The parts a letter of explanation needs/.test(loe) || !/When it happened: not found/.test(loe) || !/What happened, and why: not found/.test(loe)) problems.push(`${width}px loe: switching the type did not re-grade, or the missing dates and explanation are not named`);
+    if (!/Landlords look for proof/.test(loe)) problems.push(`${width}px loe: the renter proof tip is not shown`);
+    const loeKit = page.locator('a[href="/pricing/#letter-of-explanation"]');
+    if (!(await loeKit.isVisible()) || (await kit.isVisible())) problems.push(`${width}px loe: the Letter of Explanation Kit is not the kit shown`);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) problems.push(`${width}px loe: the page scrolls sideways`);
 
     await page.click("[data-clear-letter]");
     if (await page.locator("[data-check-output]").isVisible()) problems.push(`${width}px: Clear leaves the result on screen`);
@@ -104,6 +135,9 @@ try {
     const offsite = seen.filter((s) => !s.url.startsWith(origin)).map((s) => new URL(s.url).host).filter((h) => !/^fonts\.(googleapis|gstatic)\.com$/.test(h));
     if (offsite.length) problems.push(`${width}px: requests to other sites: ${[...new Set(offsite)].join(", ")}`);
     if (!seen.some((s) => s.url.includes("/_astro/"))) problems.push(`${width}px: the checker script never loaded`);
+    // ?type=goodwill picks the goodwill letter on arrival.
+    await page.goto(`${origin}/dispute-letter-checker/?type=goodwill`);
+    if (!(await page.isChecked('[data-letter-type][value="goodwill"]'))) problems.push(`${width}px: ?type=goodwill does not preselect the goodwill letter`);
     await page.close();
   }
 } finally {
@@ -111,4 +145,4 @@ try {
   server.close();
 }
 if (problems.length) fail(`[letter-check-browser] ${problems.join(" | ")}`);
-console.log("[letter-check-browser] OK 320px and 390px: grades shown, kit link, no text leaves the page");
+console.log("[letter-check-browser] OK 320px and 390px: dispute, goodwill and explanation letters graded on screen, quoted fixes, right kit, no text leaves the page");
