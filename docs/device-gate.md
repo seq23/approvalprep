@@ -24,6 +24,13 @@ the host, not the app (gate runs 46369587559, 46375413631). What it expects come
 products, `src/letters.ts` letters, the Studio's situations and its shared letter builder), so a renamed kit or
 question changes the check with it. Every value typed is marked TEST.
 
+A screen that does not come after a tap is told apart from a Simulator stall (`checks.ts waitScreen`, `simStall`): the
+gate starts a no-op process in the Simulator. Under 7 s means a healthy Simulator, and the miss stays a fail. Slower
+means a stall (gate runs 48712817503 and 48913860278: the tap reached the app and its screen came 30-55 s later,
+as soon as the Simulator started processes again). Then the screen is read once more, and it fails if the screen
+still is not there. A Simulator that starts nothing for 120 s is `NAMED STOP [GATE_SIM_STALLED]` (not-run). The
+gate never taps again, because the first tap was taken and a second one would land on the next screen.
+
 | Check | Journey (tap-through.json) / review note | What it proves |
 |---|---|---|
 | first-open | first-open; notes 3 "no account and no sign-in", "Kits (listed on Home)" | Home: the Studio, the free dispute letter, all 8 products by name with a price, the self-help line; no sign-in or preview text |
