@@ -158,6 +158,17 @@
       "scope": "Every published HTML page: Clarity restricted to form and buy surfaces, with positive form coverage"
     },
     {
+      "id": "search-loop-product-facts",
+      "npmScript": "validate:search-loop-product-facts",
+      "entrypoint": "scripts/validate/search-loop-product-facts.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "prevents the search engine's product block (search-loop.config.json product.facts and lacks, which every question page is checked against) from drifting from facts this repo holds in machine-readable form: it fails when the block denies an app while apps/mobile/release/store-metrics.json launchedOn is set (or claims one while it is null), when a kit price differs from priceCents in data/products/seed_product_registry.json, when a live public kit has no stated price, or when a dollar amount names no kit. From 27 Nov 2026 the block said there was no ApprovalPrep app on Google Play while the Android app was live by 11 Dec 2026 (live outcome repair of #213)",
+      "owner": "approvalprep-growth",
+      "group": "growth-critical",
+      "scope": "search-loop.config.json product block against store-metrics.json and seed_product_registry.json"
+    },
+    {
       "id": "schema-entity-graph",
       "npmScript": "validate:schema-entity-graph",
       "entrypoint": "scripts/validate/schema-entity-graph.mjs",
