@@ -37,3 +37,13 @@ Owner policy, 11 October 2026: *"nothing should be paid … cut the probes and m
 - Never edit built output (`dist/`). Fix the generator, the template, or the data file.
 - A new rule needs a validator that reads it, registered in `_repo_validation_registry.json`
   and mirrored with `npm run validation:registry:sync`. A rule no code reads is a wish.
+
+## Staging before production
+
+Every production deploy runs on staging first: `npm run build` ends with
+`scripts/deploy/staging-release.mjs`, which in the Pages build of `main` migrates the staging D1,
+deploys to `https://staging.approvalprep.pages.dev` and runs a Stripe TEST smoke; any failure fails
+the build so production is never deployed. Branch previews use the staging D1/KV/R2, never
+production's. Never remove that step or point `[env.preview]` at a production binding. Held by
+`tests/staging/staging-release.test.mjs` (validator `staging-release`). How it works:
+[`docs/STAGING.md`](docs/STAGING.md).
