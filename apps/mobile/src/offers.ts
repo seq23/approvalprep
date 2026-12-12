@@ -39,6 +39,8 @@ export const lockedLine = (kitName: string, price?: string) => price ? `In the $
 export const STUDIO_COUNT = situations.length;
 export const FREE_LINE = `Free, as often as you like: the Letter Studio (${STUDIO_COUNT} situations) and the credit bureau dispute letter with its PDF.`;
 export const PAID_ONCE_LINE = 'Each is paid once. No subscription, no renewal, nothing to cancel.';
+/** Shown under the buy button (counsel pass 12 Dec 2026): the kit is self-help, never legal advice. Pinned word for word as a legal line. */
+export const NOT_LEGAL_ADVICE_LINE = 'Self-help letter templates, not legal advice. You decide what to send and send it yourself.';
 
 // The app's two letter kits also carry the website kit of the same name, as its files.
 // Said once, on the kit screen, with the website's own count.
