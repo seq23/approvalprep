@@ -44,8 +44,25 @@ const withNoindex = async (next) => {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 };
 
+// Staging (APP_ENV "staging", the Pages preview environment: docs/STAGING.md) runs Stripe in TEST
+// mode only. A live mode or a live key there would let a branch preview or the staging smoke take
+// real money, so every request is refused with a named stop until the key is fixed.
+export const stagingStripeRefusal = (env = {}) => {
+  if (String(env.APP_ENV || "").toLowerCase() !== "staging") return null;
+  const mode = String(env.STRIPE_MODE || "").toLowerCase();
+  const key = String(env.STRIPE_SECRET_KEY || "");
+  const live = mode !== "test" || /^(sk|rk)_live_/.test(key);
+  if (!live) return null;
+  return new Response("NAMED STOP [STAGING_STRIPE_NOT_TEST] staging runs Stripe in TEST mode only.\n", {
+    status: 503,
+    headers: { "content-type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow" },
+  });
+};
+
 export const onRequest = (context) => {
   const { request, next } = context;
+  const refused = stagingStripeRefusal(context.env);
+  if (refused) return refused;
   const url = new URL(request.url);
   const hostname = url.hostname.toLowerCase();
 

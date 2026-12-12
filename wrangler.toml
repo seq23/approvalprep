@@ -20,9 +20,14 @@ PUBLIC_ADMIN_GATE_ENABLED = "true"
 REVIEW_CODE_VERSION = "v1"
 REVIEW_UNTIL = "2026-12-18"
 
+# Preview = STAGING (docs/STAGING.md): every branch preview and the `staging` branch deployment
+# (https://staging.approvalprep.pages.dev, made by scripts/deploy/staging-release.mjs before each
+# production deploy) run here, on their own D1, KV and R2, with Stripe in TEST mode only.
 [env.preview.vars]
 PUBLIC_SITE_URL = "https://preview.approvalprep.com"
 PUBLIC_BRAND_NAME = "ApprovalPrep"
+APP_ENV = "staging"
+STRIPE_MODE = "test"
 
 
 [[d1_databases]]
@@ -56,8 +61,8 @@ bucket_name = "approvalprep-product-assets"
 
 [[env.preview.d1_databases]]
 binding = "PRODUCTS_DB"
-database_name = "approvalprep-products"
-database_id = "ed95a580-31bd-4c01-acdf-a1888206ebd2"
+database_name = "approvalprep-products-staging"
+database_id = "8f2e7710-0d67-4e51-8e55-6cf36dc6f665"
 
 [[env.preview.kv_namespaces]]
 binding = "PRODUCTS_KV"
