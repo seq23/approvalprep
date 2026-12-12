@@ -144,10 +144,36 @@ export function each<T>(c: Ctx, items: readonly T[], min: number, what: string, 
   }
   return clean;
 }
-function waitScreen(c: Ctx, m: Match, what: string, ms = 30_000): El {
-  const e = c.ui.waitFor(els => find(els, m), ms, what, false);
+export function waitScreen(c: Ctx, m: Match, what: string, ms = 30_000, now: () => number = Date.now): El {
+  let e = c.ui.waitFor(els => find(els, m), ms, what, false);
+  if (!e) {
+    const stall = simStall(c, now);
+    if (stall !== undefined) {
+      e = c.ui.waitFor(els => find(els, m), READY_TAP_MS, `${what} (after the Simulator stall)`, false);
+      if (e) c.log(`SIM STALL: "${String(m)}" showed only once the Simulator answered again (a no-op process took ${(stall / 1000).toFixed(1)} s to start, healthy is under ${STALL_SPAWN_MS / 1000} s)`);
+      else fail(`${what}: "${String(m)}" never showed, not even after the Simulator stall cleared (the screen says: ${words(c.ui.tree())})`);
+    }
+  }
   if (!e) fail(`${what}: "${String(m)}" never showed (the screen says: ${words(c.ui.tree())})`);
   c.ui.steps++; return e!;
+}
+/** A Simulator-wide stall, told apart from a dead button (gate runs 48712817503 studio-credit and 48913860278
+ *  review-notes-free-letter, the first check after settle()): the tap reached the app (UIKit sent the touch down and
+ *  up to its window) and the app acted on it, but its next screen came 30-55 s later, in the same 50 ms as the gate's
+ *  own `log show` finally started in the Simulator, 9-11 s after it was asked for (1-2 s in a healthy try, 5.9 s at
+ *  most). So no retap: the first tap is not lost, and a second one would land on the next screen once the stall clears.
+ *  After a missed screen, a no-op process is started in the Simulator: it starts only once the stall is over. */
+export const STALL_SPAWN_MS = 7_000;
+/** The longest stall waited out (seen: 43 s and 52 s, + margin); a Simulator still stalled past it is a NAMED STOP. */
+export const STALL_DEADLINE_MS = 120_000;
+/** undefined: no stall (the no-op started in time) or it could not be told (simctl failed), so the miss stands. The ms
+ *  it took when it was a stall. Never answered: TestError NAMED STOP [GATE_SIM_STALLED], nothing judged. */
+export function simStall(c: Ctx, now: () => number = Date.now): number | undefined {
+  const t0 = now(), r = c.sim.simctl(['spawn', c.sim.udid, '/usr/bin/true'], false, STALL_DEADLINE_MS), took = now() - t0;
+  if (r.status === 0) return took >= STALL_SPAWN_MS ? took : undefined;
+  if (took >= STALL_DEADLINE_MS) throw new TestError(`NAMED STOP [GATE_SIM_STALLED] the Simulator started no process for ${Math.round(took / 1000)} s; nothing was judged`);
+  c.log(`stall check could not run (simctl ${r.status}): ${(r.err || r.out).trim().slice(0, 200)}; the miss stands`);
+  return undefined;
 }
 
 // ── Other processes' views, read with OCR (scripts/device-gate/ocr.swift) ───────────────────────────────────────────

@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync, mkdir
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, caught, decide, evidenced, AppFail, Sim, TestError, filesUnder, Ui, clear, elements, find, keyboard, matches, region, type Attempt, type AxNode, type El, type Match } from '@seq23/device-gate';
-import { CHECKS, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, READY_TYPE, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, READY_TYPE, waitScreen, simStall, STALL_SPAWN_MS, STALL_DEADLINE_MS, type Ctx } from '../scripts/device-gate/checks';
 import { parseKitTemplates, renderKitLetter } from '../src/kitTemplates';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -184,7 +184,8 @@ function fakeCtx(next: ConstructorParameters<typeof FakeUi>[0], extra: Partial<R
   markSettled(true);
   const ui = new FakeUi(next), work = mkdtempSync(join(tmpdir(), 'gate-test-'));
   const sim = { freshInstall() {}, cleanState() {}, launch() { ui.show('launch', ''); }, terminate() {}, openUrl(u: string) { ui.show('link', u); },
-    screenshot(f: string) { writeFileSync(f, 'png'); }, pdfsSince: () => [] as string[], count: () => 1, ...extra };
+    screenshot(f: string) { writeFileSync(f, 'png'); }, pdfsSince: () => [] as string[], count: () => 1,
+    udid: 'UDID', simctl: () => ({ status: 0, out: '', err: '' }), ...extra }; // a healthy Simulator: a missed screen is no stall
   return { ctx: { sim, ui, app: 'x.app', work, log: () => {}, ocr: '', pdftext: '/bin/cat', misses: [] } as unknown as Ctx, ui, work };
 }
 const run = (name: string, c: Ctx) => attempt(() => CHECKS[name]!.run(c), c.misses);
@@ -427,4 +428,38 @@ test('ready signal: one clean install per boot, then relaunch probes until the S
   // A probe the harness could not make is not a ready signal either.
   const broken = make(1); (broken.c.sim as { launch: () => void }).launch = () => { throw new TestError('simctl launch failed'); };
   let t = 0; assert.throws(() => settle(broken.c, () => (t += 30_000)), /GATE_SIM_NOT_READY.*simctl launch failed/);
+});
+
+test('a missed screen during a Simulator stall waits the stall out and reads once more; no stall, a failed probe or no screen after it stays a fail; no retap (gate runs 48712817503, 48913860278)', () => {
+  // Fake: the screen the tap asked for comes only once the stall clears (`shows`); the no-op spawn takes `spawnMs`.
+  const make = (spawnMs: number, shows: boolean, status = 0) => {
+    let t = 0, screen = [el(HOME)]; const logs: string[] = [], spawns: string[][] = [];
+    const c = { sim: { udid: 'UDID', simctl: (args: string[], ok: boolean, timeout: number) => {
+        spawns.push(args); assert.equal(ok, false, 'a failed probe is read, never thrown as a pass');
+        assert.equal(timeout, STALL_DEADLINE_MS); t += spawnMs; if (shows) screen = [el('Question 1 of 7')];
+        return { status, out: '', err: status ? 'boom' : '' }; } },
+      ui: { steps: 0, taps: [] as string[], tree: () => screen, waitFor: (pick: (els: El[]) => unknown) => pick(screen) ?? undefined,
+        tap: (m: Match) => { throw new Error(`retap of ${String(m)}`); } },
+      log: (s: string) => logs.push(s), misses: [] } as unknown as Ctx;
+    return { c, logs, spawns, now: () => t };
+  };
+  // The real case: the tap was taken, the stall held the screen 30-55 s, a spawn took 9-13 s, then the screen came.
+  const stalled = make(10_000, true);
+  assert.equal(waitScreen(stalled.c, 'Question 1 of 7', 'the free dispute letter', 30_000, stalled.now).text, 'Question 1 of 7');
+  assert.deepEqual(stalled.spawns, [['spawn', 'UDID', '/usr/bin/true']]);
+  assert.ok(stalled.logs.some(l => /^SIM STALL: .*10\.0 s/.test(l)), 'the stall is logged in the evidence');
+  // No stall measured: the same late screen is a fail (a person would wait 30 s on a real phone too).
+  const fast = make(STALL_SPAWN_MS - 1, true);
+  assert.throws(() => waitScreen(fast.c, 'Question 1 of 7', 'q1', 30_000, fast.now), (e: Error) => e instanceof AppFail && /never showed \(the screen says/.test(e.message));
+  // A dead button stays a fail even when a stall happened at the same time.
+  const dead = make(10_000, false);
+  assert.throws(() => waitScreen(dead.c, 'Question 1 of 7', 'q1', 30_000, dead.now), (e: Error) => e instanceof AppFail && /not even after the Simulator stall cleared/.test(e.message));
+  // A probe that could not run tells nothing: the miss stands, never a pass.
+  const broken = make(10_000, true, 1);
+  assert.throws(() => waitScreen(broken.c, 'Question 1 of 7', 'q1', 30_000, broken.now), AppFail);
+  assert.ok(broken.logs.some(l => /could not run.*the miss stands/.test(l)));
+  // A Simulator that never starts the no-op is a NAMED STOP: not-run, nothing judged.
+  const hung = make(STALL_DEADLINE_MS, true, -1);
+  assert.throws(() => simStall(hung.c, hung.now), (e: Error) => e instanceof TestError && /^NAMED STOP \[GATE_SIM_STALLED\]/.test(e.message));
+  assert.ok(STALL_SPAWN_MS > 5_900 && STALL_SPAWN_MS < 9_000, 'between the slowest healthy spawn seen (5.9 s) and the fastest stall (9 s)');
 });
