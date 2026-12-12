@@ -15,6 +15,17 @@
       "scope": "Astro static build and Cloudflare Pages deploy artifact"
     },
     {
+      "id": "staging-release",
+      "npmScript": "test:staging",
+      "entrypoint": "tests/staging/staging-release.test.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "production would deploy without the staging release, previews would write to the production D1, or staging could take a live Stripe payment",
+      "owner": "approvalprep-growth",
+      "group": "growth-critical",
+      "scope": "release.yml deploys production only after the staging release and TEST smoke are green; a Pages build of main is refused; preview bindings are staging's own; the Cloudflare token is never a runtime value; the smoke and Stripe TEST guard refuse every broken answer (docs/STAGING.md)"
+    },
+    {
       "id": "workflow-yaml-parse",
       "npmScript": "validate:workflow-yaml-parse",
       "entrypoint": "scripts/validate/workflow-yaml-parse.mjs",
