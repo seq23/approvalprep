@@ -31,6 +31,7 @@ Owner policy, 11 October 2026: *"nothing should be paid … cut the probes and m
 
 ## Before you change anything
 
+- Read [DESIGN.md](DESIGN.md) before working on an ApprovalPrep page, screen or brand asset.
 - Run the repository's own validators in one batch: `npm run validate:all`. Build first —
   every validator that reads `dist/` is ordered after the build in
   `_repo_validation_registry.json`.
