@@ -2,6 +2,20 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "d7acc76a-143b-4b45-bb49-6e744ec78b99",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T04:33:17.361Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "91fe0b03-a2e3-4cc3-9166-0a3ec1a15e99",
+      "connectorId": "competitor_sitemap_discovery",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T04:33:16.991Z",
+      "recordsImported": 2
+    },
+    {
       "id": "6c03de8b-14d5-4424-8264-e4c0f39cea94",
       "connectorId": "retest_outcome_evaluator",
       "status": "COMPLETE",
@@ -1898,21 +1912,6 @@
       "ranAt": "2026-11-15T09:23:36.054Z",
       "reason": "No social signal import found at data/imports/social-signals.json.",
       "recordsImported": 0
-    },
-    {
-      "id": "4529c135-49dc-409c-a7c3-9aab98fa6bfd",
-      "connectorId": "manual_serp_csv",
-      "status": "NO_DATA",
-      "ranAt": "2026-11-15T09:23:35.963Z",
-      "reason": "No SERP CSV found at data/imports/serp.csv.",
-      "recordsImported": 0
-    },
-    {
-      "id": "8a545170-a429-4186-8b12-3b9c5658b56d",
-      "connectorId": "competitor_public_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-15T09:23:35.868Z",
-      "recordsImported": 2
     }
   ]
 }
