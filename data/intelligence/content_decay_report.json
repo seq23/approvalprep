@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T19:32:50.747Z",
+  "generatedAt": "2026-12-13T03:17:32.789Z",
   "mode": "structural",
   "policy": "Lifecycle recommendations do not claim traffic, ranking, indexing, or conversion decay without live telemetry.",
   "items": [
@@ -28,6 +28,20 @@
         "core_conversion_route"
       ],
       "priorityScore": 70,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": false
+    },
+    {
+      "route": "/dispute-letter-checker",
+      "title": "Free Credit Dispute Letter Checker",
+      "risk": "medium",
+      "pageFamily": "letter_studio",
+      "recommendedAction": "refresh",
+      "reasonCodes": [
+        "no_live_performance_data_yet"
+      ],
+      "priorityScore": 55,
       "source": "route_manifest_and_existing_intelligence",
       "claimType": "structural_not_live_performance",
       "ownerReviewRequired": false

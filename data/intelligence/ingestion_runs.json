@@ -2,6 +2,131 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "6c03de8b-14d5-4424-8264-e4c0f39cea94",
+      "connectorId": "retest_outcome_evaluator",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:32.756Z",
+      "recordsImported": 0
+    },
+    {
+      "id": "84ae5c95-2170-4179-a67e-95b4bd808c1c",
+      "connectorId": "retest_queue_builder",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:32.718Z",
+      "recordsImported": 0
+    },
+    {
+      "id": "5b6828c0-408f-4697-990d-7aaa2acabff8",
+      "connectorId": "cloudflare_crawler_logs",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-13T03:17:32.645Z",
+      "reason": "Cloudflare crawler ingestion requires Cloudflare credentials or a manual import file.",
+      "recordsImported": 0
+    },
+    {
+      "id": "584695b7-09c6-4f6a-8034-6136d671e83d",
+      "connectorId": "growth_brief_generation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:32.610Z",
+      "recordsImported": 40
+    },
+    {
+      "id": "1ee0ad4e-d585-476f-a069-cd7332caa8a9",
+      "connectorId": "page_action_recommendation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:32.543Z",
+      "recordsImported": 5435
+    },
+    {
+      "id": "e720ca7d-683b-43f8-b300-12d12a549550",
+      "connectorId": "authority_requirement_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:32.473Z",
+      "recordsImported": 82
+    },
+    {
+      "id": "c51689be-3ebe-4cdf-b3d6-d279a805a3c6",
+      "connectorId": "growth_maintenance_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:32.434Z",
+      "recordsImported": 82
+    },
+    {
+      "id": "d8d9307d-09c7-4bc8-a194-e58c04df023f",
+      "connectorId": "content_opportunity_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:32.394Z",
+      "recordsImported": 5435
+    },
+    {
+      "id": "5d587989-de2b-443d-b26e-fe15730e4567",
+      "connectorId": "official_source_fetcher",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:30.625Z",
+      "recordsImported": 12
+    },
+    {
+      "id": "b27d4393-340e-436d-bab8-3bce29207d97",
+      "connectorId": "manual_social_signal_import",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-13T03:17:28.579Z",
+      "reason": "No social signal import found at data/imports/social-signals.json.",
+      "recordsImported": 0
+    },
+    {
+      "id": "71945dd5-9ef1-42d0-95e2-074a3e16157f",
+      "connectorId": "manual_serp_csv",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-13T03:17:28.541Z",
+      "reason": "No SERP CSV found at data/imports/serp.csv.",
+      "recordsImported": 0
+    },
+    {
+      "id": "995cb910-0863-40fb-bb01-f3fa703d3433",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:28.480Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "405d3f7a-6f8c-433e-8c7f-52c4ad5406bf",
+      "connectorId": "competitor_sitemap_discovery",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:28.297Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "66240217-02f3-4048-aa66-719f760f9d9b",
+      "connectorId": "owned_site_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:27.807Z",
+      "recordsImported": 110
+    },
+    {
+      "id": "60d666cf-d1c5-4859-99d6-d5bdb6244fa6",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-13T03:17:27.769Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "40e70fe7-d62e-487d-8dc1-ad949c8232cf",
+      "connectorId": "google_url_inspection",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:17:27.729Z",
+      "mode": "live",
+      "recordsImported": 25
+    },
+    {
+      "id": "d793d935-8a07-4f49-b6cd-18e02953f2ac",
+      "connectorId": "google_search_console_search_analytics",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-13T03:14:50.770Z",
+      "mode": "live",
+      "recordsImported": 13
+    },
+    {
       "id": "34313519-2eb1-4c23-8a5a-c84d56095125",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
@@ -1788,130 +1913,6 @@
       "status": "COMPLETE",
       "ranAt": "2026-11-15T09:23:35.868Z",
       "recordsImported": 2
-    },
-    {
-      "id": "74c8f62b-1048-4083-9387-74cdbfa636ac",
-      "connectorId": "competitor_sitemap_discovery",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-15T09:23:35.533Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "e839f1d1-bfc0-4a1f-89e9-f75168bbe217",
-      "connectorId": "owned_site_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-15T09:23:34.729Z",
-      "recordsImported": 101
-    },
-    {
-      "id": "c4ce4bc3-c4ab-4050-8386-f5feaf54c2b7",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-15T09:23:34.627Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "c7c21d0d-a185-4025-828f-6f872d92e4cc",
-      "connectorId": "google_url_inspection",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-15T09:23:34.526Z",
-      "mode": "live",
-      "recordsImported": 25
-    },
-    {
-      "id": "116f4c7f-4c02-4a86-8612-95cefd0c78fd",
-      "connectorId": "google_search_console_search_analytics",
-      "status": "BUDGET_HELD",
-      "ranAt": "2026-11-15T09:20:55.416Z",
-      "reason": "daily ceiling 1 reached (1 live attempts in 24h)",
-      "recordsImported": 0
-    },
-    {
-      "id": "ee930616-1d43-4d9e-a1a8-52673e5ebb2f",
-      "connectorId": "competitor_public_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T12:25:47.651Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "ed8d56d4-db1a-46ec-abd7-74df707548eb",
-      "connectorId": "competitor_sitemap_discovery",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T12:25:47.248Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "60ebc3f3-0046-4f39-abcb-6c89ee952ff8",
-      "connectorId": "retest_outcome_evaluator",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:59.013Z",
-      "recordsImported": 0
-    },
-    {
-      "id": "06b47eb8-40b2-4614-a7ed-258c75ab3937",
-      "connectorId": "retest_queue_builder",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:58.988Z",
-      "recordsImported": 0
-    },
-    {
-      "id": "3c3a9d1c-ef0a-4cb8-a4f0-9835364f4a9c",
-      "connectorId": "cloudflare_crawler_logs",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-14T11:41:58.934Z",
-      "reason": "Cloudflare crawler ingestion requires Cloudflare credentials or a manual import file.",
-      "recordsImported": 0
-    },
-    {
-      "id": "e5d8c034-7e57-4947-a401-eeec905a48ac",
-      "connectorId": "growth_brief_generation",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:58.910Z",
-      "recordsImported": 40
-    },
-    {
-      "id": "37c7486f-89de-428e-a3d9-3f9f893055ac",
-      "connectorId": "page_action_recommendation",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:58.866Z",
-      "recordsImported": 5435
-    },
-    {
-      "id": "ec08714b-986a-4c57-b64a-a62ddae2c46e",
-      "connectorId": "authority_requirement_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:58.816Z",
-      "recordsImported": 73
-    },
-    {
-      "id": "f2b50606-2818-4bce-8f52-864ec374fa68",
-      "connectorId": "growth_maintenance_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:58.788Z",
-      "recordsImported": 73
-    },
-    {
-      "id": "079d2d2e-ff6c-48c0-b36c-e95fc289a305",
-      "connectorId": "content_opportunity_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:58.757Z",
-      "recordsImported": 5435
-    },
-    {
-      "id": "e07b1136-7455-4704-a32f-346907ee8fbb",
-      "connectorId": "official_source_fetcher",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-14T11:41:57.564Z",
-      "recordsImported": 12
-    },
-    {
-      "id": "60fe5e2d-d9af-4a70-a33f-b6a98522b74b",
-      "connectorId": "manual_social_signal_import",
-      "status": "NO_DATA",
-      "ranAt": "2026-11-14T11:41:55.049Z",
-      "reason": "No social signal import found at data/imports/social-signals.json.",
-      "recordsImported": 0
     }
   ]
 }

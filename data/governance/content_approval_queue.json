@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-05T19:32:51.069Z",
+  "generatedAt": "2026-12-13T03:17:33.131Z",
   "policy": "data/governance/publication_policy.json",
   "items": [
     {
@@ -573,6 +573,19 @@
       "requiredAction": "lender-obligation-claim",
       "sourceFile": "data/routes/route_manifest.json",
       "sourceChecksum": "safeharbor-755142ba2970c713",
+      "ownerApprovalRequired": true
+    },
+    {
+      "contentId": "/dispute-letter-checker",
+      "type": "safe_harbor",
+      "title": "/dispute-letter-checker",
+      "path": "/dispute-letter-checker",
+      "risk": "medium",
+      "currentStatus": "blocked",
+      "reason": "BLOCKED_MISSING_DISCLOSURE",
+      "requiredAction": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "sourceFile": "data/routes/route_manifest.json",
+      "sourceChecksum": "safeharbor-e70cab667955b1ff",
       "ownerApprovalRequired": true
     }
   ]
