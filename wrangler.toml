@@ -11,14 +11,14 @@ PUBLIC_ADMIN_GATE_ENABLED = "true"
 # of ONE store review (UTC midnight; send day + 21 days), never a standing date: more than 30 days ahead closes the
 # code AND sandbox purchases. Reopen it for each new Play or App Store submission, both blocks the same.
 REVIEW_CODE_VERSION = "v1"
-REVIEW_UNTIL = "2026-12-18"
+REVIEW_UNTIL = "2027-01-03"
 
 [env.production.vars]
 PUBLIC_SITE_URL = "https://approvalprep.com"
 PUBLIC_BRAND_NAME = "ApprovalPrep"
 PUBLIC_ADMIN_GATE_ENABLED = "true"
 REVIEW_CODE_VERSION = "v1"
-REVIEW_UNTIL = "2026-12-18"
+REVIEW_UNTIL = "2027-01-03"
 
 # Preview = STAGING (docs/STAGING.md): every branch preview and the `staging` branch deployment
 # (https://staging.approvalprep.pages.dev, made by scripts/deploy/staging-release.mjs before each
