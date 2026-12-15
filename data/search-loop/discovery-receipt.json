@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "approvalprep.com",
-  "week": "2026-W50",
-  "generated_at": "2026-12-08T00:28:52.838Z",
+  "week": "2026-W51",
+  "generated_at": "2026-12-15T08:33:50.928Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -19,15 +19,15 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 157,
-      "ok": 157,
+      "calls": 80,
+      "ok": 80,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 3,
-      "ok": 0,
-      "failed": 3,
+      "calls": 80,
+      "ok": 80,
+      "failed": 0,
       "cost_usd": 0
     },
     "api.search.brave.com": {
@@ -38,25 +38,25 @@
     }
   },
   "sources": {
-    "search_console": "ok: 11 rows",
+    "search_console": "ok: 13 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 22 rows",
-    "easy_wins": "ok: 3 easy win(s) in Search Console",
+    "bing_webmaster": "ok: 28 rows",
+    "easy_wins": "ok: 2 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 131 of 150 (free model)",
+    "api.bing.com": "ok",
+    "relevance_screen": "ok: kept 136 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 251,
-    "asked": 157,
+    "planned": 264,
+    "asked": 80,
     "topics": 30,
     "topics_asked": 30,
     "priority_topics": 12,
-    "priority_targets": 47
+    "priority_targets": 72
   },
   "notes": [
-    "autocomplete stopped at its budget of 160 calls (157 of 251 planned questions asked)"
+    "autocomplete stopped at its budget of 160 calls (80 of 264 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
@@ -70,8 +70,8 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 21,
-    "striking": 110,
+    "can_be_one": 5,
+    "striking": 131,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -80,13 +80,13 @@
     }
   },
   "counts": {
-    "candidates": 411,
-    "targets": 131,
-    "strengthen_candidates": 6,
+    "candidates": 723,
+    "targets": 136,
+    "strengthen_candidates": 15,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 14,
-    "queued": 12
+    "configured": 17,
+    "queued": 15
   }
 }
