@@ -19,6 +19,7 @@
 //   - the measured URLs: every page Search Console has recorded an impression
 //     for (data/search_intelligence/gsc_truth.json) must answer 200 directly,
 //     not through a redirect. Those are the URLs real traffic lands on.
+//   - the free Letter Checker: a choice for every letter type the grader knows;
 //   - a sample of sitemap URLs, same rule.
 //
 // Rule 0: it refuses to pass having checked nothing. Zero checks, an unreadable
@@ -27,6 +28,7 @@
 // Usage: node scripts/ops/post-deploy-live-check.mjs [--base https://host]
 import fs from "node:fs";
 import path from "node:path";
+import { letterCheckerProblems } from "./letter-checker-live.mjs";
 import { appPagePaths, appViewProblems, appViewUrl } from "./app-view.mjs";
 
 const root = process.cwd();
@@ -155,6 +157,14 @@ if (home) {
     if (html) for (const problem of appViewProblems(html)) failures.push(`app view ${p}: ${problem}`);
   }
   notes.push(`app view pages=${paths.length}`);
+}
+
+// --- the free Letter Checker offers every letter type -------------------------
+// PR 255 promised dispute, goodwill and letter of explanation; a line count of the page cannot see that.
+{
+  const html = await expect200(`${BASE}/dispute-letter-checker/`, { what: "letter checker", contentType: "text/html", minBytes: 5000 });
+  if (html) for (const problem of letterCheckerProblems(html)) failures.push(`letter checker: ${problem}`);
+  notes.push("letter checker types");
 }
 
 // --- the URLs search actually sends people to --------------------------------

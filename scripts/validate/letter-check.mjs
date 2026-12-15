@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fail, readJson, requireBuildOutput } from "./_common.mjs";
+import { letterCheckerProblems } from "../ops/letter-checker-live.mjs";
 import { checkLetter, MIN_WORDS, SELF_HELP_LINE, GRADES, LETTER_TYPES } from "../../src/lib/letterCheckCore.mjs";
 
 const SELF_HELP = "Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you.";
@@ -288,6 +289,20 @@ if (!priceLabel) fail("[letter-check] built page lacks the kit price on its link
 if (!/data-no-session-recording/.test(html) || /data-clarity-loader|clarity\.ms/.test(html)) fail("[letter-check] a session recorder can load on the checker page");
 if (!/<textarea\b[^>]*data-letter-text/.test(html)) fail("[letter-check] built page has no letter box");
 for (const type of Object.keys(LETTER_TYPES)) if (!new RegExp(`<input[^>]*value="${type}"[^>]*data-letter-type|<input[^>]*data-letter-type[^>]*value="${type}"`).test(html)) fail(`[letter-check] built page has no choice for letter type ${type}`);
+// The live check reads the served page with letterCheckerProblems: the built page is clean, and it goes red on a missing type.
+{
+  const live = letterCheckerProblems(html);
+  if (live.length) fail(`[letter-check] the live-page reader flags the built page: ${live.join("; ")}`);
+  const oneLine = html.replace(/\n/g, " ");
+  if (letterCheckerProblems(oneLine).length) fail("[letter-check] the live-page reader must not depend on line breaks (the served page is one line)");
+  for (const type of Object.keys(LETTER_TYPES)) {
+    const cut = oneLine.replace(new RegExp(`<input[^>]*value="${type}"[^>]*>`), "");
+    if (!letterCheckerProblems(cut).some((p) => p.includes(`letter type ${type}`))) fail(`[letter-check] the live-page reader stays green with the ${type} choice missing`);
+  }
+  if (!letterCheckerProblems("").length || !letterCheckerProblems(oneLine, []).length) fail("[letter-check] the live-page reader passes an empty page or an empty type list");
+  const live2 = fs.readFileSync("scripts/ops/post-deploy-live-check.mjs", "utf8");
+  if (!live2.includes("letterCheckerProblems(html)") || !live2.includes("/dispute-letter-checker/")) fail("[letter-check] post-deploy-live-check does not run the letter-type check on the live page");
+}
 const loe = products.find((p) => p.sku === "letter-of-explanation");
 if (!loe || !/href="\/pricing\/#letter-of-explanation"/.test(html)) fail("[letter-check] built page lacks the Letter of Explanation Kit link for explanation letters");
 const typedCount = Object.values(withoutTyped).reduce((n, c) => n + Object.keys(c).length, 0) + flaggedTyped.length + 2;
