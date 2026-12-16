@@ -13,7 +13,7 @@
 // 6. the music generator gives silence or a different track for the same week.
 // Run by validate:all (registered HARD_FAIL in _repo_validation_registry.json).
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -78,16 +78,28 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bs-'));
 const run = (enabled) => {
   const file = path.join(dir, `plan-${enabled}.json`);
   fs.writeFileSync(file, JSON.stringify({ ...plan, enabled }));
-  try { return { out: execFileSync('node', ['scripts/brand_social/queue_posts.mjs', '--queue'], { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_APPROVALPREP_ACCESS_TOKEN: '' } }), code: 0 }; } catch (e) { return { out: String(e.stdout) + String(e.stderr), code: e.status }; }
+  return spawnSync('node', ['scripts/brand_social/queue_posts.mjs', '--queue'], {
+    encoding: 'utf8',
+    env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_APPROVALPREP_ACCESS_TOKEN: '' },
+  });
 };
-check('off says OFF', () => { const r = run(false); assert.equal(r.code, 0); assert.match(r.out, /^OUTPUT brand-social queue \(ApprovalPrep\): OFF/); });
+check('off says OFF', () => {
+  const r = run(false);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /^OUTPUT brand-social queue \(ApprovalPrep\): OFF/);
+});
 check('the real entrypoint loads and names the week', () => {
   const file = path.join(dir, 'plan-dry.json');
   fs.writeFileSync(file, JSON.stringify({ ...plan, enabled: true }));
   const out = execFileSync('node', ['scripts/brand_social/queue_posts.mjs', '--render'], { encoding: 'utf8', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BRAND_SOCIAL_DRY_RUN: '1' } });
   assert.match(out, /^OUTPUT brand-social render \(ApprovalPrep\): dry run - would draw ap-studio-video-w\d+, ap-/);
 });
-check('on without a token is a named stop', () => { const r = run(true); assert.equal(r.code, 1); assert.match(r.out, /NAMED STOP: BUFFER_TOKEN_MISSING/); });
+check('on without a token is a named hold and reports no queue output', () => {
+  const r = run(true);
+  assert.equal(r.status, 0);
+  assert.match(r.stderr, /NAMED STOP: BUFFER_TOKEN_MISSING.*nothing queued/);
+  assert.equal(r.stdout, '');
+});
 check('music', () => {
   const [a] = synth({ preset: 'approvalprep', seconds: 3, week: 0 });
   const [b] = synth({ preset: 'approvalprep', seconds: 3, week: 0 });
