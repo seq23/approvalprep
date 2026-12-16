@@ -2,6 +2,74 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "812514be-1c13-4588-a681-c30d25cc35b9",
+      "connectorId": "official_source_fetcher",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-16T04:22:10.766Z",
+      "recordsImported": 12
+    },
+    {
+      "id": "143c5ca2-8c5e-4bee-bc7a-3976482bd1b6",
+      "connectorId": "manual_social_signal_import",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-16T04:22:07.129Z",
+      "reason": "No social signal import found at data/imports/social-signals.json.",
+      "recordsImported": 0
+    },
+    {
+      "id": "c5bee1e9-9794-479d-add2-f622636cdfb9",
+      "connectorId": "manual_serp_csv",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-16T04:22:06.988Z",
+      "reason": "No SERP CSV found at data/imports/serp.csv.",
+      "recordsImported": 0
+    },
+    {
+      "id": "0869803e-b865-49e4-9466-f8baef2a8bcd",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-16T04:22:06.839Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "42829fdd-57c6-49e9-aa89-2e1d5fa5cab2",
+      "connectorId": "competitor_sitemap_discovery",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-16T04:22:06.473Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "6eb71a1e-49e2-47b9-bcee-67274b019bcb",
+      "connectorId": "owned_site_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-16T04:22:05.891Z",
+      "recordsImported": 110
+    },
+    {
+      "id": "4fde126f-16ba-4247-a854-71f8f5d54517",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-16T04:22:05.749Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "5b0b482d-1a57-4160-bdbc-ea906a209a01",
+      "connectorId": "google_url_inspection",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-16T04:22:05.606Z",
+      "mode": "live",
+      "recordsImported": 25
+    },
+    {
+      "id": "7921019a-c6be-48de-a445-f6023e0b9d50",
+      "connectorId": "google_search_console_search_analytics",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-16T04:19:23.851Z",
+      "mode": "live",
+      "recordsImported": 13
+    },
+    {
       "id": "41f32f1b-85c8-4795-b59d-5761193aea77",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
@@ -1846,74 +1914,6 @@
       "mode": "live",
       "recordsImported": 0,
       "preparedUrlCount": 73
-    },
-    {
-      "id": "5981e989-1e86-4f72-9879-5c09292be450",
-      "connectorId": "official_source_fetcher",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-16T09:30:24.892Z",
-      "recordsImported": 12
-    },
-    {
-      "id": "d954827a-c74c-4032-a1a7-23697098a573",
-      "connectorId": "manual_social_signal_import",
-      "status": "NO_DATA",
-      "ranAt": "2026-11-16T09:30:21.933Z",
-      "reason": "No social signal import found at data/imports/social-signals.json.",
-      "recordsImported": 0
-    },
-    {
-      "id": "85f71fe8-14f7-4be8-b4af-7a0d410f09e7",
-      "connectorId": "manual_serp_csv",
-      "status": "NO_DATA",
-      "ranAt": "2026-11-16T09:30:21.832Z",
-      "reason": "No SERP CSV found at data/imports/serp.csv.",
-      "recordsImported": 0
-    },
-    {
-      "id": "b411fe47-1fc1-4cb8-9dd0-0837a375cc7a",
-      "connectorId": "competitor_public_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-16T09:30:21.730Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "adea3a71-030c-434f-ac24-ca2ccebdab28",
-      "connectorId": "competitor_sitemap_discovery",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-16T09:30:21.306Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "780f67db-4ed5-45d0-ade5-6f2d7412f762",
-      "connectorId": "owned_site_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-16T09:30:20.555Z",
-      "recordsImported": 101
-    },
-    {
-      "id": "66f18185-6d62-40dd-9424-384a4f60c2d1",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-16T09:30:20.453Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "0f72f382-5679-4129-b8cd-8979ba98ed78",
-      "connectorId": "google_url_inspection",
-      "status": "BUDGET_HELD",
-      "ranAt": "2026-11-16T09:30:20.315Z",
-      "reason": "weekly ceiling 2 reached (2 live attempts in 7d)",
-      "recordsImported": 0
-    },
-    {
-      "id": "1ab0c52c-313f-44b3-8ef0-cd4130efb5f3",
-      "connectorId": "google_search_console_search_analytics",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-16T09:30:20.056Z",
-      "mode": "live",
-      "recordsImported": 11
     }
   ]
 }
