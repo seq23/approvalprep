@@ -56,7 +56,7 @@ async function main(mode, now = Date.now()) {
     return;
   }
   const token = process.env[TOKEN_ENV];
-  if (!token) throw new NamedStop('BUFFER_TOKEN_MISSING', `${TOKEN_ENV} is not set (repository secret)`);
+  if (!token) throw new NamedStop('BUFFER_TOKEN_MISSING', `${TOKEN_ENV} is not set (repository secret); nothing queued`);
   const call = bufferClient(token);
   const state = await readState(call, plan);
   const gone = forgetVanished(ledger, state.pendingIds, now);
@@ -69,8 +69,9 @@ async function main(mode, now = Date.now()) {
     const full = Object.entries(state.channels).map(([p, c]) => `${p} ${c.scheduled} waiting`).join(', ');
     throw new NamedStop('BUFFER_QUEUE_FULL', `no room this week (${full}; organisation ${state.orgScheduled} of ${state.orgLimit}): last week's posts have not gone out - check the Buffer queue is not paused`);
   }
+  if (!total) throw new NamedStop('BRAND_SOCIAL_ALREADY_QUEUED', `no additional posts were selected for week ${week}`, 0);
   const wanted = [...new Set(Object.values(picks).flat())];
-  await waitLive(wanted.flatMap((p) => mediaFiles(p).map((f) => mediaUrl(p, f))));
+  await waitLive(wanted.flatMap((p) => mediaFiles(p).map((f) => mediaUrl(p, f))), { deferMissing: process.env.BRAND_SOCIAL_DEFER_MEDIA === "1" });
   let queued = 0;
   for (const [platform, list] of Object.entries(picks)) {
     for (const post of list) {
@@ -88,7 +89,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const mode = process.argv[2];
   if (!['--render', '--queue'].includes(mode)) { console.error('usage: queue_posts.mjs --render | --queue'); process.exit(2); }
   main(mode).catch((e) => {
-    if (e instanceof NamedStop) { console.error(`NAMED STOP: ${e.message}`); process.exit(1); }
+    if (e instanceof NamedStop) { console.error(`NAMED STOP: ${e.message}`); process.exit(e.exitCode); }
     throw e;
   });
 }
