@@ -9,7 +9,8 @@ name: Post-deploy live check
 #
 # A red run means production is serving something the build did not: a crawl
 # file redirecting, a brand file 404ing, a measured URL answering 308, or the
-# homepage's entity graph missing at the edge. Fix it at source and land the fix;
+# homepage's entity graph missing at the edge, or (NAMED STOP [CHECKOUT_NOT_CONFIGURED]) a product on sale
+# whose Stripe price cannot open a checkout (GET /api/health/checkout, read-only). Fix it at source and land the fix;
 # nothing here retries past that.
 on:
   workflow_dispatch:

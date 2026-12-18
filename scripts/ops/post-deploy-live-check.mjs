@@ -29,6 +29,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { letterCheckerProblems } from "./letter-checker-live.mjs";
+import { checkoutHealthProblem } from "./checkout-health-live.mjs";
 import { appPagePaths, appViewProblems, appViewUrl } from "./app-view.mjs";
 
 const root = process.cwd();
@@ -177,6 +178,27 @@ if (fs.existsSync(path.join(root, truthPath))) {
   notes.push(`measured urls=${measured.length}`);
 } else {
   failures.push(`${truthPath} is missing; the measured URLs were not checked`);
+}
+
+// --- every product on sale can open a checkout --------------------------------
+// 18 Dec 2026: a deploy can drop a Stripe setting and every Buy button fails while the pages still answer 200.
+// /api/health/checkout reads each product's price from Stripe (read-only); anything but 200 OK is a stop.
+{
+  checks += 1;
+  let status = 0; let body = {};
+  // Not get(): that throws on a 5xx, and the 503 body is what names the broken products.
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const res = await fetchOnce(`${BASE}/api/health/checkout`);
+      status = res.status;
+      body = await res.json().catch(() => ({}));
+    } catch { status = 0; body = {}; /* not answering is not OK */ }
+    if (status === 200) break;
+    if (attempt === 1) await new Promise((r) => setTimeout(r, 3000));
+  }
+  const problem = checkoutHealthProblem(BASE, status, body);
+  if (problem) failures.push(problem);
+  else notes.push(`checkout products=${body.checked}`);
 }
 
 // --- a sample of the sitemap --------------------------------------------------
