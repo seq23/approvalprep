@@ -94,9 +94,9 @@ check('the real entrypoint loads and names the week', () => {
   const out = execFileSync('node', ['scripts/brand_social/queue_posts.mjs', '--render'], { encoding: 'utf8', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BRAND_SOCIAL_DRY_RUN: '1' } });
   assert.match(out, /^OUTPUT brand-social render \(ApprovalPrep\): dry run - would draw ap-studio-video-w\d+, ap-/);
 });
-check('on without a token is a named hold and reports no queue output', () => {
+check('on without a token is a named stop (red run) and reports no queue output', () => {
   const r = run(true);
-  assert.equal(r.status, 0);
+  assert.equal(r.status, 1);
   assert.match(r.stderr, /NAMED STOP: BUFFER_TOKEN_MISSING.*nothing queued/);
   assert.equal(r.stdout, '');
 });
