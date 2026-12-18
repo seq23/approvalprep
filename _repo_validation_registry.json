@@ -747,6 +747,17 @@
       "scope": "functions/api/track-event.js: 4 KB body cap (header and stream), per-network (IPv6 /64) minute and day caps, site day cap, nothing written when the limiter is down, blocked fields still refused"
     },
     {
+      "id": "checkout-health",
+      "npmScript": "validate:checkout-health",
+      "entrypoint": "scripts/validate/checkout-health.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "a product whose Stripe price is missing, inactive or in the wrong mode shows a Buy button that fails, and nothing else notices",
+      "owner": "approvalprep-ops",
+      "group": "growth-critical",
+      "scope": "functions/api/health/checkout.js and functions/_runtime/checkout-health.js: 200 OK only while every product on sale resolves to an active Stripe price of the right amount, currency and mode; 503 BROKEN naming the product otherwise (no price id, key or Stripe text in the body); cached 60 s; scripts/ops/checkout-health-live.mjs turns anything but 200 OK into NAMED STOP [CHECKOUT_NOT_CONFIGURED]"
+    },
+    {
       "id": "checkout-promo-limits",
       "npmScript": "validate:checkout-promo-limits",
       "entrypoint": "scripts/validate/checkout-promo-limits.mjs",
