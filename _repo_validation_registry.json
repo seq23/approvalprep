@@ -59,6 +59,17 @@
       "scope": "Route admission and rendering contract"
     },
     {
+      "id": "rival-promo-pages",
+      "npmScript": "validate:rival-promo-pages",
+      "entrypoint": "scripts/validate/rival-promo-pages.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "her ruling 19 Dec 2026 (panel): pages that name a rival brand and a promo code must say a free option with our price once, carry the small we-do-not-sell-codes line in the first screen, date and link every rival fact, and never show a code, a Coupon schema, a scam word beside a rival or an outcome claim; one that does not is a legal exposure",
+      "owner": "approvalprep-growth",
+      "group": "growth-critical",
+      "scope": "the three <rival> promo code pages in dist, the cost page promo-code section, the home page Credit Saint rows, sitemap.xml and llms-full.txt; the checks run against pages broken their own way and must go red"
+    },
+    {
       "id": "legal-trust",
       "npmScript": "validate:legal",
       "entrypoint": "scripts/validate/legal-trust.mjs",
