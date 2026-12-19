@@ -1,0 +1,105 @@
+---
+// "<rival> promo code" pages (panel 19 Dec 2026, her Legal call "yes on legal call").
+// The searcher is about to pay a monthly fee and hopes to pay less. The first screen sells our
+// offer with ONE quantified reason (their monthly fee vs free letters or one payment), then one
+// small visible line: we don't sell the rival's codes, we are not affiliated, not a credit repair
+// company. Rival prices are quoted only as dated from the rival's own page (data/content/
+// rival_promo_pages.json, re-read monthly; scripts/validate/rival-promo-pages.mjs fails a date older
+// than 60 days). No code is shown, no Coupon schema, no outcome promise (risk R-ADV-13, R-REPO-06).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CreditStarterSignup from "./CreditStarterSignup.astro";
+import TrustAndBoundaryBand from "./TrustAndBoundaryBand.astro";
+import { breadcrumbSchema, canonicalUrl, internalHref, productSchema } from "../lib/schema";
+import { kitPriceOf, productForSku } from "../data/content";
+import demand from "../../data/content/demand_coverage_pages.json";
+const { page } = Astro.props;
+const SKU = "credit-letter-kit";
+const kit = kitPriceOf(SKU);
+const product = productForSku(SKU);
+const rival = page.rival;
+// ONE quantified, provable reason in the H1. Lexington Law's own price was not readable on
+// 19 Dec 2026, so its H1 quotes no Lexington figure.
+const h1 = page.lowestMonthly
+  ? `${rival} costs ${page.lowestMonthly}+/month. Dispute it yourself: free letters, or ${kit} once.`
+  : `Skip the monthly fee: dispute it yourself. Free letters, or ${kit} once.`;
+const canonical = canonicalUrl(page.path);
+// Lexington Law: the CFPB facts come from the live /lexington-law-alternative/ page's own record,
+// so the two pages cannot drift apart.
+const record = page.factsFromPage ? demand.pages.find((p) => p.path === page.factsFromPage) : null;
+const cfpb = record ? record.sources.find((s) => /consumerfinance\.gov/.test(s.url)) : null;
+const schema = [
+  breadcrumbSchema(page.path),
+  ...(product ? [productSchema({ product: { sku: SKU, name: product.name, priceLabel: product.priceLabel, image: product.image }, description: product.customer_situation || page.metaDescription, url: canonicalUrl("/pricing") })] : [])
+];
+---
+<BaseLayout title={`${page.title} - ApprovalPrep`} description={page.metaDescription} canonical={canonical} schema={schema}>
+  <section class="hero shell promo-hero">
+    <p class="eyebrow">{page.eyebrow}</p>
+    <h1>{h1}</h1>
+    <p class="lead promo-first-line">The credit bureau must investigate an error free of charge. Draft your letter free in the Letter Studio, no account. One kit covers every letter: {kit} once.</p>
+    <div class="hero-actions">
+      <a class="button primary-button" href={internalHref("/letter-writing-studio/")}>Draft free in the Letter Studio</a>
+      <a class="promo-textlink" href={internalHref("/credit-letter-kit/")}>{`Get the Credit Letter Kit — ${kit} ›`}</a>
+    </div>
+    <p class="fine promo-small-line" data-promo-small-line>We don't sell {rival} codes. ApprovalPrep is not affiliated with {rival} and is not a credit repair company.</p>
+  </section>
+
+  {page.plans.length > 0 && (
+    <section class="band" id="what-it-charges"><div class="shell">
+      <p class="eyebrow">Dated, from its own site</p>
+      <h2>{page.plansHeading}</h2>
+      <ul class="promo-plans">
+        {page.plans.map((plan) => <li><strong>{plan.name}</strong><span>{plan.price}{plan.extra ? `, ${plan.extra}` : ""}</span></li>)}
+      </ul>
+      <p class="fine" data-rival-read>Read on {page.readDate} from <a href={page.sourceUrl} rel="nofollow noopener" target="_blank">{page.sourceLabel}</a>. {page.plansNote} Prices change: check the company's own page before you decide.</p>
+    </div></section>
+  )}
+
+  {record && (
+    <section class="band" id="the-public-record"><div class="shell">
+      <p class="eyebrow">{record.definitionLabel}</p>
+      <h2>What the public record says about Lexington Law</h2>
+      <p>{record.definition}</p>
+      <p class="fine" data-rival-read>{record.definitionDetail} <a href={cfpb.url} rel="nofollow noopener" target="_blank">{cfpb.label}</a>. These are the facts as that page states them, with its date; we add no opinion. The same facts, with more sources, are on <a href={internalHref("/lexington-law-alternative/")}>our Lexington Law page</a>.</p>
+    </div></section>
+  )}
+
+  <section class="band" id="do-it-yourself"><div class="shell">
+    <p class="eyebrow">What you can do yourself for $0</p>
+    <h2>You have the same right to dispute an error.</h2>
+    <ol class="steps-list">
+      <li>Get your three free reports at <a href="https://www.annualcreditreport.com/" rel="nofollow noopener" target="_blank">AnnualCreditReport.com</a>.</li>
+      <li>Mark each line that is wrong. Leave accurate lines alone.</li>
+      <li>Draft the dispute letter free in the <a href={internalHref("/letter-writing-studio/")}>Letter Studio</a>. It prints the bureau's address.</li>
+      <li>Mail it with copies of your proof, and keep the receipt. You write and send every letter yourself.</li>
+    </ol>
+    <p>The bureau must investigate a dispute free of charge (<a href="https://www.law.cornell.edu/uscode/text/15/1681i" rel="noopener" target="_blank">15 U.S.C. 1681i</a>). Accurate, current information can lawfully stay on your report, whoever writes the letter.</p>
+    <p>The Credit Letter Kit is the paid, downloadable set of letters for later steps: {kit}, paid once, no subscription, nothing to cancel.</p>
+    <div class="hero-actions">
+      <a class="button primary-button" href={internalHref("/letter-writing-studio/")}>Draft free in the Letter Studio</a>
+      <a class="promo-textlink" href={internalHref("/credit-letter-kit/")}>{`Get the Credit Letter Kit — ${kit} ›`}</a>
+    </div>
+  </div></section>
+
+  <CreditStarterSignup />
+
+  <section class="band"><div class="shell">
+    <p class="eyebrow">Read more</p>
+    <ul class="compact-list">
+      <li><a href={internalHref("/questions/how-much-does-credit-repair-cost/")}>What credit repair costs</a></li>
+      <li><a href={internalHref("/not-a-credit-repair-company/")}>Why ApprovalPrep is not a credit repair company</a></li>
+      {page.related.map((path) => <li><a href={internalHref(`${path}/`)}>Lexington Law: the dated facts and the free alternative</a></li>)}
+    </ul>
+    <p class="notice"><strong>Self-service boundary.</strong> Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. ApprovalPrep is not a credit repair company and is not affiliated with {rival}.</p>
+  </div></section>
+  <TrustAndBoundaryBand />
+  <style>
+    .promo-hero .hero-actions { align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; }
+    .promo-textlink { font-weight: 700; }
+    .promo-small-line { margin-top: .9rem; max-width: 46rem; }
+    .promo-plans { list-style: none; padding: 0; display: grid; gap: .6rem; }
+    .promo-plans li { display: grid; gap: .15rem; padding: .85rem 1rem; border: 1px solid rgba(0,0,0,.12); border-radius: .75rem; }
+    .steps-list { display: grid; gap: .8rem; padding: 0; list-style: none; }
+    .steps-list li { padding: 1rem; border: 1px solid rgba(0,0,0,.12); border-radius: .75rem; }
+  </style>
+</BaseLayout>

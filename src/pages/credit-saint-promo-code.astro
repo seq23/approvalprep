@@ -1,0 +1,6 @@
+---
+import RivalPromoPage from "../components/RivalPromoPage.astro";
+import registry from "../../data/content/rival_promo_pages.json";
+const page = registry.pages.find((item) => item.path === "/credit-saint-promo-code");
+---
+<RivalPromoPage page={page} />

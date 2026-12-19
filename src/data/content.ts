@@ -5,6 +5,7 @@ import offeringData from "../../data/products/full_offering_catalog.json";
 import nextStepsData from "../../data/content/customer_next_steps.json";
 import boundaryData from "../../data/legal/self_service_boundary.json";
 import generatedRouteCopyData from "../../data/content/generated_route_copy.json";
+import rivalPromoData from "../../data/content/rival_promo_pages.json";
 
 export const boundary = boundaryData.footerBoundary;
 export const creditBoundary = boundaryData.creditBoundary;
@@ -2473,4 +2474,13 @@ const manualRouteCopy = {
   }
 };
 
-export const routeCopy = { ...(generatedRouteCopyData.routes || {}), ...manualRouteCopy };
+// The "<rival> promo code" pages render from rival_promo_pages.json (RivalPromoPage.astro); this is the route-copy record the
+// journey check and the route index read for them: the CTAs the page carries and its boundary line.
+const rivalPromoRouteCopy = Object.fromEntries((rivalPromoData.pages || []).map((page) => [page.path, {
+  "heading": page.title,
+  "metaDescription": page.metaDescription,
+  "primaryCta": "Draft free in the Letter Studio",
+  "secondaryCta": "Get the Credit Letter Kit",
+  "boundary": `ApprovalPrep does not contact bureaus or creditors for you, is not a credit repair company and is not affiliated with ${page.rival}.`
+}]));
+export const routeCopy = { ...(generatedRouteCopyData.routes || {}), ...manualRouteCopy, ...rivalPromoRouteCopy };

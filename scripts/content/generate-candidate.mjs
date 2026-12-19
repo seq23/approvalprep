@@ -28,6 +28,7 @@ function loadRouteCopy() {
   src = src.replace(/import nextStepsData[^\n]+/, `const nextStepsData = ${fs.readFileSync("data/content/customer_next_steps.json", "utf8")};`);
   src = src.replace(/import boundaryData[^\n]+/, `const boundaryData = ${fs.readFileSync("data/legal/self_service_boundary.json", "utf8")};`);
   src = src.replace(/import generatedRouteCopyData[^\n]+/, `const generatedRouteCopyData = ${fs.readFileSync("data/content/generated_route_copy.json", "utf8")};`);
+  src = src.replace(/import rivalPromoData[^\n]+/, `const rivalPromoData = ${fs.readFileSync("data/content/rival_promo_pages.json", "utf8")};`);
   src = src.replace(/export const /g, "const ");
   src += "\nresult = { routeCopy };";
   const context = { result: null };
