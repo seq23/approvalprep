@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-18T16:46:09.845Z",
+  "generated_at": "2026-12-19T15:51:57.753Z",
   "state": "running",
   "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 280,
+  "ai_bot_hits": 346,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -22,9 +22,16 @@
     "why": "down from 25 to 22: Google impressions fell to 30 in the last 28 days from 43 in the 28 before"
   },
   "notes": [
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
     "BUILD held by the cap: 31 live engine page(s), cap 22 (down from 25 to 22: Google impressions fell to 30 in the last 28 days from 43 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 10 page(s) due, 1 checked, 0 changed"
+    "AI misses: /questions/how-to-dispute-a-credit-report-error/ is still left out of 1 AI answer(s) in 2026-W51",
+    "AI misses: /questions/diy-credit-repair-kit/ is no longer listed as missed in 2026-W51",
+    "AI misses: /questions/is-paying-for-credit-repair-worth-it/ is still left out of 1 AI answer(s) in 2026-W51",
+    "AI misses: strengthened /questions/what-is-a-goodwill-credit-adjustment/ for 1 AI answer miss(es)",
+    "strengthen of /questions/how-to-send-letters-to-credit-bureaus/: the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"disputing an error is free under federal law meaning you never need to...\", the page does not)",
+    "AI misses: strengthened /questions/is-paying-for-credit-repair-worth-it/ for 1 AI answer miss(es)",
+    "strengthen of /questions/documents-required-for-home-mortgage-loan/ failed the gate, left as it was: facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hud.gov/program_offices/housing/sfh/fha_resource_center (HTTP 404); shape: the body needs at least one list or table (give one section \"bullets\")",
+    "AI misses: strengthened /questions/diy-credit-repair-kit/ for 1 AI answer miss(es)",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 8 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -53,14 +60,43 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
-    "week": "2026-W49",
-    "misses": 0,
-    "strengthened": [],
+    "read": "ok",
+    "week": "2026-W51",
+    "misses": 6,
+    "strengthened": [
+      {
+        "id": "2c0294e2a45ad31dbe95d81f4736be744e84f2a6",
+        "page_url": "https://approvalprep.com/questions/what-is-a-goodwill-credit-adjustment/",
+        "at": "2026-12-19"
+      },
+      {
+        "id": "b3dcc11bf8e3261882fc19ebc870bf6059b1e922",
+        "page_url": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
+        "at": "2026-12-19"
+      },
+      {
+        "id": "e19ead562c0cade2d5abf96a7a5035dd3ec5204a",
+        "page_url": "https://approvalprep.com/questions/diy-credit-repair-kit/",
+        "at": "2026-12-19"
+      }
+    ],
     "new_candidates": [],
-    "skipped": [],
+    "skipped": [
+      {
+        "id": "4c1457c1b5378f29ac2b0704f4872ecea53d0bd8",
+        "reason": "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"disputing an error is free under federal law meaning you never need to...\", the page does not)"
+      },
+      {
+        "id": "c7de7b1ad278040989bf0ac062dd739d86a5c6bd",
+        "reason": "failed the gate, left as it was: facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hud.gov/program_offices/housing/sfh/fha_resource_center (HTTP 404); shape: the body needs at least one list or table (give one section \"bullets\")"
+      },
+      {
+        "id": "eed8e17c33ae5d08ed4ea3560efd711e8b10f270",
+        "reason": "this run's limit of 3 AI-miss strengthens was reached; the next run takes it"
+      }
+    ],
     "rejected": [],
-    "could_not_tell": 7
+    "could_not_tell": 6
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -146,5 +182,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/50341326151"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/50507307953"
 }

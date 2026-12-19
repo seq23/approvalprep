@@ -682,6 +682,13 @@
         "at": "2026-11-25",
         "before_hash": "476aba3c9302155557a3f2f0364a7b32fea501a585f576ddb0bcca51b0af6c16",
         "after_hash": "32768c3c4735713a9e50c5f20c3f4342270d78d30cac2f215365ee5166ccfda3"
+      },
+      "refreshed": {
+        "at": "2026-12-19",
+        "changes": [],
+        "left": [
+          "the refreshed page failed the gate, left as it was: facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); shape: the body needs at least one list or table (give one section \"bullets\")"
+        ]
       }
     },
     {
@@ -1724,7 +1731,7 @@
       ],
       "indexnow_at": "2026-11-10",
       "modified_at": "2026-11-18",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-19",
       "indexed": false
     },
     {
@@ -1789,7 +1796,7 @@
         "b5 FAQ answer is 36 words (aim 40-60): \"Do all landlords require proof of income?\""
       ],
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-19",
       "indexed": false
     },
     {
@@ -1868,8 +1875,23 @@
         "b5 FAQ answer is 30 words (aim 40-60): \"Should I contact the credit bureaus for goodwill?\""
       ],
       "indexnow_at": "2026-11-14",
-      "inspected_at": "2026-12-18",
-      "indexed": false
+      "inspected_at": "2026-12-19",
+      "indexed": false,
+      "modified_at": "2026-12-19",
+      "strengthen": {
+        "at": "2026-12-19",
+        "before_hash": "a4bc1183507df1b3aa2e1f8c1bbbf8f82a6fead26af4393c83987970fceaf361",
+        "after_hash": "c030fcf8b59b176f9eb483e9feb3eb14eb8547458e889d139b7388d31e656d66",
+        "baseline_position": null,
+        "queries": [
+          "How do I dispute a late payment on my credit report?"
+        ],
+        "trigger": "ai_miss",
+        "ai_miss_ids": [
+          "2c0294e2a45ad31dbe95d81f4736be744e84f2a6"
+        ],
+        "week": "2026-W51"
+      }
     },
     {
       "slug": "how-much-does-credit-repair-cost",
@@ -1951,7 +1973,7 @@
       ],
       "indexnow_at": "2026-11-17",
       "modified_at": "2026-11-18",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-19",
       "indexed": false
     },
     {
@@ -2047,9 +2069,17 @@
           "bc8fd9cd4532d4471b18e01c82d1b63bd8e295b0",
           "eed8e17c33ae5d08ed4ea3560efd711e8b10f270"
         ],
-        "week": "2026-W48"
+        "week": "2026-W48",
+        "verdict": {
+          "at": "2026-12-19",
+          "kept": true,
+          "still_missed": [
+            "eed8e17c33ae5d08ed4ea3560efd711e8b10f270"
+          ],
+          "week": "2026-W51"
+        }
       },
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-19",
       "indexed": false
     },
     {
@@ -2123,23 +2153,44 @@
         "diy credit repair free",
         "diy credit repair pdf"
       ],
-      "modified_at": "2026-11-27",
+      "modified_at": "2026-12-19",
       "strengthen": {
-        "at": "2026-11-27",
-        "before_hash": "4778dd984ee0c05bfbf67e40e808dbdcabccf3a05f180b5c0b0218ca1351e315",
-        "after_hash": "cf0958d25b305f2785adb14b30014a864deef82441dc16ad02ac642fd1c35d6c",
+        "at": "2026-12-19",
+        "before_hash": "cf0958d25b305f2785adb14b30014a864deef82441dc16ad02ac642fd1c35d6c",
+        "after_hash": "1c84b258cbb7c90f98caf770addfedf74700a28bde63a5c6409049c3c58f48f6",
         "baseline_position": null,
         "queries": [
-          "What is the best do-it-yourself credit dispute kit?"
+          "What is the best credit dispute letter template?"
         ],
         "trigger": "ai_miss",
         "ai_miss_ids": [
-          "98e0e41c769feb763a2508b39dd1c3b5f334ec5a"
+          "e19ead562c0cade2d5abf96a7a5035dd3ec5204a"
         ],
-        "week": "2026-W48"
+        "week": "2026-W51"
       },
-      "inspected_at": "2026-12-18",
-      "indexed": false
+      "inspected_at": "2026-12-19",
+      "indexed": false,
+      "strengthen_history": [
+        {
+          "at": "2026-11-27",
+          "before_hash": "4778dd984ee0c05bfbf67e40e808dbdcabccf3a05f180b5c0b0218ca1351e315",
+          "after_hash": "cf0958d25b305f2785adb14b30014a864deef82441dc16ad02ac642fd1c35d6c",
+          "baseline_position": null,
+          "queries": [
+            "What is the best do-it-yourself credit dispute kit?"
+          ],
+          "trigger": "ai_miss",
+          "ai_miss_ids": [
+            "98e0e41c769feb763a2508b39dd1c3b5f334ec5a"
+          ],
+          "week": "2026-W48",
+          "verdict": {
+            "at": "2026-12-19",
+            "kept": "ai_miss",
+            "week": "2026-W51"
+          }
+        }
+      ]
     },
     {
       "slug": "is-paying-for-credit-repair-worth-it",
@@ -2205,11 +2256,11 @@
         "are credit repair companies worth it"
       ],
       "indexnow_at": "2026-11-24",
-      "modified_at": "2026-12-03",
+      "modified_at": "2026-12-19",
       "strengthen": {
-        "at": "2026-12-03",
-        "before_hash": "876faca3624ea2d9157c4051350b7b05d0ff0196f416eabbead4fc597eef9d70",
-        "after_hash": "0eef98cdd5fc26509b7c0b215b2e1827d715525b24a1001988a125387188b677",
+        "at": "2026-12-19",
+        "before_hash": "0eef98cdd5fc26509b7c0b215b2e1827d715525b24a1001988a125387188b677",
+        "after_hash": "257f28e6b2485627a722e4fc1d0df86b2209aafed711dd6d9a38f67b77c7c5cd",
         "baseline_position": null,
         "queries": [
           "Should I pay a credit repair company or dispute credit report errors myself?"
@@ -2218,10 +2269,34 @@
         "ai_miss_ids": [
           "b3dcc11bf8e3261882fc19ebc870bf6059b1e922"
         ],
-        "week": "2026-W49"
+        "week": "2026-W51"
       },
-      "inspected_at": "2026-12-18",
-      "indexed": false
+      "inspected_at": "2026-12-19",
+      "indexed": false,
+      "strengthen_history": [
+        {
+          "at": "2026-12-03",
+          "before_hash": "876faca3624ea2d9157c4051350b7b05d0ff0196f416eabbead4fc597eef9d70",
+          "after_hash": "0eef98cdd5fc26509b7c0b215b2e1827d715525b24a1001988a125387188b677",
+          "baseline_position": null,
+          "queries": [
+            "Should I pay a credit repair company or dispute credit report errors myself?"
+          ],
+          "trigger": "ai_miss",
+          "ai_miss_ids": [
+            "b3dcc11bf8e3261882fc19ebc870bf6059b1e922"
+          ],
+          "week": "2026-W49",
+          "verdict": {
+            "at": "2026-12-19",
+            "kept": true,
+            "still_missed": [
+              "b3dcc11bf8e3261882fc19ebc870bf6059b1e922"
+            ],
+            "week": "2026-W51"
+          }
+        }
+      ]
     },
     {
       "slug": "is-sky-blue-credit-repair-worth-it",
@@ -2283,7 +2358,7 @@
         }
       },
       "indexnow_at": "2026-11-24",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-19",
       "indexed": false
     },
     {
@@ -2351,7 +2426,7 @@
         "are credit repair services scams",
         "do credit repair services work"
       ],
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-19",
       "indexed": false
     }
   ],
