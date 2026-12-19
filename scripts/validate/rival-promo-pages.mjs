@@ -15,7 +15,8 @@ import { priceLabelFromCents } from "../../src/lib/kitPrice.mjs";
 const MAX_AGE_DAYS = 60;
 const FIRST_SCREEN_CHARS = 700; // text between the end of the H1 and the small line (about one phone screen)
 
-const decode = (s) => s.replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+// &amp; is decoded last so "&amp;quot;" stays "&quot;" (no double unescape).
+const decode = (s) => s.replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, "&");
 const textOf = (html) => decode(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 // The free-starter sign-up block is shared with other pages and holds its own sample letter; it is not this page's copy.
 const withoutStarter = (h) => h.replace(/<section(?:(?!<\/section>)[\s\S])*?data-starter-done[\s\S]*?<\/section>/i, " ");
@@ -162,7 +163,7 @@ if (isMain) {
   const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts });
 
   // the data never types our own price
-  if (new RegExp(kit.replace("$", "\\$") + "(?!\\d)").test(raw)) failures.push(`data/content/rival_promo_pages.json types our kit price ${kit}: it must come from kitPriceOf`);
+  if (new RegExp(kit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!\\d)").test(raw)) failures.push(`data/content/rival_promo_pages.json types our kit price ${kit}: it must come from kitPriceOf`);
 
   // sitemap and llms-full.txt carry every page
   const sitemap = read("sitemap.xml") || "";
