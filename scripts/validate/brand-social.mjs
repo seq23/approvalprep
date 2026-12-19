@@ -59,6 +59,22 @@ check('hashtags expire monthly', () => {
   assert.equal(hashtagsFresh(tags, tags.read_on), true);
   assert.equal(hashtagsFresh(tags, new Date(Date.parse(tags.refresh_by) + 86_400_000)), false);
 });
+// Staleness warns here (a month's refresh must not turn every PR red); the weekly run still stops (queue_posts.mjs).
+if (!hashtagsFresh(tags, Date.now())) console.warn(`[brand-social] NAMED NOTE BRAND_SOCIAL_HASHTAGS_STALE: hashtags.json was due a refresh on ${tags.refresh_by}; the weekly post run will stop until it is re-read`);
+check('a stale hashtag file warns in validate but still stops the weekly run', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'bs-stale-')), 'plan.json');
+  fs.writeFileSync(file, JSON.stringify({ ...plan, enabled: true }));
+  const late = new Date(Date.parse(tags.refresh_by) + 86_400_000).toISOString();
+  const go = (extra) => spawnSync('node', ['scripts/brand_social/queue_posts.mjs', '--render'], { encoding: 'utf8', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BRAND_SOCIAL_DRY_RUN: '1', BRAND_SOCIAL_NOW: late, ...extra } });
+  const weekly = go({ BRAND_SOCIAL_VALIDATE: '' });
+  assert.equal(weekly.status, 1, 'weekly run must stop on a stale file');
+  assert.match(weekly.stderr, /NAMED STOP: BRAND_SOCIAL_HASHTAGS_STALE/);
+  assert.equal(weekly.stdout, '');
+  const ci = go({ BRAND_SOCIAL_VALIDATE: '1' });
+  assert.equal(ci.status, 0, ci.stderr);
+  assert.match(ci.stderr, /NAMED NOTE BRAND_SOCIAL_HASHTAGS_STALE/);
+  assert.match(ci.stdout, /dry run - would draw/);
+});
 check('queue limits', () => {
   assert.equal(roomInQueue({ channelScheduled: 0, orgScheduled: 9, perChannelMax: 3, orgLimit: 10 }), 1);
   assert.equal(roomInQueue({ channelScheduled: 3, orgScheduled: 3, perChannelMax: 3, orgLimit: 10 }), 0);
@@ -80,7 +96,7 @@ const run = (enabled) => {
   fs.writeFileSync(file, JSON.stringify({ ...plan, enabled }));
   return spawnSync('node', ['scripts/brand_social/queue_posts.mjs', '--queue'], {
     encoding: 'utf8',
-    env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_APPROVALPREP_ACCESS_TOKEN: '' },
+    env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_APPROVALPREP_ACCESS_TOKEN: '', BRAND_SOCIAL_VALIDATE: '1' },
   });
 };
 check('off says OFF', () => {
@@ -91,7 +107,7 @@ check('off says OFF', () => {
 check('the real entrypoint loads and names the week', () => {
   const file = path.join(dir, 'plan-dry.json');
   fs.writeFileSync(file, JSON.stringify({ ...plan, enabled: true }));
-  const out = execFileSync('node', ['scripts/brand_social/queue_posts.mjs', '--render'], { encoding: 'utf8', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BRAND_SOCIAL_DRY_RUN: '1' } });
+  const out = execFileSync('node', ['scripts/brand_social/queue_posts.mjs', '--render'], { encoding: 'utf8', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BRAND_SOCIAL_DRY_RUN: '1', BRAND_SOCIAL_VALIDATE: '1' } });
   assert.match(out, /^OUTPUT brand-social render \(ApprovalPrep\): dry run - would draw ap-studio-video-w\d+, ap-/);
 });
 check('on without a token is a named stop (red run) and reports no queue output', () => {
