@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "status": "PASS",
   "orchestratorSource": "_repo_validation_registry.json",
-  "executed": 63,
-  "passed": 63,
+  "executed": 72,
+  "passed": 72,
   "warnings": 0,
   "hardFailures": 0,
   "results": [
@@ -14,7 +14,16 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 8732
+      "durationMs": 5479
+    },
+    {
+      "id": "staging-release",
+      "npmScript": "test:staging",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 413
     },
     {
       "id": "workflow-yaml-parse",
@@ -23,7 +32,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 316
+      "durationMs": 272
     },
     {
       "id": "zero-paid-llm",
@@ -32,7 +41,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 446
+      "durationMs": 429
     },
     {
       "id": "route-manifest",
@@ -41,7 +50,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 267
+      "durationMs": 270
     },
     {
       "id": "legal-trust",
@@ -50,7 +59,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 296
+      "durationMs": 268
     },
     {
       "id": "download-safety",
@@ -59,7 +68,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 273
+      "durationMs": 267
     },
     {
       "id": "download-first-page-boundary",
@@ -68,7 +77,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 353
+      "durationMs": 295
     },
     {
       "id": "download-offering-coverage",
@@ -77,7 +86,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 330
+      "durationMs": 298
     },
     {
       "id": "data-privacy",
@@ -86,7 +95,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 254
+      "durationMs": 286
     },
     {
       "id": "prompt-guardrails",
@@ -95,7 +104,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 247
+      "durationMs": 282
     },
     {
       "id": "citation-claim-coverage",
@@ -104,7 +113,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 239
+      "durationMs": 281
     },
     {
       "id": "external-telemetry-claims",
@@ -113,7 +122,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 1329
+      "durationMs": 501
     },
     {
       "id": "clarity-scope",
@@ -122,7 +131,16 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 247
+      "durationMs": 327
+    },
+    {
+      "id": "search-loop-product-facts",
+      "npmScript": "validate:search-loop-product-facts",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 282
     },
     {
       "id": "schema-entity-graph",
@@ -131,7 +149,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 222
+      "durationMs": 305
     },
     {
       "id": "reviewer-slot",
@@ -140,7 +158,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 228
+      "durationMs": 300
     },
     {
       "id": "pages-header-publication",
@@ -149,7 +167,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 198
+      "durationMs": 283
     },
     {
       "id": "admin-dashboard",
@@ -158,7 +176,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 202
+      "durationMs": 264
     },
     {
       "id": "payment-download-boundary",
@@ -167,7 +185,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 242
+      "durationMs": 309
     },
     {
       "id": "setup-and-secrets",
@@ -176,7 +194,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 177
+      "durationMs": 264
     },
     {
       "id": "env-examples",
@@ -185,7 +203,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 183
+      "durationMs": 260
     },
     {
       "id": "vault-schema",
@@ -194,7 +212,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 204
+      "durationMs": 262
     },
     {
       "id": "security",
@@ -203,7 +221,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 1418
+      "durationMs": 581
     },
     {
       "id": "medium-lane",
@@ -212,7 +230,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 224
+      "durationMs": 268
     },
     {
       "id": "automation-safety",
@@ -221,7 +239,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 231
+      "durationMs": 266
     },
     {
       "id": "delegated-authority",
@@ -230,7 +248,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 247
+      "durationMs": 269
     },
     {
       "id": "notification-policy",
@@ -239,7 +257,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 240
+      "durationMs": 267
     },
     {
       "id": "browserless-ux-report",
@@ -248,7 +266,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 294
+      "durationMs": 267
     },
     {
       "id": "credit-boundary-coverage",
@@ -257,7 +275,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 430
+      "durationMs": 283
     },
     {
       "id": "e2e-user-journey",
@@ -266,7 +284,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 328
+      "durationMs": 267
     },
     {
       "id": "product-flow-e2e",
@@ -275,7 +293,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 399
+      "durationMs": 275
     },
     {
       "id": "product-model-v2",
@@ -284,7 +302,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 447
+      "durationMs": 271
     },
     {
       "id": "runtime-product-admin",
@@ -293,7 +311,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 714
+      "durationMs": 425
     },
     {
       "id": "stripe-mode",
@@ -302,7 +320,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 228
+      "durationMs": 259
     },
     {
       "id": "offering-contracts",
@@ -311,7 +329,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 254
+      "durationMs": 271
     },
     {
       "id": "letter-studio",
@@ -320,7 +338,16 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 279
+      "durationMs": 280
+    },
+    {
+      "id": "letter-check",
+      "npmScript": "validate:letter-check",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 282
     },
     {
       "id": "content-approval-governance",
@@ -329,7 +356,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 246
+      "durationMs": 256
     },
     {
       "id": "backlink-handoff",
@@ -338,7 +365,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 284
+      "durationMs": 256
     },
     {
       "id": "public-reports",
@@ -347,7 +374,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 312
+      "durationMs": 259
     },
     {
       "id": "repurposing",
@@ -356,7 +383,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 271
+      "durationMs": 257
     },
     {
       "id": "conversion-attribution",
@@ -365,7 +392,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 273
+      "durationMs": 259
     },
     {
       "id": "experiments",
@@ -374,7 +401,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 266
+      "durationMs": 259
     },
     {
       "id": "safe-harbor-autopublish",
@@ -383,7 +410,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 248
+      "durationMs": 259
     },
     {
       "id": "prohibited-claims",
@@ -392,7 +419,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 256
+      "durationMs": 278
     },
     {
       "id": "required-disclosures",
@@ -401,7 +428,7 @@
       "blocksRelease": false,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 209
+      "durationMs": 263
     },
     {
       "id": "source-required-claims",
@@ -410,7 +437,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 208
+      "durationMs": 260
     },
     {
       "id": "template-preview-safety",
@@ -419,7 +446,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 206
+      "durationMs": 259
     },
     {
       "id": "conversion-privacy",
@@ -428,7 +455,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 197
+      "durationMs": 261
     },
     {
       "id": "workflow-main-writer-safety",
@@ -437,7 +464,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 1531
+      "durationMs": 1221
     },
     {
       "id": "no-internal-instruction-leak",
@@ -446,7 +473,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 460
+      "durationMs": 301
     },
     {
       "id": "runtime-bindings",
@@ -455,7 +482,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 186
+      "durationMs": 278
     },
     {
       "id": "outbound-link-health",
@@ -464,7 +491,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 197
+      "durationMs": 291
     },
     {
       "id": "download-key-contract",
@@ -473,7 +500,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 208
+      "durationMs": 290
     },
     {
       "id": "amazon-book-landing-pages",
@@ -482,7 +509,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 222
+      "durationMs": 303
     },
     {
       "id": "seo-hygiene-jsonld",
@@ -491,7 +518,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 246
+      "durationMs": 319
     },
     {
       "id": "publication-freeze",
@@ -500,7 +527,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 204
+      "durationMs": 277
     },
     {
       "id": "kit-page-sells-its-own-kit",
@@ -509,7 +536,16 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 206
+      "durationMs": 290
+    },
+    {
+      "id": "promise-truth",
+      "npmScript": "validate:promise-truth",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 321
     },
     {
       "id": "pinterest-drip",
@@ -518,7 +554,16 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 10272
+      "durationMs": 7321
+    },
+    {
+      "id": "linkedin-poster",
+      "npmScript": "validate:linkedin-poster",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 520
     },
     {
       "id": "brand-social",
@@ -527,7 +572,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 1142
+      "durationMs": 1622
     },
     {
       "id": "threads-loop",
@@ -536,7 +581,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 209
+      "durationMs": 302
     },
     {
       "id": "email-nurture",
@@ -545,7 +590,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 267
+      "durationMs": 356
     },
     {
       "id": "resend-download-email",
@@ -554,7 +599,7 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 229
+      "durationMs": 311
     },
     {
       "id": "track-event-limits",
@@ -563,7 +608,34 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 846
+      "durationMs": 807
+    },
+    {
+      "id": "checkout-health",
+      "npmScript": "validate:checkout-health",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 304
+    },
+    {
+      "id": "checkout-promo-limits",
+      "npmScript": "validate:checkout-promo-limits",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 371
+    },
+    {
+      "id": "admin-upload-bytes",
+      "npmScript": "validate:admin-upload-bytes",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 328
     },
     {
       "id": "endpoint-auth",
@@ -572,7 +644,16 @@
       "blocksRelease": true,
       "exitCode": 0,
       "decision": "PASS",
-      "durationMs": 210
+      "durationMs": 292
+    },
+    {
+      "id": "soft-limit",
+      "npmScript": "validate:soft-limit",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "exitCode": 0,
+      "decision": "PASS",
+      "durationMs": 263
     }
   ]
 }

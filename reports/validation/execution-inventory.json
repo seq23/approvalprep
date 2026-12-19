@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "orchestratorSource": "_repo_validation_registry.json",
-  "validatorCount": 69,
-  "hardFailCount": 68,
+  "validatorCount": 72,
+  "hardFailCount": 71,
   "strongWarningCount": 1,
   "validators": [
     {
@@ -16,6 +16,15 @@
     },
     {
       "order": 2,
+      "id": "staging-release",
+      "npmScript": "test:staging",
+      "entrypoint": "tests/staging/staging-release.test.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "group": "growth-critical"
+    },
+    {
+      "order": 3,
       "id": "workflow-yaml-parse",
       "npmScript": "validate:workflow-yaml-parse",
       "entrypoint": "scripts/validate/workflow-yaml-parse.mjs",
@@ -24,7 +33,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "zero-paid-llm",
       "npmScript": "validate:zero-paid-llm",
       "entrypoint": "scripts/llm/validate_zero_paid_llm.mjs",
@@ -33,7 +42,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "route-manifest",
       "npmScript": "validate:routes",
       "entrypoint": "scripts/validate/route-manifest.mjs",
@@ -42,7 +51,7 @@
       "group": "release-critical"
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "legal-trust",
       "npmScript": "validate:legal",
       "entrypoint": "scripts/validate/legal-trust.mjs",
@@ -51,7 +60,7 @@
       "group": "release-critical"
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "download-safety",
       "npmScript": "validate:download-safety",
       "entrypoint": "scripts/validate/download-safety.mjs",
@@ -60,7 +69,7 @@
       "group": "release-critical"
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "download-first-page-boundary",
       "npmScript": "validate:download-first-page-boundary",
       "entrypoint": "scripts/validate/download-first-page-boundary.mjs",
@@ -69,7 +78,7 @@
       "group": "release-critical"
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "download-offering-coverage",
       "npmScript": "validate:download-offering-coverage",
       "entrypoint": "scripts/validate/download-offering-coverage.mjs",
@@ -78,7 +87,7 @@
       "group": "release-critical"
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "data-privacy",
       "npmScript": "validate:data-privacy",
       "entrypoint": "scripts/validate/data-privacy.mjs",
@@ -87,7 +96,7 @@
       "group": "release-critical"
     },
     {
-      "order": 10,
+      "order": 11,
       "id": "prompt-guardrails",
       "npmScript": "validate:prompt-guardrails",
       "entrypoint": "scripts/validate/prompt-guardrails.mjs",
@@ -96,7 +105,7 @@
       "group": "release-critical"
     },
     {
-      "order": 11,
+      "order": 12,
       "id": "citation-claim-coverage",
       "npmScript": "validate:citation-claims",
       "entrypoint": "scripts/validate/citation-claim-coverage.mjs",
@@ -105,7 +114,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 12,
+      "order": 13,
       "id": "external-telemetry-claims",
       "npmScript": "validate:telemetry-claims",
       "entrypoint": "scripts/validate/external-telemetry-claims.mjs",
@@ -114,7 +123,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 13,
+      "order": 14,
       "id": "clarity-scope",
       "npmScript": "validate:clarity-scope",
       "entrypoint": "scripts/validate/clarity-scope.mjs",
@@ -123,7 +132,16 @@
       "group": "release-critical"
     },
     {
-      "order": 14,
+      "order": 15,
+      "id": "search-loop-product-facts",
+      "npmScript": "validate:search-loop-product-facts",
+      "entrypoint": "scripts/validate/search-loop-product-facts.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "group": "growth-critical"
+    },
+    {
+      "order": 16,
       "id": "schema-entity-graph",
       "npmScript": "validate:schema-entity-graph",
       "entrypoint": "scripts/validate/schema-entity-graph.mjs",
@@ -132,7 +150,7 @@
       "group": "release-critical"
     },
     {
-      "order": 15,
+      "order": 17,
       "id": "reviewer-slot",
       "npmScript": "validate:reviewer-slot",
       "entrypoint": "scripts/validate/reviewer-slot.mjs",
@@ -141,7 +159,7 @@
       "group": "release-critical"
     },
     {
-      "order": 16,
+      "order": 18,
       "id": "pages-header-publication",
       "npmScript": "validate:pages-header-publication",
       "entrypoint": "scripts/validate/pages-header-publication.mjs",
@@ -150,7 +168,7 @@
       "group": "release-critical"
     },
     {
-      "order": 17,
+      "order": 19,
       "id": "admin-dashboard",
       "npmScript": "validate:admin",
       "entrypoint": "scripts/validate/admin.mjs",
@@ -159,7 +177,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 18,
+      "order": 20,
       "id": "payment-download-boundary",
       "npmScript": "validate:payment-download",
       "entrypoint": "scripts/validate/payment-download.mjs",
@@ -168,7 +186,7 @@
       "group": "release-critical"
     },
     {
-      "order": 19,
+      "order": 21,
       "id": "setup-and-secrets",
       "npmScript": "env:audit",
       "entrypoint": "scripts/validate/setup-and-secrets.mjs",
@@ -177,7 +195,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 20,
+      "order": 22,
       "id": "env-examples",
       "npmScript": "validate:env-examples",
       "entrypoint": "scripts/validate/env-examples.mjs",
@@ -186,7 +204,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 21,
+      "order": 23,
       "id": "vault-schema",
       "npmScript": "validate:vault-schema",
       "entrypoint": "scripts/validate/vault-schema.mjs",
@@ -195,7 +213,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 22,
+      "order": 24,
       "id": "security",
       "npmScript": "validate:security",
       "entrypoint": "scripts/validate/security.mjs",
@@ -204,7 +222,7 @@
       "group": "release-critical"
     },
     {
-      "order": 23,
+      "order": 25,
       "id": "medium-lane",
       "npmScript": "validate:medium-lane",
       "entrypoint": "scripts/validate/medium-lane.mjs",
@@ -213,7 +231,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 24,
+      "order": 26,
       "id": "automation-safety",
       "npmScript": "validate:automation-safety",
       "entrypoint": "scripts/validate/automation-safety.mjs",
@@ -222,7 +240,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 25,
+      "order": 27,
       "id": "delegated-authority",
       "npmScript": "validate:delegated-authority",
       "entrypoint": "scripts/validate/delegated-authority.mjs",
@@ -231,7 +249,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 26,
+      "order": 28,
       "id": "notification-policy",
       "npmScript": "validate:notification-policy",
       "entrypoint": "scripts/validate/notification-policy.mjs",
@@ -240,7 +258,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 27,
+      "order": 29,
       "id": "browserless-ux-report",
       "npmScript": "ux:browserless-report",
       "entrypoint": "scripts/ux/build-browserless-ux-report.mjs",
@@ -249,7 +267,7 @@
       "group": "ux-critical"
     },
     {
-      "order": 28,
+      "order": 30,
       "id": "credit-boundary-coverage",
       "npmScript": "validate:credit-boundary",
       "entrypoint": "scripts/validate/credit-boundary-coverage.mjs",
@@ -258,7 +276,7 @@
       "group": "release-critical"
     },
     {
-      "order": 29,
+      "order": 31,
       "id": "e2e-user-journey",
       "npmScript": "validate:e2e-user-journey",
       "entrypoint": "scripts/validate/e2e-user-journey.mjs",
@@ -267,7 +285,7 @@
       "group": "ux-critical"
     },
     {
-      "order": 30,
+      "order": 32,
       "id": "product-flow-e2e",
       "npmScript": "validate:product-flow-e2e",
       "entrypoint": "scripts/validate/product-flow-e2e.mjs",
@@ -276,7 +294,7 @@
       "group": "release-critical"
     },
     {
-      "order": 31,
+      "order": 33,
       "id": "product-model-v2",
       "npmScript": "validate:product-model",
       "entrypoint": "scripts/validate/product-model-v2.mjs",
@@ -285,7 +303,7 @@
       "group": "release-critical"
     },
     {
-      "order": 32,
+      "order": 34,
       "id": "runtime-product-admin",
       "npmScript": "validate:runtime-product-admin",
       "entrypoint": "scripts/validate/runtime-product-admin.mjs",
@@ -294,7 +312,7 @@
       "group": "release-critical"
     },
     {
-      "order": 33,
+      "order": 35,
       "id": "stripe-mode",
       "npmScript": "validate:stripe-mode",
       "entrypoint": "scripts/validate/stripe-mode.mjs",
@@ -303,7 +321,7 @@
       "group": "release-critical"
     },
     {
-      "order": 34,
+      "order": 36,
       "id": "offering-contracts",
       "npmScript": "validate:offering-contracts",
       "entrypoint": "scripts/validate/offering-contracts.mjs",
@@ -312,7 +330,7 @@
       "group": "release-critical"
     },
     {
-      "order": 35,
+      "order": 37,
       "id": "letter-studio",
       "npmScript": "validate:letter-studio",
       "entrypoint": "scripts/validate/letter-studio.mjs",
@@ -321,7 +339,7 @@
       "group": "ux-critical"
     },
     {
-      "order": 36,
+      "order": 38,
       "id": "letter-check",
       "npmScript": "validate:letter-check",
       "entrypoint": "scripts/validate/letter-check.mjs",
@@ -330,7 +348,7 @@
       "group": "ux-critical"
     },
     {
-      "order": 37,
+      "order": 39,
       "id": "content-approval-governance",
       "npmScript": "validate:content-approval-governance",
       "entrypoint": "scripts/validate/content-approval-governance.mjs",
@@ -339,7 +357,7 @@
       "group": "governance-critical"
     },
     {
-      "order": 38,
+      "order": 40,
       "id": "backlink-handoff",
       "npmScript": "validate:backlink-handoff",
       "entrypoint": "scripts/validate/backlink-handoff.mjs",
@@ -348,7 +366,7 @@
       "group": "citation-os"
     },
     {
-      "order": 39,
+      "order": 41,
       "id": "public-reports",
       "npmScript": "validate:public-reports",
       "entrypoint": "scripts/validate/public-reports.mjs",
@@ -357,7 +375,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 40,
+      "order": 42,
       "id": "repurposing",
       "npmScript": "validate:repurposing",
       "entrypoint": "scripts/validate/repurposing.mjs",
@@ -366,7 +384,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 41,
+      "order": 43,
       "id": "conversion-attribution",
       "npmScript": "validate:conversion-attribution",
       "entrypoint": "scripts/validate/conversion-attribution.mjs",
@@ -375,7 +393,7 @@
       "group": "conversion-critical"
     },
     {
-      "order": 42,
+      "order": 44,
       "id": "experiments",
       "npmScript": "validate:experiments",
       "entrypoint": "scripts/validate/experiments.mjs",
@@ -384,7 +402,7 @@
       "group": "conversion-critical"
     },
     {
-      "order": 43,
+      "order": 45,
       "id": "safe-harbor-autopublish",
       "npmScript": "validate:safe-harbor-autopublish",
       "entrypoint": "scripts/validate/safe-harbor-autopublish.mjs",
@@ -393,7 +411,7 @@
       "group": "phase-a-f"
     },
     {
-      "order": 44,
+      "order": 46,
       "id": "prohibited-claims",
       "npmScript": "validate:prohibited-claims",
       "entrypoint": "scripts/validate/prohibited-claims.mjs",
@@ -402,7 +420,7 @@
       "group": "phase-a-f"
     },
     {
-      "order": 45,
+      "order": 47,
       "id": "required-disclosures",
       "npmScript": "validate:required-disclosures",
       "entrypoint": "scripts/validate/required-disclosures.mjs",
@@ -411,7 +429,7 @@
       "group": "phase-a-f"
     },
     {
-      "order": 46,
+      "order": 48,
       "id": "source-required-claims",
       "npmScript": "validate:source-required-claims",
       "entrypoint": "scripts/validate/source-required-claims.mjs",
@@ -420,7 +438,7 @@
       "group": "phase-a-f"
     },
     {
-      "order": 47,
+      "order": 49,
       "id": "template-preview-safety",
       "npmScript": "validate:template-preview-safety",
       "entrypoint": "scripts/validate/template-preview-safety.mjs",
@@ -429,7 +447,7 @@
       "group": "phase-a-f"
     },
     {
-      "order": 48,
+      "order": 50,
       "id": "conversion-privacy",
       "npmScript": "validate:conversion-privacy",
       "entrypoint": "scripts/validate/conversion-privacy.mjs",
@@ -438,7 +456,7 @@
       "group": "phase-a-f"
     },
     {
-      "order": 49,
+      "order": 51,
       "id": "workflow-main-writer-safety",
       "npmScript": "validate:workflow-main-writer-safety",
       "entrypoint": "scripts/validate/workflow-main-writer-safety.mjs",
@@ -447,7 +465,7 @@
       "group": "ops-critical"
     },
     {
-      "order": 50,
+      "order": 52,
       "id": "no-internal-instruction-leak",
       "npmScript": "validate:no-instruction-leak",
       "entrypoint": "scripts/validators/validate_no_internal_instruction_leak.js",
@@ -456,7 +474,7 @@
       "group": "content-quality"
     },
     {
-      "order": 51,
+      "order": 53,
       "id": "runtime-bindings",
       "npmScript": "validate:runtime-bindings",
       "entrypoint": "scripts/validators/validate-runtime-bindings.mjs",
@@ -465,7 +483,7 @@
       "group": "conversion-critical"
     },
     {
-      "order": 52,
+      "order": 54,
       "id": "outbound-link-health",
       "npmScript": "validate:outbound-link-health",
       "entrypoint": "scripts/validate/outbound-link-health.mjs",
@@ -474,7 +492,7 @@
       "group": "release-critical"
     },
     {
-      "order": 53,
+      "order": 55,
       "id": "download-key-contract",
       "npmScript": "validate:download-key-contract",
       "entrypoint": "scripts/validate/download-key-contract.mjs",
@@ -483,7 +501,7 @@
       "group": "conversion-critical"
     },
     {
-      "order": 54,
+      "order": 56,
       "id": "amazon-book-landing-pages",
       "npmScript": "validate:amazon-book-landing-pages",
       "entrypoint": "scripts/validate/amazon-book-landing-pages.mjs",
@@ -492,7 +510,7 @@
       "group": "conversion-critical"
     },
     {
-      "order": 55,
+      "order": 57,
       "id": "seo-hygiene-jsonld",
       "npmScript": "validate:seo-hygiene:jsonld",
       "entrypoint": "scripts/validate/seo-hygiene.mjs",
@@ -501,7 +519,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 56,
+      "order": 58,
       "id": "publication-freeze",
       "npmScript": "validate:publication-freeze",
       "entrypoint": "scripts/validate/publication-freeze.mjs",
@@ -510,7 +528,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 57,
+      "order": 59,
       "id": "kit-page-sells-its-own-kit",
       "npmScript": "validate:kit-page-sells-its-own-kit",
       "entrypoint": "scripts/validate/kit-page-sells-its-own-kit.mjs",
@@ -519,7 +537,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 58,
+      "order": 60,
       "id": "promise-truth",
       "npmScript": "validate:promise-truth",
       "entrypoint": "scripts/validate/promise-truth.mjs",
@@ -528,7 +546,7 @@
       "group": "ux-critical"
     },
     {
-      "order": 59,
+      "order": 61,
       "id": "pinterest-drip",
       "npmScript": "validate:pinterest-drip",
       "entrypoint": "scripts/validate/pinterest-drip.mjs",
@@ -537,7 +555,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 60,
+      "order": 62,
       "id": "linkedin-poster",
       "npmScript": "validate:linkedin-poster",
       "entrypoint": "scripts/validate/linkedin-poster.mjs",
@@ -546,7 +564,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 61,
+      "order": 63,
       "id": "brand-social",
       "npmScript": "validate:brand-social",
       "entrypoint": "scripts/validate/brand-social.mjs",
@@ -555,7 +573,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 62,
+      "order": 64,
       "id": "threads-loop",
       "npmScript": "validate:threads-loop",
       "entrypoint": "scripts/validate/threads-loop.mjs",
@@ -564,7 +582,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 63,
+      "order": 65,
       "id": "email-nurture",
       "npmScript": "validate:email-nurture",
       "entrypoint": "scripts/validate/email-nurture.mjs",
@@ -573,7 +591,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 64,
+      "order": 66,
       "id": "resend-download-email",
       "npmScript": "validate:resend-download-email",
       "entrypoint": "scripts/validate/resend-download-email.mjs",
@@ -582,7 +600,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 65,
+      "order": 67,
       "id": "track-event-limits",
       "npmScript": "validate:track-event-limits",
       "entrypoint": "scripts/validate/track-event-limits.mjs",
@@ -591,7 +609,16 @@
       "group": "growth-critical"
     },
     {
-      "order": 66,
+      "order": 68,
+      "id": "checkout-health",
+      "npmScript": "validate:checkout-health",
+      "entrypoint": "scripts/validate/checkout-health.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "group": "growth-critical"
+    },
+    {
+      "order": 69,
       "id": "checkout-promo-limits",
       "npmScript": "validate:checkout-promo-limits",
       "entrypoint": "scripts/validate/checkout-promo-limits.mjs",
@@ -600,7 +627,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 67,
+      "order": 70,
       "id": "admin-upload-bytes",
       "npmScript": "validate:admin-upload-bytes",
       "entrypoint": "scripts/validate/admin-upload-bytes.mjs",
@@ -609,7 +636,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 68,
+      "order": 71,
       "id": "endpoint-auth",
       "npmScript": "validate:endpoint-auth",
       "entrypoint": "scripts/validate/endpoint-auth.mjs",
@@ -618,7 +645,7 @@
       "group": "growth-critical"
     },
     {
-      "order": 69,
+      "order": 72,
       "id": "soft-limit",
       "npmScript": "validate:soft-limit",
       "entrypoint": "scripts/validate/soft-limit.mjs",

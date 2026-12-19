@@ -34,12 +34,19 @@ export function candidates(plan, ledger, week) {
   return { carousels: unposted, video: weekVideo(week), all: carousels };
 }
 
+// BRAND_SOCIAL_NOW: another clock (ISO date), for tests only.
 async function main(mode, now = Date.now()) {
   const plan = loadPlan();
   const label = `brand-social ${mode.replace('--', '')} (${BRAND})`;
   if (!plan.enabled) { console.log(`OUTPUT ${label}: OFF - plan.enabled is false until her yes to the sample page; nothing drawn or queued`); return; }
   const tags = loadHashtags();
-  if (!hashtagsFresh(tags, now)) throw new NamedStop('BRAND_SOCIAL_HASHTAGS_STALE', `data/brand-social/hashtags.json was due a refresh on ${tags.refresh_by}: re-read the counts and pick again`);
+  if (!hashtagsFresh(tags, now)) {
+    const why = `data/brand-social/hashtags.json was due a refresh on ${tags.refresh_by}: re-read the counts and pick again`;
+    // BRAND_SOCIAL_VALIDATE is set only by scripts/validate/brand-social.mjs (CI): a stale month warns there, so it
+    // never turns every unrelated PR red. The weekly run never sets it, so posting still stops here.
+    if (process.env.BRAND_SOCIAL_VALIDATE !== '1') throw new NamedStop('BRAND_SOCIAL_HASHTAGS_STALE', why);
+    console.error(`NAMED NOTE BRAND_SOCIAL_HASHTAGS_STALE (validate only, the weekly run still stops): ${why}`);
+  }
   const ledger = readLedger();
   const week = weekIndex(now);
   let { carousels, video } = candidates(plan, ledger, week);
@@ -88,7 +95,7 @@ async function main(mode, now = Date.now()) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const mode = process.argv[2];
   if (!['--render', '--queue'].includes(mode)) { console.error('usage: queue_posts.mjs --render | --queue'); process.exit(2); }
-  main(mode).catch((e) => {
+  main(mode, process.env.BRAND_SOCIAL_NOW ? Date.parse(process.env.BRAND_SOCIAL_NOW) : Date.now()).catch((e) => {
     if (e instanceof NamedStop) { console.error(`NAMED STOP: ${e.message}`); process.exit(e.exitCode); }
     throw e;
   });
