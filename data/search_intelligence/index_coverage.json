@@ -6,7 +6,7 @@
   "state": "OK",
   "named_stop": null,
   "sitemap_source": "public/sitemap.xml",
-  "sitemap_url_count": 116,
+  "sitemap_url_count": 119,
   "inspected_this_run": 116,
   "quota": {
     "daily_cap": 150,
@@ -21,11 +21,13 @@
     "by_coverage_state": {
       "Crawled - currently not indexed": 4,
       "Discovered - currently not indexed": 35,
+      "NOT_INSPECTED": 3,
       "Submitted and indexed": 55,
       "URL is unknown to Google": 22
     },
     "by_verdict": {
       "NEUTRAL": 61,
+      "NONE": 3,
       "PASS": 55
     },
     "buckets": {
@@ -34,7 +36,7 @@
       "discovered_not_indexed": 35,
       "unknown_to_google": 22,
       "other": 0,
-      "not_inspected": 0
+      "not_inspected": 3
     }
   },
   "truth_boundary": "URL Inspection reports Google's index state for each URL at inspected_at. It is not a ranking or traffic measure; impressions come from data/intelligence/gsc_search_analytics.json.",
@@ -278,6 +280,15 @@
       "googleCanonical": "https://approvalprep.com/credit-letter-kit/",
       "userCanonical": "https://approvalprep.com/credit-letter-kit/",
       "inspected_at": "2026-12-16T04:22:55.719Z"
+    },
+    {
+      "url": "https://approvalprep.com/credit-saint-promo-code/",
+      "verdict": null,
+      "coverageState": "NOT_INSPECTED",
+      "lastCrawlTime": null,
+      "indexingState": null,
+      "inspected_at": null,
+      "not_inspected_reason": "published after the last inspection run; the next daily cycle inspects it"
     },
     {
       "url": "https://approvalprep.com/debt-validation-letter/",
@@ -662,6 +673,15 @@
       "googleCanonical": "https://approvalprep.com/lexington-law-alternative/",
       "userCanonical": "https://approvalprep.com/lexington-law-alternative/",
       "inspected_at": "2026-12-16T04:22:23.869Z"
+    },
+    {
+      "url": "https://approvalprep.com/lexington-law-promo-code/",
+      "verdict": null,
+      "coverageState": "NOT_INSPECTED",
+      "lastCrawlTime": null,
+      "indexingState": null,
+      "inspected_at": null,
+      "not_inspected_reason": "published after the last inspection run; the next daily cycle inspects it"
     },
     {
       "url": "https://approvalprep.com/life-admin-letter-kit/",
@@ -1334,6 +1354,15 @@
       "googleCanonical": null,
       "userCanonical": null,
       "inspected_at": "2026-12-16T04:22:43.093Z"
+    },
+    {
+      "url": "https://approvalprep.com/the-credit-people-promo-code/",
+      "verdict": null,
+      "coverageState": "NOT_INSPECTED",
+      "lastCrawlTime": null,
+      "indexingState": null,
+      "inspected_at": null,
+      "not_inspected_reason": "published after the last inspection run; the next daily cycle inspects it"
     },
     {
       "url": "https://approvalprep.com/tools/",

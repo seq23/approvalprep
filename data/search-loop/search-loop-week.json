@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-19T15:51:57.753Z",
+  "generated_at": "2026-12-20T16:05:14.268Z",
   "state": "running",
   "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 346,
+  "ai_bot_hits": 365,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -23,15 +23,8 @@
   },
   "notes": [
     "BUILD held by the cap: 31 live engine page(s), cap 22 (down from 25 to 22: Google impressions fell to 30 in the last 28 days from 43 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "AI misses: /questions/how-to-dispute-a-credit-report-error/ is still left out of 1 AI answer(s) in 2026-W51",
-    "AI misses: /questions/diy-credit-repair-kit/ is no longer listed as missed in 2026-W51",
-    "AI misses: /questions/is-paying-for-credit-repair-worth-it/ is still left out of 1 AI answer(s) in 2026-W51",
-    "AI misses: strengthened /questions/what-is-a-goodwill-credit-adjustment/ for 1 AI answer miss(es)",
-    "strengthen of /questions/how-to-send-letters-to-credit-bureaus/: the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"disputing an error is free under federal law meaning you never need to...\", the page does not)",
-    "AI misses: strengthened /questions/is-paying-for-credit-repair-worth-it/ for 1 AI answer miss(es)",
-    "strengthen of /questions/documents-required-for-home-mortgage-loan/ failed the gate, left as it was: facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hud.gov/program_offices/housing/sfh/fha_resource_center (HTTP 404); shape: the body needs at least one list or table (give one section \"bullets\")",
-    "AI misses: strengthened /questions/diy-credit-repair-kit/ for 1 AI answer miss(es)",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 8 page(s) due, 1 checked, 0 changed"
+    "strengthen of /questions/how-to-dispute-a-credit-report-error/ failed the gate, left as it was: product claim: \"ApprovalPrep and its letters are only ever called credit dispute letters, the do-it-yourself alternative to a credit repair company.\" is not in the site's product facts (The facts state ApprovalPrep offers various kits (e.g., Rental Application, Life Admin, etc.), not just credit dispute l); say only what product.facts says about ApprovalPrep",
+    "REFRESH: /questions/how-to-get-approved-for-apartment-with-no-rental-history/ — gone source removed: https://www.consumerfinance.gov/about-us/blog/how-to-find-and-rent-an-apartment-you-can-afford/"
   ],
   "lanes": {
     "ratio": {
@@ -92,11 +85,11 @@
       },
       {
         "id": "eed8e17c33ae5d08ed4ea3560efd711e8b10f270",
-        "reason": "this run's limit of 3 AI-miss strengthens was reached; the next run takes it"
+        "reason": "failed the gate, left as it was: product claim: \"ApprovalPrep and its letters are only ever called credit dispute letters, the do-it-yourself alternative to a credit repair company.\" is not in the site's product facts (The facts state ApprovalPrep offers various kits (e.g., Rental Application, Life Admin, etc.), not just credit dispute l); say only what product.facts says about ApprovalPrep"
       }
     ],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 5
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -182,5 +175,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/50507307953"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/50647844763"
 }
