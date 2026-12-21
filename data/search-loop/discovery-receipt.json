@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "approvalprep.com",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T08:33:50.928Z",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T20:11:38.988Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -20,8 +20,8 @@
     },
     "suggestqueries.google.com": {
       "calls": 80,
-      "ok": 80,
-      "failed": 0,
+      "ok": 78,
+      "failed": 2,
       "cost_usd": 0
     },
     "api.bing.com": {
@@ -38,29 +38,29 @@
     }
   },
   "sources": {
-    "search_console": "ok: 13 rows",
-    "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 28 rows",
-    "easy_wins": "ok: 2 easy win(s) in Search Console",
+    "search_console": "ok: 15 rows",
+    "comparison_pull": "ok: 1 row(s) (1 already above position 8, left alone)",
+    "bing_webmaster": "ok: 44 rows",
+    "easy_wins": "ok: 3 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 136 of 150 (free model)",
+    "relevance_screen": "ok: kept 135 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 264,
+    "planned": 265,
     "asked": 80,
     "topics": 30,
     "topics_asked": 30,
     "priority_topics": 12,
-    "priority_targets": 72
+    "priority_targets": 69
   },
   "notes": [
-    "autocomplete stopped at its budget of 160 calls (80 of 264 planned questions asked)"
+    "autocomplete stopped at its budget of 160 calls (80 of 265 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
-    "pulled": "ok: 0 row(s)",
+    "pulled": "ok: 1 row(s) (1 already above position 8, left alone)",
     "candidates": 0,
     "confirmed": 0,
     "queued": []
@@ -70,8 +70,8 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 5,
-    "striking": 131,
+    "can_be_one": 10,
+    "striking": 125,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -80,13 +80,13 @@
     }
   },
   "counts": {
-    "candidates": 723,
-    "targets": 136,
-    "strengthen_candidates": 15,
+    "candidates": 733,
+    "targets": 135,
+    "strengthen_candidates": 14,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 17,
-    "queued": 15
+    "configured": 22,
+    "queued": 22
   }
 }

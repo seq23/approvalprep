@@ -1,19 +1,173 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "approvalprep.com",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T08:33:50.928Z",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T20:11:38.988Z",
   "sources": {
-    "search_console": "ok: 13 rows",
-    "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 28 rows",
-    "easy_wins": "ok: 2 easy win(s) in Search Console",
+    "search_console": "ok: 15 rows",
+    "comparison_pull": "ok: 1 row(s) (1 already above position 8, left alone)",
+    "bing_webmaster": "ok: 44 rows",
+    "easy_wins": "ok: 3 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 136 of 150 (free model)",
+    "relevance_screen": "ok: kept 135 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "targets": [
+    {
+      "query": "one time credit checklist before applying for car loan or mortgage",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 9,
+          "covered": 0.33,
+          "parts_best_position": 1,
+          "parts_rows": 1
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "seed": {
+        "query": "one time credit checklist before applying for car loan or mortgage",
+        "wants": [
+          "one-time",
+          "checklist",
+          "no subscription"
+        ],
+        "key": "apply before car checklist credit loan mortgage one time"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 36
+      },
+      "score": 36,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "no site page answers this 9-word question, and the site holds its parts at position 1",
+        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+      ]
+    },
+    {
+      "query": "documents and letters to prepare for apartment application with bad credit",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 7,
+          "covered": 0.43,
+          "parts_best_position": 1,
+          "parts_rows": 1
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "seed": {
+        "query": "documents and letters to prepare for apartment application with bad credit",
+        "wants": [
+          "checklist",
+          "explanation letter"
+        ],
+        "key": "apartment application bad credit document lett prepare"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 33.2
+      },
+      "score": 33.2,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "no site page answers this 7-word question, and the site holds its parts at position 1",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+      ]
+    },
+    {
+      "query": "rental application denied due to credit report how to dispute",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 7,
+          "covered": 0.43,
+          "parts_best_position": 1,
+          "parts_rows": 1
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "priority": "dispute credit report yourself",
+      "seed": {
+        "query": "rental application denied due to credit report how to dispute",
+        "wants": [
+          "dispute letter",
+          "free report",
+          "no subscription"
+        ],
+        "key": "application credit deni dispute due rental report"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 33.2
+      },
+      "score": 33.2,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
+        "no site page answers this 7-word question, and the site holds its parts at position 1",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+      ]
+    },
     {
       "query": "how to dispute an item on experian or equifax by mail with a letter",
       "variants": [],
@@ -193,6 +347,95 @@
       ]
     },
     {
+      "query": "what to dispute on credit report before mortgage underwriting",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "dispute credit report yourself",
+      "seed": {
+        "query": "what to dispute on credit report before mortgage underwriting",
+        "wants": [
+          "checklist",
+          "timeline"
+        ],
+        "key": "before credit dispute mortgage report underwrit"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to include with credit dispute letter id proof of address certified mail",
+      "variants": [],
+      "signals": {
+        "words": 13,
+        "question": true,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "what to include with credit dispute letter id proof of address certified mail",
+        "wants": [
+          "checklist",
+          "mailing guide"
+        ],
+        "key": "addres certifi credit dispute id include lett mail proof"
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "app to write credit dispute letters",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "app to write credit dispute letters",
+        "wants": [
+          "free",
+          "no subscription"
+        ],
+        "key": "app credit dispute lett write"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
       "query": "free credit dispute letter generator that works",
       "variants": [],
       "signals": {
@@ -208,6 +451,34 @@
           "no signup"
         ],
         "key": "credit dispute free generator lett work"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "credit dispute letter app with no monthly subscription",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "credit dispute letter app with no monthly subscription",
+        "wants": [
+          "one-time payment"
+        ],
+        "key": "app credit dispute lett monthly no subscription"
       },
       "scores": {
         "striking": 10,
@@ -266,65 +537,6 @@
           "prove debt"
         ],
         "key": "debt debt dont lett recognize template validation"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "documents and letters to prepare for apartment application with bad credit",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": false,
-        "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "seed": {
-        "query": "documents and letters to prepare for apartment application with bad credit",
-        "wants": [
-          "checklist",
-          "explanation letter"
-        ],
-        "key": "apartment application bad credit document lett prepare"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "one time credit checklist before applying for car loan or mortgage",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": false,
-        "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "seed": {
-        "query": "one time credit checklist before applying for car loan or mortgage",
-        "wants": [
-          "one-time",
-          "checklist",
-          "no subscription"
-        ],
-        "key": "apply before car checklist credit loan mortgage one time"
       },
       "scores": {
         "striking": 10,
@@ -399,38 +611,6 @@
       ]
     },
     {
-      "query": "rental application denied due to credit report how to dispute",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": false,
-        "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "dispute credit report yourself",
-      "seed": {
-        "query": "rental application denied due to credit report how to dispute",
-        "wants": [
-          "dispute letter",
-          "free report",
-          "no subscription"
-        ],
-        "key": "application credit deni dispute due rental report"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
       "query": "debt collector did not respond to validation letter after 30 days what to do",
       "variants": [],
       "signals": {
@@ -446,6 +626,93 @@
           "credit reporting"
         ],
         "key": "30 aft collector day debt did lett not respond validation"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "credit bureau verified disputed account as accurate what to send next",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "credit bureau verified disputed account as accurate what to send next",
+        "wants": [
+          "sample letter",
+          "next steps"
+        ],
+        "key": "account accurate bureau credit disput next send verifi"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "collector ignored debt validation letter how to dispute with credit bureau",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "collector ignored debt validation letter how to dispute with credit bureau",
+        "wants": [
+          "sample letter",
+          "dispute template"
+        ],
+        "key": "bureau collector credit debt dispute ignor lett validation"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "credit bureau missed 30 day dispute deadline what letter to send",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "credit bureau missed 30 day dispute deadline what letter to send",
+        "wants": [
+          "deadline tracker",
+          "follow up letter"
+        ],
+        "key": "30 bureau credit day deadline dispute lett miss send"
       },
       "scores": {
         "striking": 10,
@@ -521,10 +788,10 @@
             "forums": 1,
             "off_target_national": 0,
             "thin_or_old": 2,
-            "exact_answer": 3
+            "exact_answer": 4
           },
           "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 2 thin or old, 3 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 2 thin or old, 4 answer the exact question"
           ]
         }
       },
@@ -533,13 +800,13 @@
         "striking": 45,
         "can_be_one": 19.2
       },
-      "score": 19.2,
+      "score": 45,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
         "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
-        "weak top 10 (0.23): 0 directories, 1 forums, 0 off-target national, 2 thin or old, 3 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 score 19.2 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -556,24 +823,24 @@
         "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0.08,
+          "weakness": 0,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
+            "thin_or_old": 0,
+            "exact_answer": 1
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 1 answer the exact question"
           ]
         }
       },
       "priority": "dispute credit report yourself",
       "scores": {
         "striking": 45,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 45,
       "kind": "new",
@@ -581,7 +848,7 @@
       "reasons": [
         "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "can-be-#1 evidence too thin (0 < 15)"
       ]
     },
     {
@@ -634,34 +901,19 @@
         "question": true,
         "google_suggest": true,
         "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "priority": "dispute credit report yourself",
       "scores": {
         "striking": 45,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 45,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -674,34 +926,19 @@
         "question": true,
         "google_suggest": true,
         "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "priority": "credit repair cost",
       "scores": {
         "striking": 45,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 45,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -826,6 +1063,28 @@
       ]
     },
     {
+      "query": "is credit repair services worth it",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "credit repair cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
       "query": "is credit repair company worth it",
       "variants": [],
       "signals": {
@@ -848,7 +1107,7 @@
       ]
     },
     {
-      "query": "is credit repair services worth it",
+      "query": "are credit repair people worth it",
       "variants": [],
       "signals": {
         "words": 6,
@@ -874,28 +1133,6 @@
       "variants": [],
       "signals": {
         "words": 7,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "credit repair cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "are credit repair people worth it",
-      "variants": [],
-      "signals": {
-        "words": 6,
         "question": true,
         "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
@@ -1093,10 +1330,10 @@
       ]
     },
     {
-      "query": "do any credit repair companies work",
+      "query": "do any credit repair companies actually work",
       "variants": [],
       "signals": {
-        "words": 6,
+        "words": 7,
         "question": true,
         "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
@@ -1243,50 +1480,6 @@
       "lane": "striking",
       "reasons": [
         "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to remove negative items from credit report yourself canada",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "dispute credit report yourself",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"dispute credit report yourself\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how much does credit repair usually cost",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "credit repair cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
       ]
     },
@@ -1517,28 +1710,6 @@
       "variants": [],
       "signals": {
         "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "credit repair cost",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "debt relief and credit repair scams",
-      "variants": [],
-      "signals": {
-        "words": 6,
         "question": false,
         "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
@@ -1802,50 +1973,6 @@
     },
     {
       "query": "how to learn about credit repair",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "credit repair cost",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to cancel credit saint",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "credit saint alternative",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"credit saint alternative\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how much does credit saint cost",
       "variants": [],
       "signals": {
         "words": 6,
@@ -2131,141 +2258,150 @@
       ]
     },
     {
-      "query": "letter of explanation",
-      "variants": [
-        "how to start letter of explanation",
-        "how to do letter of explanation",
-        "how to end letter of explanation",
-        "how to start a letter of explanation",
-        "letter explanation"
-      ],
+      "query": "credit repair cost average range",
+      "variants": [],
       "signals": {
-        "words": 3,
+        "words": 5,
         "question": false,
-        "google_suggest": true,
         "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "admin letter",
-          "why": "top 1 with 1 impressions"
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "credit repair cost",
+      "scores": {
+        "striking": 20,
+        "can_be_one": 0
+      },
+      "score": 20,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"credit repair cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "apartment rental application form checklist",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "bing_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 1,
+          "parts_rows": 1
         },
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.08,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 9
+            "thin_or_old": 1,
+            "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 9 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 30,
-        "can_be_one": 27.5
+        "striking": 20,
+        "can_be_one": 43.2
       },
-      "score": 27.5,
+      "score": 43.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "easy-win neighbour of \"admin letter\" (top 1 with 1 impressions)",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 9 answer the exact question",
+        "no site page answers this 5-word question, and the site holds its parts at position 1",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "goodwill letter",
-      "variants": [
-        "how to do a goodwill letter",
-        "how to get a goodwill letter",
-        "a goodwill letter"
-      ],
+      "query": "apartment rental application pdf checklist",
+      "variants": [],
       "signals": {
-        "words": 2,
+        "words": 5,
         "question": false,
-        "google_suggest": true,
         "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "admin letter",
-          "why": "top 1 with 1 impressions"
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 1,
+          "parts_rows": 1
         },
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.08,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 10
+            "thin_or_old": 1,
+            "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 10 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 30,
-        "can_be_one": 27.5
+        "striking": 20,
+        "can_be_one": 43.2
       },
-      "score": 27.5,
+      "score": 43.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "easy-win neighbour of \"admin letter\" (top 1 with 1 impressions)",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 10 answer the exact question",
+        "no site page answers this 5-word question, and the site holds its parts at position 1",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "hardship letter",
-      "variants": [
-        "how to start a hardship letter",
-        "how to get a hardship letter"
-      ],
+      "query": "apartment rental application template doc",
+      "variants": [],
       "signals": {
-        "words": 2,
+        "words": 5,
         "question": false,
-        "google_suggest": true,
         "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "admin letter",
-          "why": "top 1 with 1 impressions"
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 1,
+          "parts_rows": 1
         },
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.08,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 10
+            "thin_or_old": 1,
+            "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 10 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 30,
-        "can_be_one": 27.5
+        "striking": 20,
+        "can_be_one": 43.2
       },
-      "score": 27.5,
+      "score": 43.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "easy-win neighbour of \"admin letter\" (top 1 with 1 impressions)",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 10 answer the exact question",
+        "no site page answers this 5-word question, and the site holds its parts at position 1",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2308,6 +2444,143 @@
       ]
     },
     {
+      "query": "letter of explanation",
+      "variants": [
+        "how to start letter of explanation",
+        "how to do letter of explanation",
+        "how to start a letter of explanation",
+        "letter explanation"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "admin letters",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 10
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 10 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"admin letters\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 10 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "goodwill letter",
+      "variants": [
+        "how to do a goodwill letter",
+        "how to get a goodwill letter"
+      ],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "admin letters",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 10
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 10 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"admin letters\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 10 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "hardship letter",
+      "variants": [
+        "how to start a hardship letter",
+        "how to get a hardship letter"
+      ],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "admin letters",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 2,
+            "exact_answer": 9
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 9 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"admin letters\" (top 2 with 1 impressions)",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 9 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
       "query": "loan letters",
       "variants": [],
       "signals": {
@@ -2317,8 +2590,8 @@
         "bing_suggest": true,
         "neighbour": {
           "sim": 0.5,
-          "of": "admin letter",
-          "why": "top 1 with 1 impressions"
+          "of": "admin letters",
+          "why": "top 2 with 1 impressions"
         },
         "top10": {
           "provider": "brave",
@@ -2344,7 +2617,7 @@
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "easy-win neighbour of \"admin letter\" (top 1 with 1 impressions)",
+        "easy-win neighbour of \"admin letters\" (top 2 with 1 impressions)",
         "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 9 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
@@ -2362,21 +2635,7 @@
         "question": true,
         "google_suggest": true,
         "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 4
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 4 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 45,
@@ -2386,8 +2645,7 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2401,21 +2659,7 @@
         "question": true,
         "google_suggest": true,
         "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 1 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 45,
@@ -2425,8 +2669,7 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2437,32 +2680,17 @@
         "question": true,
         "google_suggest": true,
         "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 45,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 45,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2475,21 +2703,7 @@
         "question": true,
         "google_suggest": true,
         "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 7
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 7 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 45,
@@ -2499,8 +2713,7 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2923,52 +3136,6 @@
       ]
     },
     {
-      "query": "how to write goodwill deletion letter",
-      "variants": [
-        "how to write a goodwill deletion letter"
-      ],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to ask for goodwill deletion",
-      "variants": [
-        "how to ask for a goodwill deletion"
-      ],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
       "query": "letter of explanation mortgage",
       "variants": [],
       "signals": {
@@ -3057,13 +3224,13 @@
     {
       "query": "letter of explanation format",
       "variants": [
-        "how to format a letter of explanation"
+        "how to format letter of explanation"
       ],
       "signals": {
         "words": 4,
         "question": false,
-        "google_suggest": true,
         "bing_suggest": true,
+        "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
@@ -3085,27 +3252,6 @@
       ],
       "signals": {
         "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "proof of employment letter sample",
-      "variants": [],
-      "signals": {
-        "words": 5,
         "question": false,
         "google_suggest": true,
         "bing_suggest": true,
@@ -3316,91 +3462,7 @@
       ]
     },
     {
-      "query": "rental application letter sample",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
       "query": "rental application letter template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "landlord reference letter template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "landlord reference letter example",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "landlord reference letter nyc",
       "variants": [],
       "signals": {
         "words": 4,
@@ -3440,27 +3502,9 @@
       "page": "/questions/is-paying-for-credit-repair-worth-it/"
     },
     {
-      "query": "how to dispute credit report yourself",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true
-      },
-      "priority": "dispute credit report yourself",
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "page": "/questions/how-to-dispute-a-credit-report-error/"
-    },
-    {
       "query": "credit repair cost",
       "variants": [
-        "fix credit repair cost",
-        "what does credit repair cost"
+        "fix credit repair cost"
       ],
       "signals": {
         "words": 3,
@@ -3498,6 +3542,22 @@
       },
       "score": 30,
       "page": "/questions/diy-credit-repair-kit/"
+    },
+    {
+      "query": "how to dispute credit report yourself",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true
+      },
+      "priority": "dispute credit report yourself",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "page": "/questions/how-to-dispute-a-credit-report-error/"
     },
     {
       "query": "employment verification letter",
@@ -3607,22 +3667,6 @@
         "question": true,
         "bing_suggest": true
       },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/questions/are-credit-repair-people-scams/"
-    },
-    {
-      "query": "what is credit repair services",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "priority": "credit repair cost",
       "scores": {
         "striking": 25,
         "can_be_one": 0
