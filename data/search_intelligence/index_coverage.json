@@ -2,41 +2,39 @@
   "schema_version": "1.0",
   "truth_source": "google_search_console_url_inspection",
   "site_url": "sc-domain:approvalprep.com",
-  "collected_at": "2026-12-16T04:23:46.998Z",
+  "collected_at": "2026-12-22T16:49:43.323Z",
   "state": "OK",
   "named_stop": null,
   "sitemap_source": "public/sitemap.xml",
   "sitemap_url_count": 119,
-  "inspected_this_run": 116,
+  "inspected_this_run": 119,
   "quota": {
     "daily_cap": 150,
     "workers": 8,
     "inspections_by_day": {
-      "2026-12-02": 115,
       "2026-12-08": 115,
-      "2026-12-16": 116
+      "2026-12-16": 116,
+      "2026-12-22": 119
     }
   },
   "summary": {
     "by_coverage_state": {
       "Crawled - currently not indexed": 4,
-      "Discovered - currently not indexed": 35,
-      "NOT_INSPECTED": 3,
-      "Submitted and indexed": 55,
-      "URL is unknown to Google": 22
+      "Discovered - currently not indexed": 31,
+      "Submitted and indexed": 56,
+      "URL is unknown to Google": 28
     },
     "by_verdict": {
-      "NEUTRAL": 61,
-      "NONE": 3,
-      "PASS": 55
+      "NEUTRAL": 63,
+      "PASS": 56
     },
     "buckets": {
-      "indexed": 55,
+      "indexed": 56,
       "crawled_not_indexed": 4,
-      "discovered_not_indexed": 35,
-      "unknown_to_google": 22,
+      "discovered_not_indexed": 31,
+      "unknown_to_google": 28,
       "other": 0,
-      "not_inspected": 3
+      "not_inspected": 0
     }
   },
   "truth_boundary": "URL Inspection reports Google's index state for each URL at inspected_at. It is not a ranking or traffic measure; impressions come from data/intelligence/gsc_search_analytics.json.",
@@ -51,7 +49,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/",
       "userCanonical": "https://approvalprep.com/",
-      "inspected_at": "2026-12-16T04:23:14.764Z"
+      "inspected_at": "2026-12-22T16:49:12.074Z"
     },
     {
       "url": "https://approvalprep.com/609-dispute-letter/",
@@ -63,7 +61,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:49.495Z"
+      "inspected_at": "2026-12-22T16:48:46.876Z"
     },
     {
       "url": "https://approvalprep.com/about/",
@@ -75,7 +73,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:08.271Z"
+      "inspected_at": "2026-12-22T16:49:05.312Z"
     },
     {
       "url": "https://approvalprep.com/adverse-action-notice/",
@@ -87,31 +85,31 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/adverse-action-notice/",
       "userCanonical": "https://approvalprep.com/adverse-action-notice/",
-      "inspected_at": "2026-12-16T04:22:17.537Z"
+      "inspected_at": "2026-12-22T16:48:21.167Z"
     },
     {
       "url": "https://approvalprep.com/ai-use-policy/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-11-29T13:20:30Z",
+      "lastCrawlTime": "2026-12-18T18:13:16Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/ai-use-policy/",
       "userCanonical": "https://approvalprep.com/ai-use-policy/",
-      "inspected_at": "2026-12-16T04:22:49.261Z"
+      "inspected_at": "2026-12-22T16:48:46.328Z"
     },
     {
       "url": "https://approvalprep.com/apartment-application/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-09T04:54:28Z",
+      "lastCrawlTime": "2026-12-19T09:56:48Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/apartment-application/",
       "userCanonical": "https://approvalprep.com/apartment-application/",
-      "inspected_at": "2026-12-16T04:22:49.573Z"
+      "inspected_at": "2026-12-22T16:48:53.002Z"
     },
     {
       "url": "https://approvalprep.com/auto-loan-documents/",
@@ -123,31 +121,31 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/auto-loan-documents/",
       "userCanonical": "https://approvalprep.com/auto-loan-documents/",
-      "inspected_at": "2026-12-16T04:22:49.291Z"
+      "inspected_at": "2026-12-22T16:48:46.612Z"
     },
     {
       "url": "https://approvalprep.com/auto-loan/income-verification/",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:49.541Z"
+      "inspected_at": "2026-12-22T16:48:52.450Z"
     },
     {
       "url": "https://approvalprep.com/blog/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-07T04:16:01Z",
+      "lastCrawlTime": "2026-12-19T01:17:42Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/blog/",
       "userCanonical": "https://approvalprep.com/blog/",
-      "inspected_at": "2026-12-16T04:22:36.625Z"
+      "inspected_at": "2026-12-22T16:48:34.140Z"
     },
     {
       "url": "https://approvalprep.com/blog/what-should-i-know-about-a-mortgage-loan-documents-checklist/",
@@ -159,7 +157,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:27.703Z"
+      "inspected_at": "2026-12-22T16:49:24.366Z"
     },
     {
       "url": "https://approvalprep.com/blog/what-should-i-know-about-letter-of-verification-of-employment/",
@@ -171,19 +169,19 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:36.788Z"
+      "inspected_at": "2026-12-22T16:48:40.164Z"
     },
     {
       "url": "https://approvalprep.com/business-funding-prep-kit/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-09T06:35:51Z",
+      "lastCrawlTime": "2026-12-17T16:58:53Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/business-funding-prep-kit/",
       "userCanonical": "https://approvalprep.com/business-funding-prep-kit/",
-      "inspected_at": "2026-12-16T04:23:01.974Z"
+      "inspected_at": "2026-12-22T16:48:59.550Z"
     },
     {
       "url": "https://approvalprep.com/business-funding/documents-for-llc/",
@@ -195,7 +193,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:49.577Z"
+      "inspected_at": "2026-12-22T16:48:52.533Z"
     },
     {
       "url": "https://approvalprep.com/business-loan-documents/",
@@ -207,7 +205,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/business-loan-documents/",
       "userCanonical": "https://approvalprep.com/business-loan-documents/",
-      "inspected_at": "2026-12-16T04:22:55.951Z"
+      "inspected_at": "2026-12-22T16:48:59.000Z"
     },
     {
       "url": "https://approvalprep.com/car-loan-checklist/",
@@ -219,19 +217,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/car-loan-checklist/",
       "userCanonical": "https://approvalprep.com/car-loan-checklist/",
-      "inspected_at": "2026-12-16T04:22:49.483Z"
+      "inspected_at": "2026-12-22T16:48:47.012Z"
     },
     {
       "url": "https://approvalprep.com/complete-approvalprep-bundle/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-11T18:01:34Z",
+      "lastCrawlTime": "2026-12-18T22:14:00Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/complete-approvalprep-bundle/",
       "userCanonical": "https://approvalprep.com/complete-approvalprep-bundle/",
-      "inspected_at": "2026-12-16T04:22:55.566Z"
+      "inspected_at": "2026-12-22T16:48:52.857Z"
     },
     {
       "url": "https://approvalprep.com/contact/",
@@ -243,19 +241,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/contact/",
       "userCanonical": "https://approvalprep.com/contact/",
-      "inspected_at": "2026-12-16T04:23:34.462Z"
+      "inspected_at": "2026-12-22T16:49:36.567Z"
     },
     {
       "url": "https://approvalprep.com/credit-bureau-dispute-addresses/",
-      "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
-      "lastCrawlTime": null,
-      "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "googleCanonical": null,
-      "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:17.646Z"
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-17T09:12:29Z",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://approvalprep.com/credit-bureau-dispute-addresses/",
+      "userCanonical": "https://approvalprep.com/credit-bureau-dispute-addresses/",
+      "inspected_at": "2026-12-22T16:48:21.220Z"
     },
     {
       "url": "https://approvalprep.com/credit-dispute-letter/",
@@ -267,7 +265,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/credit-dispute-letter/",
       "userCanonical": "https://approvalprep.com/credit-dispute-letter/",
-      "inspected_at": "2026-12-16T04:23:01.908Z"
+      "inspected_at": "2026-12-22T16:48:59.064Z"
     },
     {
       "url": "https://approvalprep.com/credit-letter-kit/",
@@ -279,40 +277,43 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/credit-letter-kit/",
       "userCanonical": "https://approvalprep.com/credit-letter-kit/",
-      "inspected_at": "2026-12-16T04:22:55.719Z"
+      "inspected_at": "2026-12-22T16:48:52.948Z"
     },
     {
       "url": "https://approvalprep.com/credit-saint-promo-code/",
-      "verdict": null,
-      "coverageState": "NOT_INSPECTED",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
-      "indexingState": null,
-      "inspected_at": null,
-      "not_inspected_reason": "published after the last inspection run; the next daily cycle inspects it"
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "googleCanonical": null,
+      "userCanonical": null,
+      "inspected_at": "2026-12-22T16:48:15.040Z"
     },
     {
       "url": "https://approvalprep.com/debt-validation-letter/",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:23.915Z"
+      "inspected_at": "2026-12-22T16:48:21.485Z"
     },
     {
       "url": "https://approvalprep.com/dispute-letter-checker/",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:17.556Z"
+      "inspected_at": "2026-12-22T16:48:21.392Z"
     },
     {
       "url": "https://approvalprep.com/documents-needed-for-car-loan/",
@@ -324,7 +325,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/documents-needed-for-car-loan/",
       "userCanonical": "https://approvalprep.com/documents-needed-for-car-loan/",
-      "inspected_at": "2026-12-16T04:22:43.151Z"
+      "inspected_at": "2026-12-22T16:48:46.458Z"
     },
     {
       "url": "https://approvalprep.com/editorial-policy/",
@@ -336,7 +337,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/editorial-policy/",
       "userCanonical": "https://approvalprep.com/editorial-policy/",
-      "inspected_at": "2026-12-16T04:23:02.279Z"
+      "inspected_at": "2026-12-22T16:48:59.189Z"
     },
     {
       "url": "https://approvalprep.com/employment-verification-form/",
@@ -348,31 +349,31 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:02.037Z"
+      "inspected_at": "2026-12-22T16:48:59.349Z"
     },
     {
       "url": "https://approvalprep.com/employment-verification-letter-template/",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:02.320Z"
+      "inspected_at": "2026-12-22T16:49:05.384Z"
     },
     {
       "url": "https://approvalprep.com/employment-verification-letter/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-13T21:07:23Z",
+      "lastCrawlTime": "2026-12-20T15:01:48Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/employment-verification-letter/",
       "userCanonical": "https://approvalprep.com/employment-verification-letter/",
-      "inspected_at": "2026-12-16T04:23:34.167Z"
+      "inspected_at": "2026-12-22T16:49:30.768Z"
     },
     {
       "url": "https://approvalprep.com/equifax-dispute-address/",
@@ -384,7 +385,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/equifax-dispute-address/",
       "userCanonical": "https://approvalprep.com/equifax-dispute-address/",
-      "inspected_at": "2026-12-16T04:22:17.528Z"
+      "inspected_at": "2026-12-22T16:48:15.128Z"
     },
     {
       "url": "https://approvalprep.com/experian-dispute-address/",
@@ -396,19 +397,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/experian-dispute-address/",
       "userCanonical": "https://approvalprep.com/experian-dispute-address/",
-      "inspected_at": "2026-12-16T04:22:17.515Z"
+      "inspected_at": "2026-12-22T16:48:15.045Z"
     },
     {
       "url": "https://approvalprep.com/glossary/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-11T17:07:01Z",
+      "lastCrawlTime": "2026-12-17T18:13:54Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/glossary/",
       "userCanonical": "https://approvalprep.com/glossary/",
-      "inspected_at": "2026-12-16T04:23:15.061Z"
+      "inspected_at": "2026-12-22T16:49:17.938Z"
     },
     {
       "url": "https://approvalprep.com/goodwill-letter-credit/",
@@ -420,7 +421,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/goodwill-letter-credit/",
       "userCanonical": "https://approvalprep.com/goodwill-letter-credit/",
-      "inspected_at": "2026-12-16T04:23:08.624Z"
+      "inspected_at": "2026-12-22T16:49:05.653Z"
     },
     {
       "url": "https://approvalprep.com/goodwill-letter-to-remove-late-payment/",
@@ -432,19 +433,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/goodwill-letter-to-remove-late-payment/",
       "userCanonical": "https://approvalprep.com/goodwill-letter-to-remove-late-payment/",
-      "inspected_at": "2026-12-16T04:23:21.214Z"
+      "inspected_at": "2026-12-22T16:49:18.709Z"
     },
     {
       "url": "https://approvalprep.com/how-to-get-approved-for-an-apartment/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-15T19:34:22Z",
+      "lastCrawlTime": "2026-12-19T00:01:33Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/how-to-get-approved-for-an-apartment/",
       "userCanonical": "https://approvalprep.com/how-to-get-approved-for-an-apartment/",
-      "inspected_at": "2026-12-16T04:22:55.942Z"
+      "inspected_at": "2026-12-22T16:48:59.045Z"
     },
     {
       "url": "https://approvalprep.com/how-to-write-a-letter-of-explanation/",
@@ -456,7 +457,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/how-to-write-a-letter-of-explanation/",
       "userCanonical": "https://approvalprep.com/how-to-write-a-letter-of-explanation/",
-      "inspected_at": "2026-12-16T04:23:14.983Z"
+      "inspected_at": "2026-12-22T16:49:12.022Z"
     },
     {
       "url": "https://approvalprep.com/important-documents-checklist/",
@@ -468,7 +469,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/important-documents-checklist/",
       "userCanonical": "https://approvalprep.com/important-documents-checklist/",
-      "inspected_at": "2026-12-16T04:22:55.874Z"
+      "inspected_at": "2026-12-22T16:48:53.136Z"
     },
     {
       "url": "https://approvalprep.com/income-employment-letter-kit/",
@@ -480,19 +481,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/income-employment-letter-kit/",
       "userCanonical": "https://approvalprep.com/income-employment-letter-kit/",
-      "inspected_at": "2026-12-16T04:23:34.239Z"
+      "inspected_at": "2026-12-22T16:49:36.234Z"
     },
     {
       "url": "https://approvalprep.com/landlord-reference-letter/",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:02.335Z"
+      "inspected_at": "2026-12-22T16:49:05.399Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/",
@@ -504,7 +505,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/",
-      "inspected_at": "2026-12-16T04:23:34.301Z"
+      "inspected_at": "2026-12-22T16:49:36.221Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/address-history/",
@@ -516,7 +517,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/address-history/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/address-history/",
-      "inspected_at": "2026-12-16T04:23:08.677Z"
+      "inspected_at": "2026-12-22T16:49:11.675Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/bank-statement-deposits/",
@@ -528,7 +529,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/bank-statement-deposits/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/bank-statement-deposits/",
-      "inspected_at": "2026-12-16T04:23:08.318Z"
+      "inspected_at": "2026-12-22T16:49:05.370Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/credit/",
@@ -540,7 +541,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/credit/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/credit/",
-      "inspected_at": "2026-12-16T04:23:08.679Z"
+      "inspected_at": "2026-12-22T16:49:11.541Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/employment-gap/",
@@ -552,7 +553,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/employment-gap/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/employment-gap/",
-      "inspected_at": "2026-12-16T04:23:14.613Z"
+      "inspected_at": "2026-12-22T16:49:11.528Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/eviction/",
@@ -564,7 +565,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/eviction/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/eviction/",
-      "inspected_at": "2026-12-16T04:23:02.307Z"
+      "inspected_at": "2026-12-22T16:48:59.588Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/income-change/",
@@ -576,7 +577,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:14.610Z"
+      "inspected_at": "2026-12-22T16:49:11.749Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/income/",
@@ -588,7 +589,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/income/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/income/",
-      "inspected_at": "2026-12-16T04:23:15.143Z"
+      "inspected_at": "2026-12-22T16:49:17.674Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/large-deposit/",
@@ -600,7 +601,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:21.499Z"
+      "inspected_at": "2026-12-22T16:49:23.794Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/late-payment/",
@@ -612,7 +613,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:27.337Z"
+      "inspected_at": "2026-12-22T16:49:24.530Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/mortgage/",
@@ -624,7 +625,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/mortgage/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/mortgage/",
-      "inspected_at": "2026-12-16T04:23:08.426Z"
+      "inspected_at": "2026-12-22T16:49:05.681Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/sample/",
@@ -636,19 +637,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-of-explanation/sample/",
       "userCanonical": "https://approvalprep.com/letter-of-explanation/sample/",
-      "inspected_at": "2026-12-16T04:23:08.653Z"
+      "inspected_at": "2026-12-22T16:49:05.845Z"
     },
     {
       "url": "https://approvalprep.com/letter-of-explanation/template/",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:15.172Z"
+      "inspected_at": "2026-12-22T16:49:17.640Z"
     },
     {
       "url": "https://approvalprep.com/letter-writing-studio/",
@@ -660,7 +661,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/letter-writing-studio/",
       "userCanonical": "https://approvalprep.com/letter-writing-studio/",
-      "inspected_at": "2026-12-16T04:23:15.058Z"
+      "inspected_at": "2026-12-22T16:49:12.227Z"
     },
     {
       "url": "https://approvalprep.com/lexington-law-alternative/",
@@ -672,16 +673,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/lexington-law-alternative/",
       "userCanonical": "https://approvalprep.com/lexington-law-alternative/",
-      "inspected_at": "2026-12-16T04:22:23.869Z"
+      "inspected_at": "2026-12-22T16:48:21.325Z"
     },
     {
       "url": "https://approvalprep.com/lexington-law-promo-code/",
-      "verdict": null,
-      "coverageState": "NOT_INSPECTED",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
-      "indexingState": null,
-      "inspected_at": null,
-      "not_inspected_reason": "published after the last inspection run; the next daily cycle inspects it"
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "googleCanonical": null,
+      "userCanonical": null,
+      "inspected_at": "2026-12-22T16:48:15.123Z"
     },
     {
       "url": "https://approvalprep.com/life-admin-letter-kit/",
@@ -693,19 +697,19 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/life-admin-letter-kit/",
       "userCanonical": "https://approvalprep.com/life-admin-letter-kit/",
-      "inspected_at": "2026-12-16T04:23:08.669Z"
+      "inspected_at": "2026-12-22T16:49:11.481Z"
     },
     {
       "url": "https://approvalprep.com/loan-prep-letter-kit/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-12T19:28:54Z",
+      "lastCrawlTime": "2026-12-18T15:35:15Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/loan-prep-letter-kit/",
       "userCanonical": "https://approvalprep.com/loan-prep-letter-kit/",
-      "inspected_at": "2026-12-16T04:23:20.975Z"
+      "inspected_at": "2026-12-22T16:49:18.104Z"
     },
     {
       "url": "https://approvalprep.com/methodology/",
@@ -717,7 +721,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/methodology/",
       "userCanonical": "https://approvalprep.com/methodology/",
-      "inspected_at": "2026-12-16T04:23:27.810Z"
+      "inspected_at": "2026-12-22T16:49:24.593Z"
     },
     {
       "url": "https://approvalprep.com/mortgage-checklist/",
@@ -729,31 +733,31 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/mortgage-checklist/",
       "userCanonical": "https://approvalprep.com/mortgage-checklist/",
-      "inspected_at": "2026-12-16T04:23:40.621Z"
+      "inspected_at": "2026-12-22T16:49:37.034Z"
     },
     {
       "url": "https://approvalprep.com/mortgage-document-checklist/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-09T10:33:02Z",
+      "lastCrawlTime": "2026-12-14T04:37:24Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/mortgage-document-checklist/",
       "userCanonical": "https://approvalprep.com/mortgage-document-checklist/",
-      "inspected_at": "2026-12-16T04:23:27.830Z"
+      "inspected_at": "2026-12-22T16:49:24.887Z"
     },
     {
       "url": "https://approvalprep.com/mortgage/gift-letter-explanation/",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:40.795Z"
+      "inspected_at": "2026-12-22T16:49:42.408Z"
     },
     {
       "url": "https://approvalprep.com/moving-checklist/",
@@ -765,7 +769,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/moving-checklist/",
       "userCanonical": "https://approvalprep.com/moving-checklist/",
-      "inspected_at": "2026-12-16T04:23:40.949Z"
+      "inspected_at": "2026-12-22T16:49:42.729Z"
     },
     {
       "url": "https://approvalprep.com/not-a-credit-repair-company/",
@@ -777,7 +781,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/not-a-credit-repair-company/",
       "userCanonical": "https://approvalprep.com/not-a-credit-repair-company/",
-      "inspected_at": "2026-12-16T04:23:20.967Z"
+      "inspected_at": "2026-12-22T16:49:17.788Z"
     },
     {
       "url": "https://approvalprep.com/pricing/",
@@ -789,7 +793,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/pricing/",
       "userCanonical": "https://approvalprep.com/pricing/",
-      "inspected_at": "2026-12-16T04:23:21.400Z"
+      "inspected_at": "2026-12-22T16:49:18.239Z"
     },
     {
       "url": "https://approvalprep.com/proof-of-employment-letter/",
@@ -801,7 +805,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:21.442Z"
+      "inspected_at": "2026-12-22T16:49:24.056Z"
     },
     {
       "url": "https://approvalprep.com/proof-of-income-letter/",
@@ -813,7 +817,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/proof-of-income-letter/",
       "userCanonical": "https://approvalprep.com/proof-of-income-letter/",
-      "inspected_at": "2026-12-16T04:23:40.655Z"
+      "inspected_at": "2026-12-22T16:49:37.662Z"
     },
     {
       "url": "https://approvalprep.com/proof-of-income/self-employed/",
@@ -825,7 +829,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:34.077Z"
+      "inspected_at": "2026-12-22T16:49:30.790Z"
     },
     {
       "url": "https://approvalprep.com/questions/",
@@ -837,7 +841,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:02.318Z"
+      "inspected_at": "2026-12-22T16:49:05.143Z"
     },
     {
       "url": "https://approvalprep.com/questions/are-credit-repair-people-scams/",
@@ -849,7 +853,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:23.904Z"
+      "inspected_at": "2026-12-22T16:48:21.347Z"
     },
     {
       "url": "https://approvalprep.com/questions/diy-credit-repair-kit/",
@@ -861,7 +865,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:23.887Z"
+      "inspected_at": "2026-12-22T16:48:21.366Z"
     },
     {
       "url": "https://approvalprep.com/questions/documents-required-for-home-mortgage-loan/",
@@ -873,19 +877,19 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:42.921Z"
+      "inspected_at": "2026-12-22T16:48:40.126Z"
     },
     {
       "url": "https://approvalprep.com/questions/home-loan-documents-checklist/",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:36.622Z"
+      "inspected_at": "2026-12-22T16:48:34.265Z"
     },
     {
       "url": "https://approvalprep.com/questions/home-loan-documents-required-for-self-employed/",
@@ -897,7 +901,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:36.787Z"
+      "inspected_at": "2026-12-22T16:48:39.989Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-much-does-credit-repair-cost/",
@@ -909,7 +913,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:23.993Z"
+      "inspected_at": "2026-12-22T16:48:27.532Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-dispute-a-credit-report-error/",
@@ -921,7 +925,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:23.997Z"
+      "inspected_at": "2026-12-22T16:48:27.633Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-get-approved-for-apartment-self-employed/",
@@ -933,7 +937,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:55.964Z"
+      "inspected_at": "2026-12-22T16:48:59.251Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-get-approved-for-apartment-with-low-credit-score/",
@@ -945,7 +949,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:43.084Z"
+      "inspected_at": "2026-12-22T16:48:40.601Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-get-approved-for-apartment-with-no-job/",
@@ -957,7 +961,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:42.987Z"
+      "inspected_at": "2026-12-22T16:48:40.573Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-get-approved-for-apartment-with-no-rental-history/",
@@ -969,7 +973,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.234Z"
+      "inspected_at": "2026-12-22T16:48:27.552Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-get-approved-for-loan-with-bad-credit/",
@@ -981,19 +985,19 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:55.832Z"
+      "inspected_at": "2026-12-22T16:48:53.052Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-send-letters-to-credit-bureaus/",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:24.044Z"
+      "inspected_at": "2026-12-22T16:48:27.922Z"
     },
     {
       "url": "https://approvalprep.com/questions/how-to-write-an-employment-verification-letter/",
@@ -1005,7 +1009,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:43.210Z"
+      "inspected_at": "2026-12-22T16:48:46.351Z"
     },
     {
       "url": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
@@ -1017,7 +1021,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:23.938Z"
+      "inspected_at": "2026-12-22T16:48:21.488Z"
     },
     {
       "url": "https://approvalprep.com/questions/is-sky-blue-credit-repair-worth-it/",
@@ -1029,7 +1033,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:17.497Z"
+      "inspected_at": "2026-12-22T16:48:15.118Z"
     },
     {
       "url": "https://approvalprep.com/questions/letter-confirming-employment-template/",
@@ -1041,7 +1045,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.362Z"
+      "inspected_at": "2026-12-22T16:48:34.112Z"
     },
     {
       "url": "https://approvalprep.com/questions/letter-verifying-employment-sample/",
@@ -1053,7 +1057,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:36.740Z"
+      "inspected_at": "2026-12-22T16:48:40.114Z"
     },
     {
       "url": "https://approvalprep.com/questions/list-of-documents-needed-for-home-loan-application/",
@@ -1065,7 +1069,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:36.718Z"
+      "inspected_at": "2026-12-22T16:48:34.384Z"
     },
     {
       "url": "https://approvalprep.com/questions/mortgage-checklist/",
@@ -1077,7 +1081,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.353Z"
+      "inspected_at": "2026-12-22T16:48:28.177Z"
     },
     {
       "url": "https://approvalprep.com/questions/mortgage-loan-documents-checklist/",
@@ -1089,7 +1093,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.232Z"
+      "inspected_at": "2026-12-22T16:48:27.529Z"
     },
     {
       "url": "https://approvalprep.com/questions/mortgage-loan-documents-list/",
@@ -1101,7 +1105,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:36.611Z"
+      "inspected_at": "2026-12-22T16:48:33.806Z"
     },
     {
       "url": "https://approvalprep.com/questions/mortgage-loan-processing-checklist-template/",
@@ -1113,7 +1117,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:55.621Z"
+      "inspected_at": "2026-12-22T16:48:52.981Z"
     },
     {
       "url": "https://approvalprep.com/questions/mortgage-pre-approval-documents-checklist/",
@@ -1125,19 +1129,19 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.354Z"
+      "inspected_at": "2026-12-22T16:48:33.701Z"
     },
     {
       "url": "https://approvalprep.com/questions/mortgage-processing-checklist-pdf/",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.272Z"
+      "inspected_at": "2026-12-22T16:48:27.845Z"
     },
     {
       "url": "https://approvalprep.com/questions/what-do-apartment-applications-ask-for/",
@@ -1149,19 +1153,19 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.264Z"
+      "inspected_at": "2026-12-22T16:48:27.550Z"
     },
     {
       "url": "https://approvalprep.com/questions/what-documents-do-mortgage-lenders-require/",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:42.951Z"
+      "inspected_at": "2026-12-22T16:48:40.228Z"
     },
     {
       "url": "https://approvalprep.com/questions/what-documents-need-for-mortgage-loan/",
@@ -1173,7 +1177,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:49.326Z"
+      "inspected_at": "2026-12-22T16:48:46.737Z"
     },
     {
       "url": "https://approvalprep.com/questions/what-does-a-verification-of-employment-letter-look-like/",
@@ -1185,7 +1189,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:30.428Z"
+      "inspected_at": "2026-12-22T16:48:33.881Z"
     },
     {
       "url": "https://approvalprep.com/questions/what-is-a-goodwill-credit-adjustment/",
@@ -1197,43 +1201,43 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:43.143Z"
+      "inspected_at": "2026-12-22T16:48:46.343Z"
     },
     {
       "url": "https://approvalprep.com/questions/what-paperwork-is-needed-for-a-mortgage/",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "indexingState": "INDEXING_STATE_UNSPECIFIED",
       "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:36.578Z"
+      "inspected_at": "2026-12-22T16:48:33.812Z"
     },
     {
       "url": "https://approvalprep.com/rental-application-checklist/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-08T14:11:01Z",
+      "lastCrawlTime": "2026-12-19T01:40:38Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/rental-application-checklist/",
       "userCanonical": "https://approvalprep.com/rental-application-checklist/",
-      "inspected_at": "2026-12-16T04:23:34.189Z"
+      "inspected_at": "2026-12-22T16:49:31.307Z"
     },
     {
       "url": "https://approvalprep.com/rental-application-kit/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-06T14:22:16Z",
+      "lastCrawlTime": "2026-12-16T09:30:19Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/rental-application-kit/",
       "userCanonical": "https://approvalprep.com/rental-application-kit/",
-      "inspected_at": "2026-12-16T04:23:21.544Z"
+      "inspected_at": "2026-12-22T16:49:23.958Z"
     },
     {
       "url": "https://approvalprep.com/rental-application-letter/",
@@ -1245,7 +1249,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:28.045Z"
+      "inspected_at": "2026-12-22T16:49:30.440Z"
     },
     {
       "url": "https://approvalprep.com/rental-application/cover-letter/",
@@ -1257,7 +1261,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/rental-application/cover-letter/",
       "userCanonical": "https://approvalprep.com/rental-application/cover-letter/",
-      "inspected_at": "2026-12-16T04:23:21.428Z"
+      "inspected_at": "2026-12-22T16:49:18.474Z"
     },
     {
       "url": "https://approvalprep.com/rental-verification-form/",
@@ -1269,7 +1273,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/rental-verification-form/",
       "userCanonical": "https://approvalprep.com/rental-verification-form/",
-      "inspected_at": "2026-12-16T04:23:27.915Z"
+      "inspected_at": "2026-12-22T16:49:30.121Z"
     },
     {
       "url": "https://approvalprep.com/reports/",
@@ -1281,7 +1285,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/reports/",
       "userCanonical": "https://approvalprep.com/reports/",
-      "inspected_at": "2026-12-16T04:23:27.671Z"
+      "inspected_at": "2026-12-22T16:49:24.563Z"
     },
     {
       "url": "https://approvalprep.com/reports/document-readiness-index/",
@@ -1293,7 +1297,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/reports/document-readiness-index/",
       "userCanonical": "https://approvalprep.com/reports/document-readiness-index",
-      "inspected_at": "2026-12-16T04:23:34.071Z"
+      "inspected_at": "2026-12-22T16:49:30.635Z"
     },
     {
       "url": "https://approvalprep.com/resources/",
@@ -1305,67 +1309,22 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/resources/",
       "userCanonical": "https://approvalprep.com/resources/",
-      "inspected_at": "2026-12-16T04:23:40.507Z"
+      "inspected_at": "2026-12-22T16:49:36.940Z"
     },
     {
       "url": "https://approvalprep.com/sba-loan-checklist/",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-09T18:35:34Z",
+      "lastCrawlTime": "2026-12-18T20:14:40Z",
       "indexingState": "INDEXING_ALLOWED",
       "robotsTxtState": "ALLOWED",
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/sba-loan-checklist/",
       "userCanonical": "https://approvalprep.com/sba-loan-checklist/",
-      "inspected_at": "2026-12-16T04:23:27.894Z"
+      "inspected_at": "2026-12-22T16:49:29.891Z"
     },
     {
       "url": "https://approvalprep.com/security-deposit-demand-letter/",
-      "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
-      "lastCrawlTime": null,
-      "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "googleCanonical": null,
-      "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:17.519Z"
-    },
-    {
-      "url": "https://approvalprep.com/templates/",
-      "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
-      "lastCrawlTime": null,
-      "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "googleCanonical": null,
-      "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:46.998Z"
-    },
-    {
-      "url": "https://approvalprep.com/the-bureau-answered/",
-      "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
-      "lastCrawlTime": null,
-      "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "googleCanonical": null,
-      "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:43.093Z"
-    },
-    {
-      "url": "https://approvalprep.com/the-credit-people-promo-code/",
-      "verdict": null,
-      "coverageState": "NOT_INSPECTED",
-      "lastCrawlTime": null,
-      "indexingState": null,
-      "inspected_at": null,
-      "not_inspected_reason": "published after the last inspection run; the next daily cycle inspects it"
-    },
-    {
-      "url": "https://approvalprep.com/tools/",
       "verdict": "NEUTRAL",
       "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
@@ -1374,7 +1333,55 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:23:46.382Z"
+      "inspected_at": "2026-12-22T16:48:15.141Z"
+    },
+    {
+      "url": "https://approvalprep.com/templates/",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null,
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "googleCanonical": null,
+      "userCanonical": null,
+      "inspected_at": "2026-12-22T16:49:43.217Z"
+    },
+    {
+      "url": "https://approvalprep.com/the-bureau-answered/",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null,
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "googleCanonical": null,
+      "userCanonical": null,
+      "inspected_at": "2026-12-22T16:48:40.750Z"
+    },
+    {
+      "url": "https://approvalprep.com/the-credit-people-promo-code/",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null,
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "googleCanonical": null,
+      "userCanonical": null,
+      "inspected_at": "2026-12-22T16:48:14.826Z"
+    },
+    {
+      "url": "https://approvalprep.com/tools/",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "lastCrawlTime": null,
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "googleCanonical": null,
+      "userCanonical": null,
+      "inspected_at": "2026-12-22T16:49:42.942Z"
     },
     {
       "url": "https://approvalprep.com/tools/apartment-application-readiness-checklist/",
@@ -1386,7 +1393,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/tools/apartment-application-readiness-checklist/",
       "userCanonical": "https://approvalprep.com/tools/apartment-application-readiness-checklist/",
-      "inspected_at": "2026-12-16T04:23:33.691Z"
+      "inspected_at": "2026-12-22T16:49:30.765Z"
     },
     {
       "url": "https://approvalprep.com/tools/business-funding-document-checklist/",
@@ -1398,7 +1405,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/tools/business-funding-document-checklist/",
       "userCanonical": "https://approvalprep.com/tools/business-funding-document-checklist/",
-      "inspected_at": "2026-12-16T04:23:46.816Z"
+      "inspected_at": "2026-12-22T16:49:43.323Z"
     },
     {
       "url": "https://approvalprep.com/tools/car-loan-document-checklist/",
@@ -1410,7 +1417,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/tools/car-loan-document-checklist/",
       "userCanonical": "https://approvalprep.com/tools/car-loan-document-checklist/",
-      "inspected_at": "2026-12-16T04:23:46.872Z"
+      "inspected_at": "2026-12-22T16:49:43.065Z"
     },
     {
       "url": "https://approvalprep.com/tools/important-documents-folder-checklist/",
@@ -1422,7 +1429,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/tools/important-documents-folder-checklist/",
       "userCanonical": "https://approvalprep.com/tools/important-documents-folder-checklist/",
-      "inspected_at": "2026-12-16T04:23:40.027Z"
+      "inspected_at": "2026-12-22T16:49:36.809Z"
     },
     {
       "url": "https://approvalprep.com/tools/mortgage-document-readiness-checklist/",
@@ -1434,7 +1441,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/tools/mortgage-document-readiness-checklist/",
       "userCanonical": "https://approvalprep.com/tools/mortgage-document-readiness-checklist/",
-      "inspected_at": "2026-12-16T04:23:40.660Z"
+      "inspected_at": "2026-12-22T16:49:42.389Z"
     },
     {
       "url": "https://approvalprep.com/tools/proof-of-income-packet-checklist/",
@@ -1446,7 +1453,7 @@
       "pageFetchState": "SUCCESSFUL",
       "googleCanonical": "https://approvalprep.com/tools/proof-of-income-packet-checklist/",
       "userCanonical": "https://approvalprep.com/tools/proof-of-income-packet-checklist/",
-      "inspected_at": "2026-12-16T04:23:40.477Z"
+      "inspected_at": "2026-12-22T16:49:36.930Z"
     },
     {
       "url": "https://approvalprep.com/transunion-dispute-address/",
@@ -1458,7 +1465,7 @@
       "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
       "googleCanonical": null,
       "userCanonical": null,
-      "inspected_at": "2026-12-16T04:22:17.510Z"
+      "inspected_at": "2026-12-22T16:48:15.061Z"
     }
   ]
 }
