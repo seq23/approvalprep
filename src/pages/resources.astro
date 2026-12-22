@@ -17,7 +17,7 @@ const policies = manifest.routes
 // their own /blog/ pages. One list feeds both the block and the schema.
 const faq = routeAnswers("/resources");
 ---
-<BaseLayout title="ApprovalPrep Resources: Guides, Policies, and Glossary" description="Find the main ApprovalPrep guides, question pages, short answers, how the kits are made, the glossary, prices and every policy page, organized by the question you are trying to answer." canonical="https://approvalprep.com/resources" schema={faq.length ? [faqSchema(faq.map((i) => ({ question: i.question, answer: i.answer })))] : []}>
+<BaseLayout title="ApprovalPrep Resources: Guides, Policies, and Glossary" description="Find the main ApprovalPrep guides, question pages, short answers, the glossary, prices and every policy page, organized by the question you are asking." canonical="https://approvalprep.com/resources" schema={faq.length ? [faqSchema(faq.map((i) => ({ question: i.question, answer: i.answer })))] : []}>
   <section class="hero shell">
     <p class="eyebrow">Resources</p>
     <h1>Find the guide, answer or policy that matches your question.</h1>
