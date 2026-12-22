@@ -1,166 +1,169 @@
 {
   "schemaVersion": "4.2.0",
-  "generatedAt": "2026-12-17T17:20:05.174Z",
+  "generatedAt": "2026-12-22T18:15:46.143Z",
   "sourceStatus": [
     {
-      "id": "65f06fc6-3030-4411-8b3f-cbad7807df40",
+      "id": "42dbbeb2-0cac-44e8-ae0b-c9df9ce4a8f3",
       "connectorId": "authority_requirement_analysis",
       "status": "COMPLETE",
-      "ranAt": "2026-12-17T17:20:05.047Z",
-      "recordsImported": 82
+      "ranAt": "2026-12-22T18:15:45.966Z",
+      "recordsImported": 85
     },
     {
-      "id": "f26df5c7-9e00-4752-9df8-7c8556ed80cc",
+      "id": "217dc4f5-80e0-4635-89d8-f777dbd8441f",
       "connectorId": "growth_maintenance_analysis",
       "status": "COMPLETE",
-      "ranAt": "2026-12-17T17:20:04.787Z",
-      "recordsImported": 82
+      "ranAt": "2026-12-22T18:15:45.799Z",
+      "recordsImported": 85
     },
     {
-      "id": "3c9ae214-c7ae-426e-b0d9-c3d608f0b630",
+      "id": "94bc62e8-da87-4358-b9ad-06befb280cc1",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-17T17:13:33.003Z",
+      "ranAt": "2026-12-22T17:58:46.837Z",
       "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
       "recordsImported": 0
     },
     {
-      "id": "158c06f9-bdfc-4089-b7a7-f4c30bc78feb",
+      "id": "c60f6f54-dbf4-4639-8814-5a9441984048",
       "connectorId": "indexnow",
       "status": "NO_DATA",
-      "ranAt": "2026-12-17T17:13:32.853Z",
+      "ranAt": "2026-12-22T17:58:46.706Z",
       "mode": "live",
       "recordsImported": 0,
-      "preparedUrlCount": 82
+      "preparedUrlCount": 85
     },
     {
-      "id": "46ee9f77-0efa-4652-a750-072ac8783afe",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-16T20:17:18.774Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "0c5dbbd8-8df9-4c9d-b503-18cef867608f",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-16T20:17:18.612Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 82
-    },
-    {
-      "id": "39cb947e-e391-4ab0-a719-82a8d77a5294",
-      "connectorId": "growth_brief_generation",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-16T05:13:21.012Z",
-      "recordsImported": 40
-    },
-    {
-      "id": "61eba7cd-431b-4d34-a3da-f43b3125e4f9",
-      "connectorId": "authority_requirement_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-16T05:13:20.882Z",
-      "recordsImported": 82
-    },
-    {
-      "id": "4ee722fd-63c2-4e33-a9a7-426b3c7e06a3",
-      "connectorId": "growth_maintenance_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-16T05:13:20.523Z",
-      "recordsImported": 82
-    },
-    {
-      "id": "eb4e9928-9b02-4996-a438-c7e0226d440a",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-16T05:06:58.839Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "2432a8b7-87c9-4aaa-8a82-51975782c80c",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-16T05:06:58.722Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 82
-    },
-    {
-      "id": "812514be-1c13-4588-a681-c30d25cc35b9",
+      "id": "5560d866-3d0c-4b08-bc45-1d526b136abd",
       "connectorId": "official_source_fetcher",
       "status": "COMPLETE",
-      "ranAt": "2026-12-16T04:22:10.766Z",
+      "ranAt": "2026-12-22T16:48:08.406Z",
       "recordsImported": 12
     },
     {
-      "id": "143c5ca2-8c5e-4bee-bc7a-3976482bd1b6",
+      "id": "906f0402-fd0d-4ce5-a813-e13ae0bfec99",
       "connectorId": "manual_social_signal_import",
       "status": "NO_DATA",
-      "ranAt": "2026-12-16T04:22:07.129Z",
+      "ranAt": "2026-12-22T16:48:06.079Z",
       "reason": "No social signal import found at data/imports/social-signals.json.",
       "recordsImported": 0
     },
     {
-      "id": "c5bee1e9-9794-479d-add2-f622636cdfb9",
+      "id": "924db989-ea8c-452c-ba6d-bb8e42ba91cf",
       "connectorId": "manual_serp_csv",
       "status": "NO_DATA",
-      "ranAt": "2026-12-16T04:22:06.988Z",
+      "ranAt": "2026-12-22T16:48:05.964Z",
       "reason": "No SERP CSV found at data/imports/serp.csv.",
       "recordsImported": 0
     },
     {
-      "id": "0869803e-b865-49e4-9466-f8baef2a8bcd",
+      "id": "f5a34a97-33bb-4398-8b7f-3e4954d6230d",
       "connectorId": "competitor_public_crawler",
       "status": "COMPLETE",
-      "ranAt": "2026-12-16T04:22:06.839Z",
+      "ranAt": "2026-12-22T16:48:05.850Z",
       "recordsImported": 2
     },
     {
-      "id": "42829fdd-57c6-49e9-aa89-2e1d5fa5cab2",
+      "id": "3c61e191-0fcf-4d61-8728-12aedd4d8912",
       "connectorId": "competitor_sitemap_discovery",
       "status": "COMPLETE",
-      "ranAt": "2026-12-16T04:22:06.473Z",
+      "ranAt": "2026-12-22T16:48:05.484Z",
       "recordsImported": 2
     },
     {
-      "id": "6eb71a1e-49e2-47b9-bcee-67274b019bcb",
+      "id": "965b14be-5c5b-40f2-836e-1761ebf78c1b",
       "connectorId": "owned_site_crawler",
       "status": "COMPLETE",
-      "ranAt": "2026-12-16T04:22:05.891Z",
-      "recordsImported": 110
+      "ranAt": "2026-12-22T16:48:04.729Z",
+      "recordsImported": 113
     },
     {
-      "id": "4fde126f-16ba-4247-a854-71f8f5d54517",
+      "id": "2ab25442-50c7-470b-99b0-882ac5a150ea",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-16T04:22:05.749Z",
+      "ranAt": "2026-12-22T16:48:04.614Z",
       "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
       "recordsImported": 0
     },
     {
-      "id": "5b0b482d-1a57-4160-bdbc-ea906a209a01",
+      "id": "0c6a6e7d-e25c-4ec6-96eb-88bd5181f3df",
       "connectorId": "google_url_inspection",
       "status": "COMPLETE",
-      "ranAt": "2026-12-16T04:22:05.606Z",
+      "ranAt": "2026-12-22T16:48:04.498Z",
       "mode": "live",
       "recordsImported": 25
     },
     {
-      "id": "7921019a-c6be-48de-a445-f6023e0b9d50",
+      "id": "ea76ccb5-7968-4af8-847b-afa8c26a5f2e",
       "connectorId": "google_search_console_search_analytics",
       "status": "COMPLETE",
-      "ranAt": "2026-12-16T04:19:23.851Z",
+      "ranAt": "2026-12-22T16:45:25.254Z",
       "mode": "live",
-      "recordsImported": 13
+      "recordsImported": 17
+    },
+    {
+      "id": "bdc28087-8307-45ef-8b4c-2ea6abcf2936",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-21T20:16:44.316Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "1e757b41-c9d9-4278-af33-0077d1a4ee6a",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-21T20:16:44.139Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 85
+    },
+    {
+      "id": "df5c0c23-2f88-4e7a-98db-1b51b6950237",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-20T16:07:05.251Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "d8e5e76b-68a8-4635-8db8-573ba4e5bccb",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-20T16:07:05.089Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 85
+    },
+    {
+      "id": "9afb1769-1bba-4c20-b824-1d02fde414ef",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-19T19:20:32.814Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "7fec1fdb-93d1-4d4c-98e3-3157ebbdaa18",
+      "connectorId": "indexnow",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-19T19:20:32.649Z",
+      "mode": "live",
+      "recordsImported": 3,
+      "preparedUrlCount": 85
+    },
+    {
+      "id": "55307d17-d56f-4b68-bac4-5c24457a12d4",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-19T17:09:03.620Z",
+      "recordsImported": 2
     }
   ],
   "topContentOpportunities": [
     {
-      "id": "brief_maxfanout_010001_35d9ace2c3",
-      "query": "what is letter of explanation for families beginner",
+      "id": "brief_maxfanout_040001_64b37ee0dd",
+      "query": "what is letter of explanation for entrepreneurs self service",
       "route": null,
       "pageFamily": "letter-of-explanation",
       "searchOpportunityScore": 0,
@@ -176,11 +179,11 @@
       "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.064Z"
+      "createdAt": "2026-12-21T19:56:18.405Z"
     },
     {
-      "id": "brief_maxfanout_010005_8d0ce74ae8",
-      "query": "what is self employed income documents for families beginner",
+      "id": "brief_maxfanout_040005_5b08f3409c",
+      "query": "what is self employed income documents for entrepreneurs self service",
       "route": null,
       "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
@@ -196,11 +199,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.064Z"
+      "createdAt": "2026-12-21T19:56:18.405Z"
     },
     {
-      "id": "brief_maxfanout_010016_c51a577b9b",
-      "query": "what is gift letter explanation for families beginner",
+      "id": "brief_maxfanout_040016_613d54b5aa",
+      "query": "what is gift letter explanation for entrepreneurs self service",
       "route": null,
       "pageFamily": "gift-letter-explanation",
       "searchOpportunityScore": 0,
@@ -216,11 +219,11 @@
       "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.064Z"
+      "createdAt": "2026-12-21T19:56:18.406Z"
     },
     {
-      "id": "brief_maxfanout_010026_819d4ca0b2",
-      "query": "what is apartment application documents for families beginner",
+      "id": "brief_maxfanout_040026_9aeb8ccce9",
+      "query": "what is apartment application documents for entrepreneurs self service",
       "route": null,
       "pageFamily": "apartment-application-documents",
       "searchOpportunityScore": 0,
@@ -236,11 +239,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.064Z"
+      "createdAt": "2026-12-21T19:56:18.406Z"
     },
     {
-      "id": "brief_maxfanout_010030_910dc672aa",
-      "query": "what is document discrepancy explanation for families beginner",
+      "id": "brief_maxfanout_040030_aafae229c6",
+      "query": "what is document discrepancy explanation for entrepreneurs self service",
       "route": null,
       "pageFamily": "document-discrepancy-explanation",
       "searchOpportunityScore": 0,
@@ -256,11 +259,11 @@
       "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.064Z"
+      "createdAt": "2026-12-21T19:56:18.406Z"
     },
     {
-      "id": "brief_maxfanout_010041_e226e82c36",
-      "query": "how to prepare letter of explanation for families beginner",
+      "id": "brief_maxfanout_040041_7552352474",
+      "query": "how to prepare letter of explanation for entrepreneurs self service",
       "route": null,
       "pageFamily": "letter-of-explanation",
       "searchOpportunityScore": 0,
@@ -276,11 +279,11 @@
       "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010045_b98d66b27c",
-      "query": "how to prepare self employed income documents for families beginner",
+      "id": "brief_maxfanout_040045_441d0cb236",
+      "query": "how to prepare self employed income documents for entrepreneurs self service",
       "route": null,
       "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
@@ -296,11 +299,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010056_643e518dc3",
-      "query": "how to prepare gift letter explanation for families beginner",
+      "id": "brief_maxfanout_040056_6105dfce1d",
+      "query": "how to prepare gift letter explanation for entrepreneurs self service",
       "route": null,
       "pageFamily": "gift-letter-explanation",
       "searchOpportunityScore": 0,
@@ -316,11 +319,11 @@
       "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010066_24b80ae94f",
-      "query": "how to prepare apartment application documents for families beginner",
+      "id": "brief_maxfanout_040066_7f90f66d2f",
+      "query": "how to prepare apartment application documents for entrepreneurs self service",
       "route": null,
       "pageFamily": "apartment-application-documents",
       "searchOpportunityScore": 0,
@@ -336,11 +339,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010070_1cb90431f9",
-      "query": "how to prepare document discrepancy explanation for families beginner",
+      "id": "brief_maxfanout_040070_142ac3c6e3",
+      "query": "how to prepare document discrepancy explanation for entrepreneurs self service",
       "route": null,
       "pageFamily": "document-discrepancy-explanation",
       "searchOpportunityScore": 0,
@@ -356,11 +359,11 @@
       "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010081_77d54eea60",
-      "query": "letter of explanation checklist for families beginner",
+      "id": "brief_maxfanout_040081_191b0cce52",
+      "query": "letter of explanation checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "letter-of-explanation",
       "searchOpportunityScore": 0,
@@ -376,11 +379,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": false,
       "reason": "Existing route can satisfy intent with improvements.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010083_1f5ea22c5c",
-      "query": "rental application preparation checklist for families beginner",
+      "id": "brief_maxfanout_040083_f6470dbf78",
+      "query": "rental application preparation checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "rental-application-preparation",
       "searchOpportunityScore": 0,
@@ -396,11 +399,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010084_099977f892",
-      "query": "proof of income checklist for families beginner",
+      "id": "brief_maxfanout_040084_4f20c16bb1",
+      "query": "proof of income checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "proof-of-income",
       "searchOpportunityScore": 0,
@@ -416,11 +419,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Existing route can satisfy intent with improvements.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010085_49fc19bb90",
-      "query": "self employed income documents checklist for families beginner",
+      "id": "brief_maxfanout_040085_2018b99b28",
+      "query": "self employed income documents checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
@@ -436,11 +439,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010090_b006d8102f",
-      "query": "credit report understanding checklist for families beginner",
+      "id": "brief_maxfanout_040090_5196ff22d3",
+      "query": "credit report understanding checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "credit-report-understanding",
       "searchOpportunityScore": 0,
@@ -456,11 +459,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010091_78de296bfe",
-      "query": "credit dispute self service checklist for families beginner",
+      "id": "brief_maxfanout_040091_7c74005876",
+      "query": "credit dispute self service checklist for entrepreneurs",
       "route": null,
       "pageFamily": "credit-dispute-self-service",
       "searchOpportunityScore": 0,
@@ -476,11 +479,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010092_7a0a5b08fe",
-      "query": "credit utilization checklist for families beginner",
+      "id": "brief_maxfanout_040092_4b5cea6166",
+      "query": "credit utilization checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "credit-utilization",
       "searchOpportunityScore": 0,
@@ -496,11 +499,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010096_6887cf6007",
-      "query": "gift letter explanation checklist for families beginner",
+      "id": "brief_maxfanout_040096_178b158750",
+      "query": "gift letter explanation checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "gift-letter-explanation",
       "searchOpportunityScore": 0,
@@ -516,11 +519,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010098_3665534d3e",
-      "query": "address history explanation checklist for families beginner",
+      "id": "brief_maxfanout_040098_41d90ad274",
+      "query": "address history explanation checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "address-history-explanation",
       "searchOpportunityScore": 0,
@@ -536,11 +539,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": false,
       "reason": "Existing route can satisfy intent with improvements.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     },
     {
-      "id": "brief_maxfanout_010099_8a10caee48",
-      "query": "income change explanation checklist for families beginner",
+      "id": "brief_maxfanout_040099_5e7efc4060",
+      "query": "income change explanation checklist for entrepreneurs self service",
       "route": null,
       "pageFamily": "income-change-explanation",
       "searchOpportunityScore": 0,
@@ -556,7 +559,7 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-15T07:50:24.065Z"
+      "createdAt": "2026-12-21T19:56:18.407Z"
     }
   ],
   "rankingBasis": {
@@ -580,7 +583,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/dispute-letter-checker",
@@ -596,7 +599,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/blog",
@@ -612,7 +615,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/resources",
@@ -628,7 +631,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/pricing",
@@ -644,7 +647,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/letter-of-explanation",
@@ -660,7 +663,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/letter-of-explanation/credit",
@@ -676,7 +679,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/letter-of-explanation/eviction",
@@ -692,7 +695,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/letter-of-explanation/income",
@@ -708,7 +711,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/letter-of-explanation/employment-gap",
@@ -724,23 +727,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
-    },
-    {
-      "route": "/employment-verification-letter",
-      "pageFamily": "income_employment",
-      "currentQueryCoverage": 0,
-      "gscTrend": "NO_DATA",
-      "competitorDelta": "NO_COMPETITOR_STRUCTURE_GAP",
-      "recommendedFix": "add_internal_links_and_answer_atoms",
-      "expectedEffort": "medium",
-      "authorityRequirement": "low",
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "citationOpportunity": "medium",
-      "priorityScore": 55,
-      "safeToSelfHeal": true,
-      "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/609-dispute-letter",
@@ -756,7 +743,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/goodwill-letter-to-remove-late-payment",
@@ -772,7 +759,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/letter-of-explanation/late-payment",
@@ -788,7 +775,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/letter-of-explanation/large-deposit",
@@ -804,7 +791,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/proof-of-income-letter",
@@ -820,7 +807,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/credit-dispute-letter",
@@ -836,7 +823,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/rental-application-checklist",
@@ -852,7 +839,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/auto-loan-documents",
@@ -868,7 +855,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
     },
     {
       "route": "/car-loan-checklist",
@@ -884,7 +871,23 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-17T17:20:04.785Z"
+      "createdAt": "2026-12-22T18:15:45.797Z"
+    },
+    {
+      "route": "/documents-needed-for-car-loan",
+      "pageFamily": "auto",
+      "currentQueryCoverage": 0,
+      "gscTrend": "NO_DATA",
+      "competitorDelta": "NO_COMPETITOR_STRUCTURE_GAP",
+      "recommendedFix": "add_internal_links_and_answer_atoms",
+      "expectedEffort": "medium",
+      "authorityRequirement": "low",
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "citationOpportunity": "low",
+      "priorityScore": 55,
+      "safeToSelfHeal": true,
+      "adminReviewRequired": false,
+      "createdAt": "2026-12-22T18:15:45.797Z"
     }
   ],
   "hardTruth": "Low ranking potential never blocks useful onsite content. It only changes indexing, priority, and authority strategy."
