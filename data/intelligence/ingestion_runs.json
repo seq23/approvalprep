@@ -2,6 +2,23 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "94bc62e8-da87-4358-b9ad-06befb280cc1",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-22T17:58:46.837Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "c60f6f54-dbf4-4639-8814-5a9441984048",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-22T17:58:46.706Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 85
+    },
+    {
       "id": "5560d866-3d0c-4b08-bc45-1d526b136abd",
       "connectorId": "official_source_fetcher",
       "status": "COMPLETE",
@@ -1907,20 +1924,6 @@
       "status": "COMPLETE",
       "ranAt": "2026-11-19T18:21:15.568Z",
       "recordsImported": 2
-    },
-    {
-      "id": "192b588c-237b-4376-9531-809d4fc6fd48",
-      "connectorId": "competitor_sitemap_discovery",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-19T18:21:15.132Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "9fa952c8-7e21-479e-8006-052054d4dd9c",
-      "connectorId": "owned_site_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-19T18:21:13.750Z",
-      "recordsImported": 101
     }
   ]
 }
