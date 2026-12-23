@@ -62,8 +62,8 @@ test('a failed Restore or retry answers nothing: it keeps the hold and never say
 
 test('Restore all and the website unlock promise "no need to buy again" only when the purchase was found', async () => {
   const plain = Error('Network request failed'), found = Object.assign(Error('Network request failed'), { owned: true });
-  for (const line of [restoreAll.restoreMessage(plain), websiteUnlock.websiteUnlockMessage(plain)]) assert.doesNotMatch(line, BUY_AGAIN_SAFE);
-  for (const line of [restoreAll.restoreMessage(found), websiteUnlock.websiteUnlockMessage(found)]) assert.match(line, /do not need to buy it again/);
+  for (const line of [restoreAll.restoreMessage(plain, false), websiteUnlock.websiteUnlockMessage(plain, false)]) assert.doesNotMatch(line, BUY_AGAIN_SAFE);
+  for (const line of [restoreAll.restoreMessage(found, false), websiteUnlock.websiteUnlockMessage(found, false)]) assert.match(line, /do not need to buy it again/);
   // Restore all marks a download that fails for a kit the store says she owns.
   const [kit] = kits.FILE_KITS;
   const owning = { userId: async () => 'u', restore: async () => ({ ...bundleOffers.NO_OWNERSHIP, fileKits: [kit.productId] }) };
@@ -110,7 +110,7 @@ test('a kit, bundle or website request that hangs ends, as a failed download she
   await assert.rejects(soon(delivery.restoreKit(provider, async () => true, { creditKit: true }, 20)), (e: any) => e.message === 'DOWNLOAD_TIMED_OUT' && outcome.hasMark(e, 'owned'));
   const account = { userId: async () => 'u', restore: async () => ({ ...bundleOffers.NO_OWNERSHIP, bundle: true }) };
   await assert.rejects(soon(bundleDelivery.restoreBundle(account, async () => {}, 20)), (e: any) => e.message === 'DOWNLOAD_TIMED_OUT' && outcome.hasMark(e, 'owned'));
-  await assert.rejects(soon(websiteUnlock.unlockFromWebsiteOrder('cs_test_abcdefghijklmnop', { userId: async () => 'u' } as any, 20)), (e: any) => e.message === 'DOWNLOAD_TIMED_OUT');
+  await assert.rejects(soon(websiteUnlock.unlockWebsiteOrder('cs_test_abcdefghijklmnop', {} as any, 20)), (e: any) => e.message === 'DOWNLOAD_TIMED_OUT');
 });
 
 test('a file download that stalls is cancelled and its part file removed', async () => {
