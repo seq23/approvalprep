@@ -10,8 +10,10 @@ import rivals from "../../data/content/rival_promo_pages.json";
 const SKU = "credit-letter-kit";
 const text = letterText({ ...buildLetter("credit-dispute", {}), date: "[Today's date]" });
 const price = kitPriceOf(SKU);
-const adds = (catalog.categories.find((category) => category.product_sku === SKU)?.offerings || []).map((offering) => offering.name);
-if (!adds.length) throw new Error(`no offerings listed for ${SKU}`);
+const inKit = (catalog.categories.find((category) => category.product_sku === SKU)?.offerings || []).map((offering) => offering.name);
+// The first dispute letter is already on this page, so it is not listed as something the kit "adds".
+const adds = inKit.filter((name) => name !== "credit dispute letter").map((name) => name.charAt(0).toUpperCase() + name.slice(1));
+if (!adds.length || adds.length !== inKit.length - 1) throw new Error(`${SKU}: expected the first dispute letter plus more in the catalog`);
 const saint = rivals.pages.find((page) => page.id === "credit-saint-promo-code");
 if (!saint?.plans.length) throw new Error("no Credit Saint price to compare with");
 ---
@@ -25,7 +27,7 @@ if (!saint?.plans.length) throw new Error("no Credit Saint price to compare with
   <p class="fine">{SELF_HELP_LINE}</p>
 
   <h2>What the {price} kit adds</h2>
-  <p>Editable letters for what comes next, paid once:</p>
+  <p>The kit has an editable first dispute letter too, and these for what comes next, paid once:</p>
   <ul class="compact-list">{adds.map((name) => <li>{name}</li>)}</ul>
   <p data-compare>For scale: Credit Saint's lowest plan is {saint.plans[0].price} {saint.plans[0].extra} ({saint.sourceLabel}, read {saint.readDate}). A company like that sends disputes for you. With the {price} kit you fill in, check and mail each letter yourself. <a href={internalHref(`${saint.path}/`)}>See Credit Saint's prices</a></p>
 </div>
