@@ -4,7 +4,7 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 180,
+    "live": 181,
     "dead": 5,
     "unreachable": 9,
     "crawler_blocked": 15
@@ -2611,6 +2611,16 @@
       "evidence": "browser-ua",
       "checkedAt": "2026-12-23T03:25:21.000Z",
       "firstSeenAt": "2026-12-23T03:25:21.000Z",
+      "citedBy": [],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://selfhelp.courts.ca.gov/debt-lawsuits/respond",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T04:10:00.000Z",
+      "firstSeenAt": "2026-12-23T04:10:00.000Z",
       "citedBy": [],
       "emittedAsLink": true
     },
