@@ -83,6 +83,6 @@ a Simulator today:
 | Each kit opens the website kit's PDF guide and editable Word file | Not built (needs a purchase) |
 | goodwill, debt validation, settlement terms and follow-up letters, and nine explanation letters | Credit Letter Kit unlocked via seeded DB (paid-kit-export); locked unpaid by paid-unreachable; live IAP purchase Not built |
 | Mark any letter as sent for free | review-notes-free-letter |
-| With a kit, My Letters counts the days and reminds you on day 30 | Not built (needs a purchase) |
+| With the Credit Letter Kit, Letter of Explanation Kit or Complete Bundle, My Letters also counts the days to a credit bureau's answer and can remind you on day 30 | Not built (needs a purchase) |
 | Already own a kit? The bundle upgrade means you never pay for it twice | Not built (needs a purchase) |
 | No account and no upload. Your answers stay on this phone | first-open (no account); "no upload" Not built (no network capture) |
