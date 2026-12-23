@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { fail, requireBuildOutput } from "./_common.mjs";
 import { priceLabelFromCents } from "../../src/lib/kitPrice.mjs";
-import { ageInDays, isFresh, MAX_AGE_DAYS, QUOTED_PAGE, WARN_AHEAD_DAYS } from "../../src/lib/quotedCompany.mjs";
+import { ageInDays, isFresh, MAX_AGE_DAYS, QUOTED_PAGE, WARN_AHEAD_DAYS } from "../../src/components/quotedCompany.mjs";
 
 const FIRST_SCREEN_CHARS = 700; // text between the end of the H1 and the small line (about one phone screen)
 

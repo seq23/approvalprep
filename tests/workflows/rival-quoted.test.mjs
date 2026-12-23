@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkAll, quotedWarnings } from "../../scripts/validate/rival-promo-pages.mjs";
-import { quotedAnswer } from "../../src/lib/quotedCompany.mjs";
+import { quotedAnswer } from "../../src/components/quotedCompany.mjs";
 
 // Companies quoted on the cost page have no promo page of their own, so their read date is handled here.
 const today = Date.parse("2026-12-22");
