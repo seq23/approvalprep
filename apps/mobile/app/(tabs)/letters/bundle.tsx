@@ -91,6 +91,7 @@ export default function Bundle() {
       <Text style={type.sub}>These files open in Files or Word, not inside this app.</Text>
     </Sheet>
     <Text style={type.sub}>{HONEST_LIMIT}</Text>
+    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {local ? <Button primary label="Save or share documents ›" onPress={() => { void shareBundle().catch(() => setMessage('The documents could not be shared. Try Restore to download them again.')); }} /> : null}
     {/* In the preview the bundle's files are opened kit by kit, from each kit's own screen. */}
     {preview && ownership.bundle ? PRODUCTS.filter(p => p.productId !== COMPLETE_BUNDLE.productId).map(p => <Row key={p.sku} title={`${p.name}: your files ›`} sub="Open the PDF guide and the Word file" onPress={() => router.push({ pathname: productRoute(p.productId).pathname, params: p.params })} />) : null}
@@ -104,7 +105,6 @@ export default function Bundle() {
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
     </> : null}
-    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {kits.length ? <Text style={type.sub}>Other options</Text> : null}
     {kits.map(id => <Row key={id} title={offerTitle(productName(id), prices.find(p => p.id === id)?.price)} sub={PRODUCTS.find(p => p.productId === id)?.what} onPress={() => router.push(productRoute(id))} />)}
     <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />

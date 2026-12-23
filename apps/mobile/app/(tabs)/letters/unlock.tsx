@@ -111,6 +111,7 @@ export default function Unlock() {
     <Text style={type.body}>A kit is a set of letter templates you buy once in this app, fill in and send yourself. {explanation ? 'One purchase covers the nine explanation letters.' : 'One purchase covers every letter in this kit, as often as you need it.'}</Text>
     {explanation ? null : <Text style={type.body}>Thinking of paying a credit repair company? You can send these letters yourself, paid once, with no monthly fee. ApprovalPrep is not a credit repair company.</Text>}
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}
+    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {owned ? <>
       <Button primary label={wanted ? `Write the ${wanted.name.charAt(0).toLowerCase()}${wanted.name.slice(1)} ›` : 'Write a kit letter ›'} onPress={() => wanted ? openWanted() : router.replace('/letters')} />
       <KitFiles sku={siteSkuFor(offer.productId)!} productId={offer.productId} name={kitName} />
@@ -125,7 +126,6 @@ export default function Unlock() {
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
     </>}
-    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
     <Sheet>{(explanation ? EXPLANATION_LETTERS : LETTERS.filter(l => l.access === 'kit')).map(l => <Text key={l.kind} style={type.body}>{l.name}</Text>)}<Text style={type.body}>{TRACKING_LINE}</Text></Sheet>
     <Text style={type.sub}>{explanation ? REQUEST_LINE : HONEST_LIMIT}</Text>

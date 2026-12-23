@@ -88,6 +88,7 @@ export default function Files() {
     <Text style={type.body}>A PDF guide and an editable Word file with these {offer.documentNames.length} documents. You fill in your true facts and send each one yourself.</Text>
     <Text style={type.sub}>Self-help templates. Not legal or financial advice. We do not contact anyone for you.</Text>
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}
+    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {owned ? <KitFiles key={revision} primary sku={offer.id} productId={offer.productId} name={offer.name} onSaved={() => setOnPhone(true)} /> : recorded ? <>
       <Button primary disabled={busy} label={busy ? 'Downloading…' : 'Try the download again'} onPress={() => void act('deliver')} />
       <Text style={type.sub}>You have already bought this kit. Do not buy it again.</Text>
@@ -98,7 +99,6 @@ export default function Files() {
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
     </>}
-    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
     <Sheet>{offer.documentNames.map(name => <Text key={name} style={type.body}>{name}</Text>)}</Sheet>
     <Text style={type.sub}>{REQUEST_LINE}</Text>

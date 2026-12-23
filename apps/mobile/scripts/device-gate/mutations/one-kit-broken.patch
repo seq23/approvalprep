@@ -2,13 +2,13 @@
 # breaks: one kit in the middle of the list (the Rental Application Kit, 4th of 8) loses Restore purchase; the kits after it are fine
 # names: Rental Application Kit
 diff --git a/apps/mobile/app/(tabs)/letters/files.tsx b/apps/mobile/app/(tabs)/letters/files.tsx
-index 50515af0..245b55fa 100644
+index b535d298..ae4a5b07 100644
 --- a/apps/mobile/app/(tabs)/letters/files.tsx
 +++ b/apps/mobile/app/(tabs)/letters/files.tsx
 @@ -99,7 +99,7 @@ export default function Files() {
+         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
        <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
      </>}
-     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
 -    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
 +    {offer.id === 'rental-application-kit' ? null : <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />}
      <Sheet>{offer.documentNames.map(name => <Text key={name} style={type.body}>{name}</Text>)}</Sheet>
