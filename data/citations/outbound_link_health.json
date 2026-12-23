@@ -4,7 +4,7 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 179,
+    "live": 180,
     "dead": 5,
     "unreachable": 9,
     "crawler_blocked": 15
@@ -1973,6 +1973,7 @@
       "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
+        "/credit-dispute-letter/",
         "/",
         "/609-dispute-letter/",
         "/credit-bureau-dispute-addresses/",
@@ -2621,6 +2622,18 @@
       "checkedAt": "2026-12-23T03:25:21.000Z",
       "firstSeenAt": "2026-12-23T03:25:21.000Z",
       "citedBy": [],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-if-i-disagree-with-the-results-of-my-credit-report-dispute-en-1327/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:20:44.000Z",
+      "firstSeenAt": "2026-12-23T03:20:44.000Z",
+      "citedBy": [
+        "/credit-dispute-letter/"
+      ],
       "emittedAsLink": true
     }
   ]
