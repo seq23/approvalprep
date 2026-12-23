@@ -26,7 +26,7 @@ ONE-TIME KITS — NO SUBSCRIPTION, NO MONTHLY FEE
 • Complete ApprovalPrep Bundle ($49.99 once) — already own a kit? Upgrade credit means you never pay for it twice.
 
 STAY ORGANIZED & PRIVATE
-• Mark each letter as sent and My Letters tracks the date so you know where you stand.
+• Mark any letter as sent for free. With a kit, My Letters also counts the days and reminds you on day 30.
 • No account and no cloud upload. Your answers stay on this phone.
 
 IMPORTANT DISCLOSURES
