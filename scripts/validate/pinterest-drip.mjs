@@ -351,7 +351,8 @@ if (sortedDays.length > T + 1) {
   const after = (d) => items.filter((v) => v.releaseDate > d).length;
   const dayWithTLeft = [...sortedDays].reverse().find((d) => after(d) >= T);
   const atT = new Date(`${dayWithTLeft}T18:00:00Z`);
-  const atTminus = new Date(`${addDays(dayWithTLeft, 1)}T18:00:00Z`);
+  // The next day with a pin, not the next calendar day: after a pause the plan has empty days.
+  const atTminus = new Date(`${sortedDays.find((d) => d > dayWithTLeft)}T18:00:00Z`);
   if (unreleasedCount(queue, atT) < T) fail(`refill fixture: expected >= ${T} unreleased at ${dayWithTLeft}`);
   if (needsRefill(queue, atT)) fail(`needsRefill true with ${unreleasedCount(queue, atT)} unreleased (threshold ${T})`);
   if (!needsRefill(queue, atTminus)) fail(`needsRefill false with ${unreleasedCount(queue, atTminus)} unreleased (threshold ${T})`);
