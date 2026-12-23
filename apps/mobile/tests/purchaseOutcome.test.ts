@@ -60,7 +60,12 @@ test('a failed Restore or retry answers nothing: it keeps the hold and never say
   assert.deepEqual(record, { standing: 'paid', line: outcome.ON_RECORD_LINE });
 });
 
-test('Restore all and the website unlock promise "no need to buy again" only when the purchase was found', async () => {
+test('Restore all and the website unlock promise "no need to buy again" only when the purchase was found', async t => {
+  // The real unlock: our server confirms the order, then what it sent cannot be saved.
+  t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: 200 }));
+  const unused = async () => { throw Error('not reached'); };
+  await assert.rejects(websiteUnlock.unlockWebsiteOrder('cs_test_1234567890abc', { saveKit: unused, saveFiles: unused, installBundle: unused }),
+    (e: unknown) => outcome.hasMark(e, 'owned'));
   const plain = Error('Network request failed'), found = Object.assign(Error('Network request failed'), { owned: true });
   for (const line of [restoreAll.restoreMessage(plain, false), websiteUnlock.websiteUnlockMessage(plain, false)]) assert.doesNotMatch(line, BUY_AGAIN_SAFE);
   for (const line of [restoreAll.restoreMessage(found, false), websiteUnlock.websiteUnlockMessage(found, false)]) assert.match(line, /do not need to buy it again/);
