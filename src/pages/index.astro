@@ -38,7 +38,7 @@ const homeFaq = [
   { question: "What does a credit repair company cost?", answer: `Credit Saint's own packages page listed three plans, $79.99, $109.99 and $139.99 a month, plus a first-work fee of $99 to $195, when we read it on ${CREDIT_SAINT_READ}. The ApprovalPrep Credit Letter Kit is ${kitPriceOf("credit-letter-kit")}, paid once.` },
   { question: "Will these letters remove items or raise my score?", answer: "We cannot promise that, and no template can. A letter is a request. Credit bureaus must look into a dispute, and information that is wrong or cannot be verified must be corrected or removed, but accurate information usually stays on your report." }
 ];
-// The definition paragraph directly under the H1 is what an answer engine or a
+// The definition paragraph below the first buttons is what an answer engine or a
 // voice assistant should read for "what is ApprovalPrep". The speakable selector
 // names it by id; scripts/validate/seo-hygiene.mjs (check `definition`) fails if
 // the id stops resolving, the paragraph stops starting "ApprovalPrep is", or it
@@ -55,14 +55,14 @@ const homeSchema = [
       <p class="eyebrow">DIY credit letters + approval paperwork</p>
       <h1>Self-service credit dispute letters and approval-ready documents, <span class="ap-hl">without a credit repair company's monthly fees.</span></h1>
       <p class="supporting-copy ap-settle"><strong>You write and send the letters yourself. ApprovalPrep is not a credit repair company.</strong></p>
-      <p class="lead" id="what-is-approvalprep">ApprovalPrep is a self-service document prep site that sells one-time, direct-download kits of letters, checklists, and templates for credit report questions, goodwill letters, debt validation, rental applications, income proof, loan reviews, and letters of explanation. Each kit unlocks a PDF guide and an editable DOCX file; you fill in your true facts and send it yourself.</p>
-      <p class="supporting-copy ap-alt-line">The do-it-yourself alternative to a monthly credit repair company: draft free, buy the letters once, send them yourself.</p>
+      <p class="supporting-copy ap-alt-line">The do-it-yourself alternative to a monthly credit repair company: draft free, or pay {kitPriceOf("credit-letter-kit")} once for dispute, debt validation and goodwill letters (a PDF guide and an editable Word file).</p>
       <div class="hero-actions ap-hero-actions">
         <a class="button primary-button" href={internalHref("/letter-writing-studio/")}>Draft free in the Letter Studio</a>
-        <p class="ap-free-note">No account, no upload, no stored answers, and no payment.</p>
         <a class="button secondary secondary-button" href={internalHref("/pricing/#credit-letter-kit")}>{`Get DIY credit letters — ${kitPriceOf("credit-letter-kit")}`}</a>
+        <p class="ap-free-note">The free draft needs no account, no upload and no payment. We store no answers.</p>
         <a class="ap-textlink" href={internalHref("/pricing")}>Compare all kits and prices</a>
       </div>
+      <p class="lead" id="what-is-approvalprep">ApprovalPrep is a self-service document prep site that sells one-time, direct-download kits of letters, checklists, and templates for credit report questions, goodwill letters, debt validation, rental applications, income proof, loan reviews, and letters of explanation. Each kit unlocks a PDF guide and an editable DOCX file; you fill in your true facts and send it yourself.</p>
       {/* Three reasons row (her yes, 7 Nov 2026: "2 yes"; her words of 3 Nov). Each opens a page that exists. */}
       <div class="ap-reasons" aria-label="Which one sounds like you?">
         <p class="eyebrow">Which one sounds like you?</p>
