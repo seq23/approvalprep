@@ -11,7 +11,7 @@ const AID = "usa.gov/legal-aid";
 
 // A lawsuit is answered in writing by its deadline: "respond or show up" can lose by default.
 function assertSuedAdvice(text, where) {
-  assert.match(text, /sued, file your answer by the deadline on the court papers/, where);
+  assert.match(text, /sued, file your answer by the deadline on the court papers \(some give a number of days from when you were served instead of a date\)/, where);
   assert.match(text, /also go to any hearing/, where);
   assert.match(text, /deadline has passed, the collector may ask for a default judgment: contact the court or a legal aid office right away/, where);
   assert.doesNotMatch(text, /or show up|by the date on the court papers|before you pay or write/i, where);
