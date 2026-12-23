@@ -235,11 +235,12 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
 // answer a real person gets, with nothing sent and nothing stored. Unset or empty blocks nothing.
 {
   const { onRequestPost } = await import('../../functions/api/sample.js');
-  const ask = async (email, list) => {
-    const db = fakeD1(); const { sent, fetchImpl } = resend();
+  const noSuchDomain = async () => new Response(JSON.stringify({ Status: 3 }), { status: 200 });
+  const ask = async (email, list, { db = fakeD1(), dns = dnsOk } = {}) => {
+    const { sent, fetchImpl } = resend();
     const env = { ...envFor(db), ...(list === undefined ? {} : { BLOCKED_LEAD_DOMAINS: list }) };
     const request = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.31' }, body: JSON.stringify({ email, consent: true }) });
-    const res = await onRequestPost({ request, env }, fetchImpl, dnsOk);
+    const res = await onRequestPost({ request, env }, fetchImpl, dns);
     let stored = 0;
     try { stored = db.raw.prepare('SELECT COUNT(*) AS n FROM email_signups').get().n; } catch { /* no table: nothing was stored */ }
     return { answer: `${res.status} ${await res.text()}`, sent: sent.length, stored };
@@ -250,6 +251,33 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
     const got = await ask(email, list);
     if (got.sent || got.stored) fail(`a listed domain was emailed or stored: ${email} ${JSON.stringify(got)}`);
     if (got.answer !== open.answer) fail(`a listed domain got a different answer: ${got.answer}`);
+  }
+  for (const list of ['example.com;other.test', 'other.test\nexample.com', 'other.test example.com']) {
+    const got = await ask('p@example.com', list);
+    if (got.sent || got.stored) fail(`a list split by ${JSON.stringify(list)} blocked nothing`);
+  }
+  // A listed domain must answer exactly like an unlisted one when the answer is a refusal, or the
+  // refusals reveal the list.
+  {
+    const answers = async (email) => {
+      const db = fakeD1(); const got = [];
+      for (let i = 0; i < 8; i += 1) got.push((await ask(email, 'example.com', { db })).answer);
+      return got;
+    };
+    const listed = await answers('p@example.com');
+    const open8 = await answers('p@notexample.com');
+    if (!open8.at(-1).startsWith('429')) fail(`the rate limit was never reached: ${open8.at(-1)}`);
+    const codes = (all) => all.map((a) => a.slice(0, 3)).join(' ');
+    if (codes(listed) !== codes(open8)) fail(`a listed domain is limited differently: ${codes(listed)} vs ${codes(open8)}`);
+    if (listed.at(-1) !== open8.at(-1)) fail(`a listed domain over the limit got a different answer: ${listed.at(-1)}`);
+    const dead = await ask('p@mail.example.com', 'example.com', { dns: noSuchDomain });
+    const deadOpen = await ask('p@mail.notexample.com', 'example.com', { dns: noSuchDomain });
+    if (!deadOpen.answer.startsWith('400') || dead.answer !== deadOpen.answer) fail(`a listed domain with no mail server answered differently: ${dead.answer} vs ${deadOpen.answer}`);
+  }
+  // An entry with no dot must never block a whole ending.
+  for (const list of ['com', '@.com', 'other.test,com']) {
+    const got = await ask('p@example.com', list);
+    if (got.sent !== 1 || got.stored !== 1) fail(`with the setting ${JSON.stringify(list)} a real person was refused: ${JSON.stringify(got)}`);
   }
   for (const list of [undefined, '', ' , ']) {
     const got = await ask('p@example.com', list);

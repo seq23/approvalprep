@@ -10,9 +10,9 @@ const SAMPLE_LIMITS = { perIpHour: 5, globalDay: 100 };
 // nothing. A listed domain covers its subdomains.
 function isBlockedLeadDomain(email, list) {
   const domain = email.split('@')[1];
-  return String(list ?? '').split(',')
+  return String(list ?? '').split(/[\s,;]+/)
     .map((entry) => entry.trim().toLowerCase().replace(/^[@.]+|\.+$/g, ''))
-    .filter(Boolean)
+    .filter((entry) => entry.includes('.')) // a stray "com" must never block every .com
     .some((entry) => domain === entry || domain.endsWith(`.${entry}`));
 }
 
@@ -27,8 +27,6 @@ export async function onRequestPost({ request, env }, fetchImpl = fetch, dnsFetc
   const email = normalizeEmail(body.email);
   if (!email) return json({ ok: false, error: 'Enter a valid email address.' }, 400);
   if (body.consent !== true) return json({ ok: false, error: 'Please tick the box so we can email it to you.' }, 400);
-  // A junk lead domain gets the usual answer, with nothing sent and nothing stored.
-  if (isBlockedLeadDomain(email, env.BLOCKED_LEAD_DOMAINS)) return json({ ok: true, emailed: true, state: 'confirm_sent' });
   const unavailable = () => json({ ok: false, error: 'Sign-up is unavailable right now. Please try again shortly.' }, 503);
   if (!env.PRODUCTS_DB) return unavailable();
   // The limit store down is a plain "try again shortly" (503), never an uncounted send and never a bare 500.
@@ -42,6 +40,9 @@ export async function onRequestPost({ request, env }, fetchImpl = fetch, dnsFetc
   }
   if (!allowed) return json({ ok: false, error: 'Too many sign-ups right now. Please try again later.' }, 429);
   if (!(await mailDomainOk(email, dnsFetch))) return json({ ok: false, error: 'That email address cannot receive mail. Please check the part after the @.' }, 400);
+  // A junk lead domain gets the usual answer, with nothing sent and nothing stored. It comes after
+  // every refusal above, so a listed address is limited and refused like any other.
+  if (isBlockedLeadDomain(email, env.BLOCKED_LEAD_DOMAINS)) return json({ ok: true, emailed: true, state: 'confirm_sent' });
   const magnet = ['credit-starter', 'employment-letter'].includes(body.magnet) ? body.magnet : 'loe';
   const sent = await signUpForSample(env, email, fetchImpl, magnet);
   // state tells the page what really happened: a confirm email just sent, one sent earlier and
