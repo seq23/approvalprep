@@ -60,6 +60,14 @@ for (const f of fs.readdirSync(".github/workflows")) {
   const y = fs.readFileSync(`.github/workflows/${f}`, "utf8").replace(/^\s*#.*$/gm, "");
   if (/^\s+schedule:\s*\n\s+- cron:/m.test(y) && /content:(release|generate)\b/.test(y)) fail(`${f} schedules content:generate/content:release; the search loop is the one scheduled publisher since 1 Nov 2026`);
 }
+// New search pages paused (owner ruling 23 Dec 2026): while search-loop.config.json says paused,
+// the scheduled run and the default hand run are stage "check", which builds no page.
+const newPages = JSON.parse(fs.readFileSync("search-loop.config.json", "utf8"))._new_pages;
+if (typeof newPages?.paused !== "boolean") fail('search-loop.config.json "_new_pages.paused" must be true or false');
+else if (newPages.paused) {
+  if (!/^\s+stage: .*inputs\.stage \|\| 'check' \}\}\s*$/m.test(wf)) fail("new search pages are paused, but search-loop.yml's scheduled stage is not 'check'");
+  if (!/^\s+default: check\s*$/m.test(wf)) fail("new search pages are paused, but search-loop.yml's hand-run stage default is not check");
+}
 
 if (errors.length) { console.error(`[publication-freeze] FAIL\n- ${errors.join("\n- ")}`); process.exit(1); }
 console.log(`[publication-freeze] OK frozen=${freeze.frozen} since=${freeze.frozen_at} rule=${freeze.release_rule} measuredTargets=${targets.size} postFreezePublicationsChecked=${checked}`);

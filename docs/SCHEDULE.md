@@ -35,6 +35,9 @@ schedule); see the notes below for what moved.
 - **Search Loop** (`search-loop.yml`) calls the shared engine `seq23/search-loop@v1` daily in the old
   release slot: FIND weekly, BUILD daily (gated `/questions/` pages, published straight away, pace 10/day
   rising to 30), CHECK + REPAIR (strengthen, undo, merge) and the `search-loop-week` report artifact.
+  **New pages are paused since 23 Dec 2026** (owner ruling): the scheduled run is stage `check` only,
+  so FIND and BUILD do not run and existing pages are still improved. Way back:
+  `search-loop.config.json` `_new_pages`.
 - **Scheduled Content Release** (`scheduled-content-release.yml`) is retired and deleted: it was the
   frozen release lane, and the search loop replaces it. Its dry-run delegated-authority / self-heal /
   notification-queue steps are also gone from Page Refresh Queue and Growth Maintenance Analysis; they

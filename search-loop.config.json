@@ -85,6 +85,13 @@
     "https://approvalprep.com"
   ],
   "mode": "normal",
+  "_new_pages": {
+    "paused": true,
+    "since": "2026-12-23",
+    "why": "Owner ruling 23 Dec 2026 (call 3 of the plan): pause new search pages on ApprovalPrep and only improve existing ones.",
+    "how": "The engine has no pause setting, so .github/workflows/search-loop.yml runs the scheduled stage 'check' instead of 'auto': find and build never run; check still measures, strengthens, refreshes, undoes and merges existing pages.",
+    "way_back": "When she lifts the pause: set paused to false here, and set both 'check' defaults in .github/workflows/search-loop.yml back to 'auto'."
+  },
   "pace": {
     "start_per_day": 10,
     "step_per_week": 5,
