@@ -162,7 +162,7 @@ function screen(name: Name, world: World) {
     if (id.endsWith('/bundleDelivery')) return { restoreBundle: async (a: any) => { if (!(await a.restore()).bundle) return false; await outcome.marked('owned', world.download); world.saved = true; return true; } };
     if (id.endsWith('/kitFiles')) return { downloadKitFiles: async () => { await world.download(); world.saved = true; }, kitFilesOnPhone: async () => [] };
     if (id.endsWith('/kitTemplates')) return { KIT_ID: 'credit-letter-kit', EXPLANATION_KIT_ID: 'letter-of-explanation-kit', loadDeliveredKit: async () => world.saved ? {} : null, saveDeliveredKit: async () => true };
-    if (id.endsWith('/bundleFiles')) return { bundleFile: async () => null, installBundle: async () => {}, shareBundle: async () => {} };
+    if (id.endsWith('/bundleFiles')) return { bundleFile: async () => world.saved ? 'file:///d/b.zip' : null, installBundle: async () => {}, shareBundle: async () => {} };
     if (id.endsWith('/previewSamples')) return { PREVIEW_ENABLED: false };
     if (id.endsWith('/prices')) return { storePrices: async () => ({}) };
     if (id.endsWith('/letters')) return { LETTERS: [], EXPLANATION_LETTERS: [] };
@@ -223,6 +223,8 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     await s.press(BUY);
     assert.equal(s.message(), outcome.PAID_LINE);
     assert.equal(s.buy(), undefined, 'no buy button after a payment');
+    // Once the store shows a document kit as hers, its own "Your files" block is the download.
+    if (name === 'files') return assert.ok(s.render().some(n => n.type === 'KitFiles'));
     assert.ok(s.retry());
     fail = false;
     await s.press('Try the download again');
@@ -238,6 +240,19 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     assert.equal(s.buy()?.props.disabled, false);
   });
 }
+
+test('files: a payment the store does not show yet offers the download again, never the sale', async () => {
+  let shown = false;
+  const world: World = { sale: online as any, owns: () => shown, download: online, saved: false };
+  const s = screen('files', world); s.seed();
+  await s.press(BUY);
+  assert.equal(s.message(), outcome.NOT_SHOWN_LINE);
+  assert.equal(s.buy(), undefined, 'no buy button after a payment');
+  shown = true;
+  await s.press('Try the download again');
+  assert.equal(world.saved, true);
+});
+
 
 test('a kit screen shows its price button before the list of what is inside', () => {
   for (const name of ['unlock', 'files'] as const) {

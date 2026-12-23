@@ -112,7 +112,7 @@ test('Restore messages survive ownership refresh even when the store is offline'
       if (name.endsWith('/purchases')) return { purchases: async () => ({ products: async () => {
         if (refresh && offline) throw Error('offline');
         return [];
-      }, mode: 'mock' }) };
+      }, restore: async () => ({}), mode: 'mock' }) };
       if (name.endsWith('/provider')) return { purchaseCancelled: () => false, CANCELLED_LINE: 'cancelled' };
       if (name.endsWith('/nav')) return { openFrom: () => {} };
       if (name.endsWith('/delivery')) return { restoreKit: async (_provider: unknown, save: () => Promise<void>) => {
