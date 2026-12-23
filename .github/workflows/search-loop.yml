@@ -8,6 +8,11 @@ name: Search Loop
 # Release lane (retired 1 Nov 2026) and its dry-run governance/self-heal steps:
 # the engine's gate and repair are the real ones.
 # Throttle every site at once: gh variable set SEARCH_LOOP_MODE --body slow -R seq23/search-loop
+#
+# NEW PAGES PAUSED since 23 Dec 2026 (owner ruling: pause new search pages on ApprovalPrep and only
+# improve existing ones). The scheduled run is stage "check": no find, no build. Reason and way
+# back: search-loop.config.json "_new_pages". Held by npm run validate:publication-freeze.
+# A hand dispatch with stage auto or build still publishes; do not use one while paused.
 on:
   schedule:
     - cron: "7 5 * * *"  # America/Chicago, all year (the old release slot)
@@ -24,7 +29,7 @@ on:
       stage:
         description: "auto | find | build | check"
         required: false
-        default: auto
+        default: check
         type: string
 
 permissions:
@@ -40,7 +45,7 @@ jobs:
     uses: seq23/search-loop/.github/workflows/search-loop.yml@a105b0feb2b2f0a8ea33a1c4775cf7308c84bd73
     with:
       engine_ref: v1.22.0
-      stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'auto' }}
+      stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'check' }}
       setup_command: npm ci --no-audit --no-fund
       post_build_command: bash scripts/search-loop/post_build.sh
       commit_command: bash scripts/search-loop/commit.sh
