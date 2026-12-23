@@ -483,3 +483,6 @@ details summary { min-height: 44px; }
   .product-card .product-media, .product-card .product-how { display: none; }
 }
 .download-again .link-button { background: none; border: 0; padding: 12px 0; min-height: 44px; font: inherit; color: var(--signal-deep); text-decoration: underline; cursor: pointer; }
+
+/* Plain text link to the Android app; 44px tall for thumbs. */
+.ap-play-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; }
