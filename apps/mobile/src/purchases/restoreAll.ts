@@ -4,6 +4,7 @@ import type { KitTemplates } from '../kitTemplates';
 import type { BundleOwnership } from './bundleOffers';
 import type { FileAccount } from './kitFiles';
 import { fileKitByProduct } from '../kit';
+import { NOT_CHECKED_LINE, ON_RECORD_LINE, hasMark, marked } from './outcome';
 // "Restore a purchase" on More does what its line says: it asks the store account for the bundle
 // and for each kit, and puts back whatever it finds. Nothing to choose first.
 export interface RestoreDeps {
@@ -24,7 +25,7 @@ export async function restoreFileKits(account: { restore(): Promise<BundleOwners
   for (const id of owned.fileKits ?? []) {
     const kit = fileKitByProduct(id);
     if (!kit) continue;
-    try { await download(kit.sku, account); restored = true; } catch (error) { failed = error; }
+    try { await marked('owned', () => download(kit.sku, account)); restored = true; } catch (error) { failed = error; }
   }
   if (failed) throw restored ? Error('KIT_RESTORE_PARTIAL') : failed;
   return restored;
@@ -42,5 +43,5 @@ export function restoreMessage(result: Restored | Error, preview: boolean): stri
   if (preview) return 'This is a preview, so there are no purchases to restore here.';
   if (result === 'none') return 'No kit or bundle purchase was found for this store account.';
   return result.message === 'KIT_RESTORE_PARTIAL' ? 'One kit is back on this phone. Another could not be restored; try again. You do not need to buy it again.'
-    : 'Your purchase could not be restored. Try again when you are online. You do not need to buy it again.';
+    : hasMark(result, 'owned') ? ON_RECORD_LINE : NOT_CHECKED_LINE;
 }

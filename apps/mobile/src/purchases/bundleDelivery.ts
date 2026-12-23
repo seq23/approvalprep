@@ -1,5 +1,7 @@
 import { KIT_KINDS, parseKitTemplates } from '../kitTemplates';
 import type { BundleOwnership } from './bundleOffers';
+import { SERVER_LIMIT_MS, within } from './timed';
+import { marked } from './outcome';
 export const BUNDLE_ORIGIN = 'https://approvalprep.com';
 export interface BundleReceipt { archiveUrl: string; kits: { kit: string; version: number; letters: unknown[] }[] }
 const explanationKinds = ['credit', 'income-gap', 'employment-gap', 'address-history', 'rental-issue', 'late-payment', 'bank-statement', 'life-event', 'general-application'].map(kind => `explanation-${kind}`);
@@ -20,14 +22,20 @@ export function bundlePath(stored: string, documentDirectory: string | null): st
 }
 export interface BundleAccount { restore(): Promise<BundleOwnership>; userId(): Promise<string> }
 /** Local state never authorizes delivery: the server verifies the store purchase again. */
-export async function restoreBundle(account: BundleAccount, install: (receipt: BundleReceipt) => Promise<void>): Promise<boolean> {
+export async function restoreBundle(account: BundleAccount, install: (receipt: BundleReceipt) => Promise<void>, limit = SERVER_LIMIT_MS): Promise<boolean> {
   if (!(await account.restore()).bundle) return false;
-  const response = await fetch(`${BUNDLE_ORIGIN}/api/app-bundle`, { method: 'POST', headers: { Authorization: `Bearer ${await account.userId()}` } });
-  const data = await response.json();
-  if (!response.ok) throw Error(data.stop || 'BUNDLE_DOWNLOAD_UNAVAILABLE');
-  const url = new URL(data.archiveUrl);
-  if (url.origin !== BUNDLE_ORIGIN || url.pathname !== '/api/app-bundle-file') throw Error('BUNDLE_DOWNLOAD_UNAVAILABLE');
-  if (!validBundleKits(data.kits)) throw Error('BUNDLE_DOWNLOAD_UNAVAILABLE');
-  await install({ archiveUrl: url.href, kits: data.kits });
+  await marked('owned', async () => {
+    const token = await account.userId();
+    const data = await within(limit, async signal => {
+      const response = await fetch(`${BUNDLE_ORIGIN}/api/app-bundle`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, signal });
+      const body = await response.json();
+      if (!response.ok) throw Error(body.stop || 'BUNDLE_DOWNLOAD_UNAVAILABLE');
+      return body;
+    });
+    const url = new URL(data.archiveUrl);
+    if (url.origin !== BUNDLE_ORIGIN || url.pathname !== '/api/app-bundle-file') throw Error('BUNDLE_DOWNLOAD_UNAVAILABLE');
+    if (!validBundleKits(data.kits)) throw Error('BUNDLE_DOWNLOAD_UNAVAILABLE');
+    await install({ archiveUrl: url.href, kits: data.kits });
+  });
   return true;
 }

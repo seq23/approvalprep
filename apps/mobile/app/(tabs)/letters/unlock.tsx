@@ -1,5 +1,5 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { CANCELLED_LINE, purchaseCancelled } from '../../../src/purchases/provider';
+import { NONE_YET_LINE, NOT_SHOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
 import { useCallback, useState } from 'react';
 import { Linking, Text } from 'react-native';
 import { Button, Row, Screen, Sheet } from '../../../src/ui';
@@ -14,12 +14,12 @@ import { KIT, EXPLANATION_KIT, COMPLETE_BUNDLE, KIT_SALES_ENABLED, isUpgrade, up
 import { LETTERS, EXPLANATION_LETTERS } from '../../../src/letters';
 import { KIT_ID, EXPLANATION_KIT_ID, loadDeliveredKit, saveDeliveredKit } from '../../../src/kitTemplates';
 import { purchases } from '../../../src/purchases';
-import { buyKit, type Product } from '../../../src/purchases/provider';
+import { buyKit, type Entitlement, type Product } from '../../../src/purchases/provider';
 import { restoreKit } from '../../../src/purchases/delivery';
 import { bundleAccount } from '../../../src/purchases/bundleAccount';
 import { bundleFile, installBundle } from '../../../src/purchases/bundleFiles';
 import { restoreBundle } from '../../../src/purchases/bundleDelivery';
-import { offersFor, ownedKitIds, NO_OWNERSHIP, type BundleOwnership } from '../../../src/purchases/bundleOffers';
+import { offersFor, ownedKitIds, ownsKit, NO_OWNERSHIP, type BundleOwnership } from '../../../src/purchases/bundleOffers';
 export default function Unlock() {
   // letter: the locked letter she tapped; once the kit is hers, that letter opens (finding #13).
   const { kit, letter } = useLocalSearchParams<{ kit?: string; letter?: string }>();
@@ -38,6 +38,7 @@ export default function Unlock() {
   const [owned, setOwned] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [standing, setStanding] = useState<Standing>(null);
   useFocusEffect(useCallback(() => {
     let active = true;
     (async () => {
@@ -55,12 +56,15 @@ export default function Unlock() {
     })().catch(() => { if (active) setMessage(current => current || 'The store could not be loaded. Try Restore purchase again.'); });
     return () => { active = false; };
   }, [kitId, offer.productId, revision]));
-  async function act(action: 'buy' | 'restore') {
-    if (busy || (action === 'buy' && owned)) return;
+  // The store or our records already say this kit is hers: it is never sold to her again.
+  const storeOwns = explanation ? ownership.explanationKit : ownership.creditKit;
+  async function act(action: 'buy' | 'restore' | 'deliver') {
+    if (busy || (action === 'buy' && (owned || storeOwns || standing))) return;
     setBusy(true); setMessage('');
+    let bought: Entitlement | undefined;
     try {
       const provider = await purchases();
-      const bought = action === 'buy' ? await buyKit(provider, offer.productId) : undefined;
+      if (action === 'buy') bought = await buyKit(provider, offer.productId);
       if (provider.mode === 'preview') {
         // A pretend purchase: the kit opens for this visit only; nothing is fetched or charged.
         const has = !!await loadDeliveredKit(kitId);
@@ -69,21 +73,26 @@ export default function Unlock() {
         if (has && bought) openWanted();
         return;
       }
+      // A download retry reads her purchases fresh: no new sale and no store Restore.
+      const account = action === 'deliver' ? await bundleAccount() : null;
+      const record = bought ?? (account ? await account.refresh() : await provider.restore());
       // A bundle buyer who lands here from a locked letter gets her kits through the bundle door.
-      const restored = await restoreKit(provider, saveDeliveredKit, bought) || (!bought && await restoreBundle(await bundleAccount(), installBundle));
+      const restored = await restoreKit(provider, saveDeliveredKit, record)
+        || (!bought && await restoreBundle(account ? { restore: account.refresh, userId: account.userId } : await bundleAccount(), installBundle));
       const has = !!await loadDeliveredKit(kitId);
       setOwned(has);
-      setMessage(restored ? 'Your kit is saved on this phone and ready offline.' : 'No letter kit purchase was found for this store account.');
+      const waiting = !has && (!!bought || standing === 'paid' || (action === 'deliver' && storeOwns));
+      setStanding(waiting ? 'paid' : null);
+      setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Your kit is saved on this phone and ready offline.' : standing === 'hold' ? NONE_YET_LINE : 'No letter kit purchase was found for this store account.');
       if (has && bought) openWanted();
     } catch (error) {
-      const code = error instanceof Error ? error.message : '';
-      console.warn('Kit restore failed', code);
-      setOwned(!!await loadDeliveredKit(kitId));
-      setMessage(purchaseCancelled(error) ? CANCELLED_LINE : code === 'KIT_RESTORE_PARTIAL' ? 'Available kits are saved on this phone. Another kit could not be restored; try Restore again. You do not need to buy it again.'
-        : code === 'STORE_ACCOUNTS_NOT_READY' ? 'Purchases are not available yet.'
-        : code === 'REVENUECAT_KEY_MISSING' ? 'Purchases are not available in this preview.'
-        : code === 'REVENUECAT_SECRET_MISSING' ? 'Kit downloads are not available yet. Your purchase can be restored when downloads are ready.'
-        : 'Your kit could not be restored. Try again; you do not need to buy it again.');
+      console.warn('Kit purchase or restore failed', error instanceof Error ? error.message : '');
+      const has = !!await loadDeliveredKit(kitId);
+      setOwned(has);
+      const told = await afterFailure(error, { buying: action === 'buy', confirmed: !!bought || standing === 'paid' || storeOwns, before: standing,
+        owns: async () => ownsKit(await (await bundleAccount()).refresh(), offer.productId) });
+      setStanding(has ? null : told.standing);
+      setMessage(told.line);
     } finally { setBusy(false); setRevision(value => value + 1); }
   }
   const offers = offersFor(ownership, explanation ? 'explanation' : 'credit');
@@ -96,32 +105,36 @@ export default function Unlock() {
       onPress={() => router.push(everything ? { pathname: '/letters/bundle', params: { kit: kitId } } : { pathname: route.pathname, params: route.params })} />;
   };
   const canBuy = (KIT_SALES_ENABLED && !mock) || preview;
+  const recorded = !owned && !preview && (standing === 'paid' || storeOwns);
   const other = kitOfferFor(explanation ? KIT_ID : EXPLANATION_KIT_ID);
-  return <Screen route="/letters/unlock" label={kitName} title={owned ? 'Your kit is on this phone' : explanation ? 'Nine explanation letters, paid once' : 'Four more letters, paid once'}>
+  return <Screen route="/letters/unlock" label={kitName} title={owned ? 'Your kit is on this phone' : recorded ? 'Your kit is ready to download' : explanation ? 'Nine explanation letters, paid once' : 'Four more letters, paid once'}>
     <Text style={type.body}>A kit is a set of letter templates you buy once in this app, fill in and send yourself. {explanation ? 'One purchase covers the nine explanation letters.' : 'One purchase covers every letter in this kit, as often as you need it.'}</Text>
     {explanation ? null : <Text style={type.body}>Thinking of paying a credit repair company? You can send these letters yourself, paid once, with no monthly fee. ApprovalPrep is not a credit repair company.</Text>}
-    <Sheet>{(explanation ? EXPLANATION_LETTERS : LETTERS.filter(l => l.access === 'kit')).map(l => <Text key={l.kind} style={type.body}>{l.name}</Text>)}<Text style={type.body}>{TRACKING_LINE}</Text></Sheet>
-    <Text style={type.sub}>{explanation ? REQUEST_LINE : HONEST_LIMIT}</Text>
-    {explanation ? <UnderwriterGuide open={owned} caution={false} /> : null}
-    <Text style={type.sub}>{websiteDifference(kitId)}</Text>
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}
+    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {owned ? <>
       <Button primary label={wanted ? `Write the ${wanted.name.charAt(0).toLowerCase()}${wanted.name.slice(1)} ›` : 'Write a kit letter ›'} onPress={() => wanted ? openWanted() : router.replace('/letters')} />
       <KitFiles sku={siteSkuFor(offer.productId)!} productId={offer.productId} name={kitName} />
+    </> : recorded ? <>
+      <Button primary disabled={busy} label={busy ? 'Downloading…' : 'Try the download again'} onPress={() => void act('deliver')} />
+      <Text style={type.sub}>You have already bought this kit. Do not buy it again.</Text>
     </> : <>
-      <Button primary disabled={busy || !canBuy || !product || !offers.includes(offer.productId)} label={product ? `Get this kit, ${product.price} once` : 'Store price unavailable'} onPress={() => void act('buy')} />
+      <Button primary disabled={busy || standing === 'hold' || !canBuy || !product || !offers.includes(offer.productId)} label={product ? `Get this kit, ${product.price} once` : 'Store price unavailable'} onPress={() => void act('buy')} />
       <Text style={type.sub}>{PAID_ONCE_LINE}</Text>
       <Text style={type.sub}>{NOT_LEGAL_ADVICE_LINE}</Text>
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
     </>}
+    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
+    <Sheet>{(explanation ? EXPLANATION_LETTERS : LETTERS.filter(l => l.access === 'kit')).map(l => <Text key={l.kind} style={type.body}>{l.name}</Text>)}<Text style={type.body}>{TRACKING_LINE}</Text></Sheet>
+    <Text style={type.sub}>{explanation ? REQUEST_LINE : HONEST_LIMIT}</Text>
+    {explanation ? <UnderwriterGuide open={owned} caution={false} /> : null}
+    <Text style={type.sub}>{websiteDifference(kitId)}</Text>
     {offers.some(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId) ? <Text style={type.sub}>Other options</Text> : null}
     {offers.filter(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId).map(option)}
     {/* The other kit is named here too, so neither kit looks like the only one. */}
     {ownership.bundle || (explanation ? ownership.creditKit : ownership.explanationKit) ? null : <Text style={type.sub}>{`This app also has the ${other.name}: ${other.what}. It is in the bundle above and on the Write a letter list.`}</Text>}
-    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
-    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     <Button quiet label="Terms ›" onPress={() => void Linking.openURL(TERMS_URL)} />
     <Button quiet label="Privacy ›" onPress={() => void Linking.openURL(PRIVACY_URL)} />
   </Screen>;

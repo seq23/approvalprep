@@ -6,6 +6,8 @@
 import { FILES_ORIGIN, validFileLinks, type FileType } from './kitFileLinks';
 import { parseKitTemplates, type KitTemplates } from '../kitTemplates';
 import { validBundleKits, type BundleReceipt } from './bundleDelivery';
+import { SERVER_LIMIT_MS, within } from './timed';
+import { ON_RECORD_LINE, hasMark, marked } from './outcome';
 export const WEBSITE_ORDER_RE = /cs_(?:live|test)_[A-Za-z0-9]{10,200}/;
 export const websiteOrderCode = (pasted: string): string | null => WEBSITE_ORDER_RE.exec(pasted.trim())?.[0] ?? null;
 export interface WebsiteUnlockDeps {
@@ -14,22 +16,28 @@ export interface WebsiteUnlockDeps {
   installBundle(receipt: BundleReceipt): Promise<void>;
 }
 /** Unlocks what the website order holds; throws a code (ORDER_LINK_INVALID, ORDER_NOT_FOUND, …) otherwise. */
-export async function unlockWebsiteOrder(pasted: string, deps: WebsiteUnlockDeps): Promise<{ sku: string }> {
+export async function unlockWebsiteOrder(pasted: string, deps: WebsiteUnlockDeps, limit = SERVER_LIMIT_MS): Promise<{ sku: string }> {
   const order = websiteOrderCode(pasted);
   if (!order) throw Error('ORDER_LINK_INVALID');
-  const response = await fetch(`${FILES_ORIGIN}/api/app-website-unlock`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ order }) });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw Error(data?.stop || data?.error || 'WEBSITE_UNLOCK_UNAVAILABLE');
-  const kits = Array.isArray(data.kits) ? data.kits.map(parseKitTemplates) : [];
-  const files = Array.isArray(data.files) ? data.files.map((f: { kit?: string }) => ({ sku: String(f?.kit ?? ''), links: validFileLinks(f, String(f?.kit ?? '')) })) : [];
-  if (typeof data.sku !== 'string' || kits.some((k: KitTemplates | null) => !k) || !files.length || files.some((f: { links: unknown }) => !f.links)) throw Error('WEBSITE_UNLOCK_UNAVAILABLE');
-  if (data.archiveUrl !== undefined) {
-    const url = new URL(String(data.archiveUrl));
-    if (url.origin !== FILES_ORIGIN || url.pathname !== '/api/app-bundle-file' || !validBundleKits(data.kits)) throw Error('WEBSITE_UNLOCK_UNAVAILABLE');
-    await deps.installBundle({ archiveUrl: url.href, kits: data.kits });
-  } else for (const kit of kits as KitTemplates[]) if (!await deps.saveKit(kit)) throw Error('WEBSITE_UNLOCK_UNAVAILABLE');
-  for (const f of files) await deps.saveFiles(f.sku, f.links!);
-  return { sku: data.sku };
+  const data = await within(limit, async signal => {
+    const response = await fetch(`${FILES_ORIGIN}/api/app-website-unlock`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ order }), signal });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw Error(body?.stop || body?.error || 'WEBSITE_UNLOCK_UNAVAILABLE');
+    return body;
+  });
+  // Our server has now confirmed a paid order: any failure from here is a download that did not finish.
+  return marked('owned', async () => {
+    const kits = Array.isArray(data.kits) ? data.kits.map(parseKitTemplates) : [];
+    const files = Array.isArray(data.files) ? data.files.map((f: { kit?: string }) => ({ sku: String(f?.kit ?? ''), links: validFileLinks(f, String(f?.kit ?? '')) })) : [];
+    if (typeof data.sku !== 'string' || kits.some((k: KitTemplates | null) => !k) || !files.length || files.some((f: { links: unknown }) => !f.links)) throw Error('WEBSITE_UNLOCK_UNAVAILABLE');
+    if (data.archiveUrl !== undefined) {
+      const url = new URL(String(data.archiveUrl));
+      if (url.origin !== FILES_ORIGIN || url.pathname !== '/api/app-bundle-file' || !validBundleKits(data.kits)) throw Error('WEBSITE_UNLOCK_UNAVAILABLE');
+      await deps.installBundle({ archiveUrl: url.href, kits: data.kits });
+    } else for (const kit of kits as KitTemplates[]) if (!await deps.saveKit(kit)) throw Error('WEBSITE_UNLOCK_UNAVAILABLE');
+    for (const f of files) await deps.saveFiles(f.sku, f.links!);
+    return { sku: data.sku };
+  });
 }
 export function websiteUnlockMessage(result: { sku: string } | Error, preview: boolean): string {
   if (!(result instanceof Error)) return 'Your website kit is on this phone now. Open it from Home or Write a letter.';
@@ -37,7 +45,7 @@ export function websiteUnlockMessage(result: { sku: string } | Error, preview: b
   if (result.message === 'ORDER_NOT_FOUND') return 'No paid order was found for that link. Check you pasted the whole link.';
   if (result.message === 'TOO_MANY_REQUESTS') return 'Too many tries. Please wait an hour and try again.';
   if (result.message === 'NATIVE_DOWNLOAD_REQUIRED' || preview) return 'Website kits open in the phone app. This preview cannot download them.';
-  return 'Your website kit could not be opened right now. Try again when you are online. You do not need to buy it again.';
+  return hasMark(result, 'owned') ? ON_RECORD_LINE : 'Your website kit could not be opened right now. Try again when you are online.';
 }
 // No link kept? She types the email she paid with; the server searches Stripe and, for a paid,
 // unrefunded order, emails the link to that address only (functions/api/email-download-links.js).
@@ -49,9 +57,9 @@ export async function emailWebsiteOrderLinks(typed: string, preview: boolean): P
   if (!looksLikeEmail(typed)) return 'Enter the whole email address you paid with, like name@example.com.';
   if (preview) return 'Email lookup works in the phone app. This preview cannot send it.';
   try {
-    const response = await fetch(`${FILES_ORIGIN}/api/email-download-links`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: typed.trim().toLowerCase() }) });
+    const response = await within(SERVER_LIMIT_MS, signal => fetch(`${FILES_ORIGIN}/api/email-download-links`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: typed.trim().toLowerCase() }), signal }));
     if (response.status === 429) return 'Too many tries. Please wait an hour and try again.';
     if (response.ok) return EMAIL_LOOKUP_SENT;
   } catch { /* offline: fall through */ }
-  return 'We could not send it right now. Try again when you are online. You do not need to buy it again.';
+  return 'We could not send it right now. Try again when you are online.';
 }

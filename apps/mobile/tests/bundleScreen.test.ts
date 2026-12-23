@@ -6,6 +6,7 @@ import ts from 'typescript';
 import * as kits from '../src/kit';
 import * as offers from '../src/purchases/bundleOffers';
 import * as realOffers from '../src/offers';
+import * as told from '../src/purchases/outcome';
 
 // Buying is possible only with the switch on AND a real store. Whenever it is not, the Get button is
 // off and one line says so; a live-looking button never sits under a line saying nothing can be bought.
@@ -27,6 +28,7 @@ test('the bundle Get button and its notice follow the sales switch and the store
       }, useCallback: (cb: any) => cb };
       if (name === 'expo-router') return { useLocalSearchParams: () => ({}), useFocusEffect: (cb: any) => { focus = cb; }, router: {} };
       if (name === 'react-native') return { Text: 'Text', Linking: {} };
+      if (name.endsWith('/outcome')) return told;
       if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
       if (name.endsWith('/theme')) return { type: {} };
       if (name.endsWith('/more')) return { TERMS_URL: 'terms', PRIVACY_URL: 'privacy' };

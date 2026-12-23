@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import { KIT, COMPLETE_BUNDLE, FILE_KITS, FILE_KIT_IDS, UPGRADE_IDS, UPGRADE_TIERS, kitPurchaseGate } from '../kit';
 import { EXPLANATION_PRODUCT, NO_OWNERSHIP, offersFor, ownershipFrom, type BundleOwnership, type OfferId } from './bundleOffers';
+import { marked } from './outcome';
 import { PREVIEW_ENABLED, previewBuy, previewOwns, previewBundle } from '../previewSamples';
 // The bundle, its upgrade and the five file-only kits are bought through this account.
 const SOLD_HERE = [COMPLETE_BUNDLE.productId, ...UPGRADE_IDS, ...FILE_KIT_IDS];
@@ -61,7 +62,7 @@ async function open(): Promise<BundlePurchases> {
       if (!offersFor(await ownership(), id).includes(id)) throw Error('OFFER_NOT_AVAILABLE');
       const product = (await Purchases.getProducts([id], PRODUCT_CATEGORY.NON_SUBSCRIPTION)).find(p => p.identifier === id && p.subscriptionPeriod === null);
       if (!product) throw Error('STORE_PRODUCTS_MISSING');
-      await Purchases.purchaseStoreProduct(product);
+      await marked('atStore', () => Purchases.purchaseStoreProduct(product));
     },
   };
 }
