@@ -1,0 +1,153 @@
+---
+// "Should I pay a credit repair company or do it myself" and "how much does credit repair cost".
+// One page answers both (January 2027 search rewrite): it replaces the Search Loop's page at the same
+// URL, and the near-duplicate question pages 301 here (data/routes/redirects.json). Company prices are
+// read from data/content/rival_promo_pages.json, so they are always dated and re-read monthly.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Byline from "../../components/Byline.astro";
+import FAQBlock from "../../components/FAQBlock.astro";
+import KitInside from "../../components/KitInside.astro";
+import TrustAndBoundaryBand from "../../components/TrustAndBoundaryBand.astro";
+import { articleSchema, breadcrumbSchema, faqSchema, canonicalUrl, internalHref } from "../../lib/schema";
+import { kitPriceOf, productForSku } from "../../data/content";
+import rivals from "../../../data/content/rival_promo_pages.json";
+import { isFresh, quotedAnswer } from "../../components/quotedCompany.mjs";
+
+const PATH = "/questions/how-much-does-credit-repair-cost";
+const SKU = "credit-letter-kit";
+const kit = kitPriceOf(SKU);
+const product = productForSku(SKU);
+const canonical = canonicalUrl(PATH);
+const title = "Should You Pay for Credit Repair or Do It Yourself?";
+const description = "Disputing a credit report error yourself is free. See what monthly companies charge, what the law bars them from doing, and the five steps to do it.";
+const priced = rivals.pages.filter((p) => p.plans.length);
+// A company people ask about by name, quoted from its own site; its dated prices drop off once the read is too old.
+const sky = rivals.quoted[0];
+const skyFresh = isFresh(sky, Date.now());
+const CFPB_SCAM = "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-credit-counselor-en-1343/";
+// The opening answers the cost question with the dated figures; they come from the same file as the list below.
+const lowestPlans = priced
+  .map((p) => `${p.rival} at ${p.lowestMonthly} a month${p.plans[0].extra ? ` ${p.plans[0].extra}` : ""}`)
+  .join(" and ");
+const readDates = [...new Set(priced.map((p) => p.readDate))].join(" and ");
+const cheapest = priced.map((p) => p.lowestMonthly ?? "").sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))[0];
+const faq = [
+  { question: "How much does credit repair cost per month?", answer: `It depends on the company and the plan. ${priced.map((p) => `${p.rival}'s own pricing page listed plans from ${p.lowestMonthly} a month when read on ${p.readDate}`).join("; ")}. Disputing an error yourself costs nothing but postage.` },
+  { question: "Can a credit repair company remove accurate information?", answer: "No. The FTC says companies that promise to repair your credit can't remove true information. Accurate negative items age off; most can be reported for about seven years, and some bankruptcies for ten." },
+  { question: "Can a credit repair company charge me before it does the work?", answer: "No. The Credit Repair Organizations Act bars a credit repair organization from charging or receiving money for a service before that service is fully performed. You also have until midnight of the third business day after signing to cancel the contract." },
+  { question: "Do I need a company to send a dispute?", answer: "No. You can write to Equifax, Experian and TransUnion yourself, and the bureau must investigate free of charge unless it finds the dispute frivolous or irrelevant." },
+  { question: `Is ${sky.rival} worth it?`, answer: quotedAnswer(sky, Date.now()) },
+  { question: "Are credit repair companies scams?", answer: "Judge a company by what it does. The Consumer Financial Protection Bureau lists these warning signs of a credit repair scam: it pressures you to pay up front, guarantees a specific score increase, promises to remove negative information, asks you to dispute accurate information, will not explain your rights, or tells you not to contact the credit reporting companies. You can dispute errors yourself for free." },
+];
+const schema = [
+  articleSchema({ title, description, url: canonical, datePublished: "2026-11-16" }),
+  breadcrumbSchema(PATH),
+  faqSchema(faq),
+];
+const sample = `[Your name]
+[Your address]
+[Date]
+
+[Credit bureau name and dispute address]
+
+Re: Dispute of an item on my credit report
+
+I am disputing this item on my report:
+Company and account number (last 4 digits): [ ]
+What is wrong: [for example: "This account is not mine" or "I paid on time in March; the report says 30 days late"]
+What I want: [correct it or delete it]
+
+I have enclosed a copy of my report with the item marked and copies of: [proof].
+
+Sincerely,
+[Name]`;
+---
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+  <section class="hero shell">
+    <p class="eyebrow">Before you pay a monthly fee</p>
+    <h1>Should you pay a credit repair company, or do it yourself?</h1>
+    <p class="lead">{`Paying a company costs a monthly fee: the lowest plans on their own pricing pages, read ${readDates}, were ${lowestPlans}. Doing it yourself is free apart from postage, and the FTC says anything a credit repair company can do legally, you can do for yourself for little or no cost.`} A company can take the typing off your plate, but it cannot remove information that is accurate and current.</p>
+    <Byline updated="22 December 2026" />
+    <div class="hero-actions">
+      <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a>
+      <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit}`}</a>
+    </div>
+    <p class="fine">No account needed for the free letter. Self-help templates. Not legal or financial advice. ApprovalPrep is not a credit repair company. We do not contact bureaus or creditors for you.</p>
+  </section>
+
+  <section class="band"><div class="shell">
+    <p class="eyebrow">Side by side</p>
+    <h2>What you get each way</h2>
+    <div class="table-wrap"><table class="comparison-table ap-labelled">
+      <thead><tr><th></th><th>Do it yourself</th><th>Monthly company</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Price</th><td data-label="Do it yourself">Free, plus postage</td><td data-label="Monthly company">{`From ${cheapest} a month at the companies below, sometimes with a first work fee`}</td></tr>
+        <tr><th scope="row">Who writes the letters</th><td data-label="Do it yourself">You</td><td data-label="Monthly company">The company</td></tr>
+        <tr><th scope="row">Bureau's clock</th><td data-label="Do it yourself">30 days to investigate, up to 15 more in some cases</td><td data-label="Monthly company">The same 30 days</td></tr>
+        <tr><th scope="row">Accurate negative items</th><td data-label="Do it yourself">Stay</td><td data-label="Monthly company">Stay</td></tr>
+        <tr><th scope="row">Best for</th><td data-label="Do it yourself">A few specific errors and an evening to write</td><td data-label="Monthly company">Someone who would rather pay than write and track</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="band"><div class="shell">
+    <p class="eyebrow">What companies charge</p>
+    <h2>Prices from the companies' own pages</h2>
+    <ul class="compact-list">
+      {priced.map((p) => (
+        <li><strong>{p.rival}:</strong> {p.plans.map((plan) => `${plan.price}${plan.extra ? ` (${plan.extra})` : ""}`).join(", ")}. Read {p.readDate}. <a href={internalHref(`${p.path}/`)}>Details and source</a></li>
+      ))}
+    </ul>
+    <p class="fine">Plans and prices change. Check the company's own page before you decide. A monthly plan bills for as long as you stay on it.</p>
+  </div></section>
+
+  <section class="band"><div class="shell two">
+    <article>
+      <p class="eyebrow">Do it yourself</p>
+      <h2>Five steps, one evening</h2>
+      <ol class="compact-list">
+        <li>Get your three reports free at AnnualCreditReport.com. The bureaus now let you check each one weekly.</li>
+        <li>Mark every item that is wrong: not yours, wrong balance, wrong date, a payment marked late that was not.</li>
+        <li>Write to each bureau that shows the error, with copies of your proof. Keep the originals.</li>
+        <li>Write to the business that reported it too, and send both letters by certified mail so you have the dates.</li>
+        <li>The bureau generally has 30 days to investigate. Read the result, and keep it.</li>
+      </ol>
+    </article>
+    <article class="card">
+      <p class="eyebrow">Copy it</p>
+      <h2>A plain dispute letter</h2>
+      <pre class="ap-sheet" style="white-space:pre-wrap;font-family:inherit;padding:1rem;overflow-wrap:anywhere">{sample}</pre>
+    </article>
+  </div></section>
+
+  <section class="band"><div class="shell">
+    <p class="eyebrow">Your rights</p>
+    <h2>If you do hire a company</h2>
+    <p>Federal law bars it from taking money before the service is fully performed, and lets you cancel the contract until midnight of the third business day after you sign. Be wary of anyone who asks for money first or promises to remove accurate information.</p>
+    <p class="fine">Sources: <a href="https://consumer.ftc.gov/articles/fixing-your-credit-faqs">FTC: Fixing Your Credit FAQs</a> · <a href="https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports">FTC: Disputing Errors on Your Credit Reports</a> · <a href="https://consumer.ftc.gov/articles/free-credit-reports">FTC: Free Credit Reports</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1679b">15 U.S.C. § 1679b (no advance payment)</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1679e">15 U.S.C. § 1679e (right to cancel)</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1681i">15 U.S.C. § 1681i (30-day investigation)</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1681c">15 U.S.C. § 1681c (how long items report)</a></p>
+  </div></section>
+
+  <KitInside product={product} sku={SKU} />
+
+  <div class="band"><div class="shell">
+    <section id="credit-repair-promo-code"><h2>Is there a credit repair promo code?</h2>
+      <p>We don't sell codes for any credit repair company, and ApprovalPrep is not affiliated with one. What each one lists on its own page is here: <a href="/credit-saint-promo-code/">Credit Saint promo code</a>, <a href="/the-credit-people-promo-code/">The Credit People promo code</a> and <a href="/lexington-law-promo-code/">Lexington Law promo code</a>.</p>
+    </section>
+  </div></div>
+
+  <section class="band"><div class="shell">
+    <FAQBlock faq={faq} />
+    <p class="fine">Sources for the last two answers: <a href={sky.sourceUrl}>{sky.rival}: plans</a> and <a href={sky.refundUrl}>refund terms</a>{skyFresh && `, read ${sky.readDate}`} · <a href={CFPB_SCAM}>CFPB: how to tell a credit repair scam</a>, last reviewed 7 November 2023, read {sky.readDate}.</p>
+  </div></section>
+
+  <section class="band"><div class="shell">
+    <p class="eyebrow">Next</p>
+    <h2>Write the first letter</h2>
+    <p>More help: <a href="/609-dispute-letter/">what a 609 letter does and does not do</a>, <a href="/goodwill-letter-to-remove-late-payment/">goodwill letter for a late payment</a>, <a href="/credit-bureau-dispute-addresses/">where to mail each bureau</a> and <a href="/debt-validation-letter/">debt validation letter</a>.</p>
+    <div class="hero-actions">
+      <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a>
+      <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit}`}</a>
+    </div>
+  </div></section>
+  <TrustAndBoundaryBand />
+</BaseLayout>

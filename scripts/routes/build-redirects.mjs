@@ -28,9 +28,12 @@ import fs from "node:fs";
 const data = JSON.parse(fs.readFileSync("data/routes/redirects.json", "utf8"));
 
 const servingForm = (rawPath) => {
-  const last = String(rawPath).split("/").pop() || "";
+  // A destination may name a section (#id): the slash goes on the path, before the fragment.
+  const [path, ...fragment] = String(rawPath).split("#");
+  const hash = fragment.length ? `#${fragment.join("#")}` : "";
+  const last = path.split("/").pop() || "";
   if (/\.[a-z0-9]+$/i.test(last)) return rawPath;
-  return `${String(rawPath).replace(/\/+$/, "")}/`;
+  return `${path.replace(/\/+$/, "")}/${hash}`;
 };
 
 const header = [

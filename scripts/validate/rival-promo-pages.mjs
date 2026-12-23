@@ -11,8 +11,8 @@
 import fs from "node:fs";
 import { fail, requireBuildOutput } from "./_common.mjs";
 import { priceLabelFromCents } from "../../src/lib/kitPrice.mjs";
+import { ageInDays, isFresh, MAX_AGE_DAYS, QUOTED_PAGE, WARN_AHEAD_DAYS } from "../../src/components/quotedCompany.mjs";
 
-const MAX_AGE_DAYS = 60;
 const FIRST_SCREEN_CHARS = 700; // text between the end of the H1 and the small line (about one phone screen)
 
 // &amp; is decoded last so "&amp;quot;" stays "&quot;" (no double unescape).
@@ -102,8 +102,24 @@ export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
   return out;
 }
 
-export function checkAll({ pages, read, kit, todayMs, cfpbAmounts }) {
-  const out = [];
+// Companies quoted without a promo page of their own (the cost page). Bad data fails; a date passing
+// only warns, because a build that fails on a date blocks every later change (the page hides the price).
+export function checkQuoted(quoted, todayMs) {
+  if (!quoted?.length) return ["rival_promo_pages.json: no quoted companies (the cost page quotes Sky Blue Credit)"];
+  return quoted.flatMap((q) => (ageInDays(q, todayMs) >= 0 ? [] : [`${q.rival}: read date ${q.readDateIso} is missing or in the future`]));
+}
+
+export function quotedWarnings(quoted, todayMs) {
+  return (quoted || []).flatMap((q) => {
+    const age = ageInDays(q, todayMs);
+    if (!(age >= MAX_AGE_DAYS - WARN_AHEAD_DAYS)) return [];
+    const state = isFresh(q, todayMs) ? `its dated prices are hidden in ${MAX_AGE_DAYS - age + 1} day(s)` : "its dated prices are now hidden";
+    return [`${QUOTED_PAGE}: ${q.rival} was read ${q.readDate} (${age} days ago) and ${state}. Re-read the company's own page and update data/content/rival_promo_pages.json.`];
+  });
+}
+
+export function checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted }) {
+  const out = checkQuoted(quoted, todayMs);
   for (const page of pages) {
     const html = read(`${page.path.replace(/^\//, "")}/index.html`);
     if (html == null) { out.push(`${page.path}: not in the build`); continue; }
@@ -160,7 +176,8 @@ if (isMain) {
   const demand = JSON.parse(fs.readFileSync("data/content/demand_coverage_pages.json", "utf8")).pages.find((p) => p.path === "/lexington-law-alternative");
   const cfpbAmounts = amounts(`${demand.definition} ${demand.definitionDetail}`);
   const todayMs = Date.now();
-  const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts });
+  const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted: JSON.parse(raw).quoted });
+  for (const warning of quotedWarnings(JSON.parse(raw).quoted, todayMs)) console.log(`::warning::[rival-promo-pages] ${warning}`);
 
   // the data never types our own price
   if (new RegExp(kit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!\\d)").test(raw)) failures.push(`data/content/rival_promo_pages.json types our kit price ${kit}: it must come from kitPriceOf`);

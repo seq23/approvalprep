@@ -12,6 +12,7 @@
 // and the census line says how many pages were folded.
 import fs from "node:fs";
 import path from "node:path";
+import { followMoves } from "../../src/lib/redirectTarget.mjs";
 
 const DIST = process.env.PAGES_OUT_DIR || "dist";
 const ledgerFile = "data/search-loop/pages.json";
@@ -89,7 +90,7 @@ export function wrap(shellHtml, page) {
   if (!boundary) return null;
   out = out.replace(/<meta charset="utf-8">/i, (m) => `${m}${head.join("")}`);
   out = out.replace(/<\/head>/i, (m) => `${graphTag}${m}`);
-  out = out.replace(/(<main[^>]*>)[\s\S]*?<\/main>/i, (_, open) => `${open}${article}${boundary}</main>`);
+  out = out.replace(/(<main[^>]*>)[\s\S]*?<\/main>/i, (_, open) => `${open}${followMoves(article)}${boundary}</main>`);
   return out;
 }
 const unwrapped = [];

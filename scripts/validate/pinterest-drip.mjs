@@ -163,7 +163,10 @@ function queueScheduleErrors(list, perDay, hold = holdWindow(queue.config.APPROV
   if (list.filter((v) => v.releaseDate === SPLIT_DAY.split_from).length > SPLIT_DAY.boards.length) out.push(`${SPLIT_DAY.split_from}: more pins than boards on the split day`);
   return out;
 }
-queueScheduleErrors(items, cfg.PINS_PER_DAY).forEach(fail);
+// A pin retired with its page (queue.retired) did go out on its day, so it still counts
+// as that day's release; only the feed and the images leave it behind.
+const shipped = (queue.retired || []).filter((v) => v.releaseDate <= v.retiredOn);
+queueScheduleErrors([...shipped, ...items], cfg.PINS_PER_DAY).forEach(fail);
 // 10. Spread: at most SPREAD_MAX pins of one page in any SPREAD_DAYS days, for every pin
 // scheduled from the rule's first day (released pins before it are history, not re-dated).
 const SPREAD_FROM = "2026-11-07";
@@ -350,7 +353,7 @@ if (sortedDays.length > T + 1) {
   for (const p of pages) if (!coveredPages.has(p.slug)) fail(`refill batch skipped page ${p.slug}`);
   if (added.length && added[0].releaseDate !== addDays(lastDay, 1)) fail(`refill batch starts ${added[0]?.releaseDate}, want the day after the last queued release ${addDays(lastDay, 1)}`);
   const allIds = new Set(); for (const v of q2.items) { if (allIds.has(v.id)) fail(`refill batch reused id ${v.id}`); allIds.add(v.id); }
-  queueScheduleErrors(q2.items, cfg.PINS_PER_DAY).forEach((e) => fail(`after a refill: ${e}`));
+  queueScheduleErrors([...shipped, ...q2.items], cfg.PINS_PER_DAY).forEach((e) => fail(`after a refill: ${e}`));
   // The split-day allowance is one pin per board, never more, and only on that day.
   const overSplit = clone(); const sd = overSplit.items.filter((v) => v.releaseDate === SPLIT_DAY.split_from);
   if (sd.length) { for (let i = sd.length; i <= SPLIT_DAY.boards.length; i++) overSplit.items.push({ ...sd[0], id: `${sd[0].slug}-v9${i}`, slug: `x-split-${i}` }); }
@@ -504,7 +507,9 @@ let discoveryCount = 0;
   // The lane itself: from a queue with every discovery pin removed, it must rebuild a pin for each page it removed.
   const stripped = { ...queue, items: items.filter((v) => !v.discovery), held: held.filter((v) => !v.discovery) };
   const rebuilt = new Set(discoveryPins(stripped, addDays(today, 1)).map((v) => v.path));
-  const removed = [...new Set([...items, ...held].filter((v) => v.discovery).map((v) => v.path))];
+  // A question page the site has taken over by hand is no longer a lane page; its pin stays.
+  const owned = new Set((fs.existsSync("data/search-loop/pages.json") ? JSON.parse(fs.readFileSync("data/search-loop/pages.json", "utf8")).pages || [] : []).filter((p) => p.status === "site_owned").map((p) => p.route));
+  const removed = [...new Set([...items, ...held].filter((v) => v.discovery && !owned.has(v.path)).map((v) => v.path))];
   if (!rebuilt.size) fail("discovery: refill_queue.mjs discoveryPins made zero pins from a queue without them");
   for (const p of removed) if (!rebuilt.has(p)) fail(`discovery: discoveryPins can no longer build a pin for ${p}`);
 }

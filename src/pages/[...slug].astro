@@ -36,6 +36,7 @@ import { routeAnswers } from "../lib/routeAnswers";
 import RecommendationSummary from "../components/RecommendationSummary.astro";
 import manifest from "../../data/routes/route_manifest.json";
 import demandCoverage from "../../data/content/demand_coverage_pages.json";
+import answerSections from "../../data/content/answer_sections.json";
 import glossary from "../../data/content/glossary.json";
 import { routeCopy, boundary, kitCount, kitPriceOf, productCards, productComparison, routeFamilyCopy, offeringCategories, offeringsForSku, productForSku } from "../data/content";
 
@@ -49,7 +50,7 @@ export function getStaticPaths() {
   const dedicatedPaths = new Set([
     "/", "/letter-writing-studio", "/resources", "/blog", "/contact", "/about", "/methodology",
     "/employment-verification-letter", "/609-dispute-letter", "/goodwill-letter-to-remove-late-payment",
-    "/letter-of-explanation/late-payment", "/letter-of-explanation/large-deposit", "/the-bureau-answered", "/dispute-letter-checker",
+    "/letter-of-explanation/late-payment", "/letter-of-explanation/large-deposit", "/the-bureau-answered", "/dispute-letter-checker", "/questions/how-much-does-credit-repair-cost",
     ...demandCoverage.pages.map((page) => page.path)
   ]);
   return manifest.routes
@@ -186,6 +187,16 @@ const childRoutes = manifest.routes
       <RecommendationSummary statement={copy.shortAnswer} ctaLabel={freeHref ? FREE_LABEL : primaryCtaWithPrice} ctaHref={freeHref || (isPricing ? "#kits" : ctaHref)} sku={freeHref ? "" : primarySku} />
     </div></section>
   )}
+  {(answerSections.pages[route.path] || []).map((section) => (
+    <section class="band" id={section.id}><div class="shell">
+      <h2>{section.title}</h2>
+      <p>{section.intro}</p>
+      <ul class="compact-list">{section.items.map((item) => <li>{item}</li>)}</ul>
+      {section.note && <p>{section.note}</p>}
+      {section.link && <p><a href={internalHref(section.link.href)}>{section.link.label}</a></p>}
+      <p class="fine">Sources: {section.sources.map((source, index) => <>{index > 0 && " · "}<a href={source.url}>{source.label}</a></>)}</p>
+    </div></section>
+  ))}
   {childRoutes.length > 0 && (
     <section class="band"><div class="shell">
       <p class="eyebrow">Pick your situation</p>

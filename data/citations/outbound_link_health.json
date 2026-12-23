@@ -1,21 +1,33 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T17:58:15.255Z",
+  "generatedAt": "2026-12-23T00:35:03.544Z",
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 159,
+    "live": 181,
     "dead": 5,
-    "unreachable": 7,
-    "crawler_blocked": 13
+    "unreachable": 9,
+    "crawler_blocked": 15
   },
   "links": [
+    {
+      "url": "https://ag.ny.gov/publications/residential-tenants-rights-guide",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/security-deposit-demand-letter/"
+      ],
+      "emittedAsLink": true
+    },
     {
       "url": "https://aofund.org/resource/resource-sba-7a-loan-application-checklist/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -27,7 +39,7 @@
       "classification": "dead",
       "httpStatus": 404,
       "evidence": "browser=404 googlebot=404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [],
       "emittedAsLink": false
@@ -37,11 +49,10 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-10T20:46:30.474Z",
       "citedBy": [
         "/credit-bureau-dispute-addresses/",
-        "/equifax-dispute-address/",
         "/letter-writing-studio/"
       ],
       "emittedAsLink": true
@@ -51,7 +62,7 @@
       "classification": "dead",
       "httpStatus": 404,
       "evidence": "browser=404 googlebot=404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [],
       "emittedAsLink": false
@@ -61,7 +72,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -73,7 +84,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -85,7 +96,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -97,16 +108,15 @@
       "classification": "unreachable",
       "httpStatus": 404,
       "evidence": "origin down: https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports answered browser=404 googlebot=403 and the origin root https://consumer.ftc.gov/ answered 404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/credit-dispute-letter/",
         "/credit-bureau-dispute-addresses/",
         "/dispute-letter-checker/",
-        "/goodwill-letter-credit/",
         "/letter-writing-studio/",
-        "/the-bureau-answered/",
-        "/transunion-dispute-address/"
+        "/questions/how-much-does-credit-repair-cost/",
+        "/the-bureau-answered/"
       ],
       "emittedAsLink": true
     },
@@ -115,10 +125,23 @@
       "classification": "unreachable",
       "httpStatus": 404,
       "evidence": "origin down: https://consumer.ftc.gov/articles/fixing-your-credit-faqs answered browser=404 googlebot=403 and the origin root https://consumer.ftc.gov/ answered 404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-14T01:43:56.625Z",
       "citedBy": [
-        "/credit-repair-disclaimer/"
+        "/credit-repair-disclaimer/",
+        "/questions/how-much-does-credit-repair-cost/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/free-credit-reports",
+      "classification": "unreachable",
+      "httpStatus": 404,
+      "evidence": "origin down: https://consumer.ftc.gov/articles/free-credit-reports answered browser=404 googlebot=403 and the origin root https://consumer.ftc.gov/ answered 404",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
+      "firstSeenAt": "2026-12-23T00:35:03.544Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
       ],
       "emittedAsLink": true
     },
@@ -127,7 +150,7 @@
       "classification": "unreachable",
       "httpStatus": 404,
       "evidence": "origin down: https://consumer.ftc.gov/articles/sample-letter-credit-bureaus-disputing-errors-credit-reports answered browser=404 googlebot=403 and the origin root https://consumer.ftc.gov/ answered 404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-10T20:58:20.845Z",
       "citedBy": [
         "/letter-writing-studio/",
@@ -136,11 +159,23 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://consumer.ftc.gov/articles/tenant-background-checks-and-your-rights",
+      "classification": "unreachable",
+      "httpStatus": 404,
+      "evidence": "origin down: https://consumer.ftc.gov/articles/tenant-background-checks-and-your-rights answered browser=404 googlebot=403 and the origin root https://consumer.ftc.gov/ answered 404",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/how-to-get-approved-for-an-apartment/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://crossplainsha.com/application-download",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -152,7 +187,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -164,7 +199,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -176,93 +211,77 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-13T11:14:50.015Z",
-      "citedBy": [
-        "/questions/what-is-a-goodwill-credit-adjustment/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://en.wikipedia.org/wiki/Equifax",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-09T11:18:15.206Z",
-      "citedBy": [
-        "/questions/how-to-send-letters-to-credit-bureaus/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://en.wikipedia.org/wiki/Fair_Credit_Reporting_Act",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/how-much-does-credit-repair-cost/",
-        "/questions/how-to-dispute-a-credit-report-error/",
-        "/questions/letter-confirming-employment-template/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://en.wikipedia.org/wiki/Guaranty",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/how-to-get-approved-for-apartment-with-no-rental-history/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://en.wikipedia.org/wiki/Mortgage_underwriting",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-05T10:07:19.631Z",
-      "citedBy": [
-        "/questions/mortgage-pre-approval-documents-checklist/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://en.wikipedia.org/wiki/Underwriting",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/what-documents-do-mortgage-lenders-require/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://en.wikipedia.org/wiki/United_States_Department_of_Labor",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/letter-confirming-employment-template/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://explorerscu.com/wp-content/uploads/2021/03/ELF336_HomeLoanChecklist.pdf",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -271,10 +290,10 @@
     },
     {
       "url": "https://fecca.com/loans/business-loans/",
-      "classification": "live",
-      "httpStatus": 200,
-      "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "classification": "crawler_blocked",
+      "httpStatus": 403,
+      "evidence": "browser=403 googlebot=403",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -286,7 +305,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "googlebot-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -298,13 +317,24 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "googlebot-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/letter-of-explanation/",
         "/how-to-write-a-letter-of-explanation/",
-        "/letter-of-explanation/mortgage/",
-        "/letter-of-explanation/template/"
+        "/letter-of-explanation/mortgage/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://guides.sll.texas.gov/landlord-tenant-law/security-deposits",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/security-deposit-demand-letter/"
       ],
       "emittedAsLink": true
     },
@@ -313,7 +343,7 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -325,7 +355,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -337,7 +367,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -349,7 +379,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -361,7 +391,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -373,7 +403,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -385,7 +415,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -397,7 +427,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -409,12 +439,10 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-10-09T04:17:11.531Z",
       "citedBy": [
         "/609-dispute-letter/",
-        "/documents-needed-for-car-loan/",
-        "/goodwill-letter-credit/",
         "/goodwill-letter-to-remove-late-payment/",
         "/how-to-get-approved-for-an-apartment/",
         "/letter-of-explanation/credit/",
@@ -429,7 +457,7 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/security-deposit-demand-letter/"
@@ -441,7 +469,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -453,7 +481,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/lexington-law-alternative/"
@@ -465,7 +493,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -477,7 +505,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -489,7 +517,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -501,7 +529,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -513,7 +541,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -525,7 +553,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -537,7 +565,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -549,7 +577,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-19T13:42:47.743Z",
       "citedBy": [
         "/privacy/"
@@ -561,7 +589,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -573,7 +601,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -585,17 +613,50 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/gift-letter-down-payment/",
         "/amazon/letter-of-explanation/",
         "/amazon/proof-of-income-self-employed/",
-        "/employment-verification-letter-template/",
         "/letter-of-explanation/mortgage/",
-        "/letter-of-explanation/sample/",
-        "/letter-of-explanation/template/",
-        "/questions/mortgage-loan-processing-checklist-template/"
+        "/letter-of-explanation/sample/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://selling-guide.fanniemae.com/sel/b3-3.1-07/verbal-verification-employment",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/employment-verification-form/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://selling-guide.fanniemae.com/sel/b3-3.5-01/underwriting-factors-and-documentation-self-employed-borrower",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://selling-guide.fanniemae.com/sel/b3-3.7-04/analyzing-profit-and-loss-statements",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
       ],
       "emittedAsLink": true
     },
@@ -604,7 +665,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/letter-of-explanation/mortgage/",
@@ -617,7 +678,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/letter-of-explanation/mortgage/"
@@ -629,10 +690,34 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://skybluecredit.com/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://skybluecredit.com/a-clear-guarantee/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
       ],
       "emittedAsLink": true
     },
@@ -641,10 +726,22 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/security-deposit-demand-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://tdecu.org/images/compliance/tdecu-business-loan-preparation-checklist.pdf",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/business-loan-documents/"
       ],
       "emittedAsLink": true
     },
@@ -653,7 +750,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -665,7 +762,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -677,7 +774,7 @@
       "classification": "dead",
       "httpStatus": 404,
       "evidence": "browser=404 googlebot=404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [],
       "emittedAsLink": false
@@ -687,7 +784,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -699,7 +796,7 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -711,7 +808,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/609-dispute-letter/",
@@ -720,15 +817,11 @@
         "/credit-letter-kit/",
         "/credit-repair-disclaimer/",
         "/credit-saint-promo-code/",
-        "/equifax-dispute-address/",
-        "/experian-dispute-address/",
-        "/goodwill-letter-credit/",
         "/goodwill-letter-to-remove-late-payment/",
         "/letter-of-explanation/credit/",
         "/letter-of-explanation/late-payment/",
         "/lexington-law-promo-code/",
-        "/the-credit-people-promo-code/",
-        "/transunion-dispute-address/"
+        "/the-credit-people-promo-code/"
       ],
       "emittedAsLink": true
     },
@@ -737,7 +830,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-16T18:36:35.707Z",
       "citedBy": [
         "/privacy/"
@@ -749,7 +842,7 @@
       "classification": "dead",
       "httpStatus": 404,
       "evidence": "browser=404 googlebot=404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [],
       "emittedAsLink": false
@@ -759,7 +852,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -771,7 +864,7 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -783,7 +876,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -795,7 +888,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -807,7 +900,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -819,10 +912,48 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-lender-make-me-provide-documents-like-my-w-2-or-pay-stub-in-order-to-give-me-a-loan-estimate-en-147/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/can-debt-collectors-collect-a-debt-thats-several-years-old-en-1423/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:40:00.000Z",
+      "firstSeenAt": "2026-12-23T03:40:00.000Z",
+      "citedBy": [
+        "/debt-validation-letter/",
+        "/letter-of-explanation/",
+        "/letter-of-explanation/credit/",
+        "/pricing/"
+      ]
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-credit-counselor-en-1343/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
       ],
       "emittedAsLink": true
     },
@@ -831,19 +962,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-23T22:44:39.166Z",
-      "citedBy": [
-        "/questions/is-paying-for-credit-repair-worth-it/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/609-dispute-letter/",
@@ -851,13 +980,9 @@
         "/credit-letter-kit/",
         "/credit-repair-disclaimer/",
         "/dispute-letter-checker/",
-        "/goodwill-letter-credit/",
         "/goodwill-letter-to-remove-late-payment/",
         "/letter-of-explanation/credit/",
         "/letter-of-explanation/late-payment/",
-        "/questions/are-credit-repair-people-scams/",
-        "/questions/diy-credit-repair-kit/",
-        "/questions/is-sky-blue-credit-repair-worth-it/",
         "/the-bureau-answered/"
       ],
       "emittedAsLink": true
@@ -867,7 +992,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/goodwill-letter-to-remove-late-payment/"
@@ -879,7 +1004,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-14T01:43:56.625Z",
       "citedBy": [
         "/credit-repair-disclaimer/"
@@ -891,47 +1016,40 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/documents-required-for-home-mortgage-loan/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.consumerfinance.gov/ask-cfpb/what-documents-do-i-need-to-apply-for-a-mortgage-en-192/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/what-paperwork-is-needed-for-a-mortgage/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.consumerfinance.gov/ask-cfpb/what-documents-will-my-lender-ask-for-when-i-apply-for-a-mortgage-en-144/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/mortgage-checklist/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-repair-company-en-1343/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-14T01:43:56.625Z",
       "citedBy": [
-        "/credit-repair-disclaimer/",
-        "/questions/how-much-does-credit-repair-cost/"
+        "/credit-repair-disclaimer/"
       ],
       "emittedAsLink": true
     },
@@ -940,19 +1058,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/mortgage-loan-documents-checklist/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-tenant-screening-report-en-2102/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/landlord-reference-letter/",
@@ -964,9 +1080,34 @@
         "/rental-application-checklist/",
         "/rental-application-kit/",
         "/rental-application-letter/",
-        "/rental-application/cover-letter/",
         "/rental-verification-form/",
         "/tools/apartment-application-readiness-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-my-rental-application-is-denied-because-of-a-tenant-screening-report-en-2105/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/adverse-action-notice/",
+        "/landlord-reference-letter/",
+        "/rental-verification-form/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/whats-the-difference-between-a-prequalification-letter-and-a-preapproval-letter-en-127/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
       ],
       "emittedAsLink": true
     },
@@ -975,7 +1116,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/",
@@ -1005,8 +1146,6 @@
         "/dispute-letter-checker/",
         "/download/",
         "/editorial-policy/",
-        "/equifax-dispute-address/",
-        "/experian-dispute-address/",
         "/glossary/",
         "/important-documents-checklist/",
         "/letter-writing-studio/",
@@ -1019,37 +1158,8 @@
         "/pricing/",
         "/privacy/",
         "/questions/",
-        "/questions/are-credit-repair-people-scams/",
-        "/questions/diy-credit-repair-kit/",
-        "/questions/documents-required-for-home-mortgage-loan/",
-        "/questions/home-loan-documents-checklist/",
-        "/questions/home-loan-documents-required-for-self-employed/",
         "/questions/how-much-does-credit-repair-cost/",
-        "/questions/how-to-dispute-a-credit-report-error/",
-        "/questions/how-to-get-approved-for-apartment-self-employed/",
-        "/questions/how-to-get-approved-for-apartment-with-low-credit-score/",
-        "/questions/how-to-get-approved-for-apartment-with-no-job/",
-        "/questions/how-to-get-approved-for-apartment-with-no-rental-history/",
         "/questions/how-to-get-approved-for-loan-with-bad-credit/",
-        "/questions/how-to-send-letters-to-credit-bureaus/",
-        "/questions/how-to-write-an-employment-verification-letter/",
-        "/questions/is-paying-for-credit-repair-worth-it/",
-        "/questions/is-sky-blue-credit-repair-worth-it/",
-        "/questions/letter-confirming-employment-template/",
-        "/questions/letter-verifying-employment-sample/",
-        "/questions/list-of-documents-needed-for-home-loan-application/",
-        "/questions/mortgage-checklist/",
-        "/questions/mortgage-loan-documents-checklist/",
-        "/questions/mortgage-loan-documents-list/",
-        "/questions/mortgage-loan-processing-checklist-template/",
-        "/questions/mortgage-pre-approval-documents-checklist/",
-        "/questions/mortgage-processing-checklist-pdf/",
-        "/questions/what-do-apartment-applications-ask-for/",
-        "/questions/what-documents-do-mortgage-lenders-require/",
-        "/questions/what-documents-need-for-mortgage-loan/",
-        "/questions/what-does-a-verification-of-employment-letter-look-like/",
-        "/questions/what-is-a-goodwill-credit-adjustment/",
-        "/questions/what-paperwork-is-needed-for-a-mortgage/",
         "/refund-policy/",
         "/reports/",
         "/reports/document-readiness-index/",
@@ -1061,8 +1171,7 @@
         "/the-bureau-answered/",
         "/the-credit-people-promo-code/",
         "/tools/",
-        "/tools/important-documents-folder-checklist/",
-        "/transunion-dispute-address/"
+        "/tools/important-documents-folder-checklist/"
       ],
       "emittedAsLink": true
     },
@@ -1071,18 +1180,11 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/credit-dispute-letter/",
-        "/goodwill-letter-credit/",
-        "/questions/how-much-does-credit-repair-cost/",
-        "/questions/how-to-dispute-a-credit-report-error/",
-        "/questions/how-to-get-approved-for-apartment-with-low-credit-score/",
-        "/questions/how-to-get-approved-for-apartment-with-no-job/",
-        "/questions/how-to-get-approved-for-loan-with-bad-credit/",
-        "/questions/what-do-apartment-applications-ask-for/",
-        "/questions/what-is-a-goodwill-credit-adjustment/"
+        "/questions/how-to-get-approved-for-loan-with-bad-credit/"
       ],
       "emittedAsLink": true
     },
@@ -1091,7 +1193,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/debt-validation-letter/"
@@ -1103,21 +1205,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/list-of-documents-needed-for-home-loan-application/",
-        "/questions/mortgage-pre-approval-documents-checklist/",
-        "/questions/mortgage-processing-checklist-pdf/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.consumerfinance.gov/enforcement/actions/pgx-holdings-inc/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/lexington-law-alternative/",
@@ -1130,26 +1228,19 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/auto-loan-documents/",
-        "/auto-loan/income-verification/",
-        "/car-loan-checklist/",
-        "/documents-needed-for-car-loan/",
         "/how-to-write-a-letter-of-explanation/",
         "/letter-of-explanation-for-mortgage/",
         "/letter-of-explanation-sample/",
         "/letter-of-explanation-template/",
         "/letter-of-explanation/",
-        "/letter-of-explanation/address-history/",
-        "/letter-of-explanation/bank-statement-deposits/",
         "/letter-of-explanation/large-deposit/",
         "/letter-of-explanation/mortgage/",
         "/letter-of-explanation/sample/",
-        "/letter-of-explanation/template/",
         "/loan-prep-letter-kit/",
-        "/mortgage-checklist/",
         "/mortgage-document-checklist/",
         "/mortgage/gift-letter-explanation/",
         "/tools/car-loan-document-checklist/",
@@ -1162,33 +1253,23 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/gift-letter-down-payment/",
         "/amazon/letter-of-explanation/",
         "/auto-loan-documents/",
-        "/auto-loan/income-verification/",
-        "/car-loan-checklist/",
-        "/documents-needed-for-car-loan/",
         "/how-to-write-a-letter-of-explanation/",
         "/letter-of-explanation-for-mortgage/",
         "/letter-of-explanation-sample/",
         "/letter-of-explanation-template/",
         "/letter-of-explanation/",
-        "/letter-of-explanation/address-history/",
-        "/letter-of-explanation/bank-statement-deposits/",
         "/letter-of-explanation/large-deposit/",
         "/letter-of-explanation/mortgage/",
         "/letter-of-explanation/sample/",
-        "/letter-of-explanation/template/",
         "/loan-prep-letter-kit/",
-        "/mortgage-checklist/",
         "/mortgage-document-checklist/",
         "/mortgage/gift-letter-explanation/",
-        "/questions/mortgage-loan-documents-list/",
-        "/questions/mortgage-loan-processing-checklist-template/",
-        "/questions/what-documents-need-for-mortgage-loan/",
         "/tools/car-loan-document-checklist/",
         "/tools/mortgage-document-readiness-checklist/"
       ],
@@ -1199,7 +1280,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/letter-of-explanation/large-deposit/",
@@ -1213,19 +1294,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/home-loan-documents-required-for-self-employed/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.consumerfinance.gov/owning-a-home/prepare/create-a-loan-application-packet/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/blog/what-should-i-know-about-a-mortgage-loan-documents-checklist/",
@@ -1239,7 +1318,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-06T21:16:27.608Z",
       "citedBy": [],
       "emittedAsLink": false
@@ -1249,12 +1328,11 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-12-19T17:55:45.769Z",
       "citedBy": [
         "/",
-        "/credit-saint-promo-code/",
-        "/questions/how-much-does-credit-repair-cost/"
+        "/credit-saint-promo-code/"
       ],
       "emittedAsLink": true
     },
@@ -1263,7 +1341,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1275,7 +1353,7 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/employment-verification-letter/",
@@ -1288,7 +1366,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1300,26 +1378,22 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/how-to-write-an-employment-verification-letter/",
-        "/questions/letter-verifying-employment-sample/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.dol.gov/agencies/oasam/centers-offices/human-resources-center/employment-verification",
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/employment-verification-letter/",
         "/blog/what-should-i-know-about-letter-of-verification-of-employment/",
         "/employment-verification-form/",
-        "/employment-verification-letter-template/",
         "/employment-verification-letter/",
         "/how-to-write-a-letter-of-explanation/",
         "/reports/document-readiness-index/"
@@ -1331,19 +1405,17 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/what-does-a-verification-of-employment-letter-look-like/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1002/section-1002.9",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/adverse-action-notice/"
@@ -1355,7 +1427,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/debt-validation-letter/"
@@ -1367,7 +1439,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1379,7 +1451,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1391,7 +1463,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-10T20:58:20.845Z",
       "citedBy": [
         "/letter-writing-studio/",
@@ -1404,11 +1476,10 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-10T20:46:30.474Z",
       "citedBy": [
         "/credit-bureau-dispute-addresses/",
-        "/experian-dispute-address/",
         "/letter-writing-studio/"
       ],
       "emittedAsLink": true
@@ -1418,7 +1489,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1430,7 +1501,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-10T20:58:20.845Z",
       "citedBy": [
         "/letter-writing-studio/",
@@ -1443,19 +1514,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-04T11:18:45.194Z",
-      "citedBy": [
-        "/questions/mortgage-processing-checklist-pdf/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.fidelitybank.com/resources/knowledge-center/mortgage-document-checklist/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1467,19 +1536,15 @@
       "classification": "unreachable",
       "httpStatus": 404,
       "evidence": "origin down: https://www.ftc.gov/business-guidance/resources/background-checks-what-employers-need-know answered browser=404 googlebot=403 and the origin root https://www.ftc.gov/ answered 404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/employment-verification-form/",
-        "/employment-verification-letter-template/",
         "/employment-verification-letter/",
         "/income-employment-letter-kit/",
         "/letter-of-explanation/employment-gap/",
-        "/letter-of-explanation/income-change/",
         "/letter-of-explanation/income/",
-        "/proof-of-employment-letter/",
         "/proof-of-income-letter/",
-        "/proof-of-income/self-employed/",
         "/tools/proof-of-income-packet-checklist/"
       ],
       "emittedAsLink": true
@@ -1489,7 +1554,7 @@
       "classification": "unreachable",
       "httpStatus": 404,
       "evidence": "origin down: https://www.ftc.gov/business-guidance/resources/using-consumer-reports-credit-decisions-what-know-about-adverse-action-risk-based-pricing-notices answered browser=404 googlebot=403 and the origin root https://www.ftc.gov/ answered 404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/adverse-action-notice/"
@@ -1501,7 +1566,7 @@
       "classification": "unreachable",
       "httpStatus": 404,
       "evidence": "origin down: https://www.ftc.gov/business-guidance/resources/using-consumer-reports-what-landlords-need-know answered browser=404 googlebot=403 and the origin root https://www.ftc.gov/ answered 404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/rental-application-packet/",
@@ -1515,13 +1580,11 @@
       "classification": "unreachable",
       "httpStatus": 404,
       "evidence": "origin down: https://www.ftc.gov/legal-library/browse/statutes/fair-credit-reporting-act answered browser=404 googlebot=403 and the origin root https://www.ftc.gov/ answered 404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/credit-dispute-letter/",
-        "/goodwill-letter-credit/",
         "/letter-of-explanation/sample/",
-        "/proof-of-employment-letter/",
         "/rental-verification-form/"
       ],
       "emittedAsLink": true
@@ -1531,19 +1594,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-09T11:18:15.206Z",
-      "citedBy": [
-        "/questions/how-to-send-letters-to-credit-bureaus/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.grasshopper.bank/wp-content/uploads/2023/01/GB-SBA-Loan-Full-Application-Dec-2022.pdf",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1555,7 +1616,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1567,7 +1628,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1578,8 +1639,8 @@
       "url": "https://www.guidantfinancial.com/blog/small-business-loan-document-checklist/",
       "classification": "live",
       "httpStatus": 200,
-      "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "evidence": "googlebot-ua",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1591,7 +1652,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1603,7 +1664,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1615,20 +1676,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/home-loan-documents-checklist/",
-        "/questions/what-documents-need-for-mortgage-loan/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.hud.gov/helping-americans/housing-choice-vouchers-landlord-forms",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1640,19 +1698,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-10T11:17:07.507Z",
-      "citedBy": [
-        "/questions/what-do-apartment-applications-ask-for/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/52517ENG.pdf",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/landlord-reference-letter/",
@@ -1665,19 +1721,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/how-to-get-approved-for-apartment-with-no-rental-history/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.indeed.com/career-advice/career-development/how-to-request-an-employment-verification-letter",
-      "classification": "crawler_blocked",
-      "httpStatus": 403,
-      "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1686,10 +1740,10 @@
     },
     {
       "url": "https://www.indeed.com/career-advice/finding-a-job/employment-verification-letter",
-      "classification": "crawler_blocked",
-      "httpStatus": 403,
-      "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1701,19 +1755,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/letter-verifying-employment-sample/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/gift-letter-down-payment/",
@@ -1727,50 +1779,40 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-03T11:18:24.404Z",
-      "citedBy": [
-        "/questions/what-does-a-verification-of-employment-letter-look-like/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.irs.gov/forms-pubs/about-schedule-c-form-1040",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/how-to-get-approved-for-apartment-self-employed/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.irs.gov/individuals/get-transcript",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-02T13:53:52.542Z",
-      "citedBy": [
-        "/questions/home-loan-documents-required-for-self-employed/",
-        "/questions/how-to-get-approved-for-apartment-self-employed/",
-        "/questions/mortgage-checklist/",
-        "/questions/what-documents-do-mortgage-lenders-require/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.irs.gov/individuals/transcript-types-and-ways-to-order-them",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
-        "/amazon/proof-of-income-self-employed/",
-        "/proof-of-employment-letter/"
+        "/amazon/proof-of-income-self-employed/"
       ],
       "emittedAsLink": true
     },
@@ -1779,7 +1821,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1791,7 +1833,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1803,7 +1845,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/landlord-reference-letter/",
@@ -1818,7 +1860,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1830,7 +1872,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1842,10 +1884,34 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.law.cornell.edu/cfr/text/12/1006.26",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/debt-validation-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.law.cornell.edu/cfr/text/12/1006.38",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/debt-validation-letter/"
       ],
       "emittedAsLink": true
     },
@@ -1854,11 +1920,36 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-06T21:16:27.608Z",
       "citedBy": [
         "/",
-        "/lexington-law-alternative/"
+        "/lexington-law-alternative/",
+        "/questions/how-much-does-credit-repair-cost/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.law.cornell.edu/uscode/text/15/1679e",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
+      "firstSeenAt": "2026-12-23T00:35:03.544Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.law.cornell.edu/uscode/text/15/1681c",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
+      "firstSeenAt": "2026-12-23T00:35:03.544Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
       ],
       "emittedAsLink": true
     },
@@ -1867,7 +1958,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/609-dispute-letter/"
@@ -1879,21 +1970,32 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
+        "/credit-dispute-letter/",
         "/",
         "/609-dispute-letter/",
         "/credit-bureau-dispute-addresses/",
         "/credit-saint-promo-code/",
-        "/equifax-dispute-address/",
-        "/experian-dispute-address/",
         "/letter-writing-studio/",
         "/lexington-law-alternative/",
         "/lexington-law-promo-code/",
+        "/questions/how-much-does-credit-repair-cost/",
         "/the-bureau-answered/",
-        "/the-credit-people-promo-code/",
-        "/transunion-dispute-address/"
+        "/the-credit-people-promo-code/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.law.cornell.edu/uscode/text/15/1681j",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:10:15.148Z",
+      "firstSeenAt": "2026-12-23T03:10:15.148Z",
+      "citedBy": [
+        "/609-dispute-letter/"
       ],
       "emittedAsLink": true
     },
@@ -1902,7 +2004,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/adverse-action-notice/"
@@ -1914,7 +2016,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/debt-validation-letter/"
@@ -1926,7 +2028,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/debt-validation-letter/"
@@ -1938,7 +2040,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1950,7 +2052,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1962,7 +2064,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1974,10 +2076,22 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/security-deposit-demand-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.oneazcu.com/media/2989/business-loan-required-documents.pdf",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/business-loan-documents/"
       ],
       "emittedAsLink": true
     },
@@ -1986,7 +2100,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -1998,7 +2112,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2010,7 +2124,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "googlebot-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2022,7 +2136,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2034,7 +2148,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2046,7 +2160,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-16T18:36:35.707Z",
       "citedBy": [
         "/privacy/"
@@ -2058,7 +2172,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2070,7 +2184,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2082,7 +2196,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2094,7 +2208,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2106,7 +2220,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2118,7 +2232,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2130,7 +2244,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2142,7 +2256,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2154,7 +2268,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2166,7 +2280,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2178,7 +2292,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2190,7 +2304,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2202,11 +2316,10 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/business-funding-prep-kit/",
-        "/business-funding/documents-for-llc/",
         "/business-loan-documents/",
         "/sba-loan-checklist/",
         "/tools/business-funding-document-checklist/"
@@ -2218,7 +2331,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2230,7 +2343,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2242,12 +2355,10 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-10-09T04:17:11.531Z",
       "citedBy": [
         "/609-dispute-letter/",
-        "/documents-needed-for-car-loan/",
-        "/goodwill-letter-credit/",
         "/goodwill-letter-to-remove-late-payment/",
         "/how-to-get-approved-for-an-apartment/",
         "/letter-of-explanation/credit/",
@@ -2262,22 +2373,32 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-23T22:44:39.166Z",
-      "citedBy": [
-        "/questions/is-sky-blue-credit-repair-worth-it/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.spartannc.com/rental-application-guidelines",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.ssa.gov/manage-benefits/get-benefit-letter",
+      "classification": "crawler_blocked",
+      "httpStatus": 403,
+      "evidence": "browser=403 googlebot=403",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/how-to-get-approved-for-an-apartment/"
       ],
       "emittedAsLink": true
     },
@@ -2286,11 +2407,10 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
-        "/amazon/proof-of-income-self-employed/",
-        "/proof-of-employment-letter/"
+        "/amazon/proof-of-income-self-employed/"
       ],
       "emittedAsLink": true
     },
@@ -2299,7 +2419,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2308,10 +2428,10 @@
     },
     {
       "url": "https://www.sunflowerbank.com/getContentAsset/b4630254-3270-4430-a26b-05d0348706b3/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/Sunflower-Bank-Home-Loan-Document-Checklist?language=en-US",
-      "classification": "live",
-      "httpStatus": 200,
-      "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "classification": "crawler_blocked",
+      "httpStatus": 403,
+      "evidence": "browser=403 googlebot=403",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2323,7 +2443,7 @@
       "classification": "dead",
       "httpStatus": 404,
       "evidence": "browser=404 googlebot=404",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [],
       "emittedAsLink": false
@@ -2333,10 +2453,9 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-12-19T17:55:45.769Z",
       "citedBy": [
-        "/questions/how-much-does-credit-repair-cost/",
         "/the-credit-people-promo-code/"
       ],
       "emittedAsLink": true
@@ -2346,7 +2465,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2358,7 +2477,7 @@
       "classification": "crawler_blocked",
       "httpStatus": 403,
       "evidence": "browser=403 googlebot=403",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-10T20:58:20.845Z",
       "citedBy": [
         "/letter-writing-studio/",
@@ -2371,7 +2490,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2383,7 +2502,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2395,21 +2514,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-11-17T11:16:50.691Z",
-      "citedBy": [
-        "/questions/are-credit-repair-people-scams/",
-        "/questions/diy-credit-repair-kit/",
-        "/questions/is-paying-for-credit-repair-worth-it/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.uscis.gov/i-9",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/employment-verification-letter/",
@@ -2422,7 +2537,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2434,19 +2549,17 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
-      "citedBy": [
-        "/employment-verification-letter-template/"
-      ],
-      "emittedAsLink": true
+      "citedBy": [],
+      "emittedAsLink": false
     },
     {
       "url": "https://www.va.gov/find-forms/about-form-26-8497/",
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/amazon/employment-verification-letter/",
@@ -2459,7 +2572,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2471,7 +2584,7 @@
       "classification": "live",
       "httpStatus": 200,
       "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
@@ -2480,14 +2593,56 @@
     },
     {
       "url": "https://yourhome.fanniemae.com/buy/home-loan-documents",
-      "classification": "live",
-      "httpStatus": 200,
-      "evidence": "browser-ua",
-      "checkedAt": "2026-12-22T17:58:15.255Z",
+      "classification": "crawler_blocked",
+      "httpStatus": 403,
+      "evidence": "browser=403 googlebot=403",
+      "checkedAt": "2026-12-23T00:35:03.544Z",
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/letter-of-explanation/large-deposit/",
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-im-sued-by-a-debt-collector-or-creditor-en-334/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:25:21.000Z",
+      "firstSeenAt": "2026-12-23T03:25:21.000Z",
+      "citedBy": [],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://selfhelp.courts.ca.gov/debt-lawsuits/respond",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T04:10:00.000Z",
+      "firstSeenAt": "2026-12-23T04:10:00.000Z",
+      "citedBy": [],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.usa.gov/legal-aid",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:25:21.000Z",
+      "firstSeenAt": "2026-12-23T03:25:21.000Z",
+      "citedBy": [],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-if-i-disagree-with-the-results-of-my-credit-report-dispute-en-1327/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:20:44.000Z",
+      "firstSeenAt": "2026-12-23T03:20:44.000Z",
+      "citedBy": [
+        "/credit-dispute-letter/"
       ],
       "emittedAsLink": true
     }
