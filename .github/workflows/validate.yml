@@ -36,7 +36,7 @@ jobs:
         # tests/workflows ran nowhere until 23 Nov 2026, so the tracer's own
         # rules (one Node pin from .nvmrc, scripts resolved per package) were
         # unguarded. Offline, under a second.
-        run: node --test tests/workflows/*.test.mjs
+        run: node --test tests/workflows/*.test.mjs tests/seo/*.test.mjs
       - name: Run canonical severity-aware validator registry
         # No `npm run build` step ahead of this. There used to be one, and it is
         # the reason the 2026-09-02 daily failures were invisible until they

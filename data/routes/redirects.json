@@ -337,7 +337,7 @@
     },
     {
       "source": "/blog/what-should-i-know-about-car-loan-checklist",
-      "destination": "/car-loan-checklist",
+      "destination": "/auto-loan-documents",
       "statusCode": 301,
       "preserveQuery": true,
       "reason": "Consolidate templated generated answer into the canonical matching page",
@@ -355,7 +355,7 @@
     },
     {
       "source": "/blog/what-should-i-know-about-documents-needed-for-a-car-loan",
-      "destination": "/documents-needed-for-car-loan",
+      "destination": "/auto-loan-documents",
       "statusCode": 301,
       "preserveQuery": true,
       "reason": "Consolidate templated generated answer into the canonical matching page",
@@ -472,7 +472,7 @@
     },
     {
       "source": "/blog/what-should-i-know-about-mortgage-checklist",
-      "destination": "/mortgage-checklist",
+      "destination": "/mortgage-document-checklist",
       "statusCode": 301,
       "preserveQuery": true,
       "reason": "Consolidate templated generated answer into the canonical matching page",
@@ -769,7 +769,7 @@
     },
     {
       "source": "/templates/income/self-employed-proof-of-income",
-      "destination": "/proof-of-income/self-employed",
+      "destination": "/proof-of-income-letter",
       "statusCode": 301,
       "preserveQuery": true,
       "reason": "Thin page (0 impressions, under 600 words) folded into its hub",
@@ -778,7 +778,7 @@
     },
     {
       "source": "/templates/letters/address-history-explanation",
-      "destination": "/letter-of-explanation/address-history",
+      "destination": "/letter-of-explanation",
       "statusCode": 301,
       "preserveQuery": true,
       "reason": "Thin page (0 impressions, under 600 words) folded into its hub",
@@ -787,7 +787,7 @@
     },
     {
       "source": "/templates/letters/bank-statement-deposit-explanation",
-      "destination": "/letter-of-explanation/bank-statement-deposits",
+      "destination": "/letter-of-explanation",
       "statusCode": 301,
       "preserveQuery": true,
       "reason": "Thin page (0 impressions, under 600 words) folded into its hub",
@@ -805,12 +805,426 @@
     },
     {
       "source": "/templates/rental/rental-application-cover-letter",
-      "destination": "/rental-application/cover-letter",
+      "destination": "/rental-application-letter",
       "statusCode": 301,
       "preserveQuery": true,
       "reason": "Thin page (0 impressions, under 600 words) folded into its hub",
       "createdAt": "2026-10-26",
       "owner": "consolidation_brief_3_2026_10_25"
+    },
+    {
+      "source": "/mortgage-checklist",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/goodwill-letter-credit",
+      "destination": "/goodwill-letter-to-remove-late-payment",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/equifax-dispute-address",
+      "destination": "/credit-bureau-dispute-addresses",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/experian-dispute-address",
+      "destination": "/credit-bureau-dispute-addresses",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/transunion-dispute-address",
+      "destination": "/credit-bureau-dispute-addresses",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/letter-of-explanation/income-change",
+      "destination": "/letter-of-explanation",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/letter-of-explanation/address-history",
+      "destination": "/letter-of-explanation",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/letter-of-explanation/bank-statement-deposits",
+      "destination": "/letter-of-explanation",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/letter-of-explanation/template",
+      "destination": "/letter-of-explanation/sample",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/proof-of-income/self-employed",
+      "destination": "/proof-of-income-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/auto-loan/income-verification",
+      "destination": "/auto-loan-documents",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/documents-needed-for-car-loan",
+      "destination": "/auto-loan-documents",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/car-loan-checklist",
+      "destination": "/auto-loan-documents",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/business-funding/documents-for-llc",
+      "destination": "/business-loan-documents",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/rental-application/cover-letter",
+      "destination": "/rental-application-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/employment-verification-letter-template",
+      "destination": "/employment-verification-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/proof-of-employment-letter",
+      "destination": "/employment-verification-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_consolidation"
+    },
+    {
+      "source": "/questions/what-documents-do-mortgage-lenders-require",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/mortgage-loan-documents-checklist",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/home-loan-documents-checklist",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/mortgage-loan-documents-list",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/what-documents-need-for-mortgage-loan",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/mortgage-checklist",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/home-loan-documents-required-for-self-employed",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/list-of-documents-needed-for-home-loan-application",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/what-paperwork-is-needed-for-a-mortgage",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/mortgage-loan-processing-checklist-template",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/documents-required-for-home-mortgage-loan",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/mortgage-processing-checklist-pdf",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/mortgage-pre-approval-documents-checklist",
+      "destination": "/mortgage-document-checklist",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/how-to-get-approved-for-apartment-self-employed",
+      "destination": "/how-to-get-approved-for-an-apartment",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/how-to-get-approved-for-apartment-with-no-rental-history",
+      "destination": "/how-to-get-approved-for-an-apartment",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/how-to-get-approved-for-apartment-with-no-job",
+      "destination": "/how-to-get-approved-for-an-apartment",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/how-to-get-approved-for-apartment-with-low-credit-score",
+      "destination": "/how-to-get-approved-for-an-apartment",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/what-do-apartment-applications-ask-for",
+      "destination": "/how-to-get-approved-for-an-apartment",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/how-to-write-an-employment-verification-letter",
+      "destination": "/employment-verification-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/letter-verifying-employment-sample",
+      "destination": "/employment-verification-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/what-does-a-verification-of-employment-letter-look-like",
+      "destination": "/employment-verification-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/letter-confirming-employment-template",
+      "destination": "/employment-verification-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/how-to-send-letters-to-credit-bureaus",
+      "destination": "/credit-bureau-dispute-addresses",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/how-to-dispute-a-credit-report-error",
+      "destination": "/credit-dispute-letter",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/what-is-a-goodwill-credit-adjustment",
+      "destination": "/goodwill-letter-to-remove-late-payment",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/is-paying-for-credit-repair-worth-it",
+      "destination": "/questions/how-much-does-credit-repair-cost",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/is-sky-blue-credit-repair-worth-it",
+      "destination": "/questions/how-much-does-credit-repair-cost",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/are-credit-repair-people-scams",
+      "destination": "/questions/how-much-does-credit-repair-cost",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
+    },
+    {
+      "source": "/questions/diy-credit-repair-kit",
+      "destination": "/questions/how-much-does-credit-repair-cost",
+      "statusCode": 301,
+      "preserveQuery": true,
+      "reason": "Two pages competed for one question; merged into the page that answers it",
+      "createdAt": "2026-12-22",
+      "owner": "search_loop"
     }
   ]
 }

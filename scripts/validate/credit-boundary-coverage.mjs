@@ -148,7 +148,7 @@ const builtWithBlock = new Set();
     if (!html.includes("data-boundary-block")) missing.push(clean);
     else { distChecked += 1; builtWithBlock.add(clean); }
   }
-  for (const named of ["/", "/credit-letter-kit", "/letter-writing-studio", "/609-dispute-letter", "/goodwill-letter-credit", "/the-bureau-answered"]) {
+  for (const named of ["/", "/credit-letter-kit", "/letter-writing-studio", "/609-dispute-letter", "/goodwill-letter-to-remove-late-payment", "/the-bureau-answered"]) {
     if (!builtWithBlock.has(named)) throw new Error(`[credit-boundary] R-ADV-13 sweep did not reach ${named}; the credit pages it must cover were not built or were excluded`);
   }
   if (missingRAdv13.length) throw new Error(`[credit-boundary] ${missingRAdv13.length} built page(s) missing the R-ADV-13 line "${R_ADV_13_LINE}": ${missingRAdv13.slice(0, 10).join(", ")}`);

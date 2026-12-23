@@ -161,7 +161,7 @@ export const footerGroups = [
         "Apartment Approval Guide"
       ],
       [
-        "/documents-needed-for-car-loan",
+        "/auto-loan-documents",
         "Auto Loan Documents"
       ],
       [
@@ -554,6 +554,13 @@ export const routeFamilyCopy = {
 };
 
 const manualRouteCopy = {
+  "/questions/how-much-does-credit-repair-cost": {
+    "heading": "Should You Pay for Credit Repair or Do It Yourself?",
+    "lead": "Disputing a credit report error yourself is free. See what monthly companies charge and how to do it yourself.",
+    "shortAnswer": "Start by doing it yourself: disputing an error is free. ApprovalPrep is not a credit repair company and does not contact bureaus or creditors for you.",
+    "primaryCta": "Draft free in the Letter Studio",
+    "secondaryCta": "Get DIY credit letters"
+  },
   // Section indexes for the three route families that publish children under a
   // URL prefix - tools, templates and public_reports in route_manifest.json -
   // and previously had nothing at the prefix itself.
@@ -1461,98 +1468,6 @@ const manualRouteCopy = {
     ],
     "noindexCtaAllowed": false
   },
-  "/car-loan-checklist": {
-    "heading": "Car Loan Checklist",
-    "lead": "A car loan checklist to work through before preapproval: identity, income, residence, insurance, and down payment records, gathered before the dealer asks.",
-    "shortAnswer": "This checklist is what a lender wants to see before giving a preapproval you can take to a dealership. Get the preapproval before you shop, so you are negotiating the vehicle price rather than a monthly payment.",
-    "primaryCta": "Get the checklist",
-    "secondaryCta": "Compare kits",
-    "whoFor": [
-      "You want a single checklist to tick off before you apply for a car loan.",
-      "You are buying from a private seller and need to arrange financing yourself.",
-      "You are a first-time buyer and do not know what lenders ask for."
-    ],
-    "prepBrief": [
-      "Your credit report and score, checked before a lender pulls them.",
-      "A pre-approval quote from a bank or credit union to compare with dealer financing.",
-      "Your down payment in an account you can show a statement for.",
-      "For a private sale, the seller's title and a bill of sale."
-    ],
-    "reviewChecklist": [
-      "You compared at least one outside quote with the dealer's offer.",
-      "Your down payment and monthly payment fit your budget with insurance included.",
-      "Every box on the checklist has a document behind it, not a promise to bring it later."
-    ],
-    "commonMistakes": [
-      "Shopping for the car before knowing what you are approved to borrow.",
-      "Letting several lenders pull credit over many weeks instead of in one short window.",
-      "Skipping the outside quote and accepting the first financing offer."
-    ],
-    "steps": [
-      "Clarify the request or situation.",
-      "Gather real supporting documents.",
-      "Write the explanation or checklist notes in plain language.",
-      "Review for truth, tone, dates, and completeness.",
-      "Download or save the final files if using a kit.",
-      "Send the materials yourself and keep copies."
-    ],
-    "faq": [
-      { "question": "Does checking my credit before applying lower my score?", "answer": "No. Checking your own credit report is a soft inquiry and does not affect your score. A lender's application usually is a hard inquiry." }
-    ],
-    "trustSignals": [
-      "Download opens as soon as Stripe confirms payment",
-      "No account required",
-      "PDF + editable DOCX for paid kits",
-      "Self-service only"
-    ],
-    "noindexCtaAllowed": false
-  },
-  "/documents-needed-for-car-loan": {
-    "heading": "Documents Needed for a Car Loan",
-    "lead": "Which documents you need for a car loan, why a lender asks for each one, and what to bring if your income is irregular or you have recently moved.",
-    "shortAnswer": "The document list for a car loan is short: who you are, what you earn, where you live, and how the vehicle will be insured. Have a recent pay stub, your license, an insurance declaration page and a utility bill in one place before you apply.",
-    "primaryCta": "Get the checklist",
-    "secondaryCta": "Compare kits",
-    "whoFor": [
-      "A lender gave you a list of stipulations (proof of income, residence, references) and you need to clear them.",
-      "You are self-employed or paid in cash and need other ways to show income.",
-      "You are buying with a co-borrower and both of you need documents."
-    ],
-    "prepBrief": [
-      "The lender's exact stipulation list, so you answer each item.",
-      "For self-employment: the last two years of tax returns and recent bank statements.",
-      "Personal references with names and phone numbers, if the lender asks for them.",
-      "The co-borrower's ID and income proof, gathered the same way as yours."
-    ],
-    "reviewChecklist": [
-      "Every stipulation on the lender's list has a matching document.",
-      "Bank statements show every page, including blank ones, as lenders usually require.",
-      "References have agreed to take a call."
-    ],
-    "commonMistakes": [
-      "Sending documents one at a time, which restarts the review each time.",
-      "Cropping or editing bank statements, which lenders treat as altered documents.",
-      "Listing references who have not agreed to be contacted."
-    ],
-    "steps": [
-      "Clarify the request or situation.",
-      "Gather real supporting documents.",
-      "Write the explanation or checklist notes in plain language.",
-      "Review for truth, tone, dates, and completeness.",
-      "Download or save the final files if using a kit.",
-      "Send the materials yourself and keep copies."
-    ],
-    "faq": [
-      { "question": "Can I send edited or cropped bank statements?", "answer": "No. Lenders treat edited statements as altered documents. Send every page as your bank issued it. ApprovalPrep does not alter or create financial documents." }
-    ],
-    "trustSignals": [
-      "Download opens as soon as Stripe confirms payment",
-      "No account required",
-      "PDF + editable DOCX for paid kits",
-      "Self-service only"
-    ],
-    "noindexCtaAllowed": false
-  },
   "/sba-loan-checklist": {
     "heading": "SBA Loan Checklist",
     "lead": "An SBA loan checklist for small business owners: tax returns, financial statements, a debt schedule, ownership records, and a use of funds explanation.",
@@ -1636,52 +1551,6 @@ const manualRouteCopy = {
     ],
     "faq": [
       { "question": "Does ApprovalPrep review my business financials?", "answer": "No. ApprovalPrep does not review, prepare or certify financial statements. Use an accountant for that. This page helps you organise what a lender asks for." }
-    ],
-    "trustSignals": [
-      "Download opens as soon as Stripe confirms payment",
-      "No account required",
-      "PDF + editable DOCX for paid kits",
-      "Self-service only"
-    ],
-    "noindexCtaAllowed": false
-  },
-  "/mortgage-checklist": {
-    "heading": "Mortgage Checklist",
-    "lead": "A mortgage checklist for underwriting: income, assets, debts, identity, and the explanation letters underwriters often request, ready before they ask.",
-    "shortAnswer": "Mortgage underwriting works from documents, not conversations: income, assets, debts and identity, each evidenced on paper. Gather two years of returns and W-2s, 30 days of pay stubs and two months of statements for every account in play.",
-    "primaryCta": "Get the checklist",
-    "secondaryCta": "Compare kits",
-    "whoFor": [
-      "You are getting pre-approved for a mortgage and want your file complete before you make an offer.",
-      "You are buying your first home and want to know what each document is for.",
-      "You are refinancing and the lender asked for a fresh document set."
-    ],
-    "prepBrief": [
-      "Two years of W-2s or tax returns, and pay stubs covering the last 30 days.",
-      "Two months of statements for every bank and investment account, all pages.",
-      "A gift letter and the donor's proof of funds, if family is helping with the down payment.",
-      "Explanation letters ready for any large deposit, credit item or job gap."
-    ],
-    "reviewChecklist": [
-      "Large deposits on your statements are traced to their source with paperwork.",
-      "You have not opened new credit or changed jobs since pre-approval without telling your lender.",
-      "All account statements are complete and not edited."
-    ],
-    "commonMistakes": [
-      "Moving money between accounts during the loan process without a paper trail.",
-      "Opening a new credit card or financing furniture before closing.",
-      "Sending screenshots instead of full statements."
-    ],
-    "steps": [
-      "Clarify the request or situation.",
-      "Gather real supporting documents.",
-      "Write the explanation or checklist notes in plain language.",
-      "Review for truth, tone, dates, and completeness.",
-      "Download or save the final files if using a kit.",
-      "Send the materials yourself and keep copies."
-    ],
-    "faq": [
-      { "question": "Can I move money between accounts during the mortgage process?", "answer": "You can, but every transfer needs a paper trail, and the underwriter will ask about it. ApprovalPrep does not give lending advice, so ask your loan officer before large moves." }
     ],
     "trustSignals": [
       "Download opens as soon as Stripe confirms payment",
