@@ -42,7 +42,7 @@ export async function onRequestPost({ request, env }, fetchImpl = fetch, dnsFetc
   if (!(await mailDomainOk(email, dnsFetch))) return json({ ok: false, error: 'That email address cannot receive mail. Please check the part after the @.' }, 400);
   // A junk lead domain gets the usual answer, with nothing sent and nothing stored. It comes after
   // every refusal above, so a listed address is limited and refused like any other.
-  if (isBlockedLeadDomain(email, env.BLOCKED_LEAD_DOMAINS)) return json({ ok: true, emailed: true, state: 'confirm_sent' });
+  if (isBlockedLeadDomain(email, env.BLOCKED_LEAD_DOMAINS ?? '')) return json({ ok: true, emailed: true, state: 'confirm_sent' });
   const magnet = ['credit-starter', 'employment-letter'].includes(body.magnet) ? body.magnet : 'loe';
   const sent = await signUpForSample(env, email, fetchImpl, magnet);
   // state tells the page what really happened: a confirm email just sent, one sent earlier and
