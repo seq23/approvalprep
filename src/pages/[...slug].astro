@@ -19,6 +19,7 @@ import KitInside from "../components/KitInside.astro";
 import { kitMoments } from "../data/letterStudio";
 import PageCTAStack from "../components/PageCTAStack.astro";
 import KitAnswer from "../components/KitAnswer.astro";
+import FreeDisputeLetter from "../components/FreeDisputeLetter.astro";
 import priorityPages from "../../data/content/priority_pages.json";
 import productsData from "../../data/products/products.json";
 import { skuForRoute as skuForRouteOf, paidSkusFrom } from "../lib/skuForRoute.mjs";
@@ -38,7 +39,7 @@ import manifest from "../../data/routes/route_manifest.json";
 import demandCoverage from "../../data/content/demand_coverage_pages.json";
 import answerSections from "../../data/content/answer_sections.json";
 import glossary from "../../data/content/glossary.json";
-import { routeCopy, boundary, kitCount, kitPriceOf, productCards, productComparison, routeFamilyCopy, offeringCategories, offeringsForSku, productForSku } from "../data/content";
+import { routeCopy, boundary, kitCount, kitPriceOf, BUNDLE_SKU, productCards, productComparison, routeFamilyCopy, offeringCategories, offeringsForSku, productForSku } from "../data/content";
 
 export function getStaticPaths() {
   // Routes that own a dedicated page file. Astro cannot build two pages for one
@@ -106,6 +107,9 @@ const primaryCtaWithPrice = primarySku && routeProduct ? `Buy ${routeProduct.nam
 // (brand note: free step first); the kit's Buy button sits second. copy.studioSituation names it.
 const freeHref = copy.studioSituation && primarySku ? `/letter-writing-studio/?situation=${copy.studioSituation}` : "";
 const FREE_LABEL = "Draft this letter free in the Letter Studio";
+// /pricing shows its prices in the first screens; the kit cards sit far below on a phone. Every figure is a product priceLabel.
+const kitPrices = productCards.filter((p) => p.sku !== BUNDLE_SKU).map((p) => p.priceLabel).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+const priceLine = `Kits are ${kitPrices[0]} to ${kitPrices[kitPrices.length - 1]} each, paid once. The Complete Bundle is ${kitPriceOf(BUNDLE_SKU)}.`;
 // On /pricing the first button scrolls to the kits on this page; everywhere else it follows ctaHref.
 // A button that says "See the kits and prices" opens the prices.
 const heroHref = isPricing ? "#kits" : (!primarySku && /kits and prices/i.test(String(copy.primaryCta)) ? "/pricing" : internalHref(ctaHref));
@@ -136,7 +140,7 @@ const childRoutes = manifest.routes
     name alone makes a <title> under 30 characters ("Privacy Policy - ApprovalPrep")
     carries a descriptive copy.metaTitle in src/data/content.ts instead.
     the generator fits both bands; no blocking validator (removed 1 Nov 2026). */}
-<BaseLayout title={pageTitle} description={copy.lead} canonical={canonical} noindex={!route.index} ogType={isGuide || priorityEntry ? "article" : "website"}>
+<BaseLayout title={pageTitle} description={copy.lead} canonical={canonical} exactTitle={Boolean(copy.exactTitle)} noindex={!route.index} ogType={isGuide || priorityEntry ? "article" : "website"}>
   <section class={`hero shell ${isLegal ? "legal-hero" : "hero-split"}`}>
     {/* The download page leads with its own confirmation (one H1, below); the generic hero and
         its "Before you start" list are for guide and kit pages, not for a buyer who has paid. */}
@@ -145,6 +149,9 @@ const childRoutes = manifest.routes
       <h1>{pageHeading}</h1>
       <p class="lead">{copy.lead}</p>
       {familyCopy?.promise && <p class="supporting-copy">{familyCopy.promise}</p>}
+      {isPricing && <p data-price-line><strong>{priceLine}</strong></p>}
+      {/* The free letter stands above the first price (the buy button below). */}
+      {route.path === "/credit-letter-kit" && <FreeDisputeLetter />}
       {!isLegal && !isDownload && <OutcomeCTA primary={primaryCtaWithPrice} secondary={copy.secondaryCta} href={heroHref} secondaryHref={heroSecondaryHref} primarySku={primarySku} freeHref={freeHref} freeLabel={FREE_LABEL} />}
       <TrustBar signals={copy.trustSignals} />
     </div>}

@@ -4,7 +4,7 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 183,
+    "live": 184,
     "dead": 5,
     "unreachable": 9,
     "crawler_blocked": 14
@@ -875,6 +875,18 @@
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://thecreditpros.com/services/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T23:29:31.177Z",
+      "firstSeenAt": "2026-12-23T23:29:31.177Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
       ],
       "emittedAsLink": true
     },

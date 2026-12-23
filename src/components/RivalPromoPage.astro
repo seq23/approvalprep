@@ -23,6 +23,7 @@ const h1 = page.lowestMonthly
   ? `${rival} costs ${page.lowestMonthly}+/month. Dispute it yourself: free letters, or ${kit} once.`
   : `Skip the monthly fee: dispute it yourself. Free letters, or ${kit} once.`;
 const canonical = canonicalUrl(page.path);
+const title = page.title.replace("{ourPrice}", kit);
 // Lexington Law: the CFPB facts come from the live /lexington-law-alternative/ page's own record,
 // so the two pages cannot drift apart.
 const record = page.factsFromPage ? demand.pages.find((p) => p.path === page.factsFromPage) : null;
@@ -32,10 +33,11 @@ const schema = [
   ...(product ? [productSchema({ product: { sku: SKU, name: product.name, priceLabel: product.priceLabel, image: product.image }, description: product.customer_situation || page.metaDescription, url: canonicalUrl("/pricing") })] : [])
 ];
 ---
-<BaseLayout title={`${page.title} - ApprovalPrep`} description={page.metaDescription} canonical={canonical} schema={schema}>
+<BaseLayout title={title} exactTitle description={page.metaDescription} canonical={canonical} schema={schema}>
   <section class="hero shell promo-hero">
     <p class="eyebrow">{page.eyebrow}</p>
     <h1>{h1}</h1>
+    {page.underH1 && <p data-under-h1><strong>{page.underH1}</strong></p>}
     <p class="lead promo-first-line">The credit bureau must investigate an error free of charge. Draft your letter free in the Letter Studio, no account. One kit covers every letter: {kit} once.</p>
     <div class="hero-actions">
       <a class="button primary-button" href={internalHref("/letter-writing-studio/")}>Draft free in the Letter Studio</a>

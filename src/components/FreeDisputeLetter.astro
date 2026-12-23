@@ -1,0 +1,44 @@
+---
+// One whole dispute letter, free and above the first price on the Credit Letter Kit page.
+// The words are the Letter Studio's own (buildLetter): nothing legal is written here.
+import { buildLetter, letterText, SELF_HELP_LINE, TRUE_FACTS_LINE } from "../lib/letterStudioCore.mjs";
+import { internalHref } from "../lib/schema";
+import { kitPriceOf } from "../data/content";
+import catalog from "../../data/products/full_offering_catalog.json";
+import rivals from "../../data/content/rival_promo_pages.json";
+
+const SKU = "credit-letter-kit";
+const text = letterText({ ...buildLetter("credit-dispute", {}), date: "[Today's date]" });
+const price = kitPriceOf(SKU);
+const adds = (catalog.categories.find((category) => category.product_sku === SKU)?.offerings || []).map((offering) => offering.name);
+if (!adds.length) throw new Error(`no offerings listed for ${SKU}`);
+const saint = rivals.pages.find((page) => page.id === "credit-saint-promo-code");
+if (!saint?.plans.length) throw new Error("no Credit Saint price to compare with");
+---
+<div data-free-letter>
+  <h2 id="free-letter">Free credit report dispute letter</h2>
+  <p>Copy it, replace every part in [brackets], print it and mail it yourself. {TRUE_FACTS_LINE}</p>
+  <p><button type="button" class="button secondary" data-copy-letter>Copy this letter</button> <span role="status" data-copy-status></span></p>
+  <pre class="ap-sheet" data-letter-text style="white-space:pre-wrap;font-family:inherit;padding:1rem;overflow-wrap:anywhere">{text}</pre>
+  <p><a href={internalHref("/dispute-letter-checker/")}>Check your letter free</a></p>
+  <p>The free <a href={internalHref("/letter-writing-studio/?situation=credit-dispute")}>Letter Studio</a> fills in the bureau's mail address for you.</p>
+  <p class="fine">{SELF_HELP_LINE}</p>
+
+  <h2>What the {price} kit adds</h2>
+  <p>Editable letters for what comes next, paid once:</p>
+  <ul class="compact-list">{adds.map((name) => <li>{name}</li>)}</ul>
+  <p data-compare>For scale: Credit Saint's lowest plan is {saint.plans[0].price} {saint.plans[0].extra} ({saint.sourceLabel}, read {saint.readDate}). A company like that sends disputes for you. With the {price} kit you fill in, check and mail each letter yourself. <a href={internalHref(`${saint.path}/`)}>See Credit Saint's prices</a></p>
+</div>
+<script>
+  for (const root of document.querySelectorAll("[data-free-letter]")) {
+    const status = root.querySelector("[data-copy-status]")!;
+    root.querySelector("[data-copy-letter]")!.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(root.querySelector("[data-letter-text]")!.textContent || "");
+        status.textContent = "Copied. Paste it into a document.";
+      } catch {
+        status.textContent = "Your browser blocked the copy button. Press and hold the letter to select and copy it.";
+      }
+    });
+  }
+</script>

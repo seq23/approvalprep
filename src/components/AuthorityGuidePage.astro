@@ -12,7 +12,7 @@ import RecommendationSummary from "./RecommendationSummary.astro";
 import LetterGenerator from "./LetterGenerator.astro";
 import { articleSchema, breadcrumbSchema, faqSchema, howToSchema, itemListSchema, canonicalUrl, productSchema, internalHref } from "../lib/schema";
 import { isDeadOutbound } from "../lib/outbound";
-import { productForSku } from "../data/content";
+import { kitPriceOf, productForSku } from "../data/content";
 import priority from "../../data/content/priority_pages.json";
 const { page }=Astro.props;
 // Credit pages get the free credit starter instead of the letter-of-explanation sample (her yes, 7 Nov 2026).
@@ -31,6 +31,8 @@ const isEmploymentGuide = !isCreditGuide && /employment|proof-of-income|income-v
 const canonical=canonicalUrl(page.path);
 // Query alignment for a priority page (data/content/priority_pages.json).
 const aligned=priority.pages[page.path]||{};
+// A record with a seoTitle is titled and headed by it, our price filled in from the product list.
+const seoTitle=page.seoTitle?.replace("{ourPrice}",kitPriceOf(page.sku));
 const pageFaq=[...(aligned.query_faq||[]),...(page.faq||[])];
 const product=page.sku?productForSku(page.sku):null;
 const schema=[
@@ -42,8 +44,8 @@ const schema=[
   ...(product?[productSchema({product:{sku:page.sku,name:product.name,priceLabel:product.priceLabel,image:product.image},description:product.customer_situation||page.description,url:canonicalUrl("/pricing")})]:[])
 ];
 ---
-<BaseLayout title={aligned.metaTitle||`${page.title} - ApprovalPrep`} description={page.metaDescription || page.description} canonical={canonical} schema={schema}>
-<section class="hero shell hero-split"><div><p class="eyebrow">{page.eyebrow}</p><h1>{aligned.h1||page.title}</h1><p class="lead">{page.description}</p><Byline /><div class="hero-actions">{page.sku&&product?(<button class="button primary-button checkout-button" type="button" data-sku={page.sku}>{`Buy the ${product.name} — ${product.priceLabel}`}</button>):(<a class="button primary-button" href={internalHref(page.primaryHref)}>{page.primaryCta}</a>)}<a class="button secondary secondary-button" href={internalHref(page.secondaryHref)}>{page.secondaryCta}</a>{page.generator&&<a class="button secondary secondary-button" href="#generator">Jump to the free generator</a>}</div></div><RecommendationSummary variant="panel" headline="Prepare facts a reviewer can verify." statement={page.summary} /></section>
+<BaseLayout title={seoTitle||aligned.metaTitle||`${page.title} - ApprovalPrep`} exactTitle={Boolean(seoTitle)} description={page.metaDescription || page.description} canonical={canonical} schema={schema}>
+<section class="hero shell hero-split"><div><p class="eyebrow">{page.eyebrow}</p><h1>{seoTitle||aligned.h1||page.title}</h1><p class="lead">{page.description}</p><Byline /><div class="hero-actions">{page.sku&&product?(<button class="button primary-button checkout-button" type="button" data-sku={page.sku}>{`Buy the ${product.name} — ${product.priceLabel}`}</button>):(<a class="button primary-button" href={internalHref(page.primaryHref)}>{page.primaryCta}</a>)}<a class="button secondary secondary-button" href={internalHref(page.secondaryHref)}>{page.secondaryCta}</a>{page.generator&&<a class="button secondary secondary-button" href="#generator">Jump to the free generator</a>}</div></div><RecommendationSummary variant="panel" headline="Prepare facts a reviewer can verify." statement={page.summary} /></section>
 <KitAnswer path={page.path} />
 {page.definition&&(
 <section class="band"><div class="shell"><article class="card citation-definition" data-content-block="definition_callout"><p class="eyebrow">{page.definitionLabel||"Definition"}</p><p><strong>{page.definition}</strong></p>{page.definitionDetail&&<p>{page.definitionDetail}</p>}</article></div></section>

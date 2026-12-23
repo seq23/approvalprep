@@ -25,6 +25,83 @@ const jsonLd = (html) => [...html.matchAll(/<script[^>]*application\/ld\+json[^>
 const types = (node) => [].concat(node?.["@type"] ?? []).map(String);
 const amounts = (s) => [...s.matchAll(/\$\s?\d+(?:,\d{3})*(?:\.\d+)?/g)].map((m) => m[0].replace(/\s/g, ""));
 
+const TITLE_MAX = 60;
+const titleOf = (html) => textOf((html.match(/<title>([\s\S]*?)<\/title>/i) || [, ""])[1]);
+const h1Of = (html) => textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ""])[1]);
+
+// The pages people reach from search (23 Dec 2026): what each title, H1 and first screen must still do.
+export function checkRankPages({ read, kit, quoted = [], todayMs }) {
+  const out = [];
+  const need = (ok, message) => { if (!ok) out.push(message); };
+  const page = (path) => { const html = read(`${path}${path ? "/" : ""}index.html`); if (html == null) out.push(`/${path}: not in the build`); return html; };
+  const searched = (path, html, title, h1) => {
+    const t = titleOf(html);
+    for (const word of title) need(t.toLowerCase().includes(word.toLowerCase()), `/${path}: title lacks "${word}": "${t}"`);
+    need(t.length <= TITLE_MAX, `/${path}: title is ${t.length} characters: "${t}"`);
+    for (const word of h1) need(h1Of(html).toLowerCase().includes(word.toLowerCase()), `/${path}: H1 lacks "${word}": "${h1Of(html)}"`);
+  };
+
+  const kitPage = page("credit-letter-kit");
+  if (kitPage) {
+    searched("credit-letter-kit", kitPage, ["Credit Dispute Letter Template", kit], ["Credit dispute letter template", "free"]);
+    const main = mainOf(kitPage);
+    const letter = main.match(/<pre[^>]*data-letter-text[^>]*>([\s\S]*?)<\/pre>/i);
+    const text = letter ? decode(letter[1]) : "";
+    need(/Re: Dispute/.test(text) && /Sincerely,/.test(text) && /\[Your full name\]/.test(text), "/credit-letter-kit: the whole free letter is not on the page");
+    need(letter && !amounts(textOf(main.slice(0, main.indexOf(letter[0]) + letter[0].length))).length, "/credit-letter-kit: a price stands above the free letter");
+    need(main.includes('href="/dispute-letter-checker/"'), "/credit-letter-kit: no link to the letter checker");
+  }
+
+  const lex = page("lexington-law-alternative");
+  if (lex) searched("lexington-law-alternative", lex, ["Lexington Law Alternative", kit], ["Lexington Law Alternative"]);
+
+  const costPath = "questions/how-much-does-credit-repair-cost";
+  const cost = page(costPath);
+  if (cost) {
+    searched(costPath, cost, ["How Much Does Credit Repair Cost"], ["How Much Does Credit Repair Cost"]);
+    const rows = [...cost.matchAll(/<(li|tr)\b[^>]*>[\s\S]*?<\/\1>/gi)].map((m) => m[0]);
+    for (const q of quoted.filter((q) => isFresh(q, todayMs))) need(rows.some((r) => r.includes(`href="${q.sourceUrl}"`) && textOf(r).includes(q.rival.replace(/^The /, "")) && amounts(textOf(r)).length), `/${costPath}: no priced, linked row for ${q.rival}`);
+    need(cost.includes('href="/dispute-letter-checker/"'), `/${costPath}: no link to the letter checker`);
+  }
+
+  const home = page("");
+  if (home) {
+    const line = (home.match(/<p[^>]*data-compare-line[^>]*>([\s\S]*?)<\/p>/i) || [, ""])[1];
+    for (const href of ["/credit-saint-promo-code/", "/the-credit-people-promo-code/", "/lexington-law-promo-code/", "/dispute-letter-checker/"]) need(line.includes(`href="${href}"`), `home page: the comparing-prices line lacks a link to ${href}`);
+  }
+
+  const pricing = page("pricing");
+  if (pricing) {
+    const line = textOf((pricing.match(/<p[^>]*data-price-line[^>]*>([\s\S]*?)<\/p>/i) || [, ""])[1]);
+    need(/Kits are \$\d+ to \$\d+ each, paid once\. The Complete Bundle is \$\d+\./.test(line), `/pricing: the price line by the heading is missing or broken: "${line}"`);
+  }
+  return out;
+}
+
+// Each check above, on the real page broken exactly its way.
+function selfTestRank(good) {
+  const cases = [
+    ["kit title loses the search", "credit-letter-kit/index.html", (h) => h.replace(/<title>[\s\S]*?<\/title>/, "<title>Credit Letter Kit</title>"), /title lacks "Credit Dispute/],
+    ["kit H1 loses the search", "credit-letter-kit/index.html", (h) => h.replace(/<h1([^>]*)>[\s\S]*?<\/h1>/, "<h1$1>Credit letter kit</h1>"), /H1 lacks/],
+    ["free letter removed", "credit-letter-kit/index.html", (h) => h.replace(/<pre[^>]*data-letter-text[\s\S]*?<\/pre>/, ""), /whole free letter/],
+    ["free letter cut short", "credit-letter-kit/index.html", (h) => h.replace("Sincerely,", ""), /whole free letter/],
+    ["a price above the free letter", "credit-letter-kit/index.html", (h) => h.replace("<pre", "<p>Only $19.</p><pre"), /price stands above/],
+    ["kit page loses the checker link", "credit-letter-kit/index.html", (h) => h.split('href="/dispute-letter-checker/"').join('href="/"'), /letter checker/],
+    ["Lexington alternative title changes", "lexington-law-alternative/index.html", (h) => h.replace(/<title>[\s\S]*?<\/title>/, "<title>Lexington Law Alternative</title>"), /title lacks/],
+    ["a search title too long", "lexington-law-alternative/index.html", (h) => h.replace("</title>", " and a very long tail of extra words</title>"), /characters/],
+    ["cost H1 changes", "questions/how-much-does-credit-repair-cost/index.html", (h) => h.replace(/<h1([^>]*)>[\s\S]*?<\/h1>/, "<h1$1>Prices</h1>"), /H1 lacks/],
+    ["cost rows gone", "questions/how-much-does-credit-repair-cost/index.html", (h) => h.replace(/<li\b[\s\S]*?<\/li>/g, ""), /no priced, linked row/],
+    ["home compare line gone", "index.html", (h) => h.replace(/<p[^>]*data-compare-line[\s\S]*?<\/p>/, ""), /comparing-prices line/],
+    ["pricing line prints nothing", "pricing/index.html", (h) => h.replace(/Kits are \$\d+ to \$\d+/, "Kits are undefined to undefined"), /price line/]
+  ];
+  const stillGreen = [];
+  for (const [name, rel, mutate, expect] of cases) {
+    const failures = checkRankPages({ ...good, read: (r) => (r === rel ? mutate(good.read(r)) : good.read(r)) });
+    if (!failures.some((f) => expect.test(f))) stillGreen.push(`${name} (expected ${expect}; saw ${failures[0] || "no failure"})`);
+  }
+  return { cases: cases.length, stillGreen };
+}
+
 // Returns a list of failure strings for one built page.
 export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
   const out = [];
@@ -42,6 +119,20 @@ export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
     const monthly = page.plans.filter((p) => /month/.test(p.price)).map((p) => Number(amounts(p.price)[0].replace(/[$,]/g, "")));
     if (!monthly.length || Math.min(...monthly) !== Number(page.lowestMonthly.replace(/[$,]/g, ""))) out.push(`${where}: lowestMonthly ${page.lowestMonthly} is not the lowest monthly plan in the data`);
   } else if (amounts(h1).some((a) => a !== kit)) out.push(`${where}: H1 quotes a rival figure with no read price: "${h1}"`);
+
+  // the search title names the rival, the promo code search, the read monthly price and our one-time price
+  const title = titleOf(html);
+  for (const need of [page.rival, "Promo Code?", kit, ...(page.lowestMonthly ? [`${page.lowestMonthly}/mo`] : [])]) if (!title.includes(need)) out.push(`${where}: title lacks "${need}": "${title}"`);
+  if (title.length > TITLE_MAX) out.push(`${where}: title is ${title.length} characters (search shows about ${TITLE_MAX}): "${title}"`);
+
+  // Credit Saint: the first bill is said directly under the H1, with the read figures
+  if (page.id === "credit-saint-promo-code") {
+    const under = html.match(/<\/h1>\s*<p[^>]*data-under-h1[^>]*>([\s\S]*?)<\/p>/i);
+    const said = under ? amounts(textOf(under[1])) : [];
+    const lowest = page.plans.find((p) => amounts(p.price)[0] === page.lowestMonthly);
+    const want = lowest ? [page.lowestMonthly, ...amounts(lowest.extra)] : [];
+    if (!want.length || want.some((a) => !said.includes(a))) out.push(`${where}: the line directly under the H1 must say the first bill (${want.join(" and ") || "no read figures"}), saw ${said.join(" ") || "no line"}`);
+  }
 
   // 2. the small line, in the first screen
   const small = html.match(/<p[^>]*data-promo-small-line[^>]*>([\s\S]*?)<\/p>/i);
@@ -150,7 +241,10 @@ function selfTest(pages, kit, todayMs, cfpbAmounts, good) {
     ["outcome promise", credit, (h) => h.replace("</main>", "<p>We help you improve your credit.</p></main>"), /outcome wording/],
     ["score claim", credit, (h) => h.replace("</main>", "<p>See your score go up.</p></main>"), /outcome wording/],
     ["CFPB source link removed", lex, (h) => h.split("https://www.consumerfinance.gov/").join("https://example.com/"), /CFPB facts lack/],
-    ["boundary line removed", credit, (h) => h.split("We do not contact bureaus or creditors for you.").join(""), /boundary line/]
+    ["boundary line removed", credit, (h) => h.split("We do not contact bureaus or creditors for you.").join(""), /boundary line/],
+    ["title loses the rival's monthly price", credit, (h) => h.replace(/<title>[\s\S]*?<\/title>/, `<title>${credit.rival} Promo Code? vs ${kit} Once</title>`), /title lacks/],
+    ["title too long", credit, (h) => h.replace("</title>", " and a very long tail of extra words</title>"), /characters/],
+    ["first bill line removed", credit, (h) => h.replace(/<p[^>]*data-under-h1[\s\S]*?<\/p>/, ""), /under the H1/]
   ];
   const stillGreen = [];
   for (const [name, page, mutate, expect] of cases) {
@@ -202,7 +296,12 @@ if (isMain) {
   if (!home.includes("$109.99")) failures.push("home page: Credit Saint rows omit the $109.99 plan");
   if (!homeRaw.includes('href="https://www.creditsaint.com/packages/"')) failures.push("home page: Credit Saint rows do not link its packages page");
   const dates = new Set([...home.matchAll(/Credit Saint[^]{0,260}?read (?:it on )?(\d{1,2} \w+ 20\d\d)/g)].map((m) => m[1]));
-  if (dates.size !== 1 || ![...dates][0].endsWith("December 2026")) failures.push(`home page: Credit Saint read dates are ${[...dates].join(", ") || "none"} (want one, 19 December 2026)`);
+  if (dates.size !== 1 || ![...dates][0].endsWith("December 2026")) failures.push(`home page: Credit Saint read dates are ${[...dates].join(", ") || "none"} (want one December 2026 date)`);
+
+  const rank = { read, kit, quoted: JSON.parse(raw).quoted, todayMs };
+  failures.push(...checkRankPages(rank));
+  const rankTest = selfTestRank(rank);
+  if (rankTest.stillGreen.length) failures.push(...rankTest.stillGreen.map((s) => `self-test: check stayed green: ${s}`));
 
   // the checks themselves go red on the exact failure they claim to catch
   const good = { credit: read("credit-saint-promo-code/index.html"), lex: read("lexington-law-promo-code/index.html") };
@@ -210,5 +309,5 @@ if (isMain) {
   if (t.stillGreen.length) failures.push(...t.stillGreen.map((s) => `self-test: check stayed green: ${s}`));
 
   if (failures.length) fail(`[rival-promo-pages] FAIL (${failures.length}):\n- ${failures.slice(0, 12).join("\n- ")}`);
-  console.log(`[rival-promo-pages] OK pages=${pages.length} self-test-cases=${t.cases}`);
+  console.log(`[rival-promo-pages] OK pages=${pages.length} self-test-cases=${t.cases + rankTest.cases}`);
 }
