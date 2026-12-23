@@ -207,6 +207,9 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     await s.press(BUY);
     assert.equal(s.message(), outcome.UNKNOWN_LINE);
     assert.equal(s.buy()?.props.disabled, true, 'she cannot pay twice');
+    const shown = s.render();
+    const alert = shown.findIndex(n => n.type === 'Text' && n.props.accessibilityRole === 'alert');
+    assert.ok(alert >= 0 && alert < shown.findIndex(n => n.type === 'Button' && BUY.test(n.props.label)), 'the reason sits above the greyed button');
     await s.press('Restore purchase');
     assert.equal(s.message(), outcome.NOT_CHECKED_LINE);
     assert.equal(s.buy()?.props.disabled, true, 'a Restore that failed is not an answer');
