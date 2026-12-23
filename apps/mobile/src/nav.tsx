@@ -26,7 +26,8 @@ export function openFrom(from: string, pathname: string, params: Record<string, 
 function HeaderButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label.replace(/[←✕]\s*/, '')} onPress={onPress} hitSlop={8}
-      style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', paddingRight: 12 }}>
+      // iOS and Android inset header buttons themselves; the web build does not.
+      style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', paddingRight: 12, paddingLeft: Platform.OS === 'web' ? 16 : 0 }}>
       <Text style={[type.button, { color: color.carbon }]}>{label}</Text>
     </Pressable>
   );
