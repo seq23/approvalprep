@@ -102,8 +102,17 @@ export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
   return out;
 }
 
-export function checkAll({ pages, read, kit, todayMs, cfpbAmounts }) {
-  const out = [];
+// Companies quoted without a promo page of their own (the cost page): the same age limit applies.
+export function checkQuoted(quoted, todayMs) {
+  if (!quoted?.length) return ["rival_promo_pages.json: no quoted companies (the cost page quotes Sky Blue Credit)"];
+  return quoted.flatMap((q) => {
+    const age = (todayMs - Date.parse(q.readDateIso)) / 86400000;
+    return age >= 0 && age <= MAX_AGE_DAYS ? [] : [`${q.rival}: facts were read ${q.readDate} (${Math.round(age)} days ago): re-read the company's own page and update the entry (limit ${MAX_AGE_DAYS} days)`];
+  });
+}
+
+export function checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted }) {
+  const out = checkQuoted(quoted, todayMs);
   for (const page of pages) {
     const html = read(`${page.path.replace(/^\//, "")}/index.html`);
     if (html == null) { out.push(`${page.path}: not in the build`); continue; }
@@ -160,7 +169,7 @@ if (isMain) {
   const demand = JSON.parse(fs.readFileSync("data/content/demand_coverage_pages.json", "utf8")).pages.find((p) => p.path === "/lexington-law-alternative");
   const cfpbAmounts = amounts(`${demand.definition} ${demand.definitionDetail}`);
   const todayMs = Date.now();
-  const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts });
+  const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted: JSON.parse(raw).quoted });
 
   // the data never types our own price
   if (new RegExp(kit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!\\d)").test(raw)) failures.push(`data/content/rival_promo_pages.json types our kit price ${kit}: it must come from kitPriceOf`);

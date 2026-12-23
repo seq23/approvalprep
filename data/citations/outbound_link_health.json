@@ -4,12 +4,24 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 164,
+    "live": 175,
     "dead": 5,
     "unreachable": 9,
     "crawler_blocked": 15
   },
   "links": [
+    {
+      "url": "https://ag.ny.gov/publications/residential-tenants-rights-guide",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/security-deposit-demand-letter/"
+      ],
+      "emittedAsLink": true
+    },
     {
       "url": "https://aofund.org/resource/resource-sba-7a-loan-application-checklist/",
       "classification": "live",
@@ -315,6 +327,18 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://guides.sll.texas.gov/landlord-tenant-law/security-deposits",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/security-deposit-demand-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://help.getcovered.illinois.gov/hc/en-us/articles/34582258721563-Required-documents-to-verify-information-included-on-your-application",
       "classification": "crawler_blocked",
       "httpStatus": 403,
@@ -601,6 +625,18 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://selling-guide.fanniemae.com/sel/b3-3.1-07/verbal-verification-employment",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/employment-verification-form/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://selling-guide.fanniemae.com/sel/b3-3.5-01/underwriting-factors-and-documentation-self-employed-borrower",
       "classification": "live",
       "httpStatus": 200,
@@ -662,6 +698,30 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://skybluecredit.com/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://skybluecredit.com/a-clear-guarantee/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm",
       "classification": "live",
       "httpStatus": 200,
@@ -670,6 +730,18 @@
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/security-deposit-demand-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://tdecu.org/images/compliance/tdecu-business-loan-preparation-checklist.pdf",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/business-loan-documents/"
       ],
       "emittedAsLink": true
     },
@@ -860,6 +932,18 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-credit-counselor-en-1343/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/questions/how-much-does-credit-repair-cost/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-service-en-1343/",
       "classification": "live",
       "httpStatus": 200,
@@ -984,6 +1068,20 @@
         "/rental-application-letter/",
         "/rental-verification-form/",
         "/tools/apartment-application-readiness-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-my-rental-application-is-denied-because-of-a-tenant-screening-report-en-2105/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/adverse-action-notice/",
+        "/landlord-reference-letter/",
+        "/rental-verification-form/"
       ],
       "emittedAsLink": true
     },
@@ -1780,6 +1878,30 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://www.law.cornell.edu/cfr/text/12/1006.26",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/debt-validation-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.law.cornell.edu/cfr/text/12/1006.38",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/debt-validation-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://www.law.cornell.edu/uscode/text/15/1679b",
       "classification": "live",
       "httpStatus": 200,
@@ -1931,6 +2053,18 @@
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/security-deposit-demand-letter/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.oneazcu.com/media/2989/business-loan-required-documents.pdf",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:51:18.904Z",
+      "firstSeenAt": "2026-12-23T02:51:18.904Z",
+      "citedBy": [
+        "/business-loan-documents/"
       ],
       "emittedAsLink": true
     },

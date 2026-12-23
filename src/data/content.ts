@@ -1526,7 +1526,7 @@ const manualRouteCopy = {
       "Your business is young and you need to show the lender it can repay."
     ],
     "prepBrief": [
-      "Business formation documents: articles of organisation or incorporation, and your EIN letter.",
+      "Business formation documents: articles of organization or incorporation, your operating agreement or bylaws, and your EIN letter.",
       "Business bank statements, usually for the last several months.",
       "Business and personal tax returns, and current financial statements.",
       "Any existing debts: loan statements, leases and their monthly payments."
