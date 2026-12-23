@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { followMoves, redirectTarget } from "../../src/lib/redirectTarget.mjs";
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const bare = (p) => p.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
@@ -42,4 +43,20 @@ test("the Search Loop knows every merged search is already answered", () => {
   const file = config.reserved_titles ?? config.reservedTitles ?? "";
   const reserved = new Set(file ? JSON.parse(read(file)).items.map((i) => i.title.toLowerCase()) : []);
   assert.deepEqual(merged.filter((p) => !reserved.has(p.query.toLowerCase())).map((p) => p.query), []);
+});
+
+test("a link to a merged page is written as its destination", () => {
+  const [from, to] = ["/goodwill-letter-credit", rules.find((r) => r.from === "/goodwill-letter-credit").to];
+  assert.equal(bare(redirectTarget(from)), bare(to));
+  assert.equal(bare(redirectTarget(`${from}/`)), bare(to));
+  assert.equal(redirectTarget("/pricing/"), "/pricing/");
+  // the site's one link helper resolves it
+  assert.match(read("src/lib/schema.ts"), /redirectTarget\(path\)/);
+});
+
+test("a question page's related list drops pages that were merged away", () => {
+  const out = followMoves('<ul><li><a href="/goodwill-letter-credit/">Old</a></li><li><a href="/pricing/">Kept</a></li></ul><a href="/goodwill-letter-credit/">text</a>');
+  assert.ok(!out.includes(">Old<") && out.includes(">Kept<"));
+  assert.ok(!out.includes("/goodwill-letter-credit"));
+  assert.match(read("scripts/search-loop/fold-pages.mjs"), /followMoves\(article\)/);
 });

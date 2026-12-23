@@ -5,6 +5,7 @@ import reportRegistry from "../../data/reports/public_report_registry.json";
 import editorial from "../data/editorial.json";
 import entity from "../data/entity.json";
 import reviewers from "../data/reviewers.json";
+import { redirectTarget } from "./redirectTarget.mjs";
 
 export const SITE_ORIGIN = "https://approvalprep.com";
 
@@ -30,9 +31,12 @@ export const internalHref = (input: unknown): string => {
   const value = typeof input === "string" ? input : String(input ?? "");
   if (!value.startsWith("/") || value.startsWith("//")) return value;
   const [beforeHash, ...hashRest] = value.split("#");
-  const hash = hashRest.length ? `#${hashRest.join("#")}` : "";
-  const [rawPath, ...queryRest] = beforeHash.split("?");
+  const [path, ...queryRest] = beforeHash.split("?");
   const query = queryRest.length ? `?${queryRest.join("?")}` : "";
+  // A destination may carry its own fragment; the link's own fragment wins.
+  const [rawPath, targetHash] = redirectTarget(path).split("#");
+  const fragment = hashRest.length ? hashRest.join("#") : targetHash;
+  const hash = fragment ? `#${fragment}` : "";
   const lastSegment = rawPath.split("/").pop() || "";
   if (/\.[a-z0-9]+$/i.test(lastSegment)) return value;
   const pathname = `${rawPath.replace(/\/+$/, "")}/`;
