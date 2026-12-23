@@ -86,3 +86,9 @@ a Simulator today:
 | With the Credit Letter Kit, Letter of Explanation Kit or Complete Bundle, My Letters also counts the days to a credit bureau's answer and can remind you on day 30 | Not built (needs a purchase) |
 | Already own a kit? The bundle upgrade means you never pay for it twice | Not built (needs a purchase) |
 | No account and no upload. Your answers stay on this phone | first-open (no account); "no upload" Not built (no network capture) |
+
+## Store builds
+
+`ios-store-build.yml` first runs `scripts/store-gate.sh` on Linux. It refuses, naming the files, when any file in the gate's
+`paths` differs from the last commit on main whose `gate / merge` was green, and when it cannot read that answer. To clear a
+refusal: `gh workflow run device-gate.yml --ref main`, wait for green, start the store build again. It covers iOS only.

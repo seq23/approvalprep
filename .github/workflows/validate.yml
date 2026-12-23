@@ -83,3 +83,5 @@ jobs:
         # ledger is advanced by the lane that actually publishes, the Search
         # Loop post-build (scripts/search-loop/post_build.sh), in its --accept step.
         run: npm run cadence:gate
+      - name: The store build refuses an app the iPhone test has not seen
+        run: bash scripts/store-gate.test.sh
