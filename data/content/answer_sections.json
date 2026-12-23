@@ -1,0 +1,113 @@
+{
+  "about": "Short, sourced answers for searches whose old page now 301s here (data/routes/redirects.json points at the section id). Read from the named sources on 22 December 2026.",
+  "pages": {
+    "/mortgage-document-checklist": [
+      {
+        "id": "documents",
+        "title": "Mortgage document list: what to gather",
+        "intro": "This follows the Consumer Financial Protection Bureau's list for a loan application packet. Your lender may ask for more. It cannot require these documents just to give you a Loan Estimate, and some lenders issue a pre-approval letter only on verified information, so ask which of these yours wants and when.",
+        "items": [
+          "Proof of your identity, typically a driver's license or non-driver ID",
+          "Your Social Security number",
+          "Pay stubs for the last 30 days",
+          "W-2 forms for the last two years",
+          "Signed federal tax returns for the last two years",
+          "Records of any other sources of income",
+          "Your two most recent bank statements",
+          "Down payment: investment or savings statements showing at least two months' history of ownership",
+          "Gifted down payment: a signed statement from the person giving it",
+          "Proof of a recent name change, if you had one",
+          "Your housing counseling or home buyer education certificate, if you have one"
+        ],
+        "sources": [
+          {
+            "label": "CFPB: create a loan application packet",
+            "url": "https://www.consumerfinance.gov/owning-a-home/prepare/create-a-loan-application-packet/"
+          },
+          {
+            "label": "CFPB: documents and the Loan Estimate",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-lender-make-me-provide-documents-like-my-w-2-or-pay-stub-in-order-to-give-me-a-loan-estimate-en-147/"
+          },
+          {
+            "label": "CFPB: prequalification and preapproval",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/whats-the-difference-between-a-prequalification-letter-and-a-preapproval-letter-en-127/"
+          }
+        ]
+      },
+      {
+        "id": "self-employed",
+        "title": "Home loan documents if you are self-employed",
+        "intro": "Under Fannie Mae's guide for conventional loans, anyone who owns 25% or more of a business is self-employed, and the lender generally needs a two-year history of earnings. Other loan types and lenders can ask for different things.",
+        "items": [
+          "Signed individual federal tax returns for the past two years, with all schedules, or IRS transcripts",
+          "Business tax returns as well, when the lender needs them",
+          "One year of returns can be enough only when the business has existed for five years and you have owned 25% or more of it for those five years",
+          "A year-to-date profit and loss statement is generally not required, but a lender may ask for one if you apply more than 120 days after your business's tax year ended",
+          "The identity, bank statement and down payment items in the list above"
+        ],
+        "sources": [
+          {
+            "label": "Fannie Mae Selling Guide B3-3.5-01: self-employed borrowers",
+            "url": "https://selling-guide.fanniemae.com/sel/b3-3.5-01/underwriting-factors-and-documentation-self-employed-borrower"
+          },
+          {
+            "label": "Fannie Mae Selling Guide B3-3.7-04: profit and loss statements",
+            "url": "https://selling-guide.fanniemae.com/sel/b3-3.7-04/analyzing-profit-and-loss-statements"
+          },
+          {
+            "label": "IRS: get your tax records and transcripts",
+            "url": "https://www.irs.gov/individuals/get-transcript"
+          }
+        ]
+      }
+    ],
+    "/how-to-get-approved-for-an-apartment": [
+      {
+        "id": "no-job",
+        "title": "Applying for an apartment with no job",
+        "intro": "A landlord may check your work and income history. With no paycheck to show, ask the office for its written screening criteria before you pay an application fee, and ask what it accepts instead of pay stubs. What counts is the landlord's decision.",
+        "items": [
+          "Recent bank statements that show your savings",
+          "A signed offer letter with your start date and pay, if a job is lined up",
+          "Proof of income that is not a paycheck, such as Social Security's benefit verification letter (also called a proof of income letter), a pension statement or an unemployment benefit notice",
+          "A co-signer or guarantor who meets the office's income requirement",
+          "A reference from a past landlord"
+        ],
+        "note": "If you are turned down because of a screening report, the landlord has to tell you, and you can ask the screening company for a free copy of the report within 60 days and dispute what is wrong in it.",
+        "sources": [
+          {
+            "label": "FTC: tenant background checks and your rights",
+            "url": "https://consumer.ftc.gov/articles/tenant-background-checks-and-your-rights"
+          },
+          {
+            "label": "SSA: get a benefit verification letter",
+            "url": "https://www.ssa.gov/manage-benefits/get-benefit-letter"
+          }
+        ]
+      },
+      {
+        "id": "self-employed",
+        "title": "Applying for an apartment when you are self-employed",
+        "intro": "With no employer pay stubs, bring records that show what came in and for how long. Ask the office which of these it accepts before you pay an application fee.",
+        "items": [
+          "Your signed federal tax returns for the last one or two years, or IRS transcripts",
+          "An IRS wage and income transcript, which shows the 1099s filed under your name",
+          "Recent bank statements that show your deposits",
+          "A year-to-date profit and loss statement that matches those statements",
+          "Contracts or invoices for work already booked",
+          "A co-signer or guarantor if your income is below the office's requirement"
+        ],
+        "sources": [
+          {
+            "label": "FTC: tenant background checks and your rights",
+            "url": "https://consumer.ftc.gov/articles/tenant-background-checks-and-your-rights"
+          },
+          {
+            "label": "IRS: get your tax records and transcripts",
+            "url": "https://www.irs.gov/individuals/get-transcript"
+          }
+        ]
+      }
+    ]
+  }
+}

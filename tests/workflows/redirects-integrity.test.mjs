@@ -3,7 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { followMoves, redirectTarget } from "../../src/lib/redirectTarget.mjs";
+import { fileURLToPath } from "node:url";
+import { followMoves, redirectTarget, stillOwnPage } from "../../src/lib/redirectTarget.mjs";
+// The Search Loop's own duplicate gate (installed by npm ci), not a copy of its rules.
+import { corpusFor, matchIntent } from "../../node_modules/search-loop/src/distinct.mjs";
 
 const read = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const bare = (p) => p.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
@@ -59,4 +62,53 @@ test("a question page's related list drops pages that were merged away", () => {
   assert.ok(!out.includes(">Old<") && out.includes(">Kept<"));
   assert.ok(!out.includes("/goodwill-letter-credit"));
   assert.match(read("scripts/search-loop/fold-pages.mjs"), /followMoves\(article\)/);
+});
+
+test("a redirect to a section lands on a sourced section that page renders", () => {
+  const sections = JSON.parse(read("data/content/answer_sections.json")).pages;
+  for (const source of ["home-loan-documents-required-for-self-employed", "how-to-get-approved-for-apartment-self-employed", "how-to-get-approved-for-apartment-with-no-job"]) {
+    assert.match(rules.find((r) => r.from === `/questions/${source}`).to, /\/#[a-z-]+$/, `${source} lands on a section`);
+  }
+  for (const r of rules.filter((x) => x.to.includes("#"))) {
+    const [path, id] = r.to.split("#");
+    const section = (sections[bare(path)] ?? []).find((s) => s.id === id);
+    assert.ok(path.endsWith("/") && section?.items.length && section.sources.length, `${r.from} -> ${r.to}`);
+  }
+  assert.match(read("src/pages/[...slug].astro"), /id=\{section\.id\}/);
+});
+
+test("the feed and content index never list a merged page", () => {
+  const published = JSON.parse(read("data/content/page_registry.json")).pages.filter((p) => p.status === "published_by_contract");
+  const kept = published.filter(stillOwnPage);
+  assert.ok(kept.length > 0 && kept.length < published.length, "the registry holds both kept and merged pages");
+  assert.deepEqual(kept.filter((p) => sources.has(bare(p.path))), []);
+  for (const file of ["src/pages/feed.xml.ts", "src/pages/content-index.json.ts"]) assert.match(read(file), /&& stillOwnPage\(page\)/, file);
+});
+
+test("the Search Loop's own matcher recognises every search we merged away, so it never writes one again", () => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const cfg = { ...JSON.parse(read("search-loop.config.json")), root, base_url: "https://approvalprep.com" };
+  const corpus = corpusFor(cfg, [], { pages: loop });
+  const moves = JSON.parse(read("data/routes/redirects.json")).redirects
+    .filter((e) => e.owner === "search_loop" || e.owner === "search_consolidation");
+  assert.ok(corpus.length > 0 && moves.length > 0, "nothing to compare");
+  // A Search Loop page is asked for by its own query; an older page by the words of its URL.
+  const asked = moves.map((e) => loop.find((p) => bare(p.route) === bare(e.source))?.query ?? bare(e.source).split("/").join(" ").replaceAll("-", " ").trim());
+  assert.deepEqual(asked.filter((query) => !matchIntent(cfg, query, corpus)), []);
+});
+
+test("the cost page opens with the sourced price and names both columns on every table row", () => {
+  const page = read("src/pages/questions/how-much-does-credit-repair-cost.astro");
+  const lead = page.match(/<p class="lead">.*<\/p>/)?.[0] ?? "";
+  assert.ok(lead.includes("${lowestPlans}") && lead.includes("${readDates}"), "the lead states the companies' dated prices");
+  assert.ok(lead.indexOf("${lowestPlans}") < lead.indexOf("free apart from postage"), "price comes first");
+  const table = page.match(/<table class="comparison-table ap-labelled">[\s\S]*?<\/table>/)?.[0] ?? "";
+  const cells = table.match(/<td\b[^>]*>/g) ?? [];
+  assert.ok(cells.length > 0 && cells.every((cell) => /data-label="(Do it yourself|Monthly company)"/.test(cell)), "every cell says which column it is");
+});
+
+test("the mortgage page carries its document list, the answer for the old URLs that now point at it", () => {
+  const { pages } = JSON.parse(read("data/content/answer_sections.json"));
+  const list = pages["/mortgage-document-checklist"].find((section) => section.id === "documents");
+  assert.ok(list?.items.length && list.sources.length, "a sourced document list");
 });

@@ -20,6 +20,12 @@ const canonical = canonicalUrl(PATH);
 const title = "Should You Pay for Credit Repair or Do It Yourself?";
 const description = "Disputing a credit report error yourself is free. See what monthly companies charge, what the law bars them from doing, and the five steps to do it.";
 const priced = rivals.pages.filter((p) => p.plans.length);
+// The opening answers the cost question with the dated figures; they come from the same file as the list below.
+const lowestPlans = priced
+  .map((p) => `${p.rival} at ${p.lowestMonthly} a month${p.plans[0].extra ? ` ${p.plans[0].extra}` : ""}`)
+  .join(" and ");
+const readDates = [...new Set(priced.map((p) => p.readDate))].join(" and ");
+const cheapest = priced.map((p) => p.lowestMonthly ?? "").sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))[0];
 const faq = [
   { question: "How much does credit repair cost per month?", answer: `It depends on the company and the plan. ${priced.map((p) => `${p.rival}'s own pricing page listed plans from ${p.lowestMonthly} a month when read on ${p.readDate}`).join("; ")}. Disputing an error yourself costs nothing but postage.` },
   { question: "Can a credit repair company remove accurate information?", answer: "No. The FTC says companies that promise to repair your credit can't remove true information. Accurate negative items age off; most can be reported for about seven years, and some bankruptcies for ten." },
@@ -53,11 +59,11 @@ Sincerely,
   <section class="hero shell">
     <p class="eyebrow">Before you pay a monthly fee</p>
     <h1>Should you pay a credit repair company, or do it yourself?</h1>
-    <p class="lead">Start by doing it yourself. Disputing an error on your credit report is free, and the FTC says anything a credit repair company can do legally, you can do for yourself for little or no cost. A company can take the typing off your plate, but it cannot remove information that is accurate and current.</p>
+    <p class="lead">{`Paying a company costs a monthly fee: the lowest plans on their own pricing pages, read ${readDates}, were ${lowestPlans}. Doing it yourself is free apart from postage, and the FTC says anything a credit repair company can do legally, you can do for yourself for little or no cost.`} A company can take the typing off your plate, but it cannot remove information that is accurate and current.</p>
     <Byline updated="22 December 2026" />
     <div class="hero-actions">
-      <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio ›</a>
-      <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit} ›`}</a>
+      <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a>
+      <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit}`}</a>
     </div>
     <p class="fine">No account needed for the free letter. Self-help templates. Not legal or financial advice. ApprovalPrep is not a credit repair company. We do not contact bureaus or creditors for you.</p>
   </section>
@@ -65,14 +71,14 @@ Sincerely,
   <section class="band"><div class="shell">
     <p class="eyebrow">Side by side</p>
     <h2>What you get each way</h2>
-    <div class="table-wrap"><table class="comparison-table">
+    <div class="table-wrap"><table class="comparison-table ap-labelled">
       <thead><tr><th></th><th>Do it yourself</th><th>Monthly company</th></tr></thead>
       <tbody>
-        <tr><th>Price</th><td>Free, plus postage</td><td>A monthly fee, sometimes with a first work fee</td></tr>
-        <tr><th>Who writes the letters</th><td>You</td><td>The company</td></tr>
-        <tr><th>Bureau's clock</th><td>30 days to investigate, up to 15 more in some cases</td><td>The same 30 days</td></tr>
-        <tr><th>Accurate negative items</th><td>Stay</td><td>Stay</td></tr>
-        <tr><th>Best for</th><td>A few specific errors and an evening to write</td><td>Someone who would rather pay than write and track</td></tr>
+        <tr><th scope="row">Price</th><td data-label="Do it yourself">Free, plus postage</td><td data-label="Monthly company">{`From ${cheapest} a month at the companies below, sometimes with a first work fee`}</td></tr>
+        <tr><th scope="row">Who writes the letters</th><td data-label="Do it yourself">You</td><td data-label="Monthly company">The company</td></tr>
+        <tr><th scope="row">Bureau's clock</th><td data-label="Do it yourself">30 days to investigate, up to 15 more in some cases</td><td data-label="Monthly company">The same 30 days</td></tr>
+        <tr><th scope="row">Accurate negative items</th><td data-label="Do it yourself">Stay</td><td data-label="Monthly company">Stay</td></tr>
+        <tr><th scope="row">Best for</th><td data-label="Do it yourself">A few specific errors and an evening to write</td><td data-label="Monthly company">Someone who would rather pay than write and track</td></tr>
       </tbody>
     </table></div>
   </div></section>
@@ -116,21 +122,23 @@ Sincerely,
 
   <KitInside product={product} sku={SKU} />
 
-  <section id="credit-repair-promo-code"><h2>Is there a credit repair promo code?</h2>
-    <div class="shell">
+  <div class="band"><div class="shell">
+    <section id="credit-repair-promo-code"><h2>Is there a credit repair promo code?</h2>
       <p>We don't sell codes for any credit repair company, and ApprovalPrep is not affiliated with one. What each one lists on its own page is here: <a href="/credit-saint-promo-code/">Credit Saint promo code</a>, <a href="/the-credit-people-promo-code/">The Credit People promo code</a> and <a href="/lexington-law-promo-code/">Lexington Law promo code</a>.</p>
-    </div>
-  </section>
+    </section>
+  </div></div>
 
-  <FAQBlock faq={faq} />
+  <section class="band"><div class="shell">
+    <FAQBlock faq={faq} />
+  </div></section>
 
   <section class="band"><div class="shell">
     <p class="eyebrow">Next</p>
     <h2>Write the first letter</h2>
     <p>More help: <a href="/609-dispute-letter/">what a 609 letter does and does not do</a>, <a href="/goodwill-letter-to-remove-late-payment/">goodwill letter for a late payment</a>, <a href="/credit-bureau-dispute-addresses/">where to mail each bureau</a> and <a href="/debt-validation-letter/">debt validation letter</a>.</p>
     <div class="hero-actions">
-      <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio ›</a>
-      <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit} ›`}</a>
+      <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a>
+      <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit}`}</a>
     </div>
   </div></section>
   <TrustAndBoundaryBand />

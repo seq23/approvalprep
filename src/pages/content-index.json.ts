@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import manifest from "../../data/routes/route_manifest.json";
 import generated from "../../data/content/generated_answers.json";
+import { stillOwnPage } from "../lib/redirectTarget.mjs";
 import pageRegistry from "../../data/content/page_registry.json";
 import toolRegistry from "../../data/tools/tool_registry.json";
 import templateRegistry from "../../data/templates/template_registry.json";
@@ -13,7 +14,7 @@ export const GET: APIRoute = async () => {
   // Only pages that are actually built. Listing an approval-blocked record
   // advertised /credit-dispute-letter/collections/ to crawlers and answer
   // engines as a live URL when nothing is served there.
-  const pages = pageRegistry.pages.filter((page) => page.status === "published_by_contract").map((page) => ({ type: "page_factory_record", url: canonicalUrl(page.path), title: page.title, status: page.status, risk: page.risk, primaryQuery: page.primaryQuery || null }));
+  const pages = pageRegistry.pages.filter((page) => page.status === "published_by_contract" && stillOwnPage(page)).map((page) => ({ type: "page_factory_record", url: canonicalUrl(page.path), title: page.title, status: page.status, risk: page.risk, primaryQuery: page.primaryQuery || null }));
   const tools = toolRegistry.tools.filter((tool) => tool.status === "published_by_contract").map((tool) => ({ type: "tool", url: canonicalUrl(tool.path), title: tool.title, risk: tool.risk, primaryQuery: tool.primaryQuery, targetProductSku: tool.targetProductSku }));
   const templates = templateRegistry.templates.filter((template) => template.status === "published_by_contract").map((template) => ({ type: "template", url: canonicalUrl(template.path), title: template.title, risk: template.risk, primaryQuery: template.primaryQuery, targetProductSku: template.targetProductSku }));
   const reports = reportRegistry.reports.filter((report) => report.status === "published_by_contract").map((report) => ({ type: "public_report", url: canonicalUrl(report.path), title: report.title, risk: report.risk, primaryQuery: report.primaryQuery, sourceIds: report.sourceIds }));
