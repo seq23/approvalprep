@@ -6,6 +6,7 @@ import ts from 'typescript';
 import * as kits from '../src/kit';
 import * as offers from '../src/purchases/bundleOffers';
 import * as realOffers from '../src/offers';
+import * as told from '../src/purchases/outcome';
 test('kit screen orders offers and routes options without reselling owned kits', async () => {
   for (const requested of ['credit-letter-kit', 'letter-of-explanation-kit']) {
     for (const creditKit of [false, true]) for (const explanationKit of [false, true]) for (const bundle of [false, true]) {
@@ -21,6 +22,7 @@ test('kit screen orders offers and routes options without reselling owned kits',
         if (name === 'react') return { useState: (initial: any) => { const slot = index++; if (!(slot in states)) states[slot] = initial; return [states[slot], (value: any) => { states[slot] = typeof value === 'function' ? value(states[slot]) : value; }]; }, useCallback: (cb: any) => cb };
         if (name === 'expo-router') return { useLocalSearchParams: () => ({ kit: requested }), useFocusEffect: (cb: any) => { focus = cb; }, router: { push: (route: any) => routes.push(route) } };
         if (name === 'react-native') return { Text: 'Text', Linking: {} };
+        if (name.endsWith('/outcome')) return told;
         if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
         if (name.endsWith('/theme')) return { type: {} };
         if (name.endsWith('/copy')) return { HONEST_LIMIT: 'limit', REQUEST_LINE: 'request' };
@@ -88,6 +90,7 @@ test('Restore messages survive ownership refresh even when the store is offline'
       };
       if (name === 'expo-router') return { useLocalSearchParams: () => ({}), useFocusEffect: (cb: any) => { focus = cb; }, router: {} };
       if (name === 'react-native') return { Text: 'Text', Linking: {} };
+      if (name.endsWith('/outcome')) return told;
       if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
       if (name.endsWith('/theme')) return { type: {} };
       if (name.endsWith('/copy')) return { HONEST_LIMIT: 'limit', REQUEST_LINE: 'request' };

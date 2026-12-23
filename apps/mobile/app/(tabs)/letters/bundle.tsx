@@ -1,5 +1,5 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { CANCELLED_LINE, purchaseCancelled } from '../../../src/purchases/provider';
+import { NONE_YET_LINE, NOT_SHOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
 import { useCallback, useState } from 'react';
 import { Linking, Text } from 'react-native';
 import { Button, Row, Screen, Sheet } from '../../../src/ui';
@@ -25,6 +25,7 @@ export default function Bundle() {
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState('');
+  const [standing, setStanding] = useState<Standing>(null);
   useFocusEffect(useCallback(() => {
     let active = true;
     setReady(false);
@@ -48,12 +49,14 @@ export default function Bundle() {
   // A kit she could not add without passing the bundle price is left to the upgrade.
   const kits = otherKits(local ? all : ownership, KIT_ORDER).filter(id => offersFor(ownership, id).includes(id));
   const canBuy = (KIT_SALES_ENABLED && !mock) || preview;
-  async function act(buy: boolean) {
-    if (busy) return;
+  const recorded = !local && !preview && (standing === 'paid' || ownership.bundle);
+  async function act(action: 'buy' | 'restore' | 'deliver') {
+    if (busy || (action === 'buy' && (owned || standing || !selected))) return;
     setBusy(true); setMessage('');
+    let bought = false;
     try {
       const account = await bundleAccount();
-      if (buy && selected) await account.buy(selected);
+      if (action === 'buy') { await account.buy(selected!); bought = true; }
       if (account.preview) {
         const now = await account.ownership();
         setOwnership(now);
@@ -61,15 +64,18 @@ export default function Bundle() {
         return;
       }
       // Straight after a purchase the store has already confirmed it; its own Restore is not run again.
-      const restored = await restoreBundle(buy && selected ? { restore: account.ownership, userId: account.userId } : account, installBundle);
+      // A download retry reads her purchases fresh.
+      const restored = await restoreBundle(action === 'restore' ? account : { restore: action === 'buy' ? account.ownership : account.refresh, userId: account.userId }, installBundle);
       setOwnership(await account.ownership()); setLocal(!!await bundleFile());
-      setMessage(restored ? 'Both kits and your documents are saved on this phone. Use Save or share to open the ZIP in Files.' : 'No bundle purchase was found. A previous kit purchase is restored from its kit screen.');
+      const waiting = !restored && (bought || standing === 'paid' || (action === 'deliver' && ownership.bundle));
+      setStanding(waiting ? 'paid' : null);
+      setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Both kits and your documents are saved on this phone. Use Save or share to open the ZIP in Files.' : standing === 'hold' ? NONE_YET_LINE : 'No bundle purchase was found. A previous kit purchase is restored from its kit screen.');
     } catch (error) {
-      const code = error instanceof Error ? error.message : '';
-      console.warn('Bundle restore failed', code);
-      setMessage(purchaseCancelled(error) ? CANCELLED_LINE : code === 'STORE_ACCOUNTS_NOT_READY' ? 'Purchases are not available yet.'
-        : code === 'NATIVE_DOWNLOAD_REQUIRED' ? 'Document downloads are available in the phone app. This preview cannot make purchases.'
-        : 'Your bundle could not be downloaded. Try Restore again. You do not need to buy it again.');
+      console.warn('Bundle purchase or restore failed', error instanceof Error ? error.message : '');
+      const told = await afterFailure(error, { buying: action === 'buy', confirmed: bought || standing === 'paid' || ownership.bundle, before: standing,
+        owns: async () => (await (await bundleAccount()).refresh()).bundle });
+      setStanding(told.standing);
+      setMessage(told.line);
     } finally { setBusy(false); }
   }
   return <Screen route="/letters/bundle" label="Complete ApprovalPrep Bundle" title={owned ? 'Your Complete Bundle' : `${BUNDLE_LINE}`}>
@@ -88,16 +94,20 @@ export default function Bundle() {
     {local ? <Button primary label="Save or share documents ›" onPress={() => { void shareBundle().catch(() => setMessage('The documents could not be shared. Try Restore to download them again.')); }} /> : null}
     {/* In the preview the bundle's files are opened kit by kit, from each kit's own screen. */}
     {preview && ownership.bundle ? PRODUCTS.filter(p => p.productId !== COMPLETE_BUNDLE.productId).map(p => <Row key={p.sku} title={`${p.name}: your files ›`} sub="Open the PDF guide and the Word file" onPress={() => router.push({ pathname: productRoute(p.productId).pathname, params: p.params })} />) : null}
-    {selected && !owned ? <>
-      <Button primary disabled={busy || !ready || !price || !canBuy} label={!price ? 'Store price unavailable' : isUpgrade(selected) ? upgradeLine(KIT_ORDER.length - mine.length, price, paid) : `Get the bundle, ${price} once`} onPress={() => void act(true)} />
+    {recorded ? <>
+      <Button primary disabled={busy} label={busy ? 'Downloading…' : 'Try the download again'} onPress={() => void act('deliver')} />
+      <Text style={type.sub}>You have already bought this. Do not buy it again.</Text>
+    </> : null}
+    {selected && !owned && !recorded ? <>
+      <Button primary disabled={busy || standing === 'hold' || !ready || !price || !canBuy} label={!price ? 'Store price unavailable' : isUpgrade(selected) ? upgradeLine(KIT_ORDER.length - mine.length, price, paid) : `Get the bundle, ${price} once`} onPress={() => void act('buy')} />
       <Text style={type.sub}>{PAID_ONCE_LINE}</Text>
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
     </> : null}
+    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {kits.length ? <Text style={type.sub}>Other options</Text> : null}
     {kits.map(id => <Row key={id} title={offerTitle(productName(id), prices.find(p => p.id === id)?.price)} sub={PRODUCTS.find(p => p.productId === id)?.what} onPress={() => router.push(productRoute(id))} />)}
-    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act(false)} />
-    {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
+    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
     <Button quiet label="Terms ›" onPress={() => void Linking.openURL(TERMS_URL)} />
     <Button quiet label="Privacy ›" onPress={() => void Linking.openURL(PRIVACY_URL)} />
   </Screen>;

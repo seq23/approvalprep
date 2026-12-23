@@ -1,6 +1,7 @@
 import Purchases, { type CustomerInfo, type PurchasesStoreProduct, PRODUCT_CATEGORY } from 'react-native-purchases';
 import { KIT, EXPLANATION_KIT, kitPurchaseGate } from '../kit';
 import type { Entitlement, PurchasesProvider } from './provider';
+import { marked } from './outcome';
 const entitlement = (info: CustomerInfo): Entitlement => ({ explanationKit: info.entitlements.active[EXPLANATION_KIT.productId]?.productIdentifier === EXPLANATION_KIT.productId, creditKit: info.entitlements.active[KIT.productId]?.productIdentifier === KIT.productId });
 export class RevenueCat implements PurchasesProvider {
   readonly mode = 'store';
@@ -17,7 +18,8 @@ export class RevenueCat implements PurchasesProvider {
     const gate = kitPurchaseGate();
     if (!gate.ok) throw Error(gate.stop);
     if (id !== KIT.productId && id !== EXPLANATION_KIT.productId) throw Error('STORE_PRODUCTS_MISSING');
-    return entitlement((await Purchases.purchaseStoreProduct(await this.product(id))).customerInfo);
+    const product = await this.product(id);
+    return entitlement((await marked('atStore', () => Purchases.purchaseStoreProduct(product))).customerInfo);
   }
   async restore() { return entitlement(await Purchases.restorePurchases()); }
   async userId() { return Purchases.getAppUserID(); }

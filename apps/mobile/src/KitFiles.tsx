@@ -7,7 +7,7 @@ import { Button, Sheet } from './ui';
 import { type } from './theme';
 import { FILE_LABEL, FILE_TYPES, downloadKitFiles, kitFilesOnPhone, openKitFile, type FileType } from './purchases/kitFiles';
 import { bundleAccount } from './purchases/bundleAccount';
-export function KitFiles({ sku, productId, name, primary = false }: { sku: string; productId: string; name: string; primary?: boolean }) {
+export function KitFiles({ sku, productId, name, primary = false, onSaved }: { sku: string; productId: string; name: string; primary?: boolean; onSaved?: () => void }) {
   const [files, setFiles] = useState<FileType[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -20,7 +20,7 @@ export function KitFiles({ sku, productId, name, primary = false }: { sku: strin
   async function download() {
     if (busy) return;
     setBusy(true); setMessage('');
-    try { await downloadKitFiles(sku, await bundleAccount()); setFiles(await kitFilesOnPhone(sku, productId)); setMessage('Both files are saved on this phone.'); }
+    try { await downloadKitFiles(sku, await bundleAccount()); setFiles(await kitFilesOnPhone(sku, productId)); setMessage('Both files are saved on this phone.'); onSaved?.(); }
     catch (error) {
       const code = error instanceof Error ? error.message : '';
       console.warn('Kit files download failed', code);

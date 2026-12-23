@@ -1,6 +1,7 @@
 import { phoneDatabase } from '../phoneDatabase';
 import { Platform } from 'react-native';
 import { bundlePath, validBundleKits, type BundleReceipt } from './bundleDelivery';
+import { downloadWithin } from './timed';
 /** Uses the same database/table as the kit door; each kit still has its own key. */
 export async function installBundle(receipt: BundleReceipt): Promise<void> {
   if (!validBundleKits(receipt.kits)) throw Error('BUNDLE_DOWNLOAD_UNAVAILABLE');
@@ -10,7 +11,7 @@ export async function installBundle(receipt: BundleReceipt): Promise<void> {
   const destination = `${fs.documentDirectory}ApprovalPrep-bundle-${Date.now()}.zip`;
   const previous = await bundleFile();
   let downloaded;
-  try { downloaded = await fs.downloadAsync(receipt.archiveUrl, destination); }
+  try { downloaded = await downloadWithin(fs, receipt.archiveUrl, destination); }
   catch (error) { await fs.deleteAsync(destination, { idempotent: true }); throw error; }
   const info = await fs.getInfoAsync(destination);
   if (downloaded.status !== 200 || !info.exists || info.isDirectory || info.size < 4 || !Object.entries(downloaded.headers).find(([key]) => key.toLowerCase() === 'content-type')?.[1].startsWith('application/zip')) {
