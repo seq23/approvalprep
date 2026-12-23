@@ -11,6 +11,7 @@ import { releaseHeld, gateAndReschedule } from "./refill_queue.mjs";
 
 const queue = loadQueue();
 const today = chicagoDate(process.env.PINFEED_NOW ? new Date(process.env.PINFEED_NOW) : new Date());
+if (queue.config.paused_from) { console.error(`NAMED STOP: PINTEREST_PAUSED_FROM - config.paused_from is ${queue.config.paused_from}; remove it first (docs/runbooks/pinterest-pins.md).`); process.exit(1); }
 if (!(queue.held || []).length) { console.error("NAMED STOP: NOTHING_HELD - data/pinterest/queue.json has no held pins to release."); process.exit(1); }
 const scheduled = releaseHeld(queue, today);
 await gateAndReschedule(queue, today);

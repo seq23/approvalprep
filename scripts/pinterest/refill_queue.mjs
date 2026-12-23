@@ -89,7 +89,7 @@ export function appendBatch(queue, pages, now = new Date()) {
   const prevDaySlugs = items.filter((v) => v.releaseDate === addDays(startDate, -1)).map((v) => v.slug);
   const fresh = [];
   pages.forEach((page, pageIndex) => {
-    const used = items.filter((v) => v.slug === page.slug).map((v) => Number(v.id.split("-v").pop()));
+    const used = [...items, ...(queue.held || [])].filter((v) => v.slug === page.slug).map((v) => Number(v.id.split("-v").pop()));
     const next = used.length ? Math.max(...used) + 1 : 1;
     for (let n = next; n < next + VARIANTS_PER_PAGE_PER_BATCH; n++) { const v = buildVariant(page, n, pageIndex); if (v) fresh.push(v); }
   });
@@ -370,6 +370,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const now = process.env.PINFEED_NOW ? new Date(process.env.PINFEED_NOW) : new Date();
   const today = chicagoDate(now);
   let changed = false;
+  // The owner's pause (config.paused_from): nothing is scheduled, re-dated, added or written.
+  if (queue.config.paused_from) {
+    const note = `config.paused_from is ${queue.config.paused_from}: nothing scheduled, nothing written; ${(queue.held || []).length} pin(s) wait in queue.held. Resume: docs/runbooks/pinterest-pins.md`;
+    console.log(`PINTEREST_PAUSED_FROM: ${note}`);
+    if (process.env.GITHUB_ACTIONS) console.log(`::notice title=PINTEREST_PAUSED_FROM::${note}`);
+    process.exit(0);
+  }
   if (args.has("--check")) {
     console.log(`[pinterest-refill] ${unreleasedCount(queue, now)} unreleased, threshold ${queue.config.REFILL_THRESHOLD}: ${needsRefill(queue, now) ? "REFILL DUE" : "stocked"}`);
     process.exit(0);

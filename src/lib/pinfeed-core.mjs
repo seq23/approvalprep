@@ -43,6 +43,18 @@ export function variantLink(feed, v) {
   return `${SITE}${v.path}?${feed.utm}&utm_content=${encodeURIComponent(v.id)}`;
 }
 
+/**
+ * Is this drip pin out on `today`? Its date has come, and it is not dated on or after
+ * queue.config.paused_from (YYYY-MM-DD, America/Chicago), the owner's Pinterest pause.
+ * A paused_from that is not a date releases nothing. Resume: docs/runbooks/pinterest-pins.md.
+ */
+export function isReleased(v, queue, today) {
+  if (!(v.releaseDate <= today)) return false;
+  const from = queue?.config?.paused_from;
+  if (!from) return true;
+  return /^\d{4}-\d{2}-\d{2}$/.test(from) && v.releaseDate < from;
+}
+
 /** Normalised feed entries (launch + released variants) due at `now`, newest first. */
 export function dueEntries(feed, queue, now = new Date()) {
   const today = chicagoDate(now);
@@ -51,7 +63,7 @@ export function dueEntries(feed, queue, now = new Date()) {
     guid: `approvalprep-pin-${i.slug}`, title: i.title, description: i.description,
     link: itemLink(feed, i), image: `${SITE}${pinImagePath(i.slug)}`, pubDate: i.pubDate,
   }));
-  const drip = (queue?.items || []).filter((v) => v.releaseDate <= today).map((v) => ({
+  const drip = (queue?.items || []).filter((v) => isReleased(v, queue, today)).map((v) => ({
     guid: `approvalprep-pin-${v.id}`, title: v.title, description: v.description,
     link: variantLink(feed, v), image: `${SITE}${pinImagePath(v.id)}`, pubDate: variantPubDate(v.releaseDate),
   }));
@@ -176,7 +188,7 @@ export function dueBoardEntries(feed, queue, boards, board, now = new Date()) {
     link: itemLink(feed, i), image: `${SITE}${pinImagePath(i.slug)}`, pubDate: i.pubDate,
   }));
   const drip = (queue?.items || [])
-    .filter((v) => v.releaseDate <= today && boards.inFeed(board, boards.boardFor(v.path, v.headline), v.releaseDate))
+    .filter((v) => isReleased(v, queue, today) && boards.inFeed(board, boards.boardFor(v.path, v.headline), v.releaseDate))
     .map((v) => ({
       // Paper pins carry a gated, search-led title and a finished description: used as written.
       guid: `approvalprep-pin-${v.id}`, title: v.format === "paper" || v.releaseDate < boards.SPLIT_FROM ? v.title : pinTitle(v.title, board),
