@@ -4,10 +4,10 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 160,
+    "live": 164,
     "dead": 5,
-    "unreachable": 8,
-    "crawler_blocked": 14
+    "unreachable": 9,
+    "crawler_blocked": 15
   },
   "links": [
     {
@@ -143,6 +143,18 @@
       "citedBy": [
         "/letter-writing-studio/",
         "/the-bureau-answered/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/tenant-background-checks-and-your-rights",
+      "classification": "unreachable",
+      "httpStatus": 404,
+      "evidence": "origin down: https://consumer.ftc.gov/articles/tenant-background-checks-and-your-rights answered browser=404 googlebot=403 and the origin root https://consumer.ftc.gov/ answered 404",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/how-to-get-approved-for-an-apartment/"
       ],
       "emittedAsLink": true
     },
@@ -589,6 +601,30 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://selling-guide.fanniemae.com/sel/b3-3.5-01/underwriting-factors-and-documentation-self-employed-borrower",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://selling-guide.fanniemae.com/sel/b3-3.7-04/analyzing-profit-and-loss-statements",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://selling-guide.fanniemae.com/sel/b3-4.3-04/personal-gifts",
       "classification": "live",
       "httpStatus": 200,
@@ -812,6 +848,18 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-lender-make-me-provide-documents-like-my-w-2-or-pay-stub-in-order-to-give-me-a-loan-estimate-en-147/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-service-en-1343/",
       "classification": "live",
       "httpStatus": 200,
@@ -936,6 +984,18 @@
         "/rental-application-letter/",
         "/rental-verification-form/",
         "/tools/apartment-application-readiness-checklist/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/whats-the-difference-between-a-prequalification-letter-and-a-preapproval-letter-en-127/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/mortgage-document-checklist/"
       ],
       "emittedAsLink": true
     },
@@ -2166,6 +2226,18 @@
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.ssa.gov/manage-benefits/get-benefit-letter",
+      "classification": "crawler_blocked",
+      "httpStatus": 403,
+      "evidence": "browser=403 googlebot=403",
+      "checkedAt": "2026-12-23T02:12:53.443Z",
+      "firstSeenAt": "2026-12-23T02:12:53.443Z",
+      "citedBy": [
+        "/how-to-get-approved-for-an-apartment/"
       ],
       "emittedAsLink": true
     },
