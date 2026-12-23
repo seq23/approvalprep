@@ -231,6 +231,59 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   const run = await runNurture({ PRODUCTS_DB: fakeD1() }, Date.now(), resend().fetchImpl);
   if (!/^NAMED STOP \[NO_RESEND_KEY\]/.test(run.stop ?? '')) fail('a missing Resend key did not stop by name');
 }
+// 4. A junk lead domain (the deployment's BLOCKED_LEAD_DOMAINS, never a list in this repo) gets the
+// answer a real person gets, with nothing sent and nothing stored. Unset or empty blocks nothing.
+{
+  const { onRequestPost } = await import('../../functions/api/sample.js');
+  const noSuchDomain = async () => new Response(JSON.stringify({ Status: 3 }), { status: 200 });
+  const ask = async (email, list, { db = fakeD1(), dns = dnsOk } = {}) => {
+    const { sent, fetchImpl } = resend();
+    const env = { ...envFor(db), ...(list === undefined ? {} : { BLOCKED_LEAD_DOMAINS: list }) };
+    const request = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.31' }, body: JSON.stringify({ email, consent: true }) });
+    const res = await onRequestPost({ request, env }, fetchImpl, dns);
+    let stored = 0;
+    try { stored = db.raw.prepare('SELECT COUNT(*) AS n FROM email_signups').get().n; } catch { /* no table: nothing was stored */ }
+    return { answer: `${res.status} ${await res.text()}`, sent: sent.length, stored };
+  };
+  const open = await ask('p@notexample.com', 'example.com');
+  if (open.sent !== 1 || open.stored !== 1) fail(`an unlisted domain was not signed up: ${JSON.stringify(open)}`);
+  for (const [email, list] of [['p@example.com', 'example.com'], ['P@Example.COM', ' other.test , @EXAMPLE.com '], ['p@mail.example.com', 'example.com']]) {
+    const got = await ask(email, list);
+    if (got.sent || got.stored) fail(`a listed domain was emailed or stored: ${email} ${JSON.stringify(got)}`);
+    if (got.answer !== open.answer) fail(`a listed domain got a different answer: ${got.answer}`);
+  }
+  for (const list of ['example.com;other.test', 'other.test\nexample.com', 'other.test example.com']) {
+    const got = await ask('p@example.com', list);
+    if (got.sent || got.stored) fail(`a list split by ${JSON.stringify(list)} blocked nothing`);
+  }
+  // A listed domain must answer exactly like an unlisted one when the answer is a refusal, or the
+  // refusals reveal the list.
+  {
+    const answers = async (email) => {
+      const db = fakeD1(); const got = [];
+      for (let i = 0; i < 8; i += 1) got.push((await ask(email, 'example.com', { db })).answer);
+      return got;
+    };
+    const listed = await answers('p@example.com');
+    const open8 = await answers('p@notexample.com');
+    if (!open8.at(-1).startsWith('429')) fail(`the rate limit was never reached: ${open8.at(-1)}`);
+    const codes = (all) => all.map((a) => a.slice(0, 3)).join(' ');
+    if (codes(listed) !== codes(open8)) fail(`a listed domain is limited differently: ${codes(listed)} vs ${codes(open8)}`);
+    if (listed.at(-1) !== open8.at(-1)) fail(`a listed domain over the limit got a different answer: ${listed.at(-1)}`);
+    const dead = await ask('p@mail.example.com', 'example.com', { dns: noSuchDomain });
+    const deadOpen = await ask('p@mail.notexample.com', 'example.com', { dns: noSuchDomain });
+    if (!deadOpen.answer.startsWith('400') || dead.answer !== deadOpen.answer) fail(`a listed domain with no mail server answered differently: ${dead.answer} vs ${deadOpen.answer}`);
+  }
+  // An entry with no dot must never block a whole ending.
+  for (const list of ['com', '@.com', 'other.test,com']) {
+    const got = await ask('p@example.com', list);
+    if (got.sent !== 1 || got.stored !== 1) fail(`with the setting ${JSON.stringify(list)} a real person was refused: ${JSON.stringify(got)}`);
+  }
+  for (const list of [undefined, '', ' , ']) {
+    const got = await ask('p@example.com', list);
+    if (got.sent !== 1 || got.stored !== 1) fail(`with the setting ${JSON.stringify(list)} a real person was refused: ${JSON.stringify(got)}`);
+  }
+}
 const link = await unsubscribeUrl('s', await emailHash('x@example.com'));
 if (!renderEmail(sequence()[0], link).text.includes(link)) fail('rendered email lost its unsubscribe link');
-console.log('[email-nurture] PASS (double opt-in, link scanners never confirm, outage keeps and retries once, unsubscribe wins, series, 3-day gap, stop on purchase/unsubscribe, one scheduled review ask, buyer address never stored, credit starter series, a refused send is a named stop, named stop)');
+console.log('[email-nurture] PASS (double opt-in, link scanners never confirm, outage keeps and retries once, unsubscribe wins, series, 3-day gap, stop on purchase/unsubscribe, one scheduled review ask, buyer address never stored, credit starter series, a refused send is a named stop, blocked lead domains, named stop)');
