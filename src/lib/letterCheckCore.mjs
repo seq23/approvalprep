@@ -205,7 +205,7 @@ const FLAGS = [
     types: ["dispute", "goodwill"],
     line: (s) => /\bpay[- ]for[- ]delet/i.test(s) || /\b(pay|paying|payment|settle|settling)\b[^.\n]{0,60}\b(if|in exchange|provided|on (the )?condition|as long as|once)\b[^.\n]{0,60}\b(delete|deleted|deletion|remove|removed|removal)\b/i.test(s),
     note: "An offer to pay only if the item comes off is a deal the company is free to refuse, and the reporting rules ask companies to report accurately. It also mixes two letters into one.",
-    fix: "Take the offer out of this letter. If you want to settle a debt, write to the collector on its own and get the terms in writing before you pay (CFPB).",
+    fix: "Take the offer out of this letter. If you want to settle a debt, write to the collector on its own and get the terms in writing before you pay. If the debt is old, check its age and your state’s time limit first: in some states paying part of it, or admitting you owe it, can restart the time a collector has to sue (CFPB).",
   },
   {
     id: "score-ask",

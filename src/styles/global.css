@@ -112,6 +112,8 @@ h2 { font-family: var(--font-display); letter-spacing: 0; }
 .price { font-weight: 800; font-size: 1.25rem; margin: 0; }
 .step-number { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-brand); color: var(--paper); font-weight: 800; }
 .section-block { width: 100%; }
+/* A card placed straight under <main> (no .shell) keeps the same side margins as the shell. */
+main > .section-block { width: min(1120px, calc(100% - 32px)); margin: 42px auto; }
 .final-cta { margin-top: 34px; padding: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); box-shadow: none; }
 .next-steps li { margin-bottom: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: .94rem; }
@@ -481,6 +483,3 @@ details summary { min-height: 44px; }
   .product-card .product-media, .product-card .product-how { display: none; }
 }
 .download-again .link-button { background: none; border: 0; padding: 12px 0; min-height: 44px; font: inherit; color: var(--signal-deep); text-decoration: underline; cursor: pointer; }
-
-/* Plain text link to the Android app; 44px tall for thumbs. */
-.ap-play-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; }

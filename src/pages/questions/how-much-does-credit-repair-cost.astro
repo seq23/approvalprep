@@ -11,6 +11,7 @@ import TrustAndBoundaryBand from "../../components/TrustAndBoundaryBand.astro";
 import { articleSchema, breadcrumbSchema, faqSchema, canonicalUrl, internalHref } from "../../lib/schema";
 import { kitPriceOf, productForSku } from "../../data/content";
 import rivals from "../../../data/content/rival_promo_pages.json";
+import { isFresh, quotedAnswer } from "../../components/quotedCompany.mjs";
 
 const PATH = "/questions/how-much-does-credit-repair-cost";
 const SKU = "credit-letter-kit";
@@ -20,6 +21,10 @@ const canonical = canonicalUrl(PATH);
 const title = "Should You Pay for Credit Repair or Do It Yourself?";
 const description = "Disputing a credit report error yourself is free. See what monthly companies charge, what the law bars them from doing, and the five steps to do it.";
 const priced = rivals.pages.filter((p) => p.plans.length);
+// A company people ask about by name, quoted from its own site; its dated prices drop off once the read is too old.
+const sky = rivals.quoted[0];
+const skyFresh = isFresh(sky, Date.now());
+const CFPB_SCAM = "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-credit-counselor-en-1343/";
 // The opening answers the cost question with the dated figures; they come from the same file as the list below.
 const lowestPlans = priced
   .map((p) => `${p.rival} at ${p.lowestMonthly} a month${p.plans[0].extra ? ` ${p.plans[0].extra}` : ""}`)
@@ -31,6 +36,8 @@ const faq = [
   { question: "Can a credit repair company remove accurate information?", answer: "No. The FTC says companies that promise to repair your credit can't remove true information. Accurate negative items age off; most can be reported for about seven years, and some bankruptcies for ten." },
   { question: "Can a credit repair company charge me before it does the work?", answer: "No. The Credit Repair Organizations Act bars a credit repair organization from charging or receiving money for a service before that service is fully performed. You also have until midnight of the third business day after signing to cancel the contract." },
   { question: "Do I need a company to send a dispute?", answer: "No. You can write to Equifax, Experian and TransUnion yourself, and the bureau must investigate free of charge unless it finds the dispute frivolous or irrelevant." },
+  { question: `Is ${sky.rival} worth it?`, answer: quotedAnswer(sky, Date.now()) },
+  { question: "Are credit repair companies scams?", answer: "Judge a company by what it does. The Consumer Financial Protection Bureau lists these warning signs of a credit repair scam: it pressures you to pay up front, guarantees a specific score increase, promises to remove negative information, asks you to dispute accurate information, will not explain your rights, or tells you not to contact the credit reporting companies. You can dispute errors yourself for free." },
 ];
 const schema = [
   articleSchema({ title, description, url: canonical, datePublished: "2026-11-16" }),
@@ -130,6 +137,7 @@ Sincerely,
 
   <section class="band"><div class="shell">
     <FAQBlock faq={faq} />
+    <p class="fine">Sources for the last two answers: <a href={sky.sourceUrl}>{sky.rival}: plans</a> and <a href={sky.refundUrl}>refund terms</a>{skyFresh && `, read ${sky.readDate}`} · <a href={CFPB_SCAM}>CFPB: how to tell a credit repair scam</a>, last reviewed 7 November 2023, read {sky.readDate}.</p>
   </div></section>
 
   <section class="band"><div class="shell">

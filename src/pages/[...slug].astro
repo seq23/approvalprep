@@ -193,6 +193,7 @@ const childRoutes = manifest.routes
       <p>{section.intro}</p>
       <ul class="compact-list">{section.items.map((item) => <li>{item}</li>)}</ul>
       {section.note && <p>{section.note}</p>}
+      {section.link && <p><a href={internalHref(section.link.href)}>{section.link.label}</a></p>}
       <p class="fine">Sources: {section.sources.map((source, index) => <>{index > 0 && " · "}<a href={source.url}>{source.label}</a></>)}</p>
     </div></section>
   ))}

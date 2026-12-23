@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "about": "The three '<rival> promo code' pages (panel 19 Dec 2026, her Legal call). Rival prices are quoted only as read from the rival's own pricing page on readDate and are re-read monthly: scripts/validate/rival-promo-pages.mjs fails any readDate older than 60 days. No code, discount or coupon text lives here or on the pages. Our own prices are never typed: they come from kitPriceOf in src/data/content.ts.",
+  "about": "The three '<rival> promo code' pages (panel 19 Dec 2026, her Legal call). Rival prices are quoted only as read from the rival's own pricing page on readDate and are re-read monthly: scripts/validate/rival-promo-pages.mjs fails any readDate older than 60 days. No code, discount or coupon text lives here or on the pages. Our own prices are never typed: they come from kitPriceOf in src/data/content.ts. `quoted` holds companies the cost page quotes without a promo page of their own; the same 60-day limit applies.",
   "pages": [
     {
       "id": "credit-saint-promo-code",
@@ -90,6 +90,27 @@
       "related": [
         "/lexington-law-alternative"
       ]
+    }
+  ],
+  "quoted": [
+    {
+      "rival": "Sky Blue Credit",
+      "readDate": "22 December 2026",
+      "readDateIso": "2026-12-22",
+      "sourceUrl": "https://skybluecredit.com/",
+      "sourceLabel": "Sky Blue Credit's own website",
+      "plans": [
+        "$79",
+        "$99",
+        "$129"
+      ],
+      "couplePlans": [
+        "$119",
+        "$149",
+        "$194"
+      ],
+      "refundUrl": "https://skybluecredit.com/a-clear-guarantee/",
+      "refundDays": 90
     }
   ]
 }
