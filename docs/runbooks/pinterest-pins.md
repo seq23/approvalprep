@@ -74,3 +74,28 @@ The Pinterest Refill workflow runs `npm run pinterest:release-held`: it dates ev
 from tomorrow (America/Chicago) at `PINS_PER_DAY` with the spread rule, re-runs the gate, ends
 the hold, builds, validates and pushes the queue to `main`. The first released pins appear in
 the feeds at midnight Central. It stops with `NOTHING_HELD` if there is nothing to release.
+
+## The pause (`config.paused_from`)
+
+The owner's stop on Pinterest posting. `"paused_from": "YYYY-MM-DD"` (America/Chicago) in
+`data/pinterest/queue.json` `config`:
+
+- no drip pin dated on or after that day is in the site feed or any board feed; earlier pins and
+  the launch items stay. Nothing already on Pinterest is touched;
+- the refill script and `release_held` schedule and write nothing (`PINTEREST_PAUSED_FROM`);
+- a value that is not a date releases no drip pin at all;
+- the pins that were scheduled wait in `queue.held` with no date. `validate:pinterest-drip`
+  fails if any pin keeps a date on or after `paused_from`, so removing the setting releases
+  none of them.
+
+The feed follows the deployed queue, so a change takes effect when `release.yml` has deployed it.
+
+### Resume (only when she says social posting is back on)
+
+1. Delete `config.paused_from` in a pull request and merge it. No held pin is released by this.
+2. `gh workflow enable pinterest-refill.yml -R seq23/approvalprep`
+3. Run the release command above (`release_held=true`). The held pins are dated from tomorrow at
+   `PINS_PER_DAY`, so nothing goes out in a burst.
+
+If step 3 is skipped, the daily refill adds a new batch from tomorrow at the same pace and the
+held pins stay held.

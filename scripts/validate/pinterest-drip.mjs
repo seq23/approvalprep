@@ -88,7 +88,15 @@ for (const v of items) {
   else if (v.releaseDate < cfg.FIRST_RELEASE_DATE) fail(`${label}: releaseDate ${v.releaseDate} before FIRST_RELEASE_DATE`);
 }
 
-// 11. Approval hold. Held pins: unique ids, paper format, no release date, in no feed at any clock.
+// The Pinterest pause. A pin that keeps a date on or after paused_from would go out, with every
+// other skipped one, the moment the setting is removed: while paused they live in queue.held.
+const pausedFrom = cfg.paused_from;
+if (pausedFrom !== undefined) {
+  if (!YMD.test(pausedFrom)) fail(`config.paused_from must be YYYY-MM-DD, got ${JSON.stringify(pausedFrom)}`);
+  else for (const v of rawQueue.items) if (v.releaseDate >= pausedFrom) fail(`${v.id}: dated ${v.releaseDate}, on or after paused_from ${pausedFrom}; move it to queue.held (releaseDate null)`);
+}
+
+// 11. Approval hold and pause. Held pins: unique ids, paper format, no release date, in no feed at any clock.
 for (const v of held) {
   if (ids.has(v.id)) fail(`${v.id}: duplicate id (held)`); ids.add(v.id);
   if (v.releaseDate !== null) fail(`${v.id}: a held pin must have releaseDate null`);
@@ -102,6 +110,7 @@ if (held.length) {
   for (const iso of [new Date().toISOString(), "2027-06-01T18:00:00Z"]) for (const b of bc.BOARDS) for (const m of renderBoardFeedAt(feed, rawQueue, bc, b, new Date(iso)).matchAll(/<guid isPermaLink="false">([^<]+)<\/guid>/g)) if (heldGuids.has(m[1])) fail(`held pin ${m[1]} is in the ${b.slug} feed at ${iso}`);
   // Every check below runs on the queue the release command would write.
   queue = JSON.parse(JSON.stringify(rawQueue));
+  delete queue.config.paused_from; // the released plan is the plan after a resume
   releaseHeld(queue, chicagoDate(new Date()));
   if (queue.held.length || queue.config.APPROVAL.state !== "released") fail("releaseHeld left pins held");
   items = queue.items;
@@ -342,7 +351,8 @@ if (sortedDays.length > T + 1) {
   const after = (d) => items.filter((v) => v.releaseDate > d).length;
   const dayWithTLeft = [...sortedDays].reverse().find((d) => after(d) >= T);
   const atT = new Date(`${dayWithTLeft}T18:00:00Z`);
-  const atTminus = new Date(`${addDays(dayWithTLeft, 1)}T18:00:00Z`);
+  // The next day with a pin, not the next calendar day: after a pause the plan has empty days.
+  const atTminus = new Date(`${sortedDays.find((d) => d > dayWithTLeft)}T18:00:00Z`);
   if (unreleasedCount(queue, atT) < T) fail(`refill fixture: expected >= ${T} unreleased at ${dayWithTLeft}`);
   if (needsRefill(queue, atT)) fail(`needsRefill true with ${unreleasedCount(queue, atT)} unreleased (threshold ${T})`);
   if (!needsRefill(queue, atTminus)) fail(`needsRefill false with ${unreleasedCount(queue, atTminus)} unreleased (threshold ${T})`);
