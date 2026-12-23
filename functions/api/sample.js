@@ -5,6 +5,17 @@ import { DAY, HOUR, clientIp, sha256, withinLimit } from '../_runtime/rate-limit
 // The sample goes to any typed-in address, so sends are capped: 5 an hour per IP, 100 a day overall.
 const SAMPLE_LIMITS = { perIpHour: 5, globalDay: 100 };
 
+// Junk lead domains (owner ruling, 26 Oct 2026). The list lives only in the deployment's
+// BLOCKED_LEAD_DOMAINS setting (comma-separated), never in this public repo. Unset or empty blocks
+// nothing. A listed domain covers its subdomains.
+function isBlockedLeadDomain(email, list) {
+  const domain = email.split('@')[1];
+  return String(list ?? '').split(',')
+    .map((entry) => entry.trim().toLowerCase().replace(/^[@.]+|\.+$/g, ''))
+    .filter(Boolean)
+    .some((entry) => domain === entry || domain.endsWith(`.${entry}`));
+}
+
 // The free sample, credit starter and employment letter sign-ups (src/components/*Signup.astro).
 // The visitor types their own address and ticks consent; the page shows the free item at once, and
 // the ONE email sent now asks them to confirm the address (double opt-in). The free item and the
@@ -16,6 +27,8 @@ export async function onRequestPost({ request, env }, fetchImpl = fetch, dnsFetc
   const email = normalizeEmail(body.email);
   if (!email) return json({ ok: false, error: 'Enter a valid email address.' }, 400);
   if (body.consent !== true) return json({ ok: false, error: 'Please tick the box so we can email it to you.' }, 400);
+  // A junk lead domain gets the usual answer, with nothing sent and nothing stored.
+  if (isBlockedLeadDomain(email, env.BLOCKED_LEAD_DOMAINS)) return json({ ok: true, emailed: true, state: 'confirm_sent' });
   const unavailable = () => json({ ok: false, error: 'Sign-up is unavailable right now. Please try again shortly.' }, 503);
   if (!env.PRODUCTS_DB) return unavailable();
   // The limit store down is a plain "try again shortly" (503), never an uncounted send and never a bare 500.
