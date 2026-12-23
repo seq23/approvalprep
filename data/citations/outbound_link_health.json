@@ -4,7 +4,7 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 175,
+    "live": 177,
     "dead": 5,
     "unreachable": 9,
     "crawler_blocked": 15
@@ -930,6 +930,20 @@
         "/mortgage-document-checklist/"
       ],
       "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/can-debt-collectors-collect-a-debt-thats-several-years-old-en-1423/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:40:00.000Z",
+      "firstSeenAt": "2026-12-23T03:40:00.000Z",
+      "citedBy": [
+        "/debt-validation-letter/",
+        "/letter-of-explanation/",
+        "/letter-of-explanation/credit/",
+        "/pricing/"
+      ]
     },
     {
       "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-credit-counselor-en-1343/",
@@ -1969,6 +1983,18 @@
         "/questions/how-much-does-credit-repair-cost/",
         "/the-bureau-answered/",
         "/the-credit-people-promo-code/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.law.cornell.edu/uscode/text/15/1681j",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-23T03:10:15.148Z",
+      "firstSeenAt": "2026-12-23T03:10:15.148Z",
+      "citedBy": [
+        "/609-dispute-letter/"
       ],
       "emittedAsLink": true
     },

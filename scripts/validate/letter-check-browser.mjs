@@ -7,7 +7,8 @@
 //  - goodwill and letter-of-explanation samples (docs/samples) show their own parts, the flagged line
 //    quoted with its fix, and the right kit; switching the type re-grades; ?type= preselects it;
 //  - no request carries any of the letter's text, and nothing but the site's fonts loads from another site;
-//  - no sideways scroll at 320px or 390px.
+//  - no sideways scroll at 320px or 390px;
+//  - a letter page's question cards clear both screen edges.
 // Run after the build: `npm run build && npm run validate:letter-check-browser`.
 import http from "node:http";
 import fs from "node:fs";
@@ -138,6 +139,10 @@ try {
     // ?type=goodwill picks the goodwill letter on arrival.
     await page.goto(`${origin}/dispute-letter-checker/?type=goodwill`);
     if (!(await page.isChecked('[data-letter-type][value="goodwill"]'))) problems.push(`${width}px: ?type=goodwill does not preselect the goodwill letter`);
+    // The question cards on a letter page keep a side margin, like the rest of the page.
+    await page.goto(`${origin}/debt-validation-letter/`);
+    const cards = await page.locator('[data-content-block="faq"] .card').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return Math.min(r.left, window.innerWidth - r.right); }));
+    if (!cards.length || Math.min(...cards) < 12) problems.push(`${width}px letter page: question cards touch the screen edge (${cards.length} cards, closest ${cards.length ? Math.min(...cards) : "none"}px)`);
     await page.close();
   }
 } finally {
@@ -145,4 +150,4 @@ try {
   server.close();
 }
 if (problems.length) fail(`[letter-check-browser] ${problems.join(" | ")}`);
-console.log("[letter-check-browser] OK 320px and 390px: dispute, goodwill and explanation letters graded on screen, quoted fixes, right kit, no text leaves the page");
+console.log("[letter-check-browser] OK 320px and 390px: dispute, goodwill and explanation letters graded on screen, quoted fixes, right kit, no text leaves the page, letter-page question cards clear the edges");
