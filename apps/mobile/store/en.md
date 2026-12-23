@@ -8,7 +8,7 @@ ApprovalPrep is not a credit repair company: you write and send every letter you
 
 WHO IT IS FOR
 • Anyone disputing an error on a credit report directly with the bureaus
-• Anyone asking a creditor for a goodwill adjustment or debt validation
+• Anyone asking a creditor for a goodwill adjustment or a debt collector for debt validation
 • Anyone a mortgage lender, auto lender, landlord, or employer asked to explain a late payment, credit inquiry, income gap, or rental history
 
 WHAT IS FREE
@@ -26,7 +26,7 @@ ONE-TIME KITS — NO SUBSCRIPTION, NO MONTHLY FEE
 • Complete ApprovalPrep Bundle ($49.99 once) — already own a kit? Upgrade credit means you never pay for it twice.
 
 STAY ORGANIZED & PRIVATE
-• Mark each letter as sent and My Letters tracks the date so you know where you stand.
+• Mark your free credit bureau dispute letter as sent. With the Credit Letter Kit, Letter of Explanation Kit or Complete Bundle, My Letters also counts the days to a credit bureau's answer and can remind you on day 30.
 • No account and no cloud upload. Your answers stay on this phone.
 
 IMPORTANT DISCLOSURES
