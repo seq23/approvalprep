@@ -2,14 +2,14 @@
 # breaks: the five file-kit screens lose Restore purchase
 # names: Income + Employment Letter Kit | Rental Application Kit | Loan Prep Letter Kit | Business Funding Prep Kit | Life Admin Letter Kit
 diff --git a/apps/mobile/app/(tabs)/letters/files.tsx b/apps/mobile/app/(tabs)/letters/files.tsx
-index dcedf6f8..54a4b746 100644
+index 50515af0..0349175f 100644
 --- a/apps/mobile/app/(tabs)/letters/files.tsx
 +++ b/apps/mobile/app/(tabs)/letters/files.tsx
-@@ -89,7 +89,6 @@ export default function Files() {
+@@ -99,7 +99,6 @@ export default function Files() {
+       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
      </>}
-     {offers.some(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId) ? <Text style={type.sub}>Other options</Text> : null}
-     {offers.filter(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId).map(option)}
--    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
      {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
-     <Button quiet label="Terms ›" onPress={() => void Linking.openURL(TERMS_URL)} />
-     <Button quiet label="Privacy ›" onPress={() => void Linking.openURL(PRIVACY_URL)} />
+-    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
+     <Sheet>{offer.documentNames.map(name => <Text key={name} style={type.body}>{name}</Text>)}</Sheet>
+     <Text style={type.sub}>{REQUEST_LINE}</Text>
+     {offers.some(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId) ? <Text style={type.sub}>Other options</Text> : null}
