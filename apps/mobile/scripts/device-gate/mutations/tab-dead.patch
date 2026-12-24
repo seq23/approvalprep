@@ -1,0 +1,32 @@
+# check: tab-after-home-row, tab-after-link, back-from-linked-kit
+# breaks: the Write a letter tab is dead on a kit opened from elsewhere, and Back from a linked kit goes Home
+diff --git a/apps/mobile/app/(tabs)/_layout.tsx b/apps/mobile/app/(tabs)/_layout.tsx
+--- a/apps/mobile/app/(tabs)/_layout.tsx
++++ b/apps/mobile/app/(tabs)/_layout.tsx
+@@ -29,13 +29,7 @@
+           origin.current = null;
+           // A stack left on a screen opened from another tab opens on its own first page.
+           const state = (route as { state?: { key: string; index?: number; routes: { name: string }[] } }).state;
+-          if (!state) return;
+-          // These take screens away, maybe one with a half-typed box: end typing first, so its last letters are saved.
+-          const after = (action: Parameters<typeof navigation.dispatch>[0]) => { void flushFields().then(() => navigation.dispatch(action)); };
+-          // A link or another tab can leave one screen alone in a stack with no first page under it, and then a tap on
+-          // this tab had nothing to go to: put the first page there.
+-          if (state.routes[0]?.name !== 'index') after({ type: 'RESET', payload: { ...state, index: 0, routes: [{ name: 'index' }] }, target: state.key });
+-          else if ((state.index ?? 0) > 0 && !navigation.isFocused()) after({ type: 'POP_TO_TOP', target: state.key });
++          if (state && (state.index ?? 0) > 0 && !navigation.isFocused()) navigation.dispatch({ type: 'POP_TO_TOP', target: state.key });
+         } })} />)}
+     </Tabs>
+   );
+diff --git a/apps/mobile/src/nav.tsx b/apps/mobile/src/nav.tsx
+--- a/apps/mobile/src/nav.tsx
++++ b/apps/mobile/src/nav.tsx
+@@ -14,7 +14,7 @@
+     // Opened from another tab: leave this tab's stack as it was found, then return to that tab.
+     if (router.canGoBack()) router.back();
+     router.navigate(target as Href);
+-  } else if (router.canDismiss()) router.back();
++  } else if (router.canGoBack()) router.back();
+   // Nothing under this screen in its own tab (a link opened it): back() would jump to Home, so its parent takes its place.
+   else router.replace(target as Href);
+ }

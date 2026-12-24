@@ -1,4 +1,4 @@
-import { Platform, View } from 'react-native';
+import { Platform, StatusBar, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, Archivo_800ExtraBold } from '@expo-google-fonts/archivo';
@@ -18,6 +18,8 @@ export default function Layout() {
   if (!loaded && !error) return null;
   return (
     <SafeAreaProvider>
+      {/* The app is cream in every phone setting, so the clock and battery are always dark (Android drew them white). */}
+      <StatusBar barStyle="dark-content" />
       <View style={{ flex: 1, ...(Platform.OS === 'web' ? { width: '100%' as const, maxWidth: 430, alignSelf: 'center' as const } : {}) }}>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.paper } }} />
     </View>

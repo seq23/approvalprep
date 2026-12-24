@@ -133,11 +133,31 @@ test('letters still in flight when she taps Next are saved from the end-of-editi
 test('Next still goes on when the box never sends its end-of-editing text, and at once when no box is open', async () => {
   const typed = typeFast('Capital One', { dropAfter: 7 });
   typed.phone.endLag = null;
+  const typingModule = require(resolve('src/typing.ts'));
+  let told = 0; const stop = typingModule.onTypingChange(() => { told++; });
   const started = Date.now();
   await typed.flushFields(40);
   assert.ok(Date.now() - started < 1000, 'the wait is bounded');
+  assert.ok(told >= 1, 'a wait that ran out says typing is over too, so the iPhone swipe is not held for good');
+  stop();
   assert.equal(typed.heard, 'Capital', 'it goes on with what it heard');
   const idle = Date.now();
   await typed.flushFields(5000);
   assert.ok(Date.now() - idle < 1000, 'no focused box: no wait');
+});
+
+test('a box says when it is being typed in, and when it has finished, so Back can wait for it', async () => {
+  const { render, phone, flushFields } = mountField();
+  const typingModule = require(resolve('src/typing.ts'));
+  render({ label: 'Answer', value: '', onChangeText: () => {} });
+  let told = 0;
+  const stop = typingModule.onTypingChange(() => { told++; });
+  assert.equal(typingModule.typing(), false);
+  phone.focused = true; phone.props.onFocus();
+  assert.equal(typingModule.typing(), true);
+  assert.equal(told, 1);
+  await flushFields();
+  assert.equal(typingModule.typing(), false);
+  assert.ok(told >= 2, 'told again when editing ended');
+  stop();
 });

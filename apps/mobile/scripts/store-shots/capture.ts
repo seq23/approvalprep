@@ -128,7 +128,7 @@ session('kit and sample letters', () => {
   ui.tap(/^Credit Letter Kit · /); see('Restore purchase'); snap('kit-credit-unpaid');
   scrollTo(/Letters in this kit|What you get|Letters/, 40); snap('kit-credit-unpaid-more');
   ui.tab('Home'); see(HOME);
-  scrollTo('Kits, if you want more', 40); snap('home-kits');
+  scrollTo('Kits for what comes next, paid once', 40); snap('home-kits');
   ui.tap('Preview only: load sample letters and kits ›');
   pause(4000); snap('my-letters-kit');
   ui.tab('Home'); see(HOME); snap('home-returning');

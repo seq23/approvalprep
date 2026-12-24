@@ -149,9 +149,18 @@ test('a file download that stalls is cancelled and its part file removed', async
 
 // --- the three buying screens ------------------------------------------------------------------
 type Name = 'unlock' | 'files' | 'bundle';
-interface World { sale: () => Promise<any>; owns: () => boolean; restore?: () => Promise<void>; download: () => Promise<void>; saved: boolean }
+interface World { sale: () => Promise<any>; owns: () => boolean; restore?: () => Promise<void>; download: () => Promise<void>; saved: boolean; disk?: Map<string, string> }
+// The phone's own database, kept on the world: a second screen on the same world is the app opened again.
+function phone(disk: Map<string, string>) {
+  return load('../src/purchases/openSale.ts', () => ({ storageDeadline: (work: Promise<unknown>) => work, phoneDatabase: async () => ({
+    execAsync: async () => {},
+    getFirstAsync: async (_sql: string, product: string) => disk.has(product) ? { line: disk.get(product) } : null,
+    runAsync: async (sql: string, product: string, line: string) => { if (sql.startsWith('DELETE')) disk.delete(product); else disk.set(product, line); },
+  }) }));
+}
 function screen(name: Name, world: World) {
-  const states: any[] = []; let index = 0;
+  const states: any[] = []; let index = 0; let focus: (() => unknown) | undefined;
+  const disk = world.disk ??= new Map<string, string>();
   const none = bundleOffers.NO_OWNERSHIP;
   const product = name === 'unlock' ? kits.KIT.productId : name === 'files' ? kits.FILE_KITS[0].productId : kits.COMPLETE_BUNDLE.productId;
   const file = kits.FILE_KITS[0];
@@ -162,9 +171,10 @@ function screen(name: Name, world: World) {
   const module = load(`../app/(tabs)/letters/${name}.tsx`, id => {
     if (id === 'react/jsx-runtime') { const jsx = (type: any, props: any) => ({ type, props }); return { jsx, jsxs: jsx, Fragment: 'Fragment' }; }
     if (id === 'react') return { useState: (initial: any) => { const slot = index++; if (!(slot in states)) states[slot] = initial; return [states[slot], (v: any) => { states[slot] = typeof v === 'function' ? v(states[slot]) : v; }]; }, useCallback: (cb: any) => cb };
-    if (id === 'expo-router') return { useLocalSearchParams: () => ({ kit: name === 'files' ? file.sku : 'credit-letter-kit' }), useFocusEffect: () => {}, router: { push() {}, replace() {} } };
+    if (id === 'expo-router') return { useLocalSearchParams: () => ({ kit: name === 'files' ? file.sku : 'credit-letter-kit' }), useFocusEffect: (effect: () => unknown) => { focus = effect; }, router: { push() {}, replace() {} } };
     if (id === 'react-native') return { Text: 'Text', Linking: {} };
     if (id.endsWith('/outcome')) return outcome;
+    if (id.endsWith('/openSale')) return phone(disk);
     if (id.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
     if (id.endsWith('/kit')) return { ...kits, KIT_SALES_ENABLED: true };
     if (id.endsWith('/bundleOffers')) return bundleOffers;
@@ -178,7 +188,7 @@ function screen(name: Name, world: World) {
     if (id.endsWith('/kitTemplates')) return { KIT_ID: 'credit-letter-kit', EXPLANATION_KIT_ID: 'letter-of-explanation-kit', loadDeliveredKit: async () => world.saved ? {} : null, saveDeliveredKit: async () => true };
     if (id.endsWith('/bundleFiles')) return { bundleFile: async () => world.saved ? 'file:///d/b.zip' : null, installBundle: async () => {}, shareBundle: async () => {} };
     if (id.endsWith('/previewSamples')) return { PREVIEW_ENABLED: false };
-    if (id.endsWith('/prices')) return { storePrices: async () => ({}) };
+    if (id.endsWith('/prices')) return { storePrices: async () => ({ [product]: '$19.99' }) };
     if (id.endsWith('/letters')) return { LETTERS: [], EXPLANATION_LETTERS: [] };
     return new Proxy({ __esModule: true } as any, { get: (t, key) => key in t ? (t as any)[key] : String(key) });
   });
@@ -199,6 +209,11 @@ function screen(name: Name, world: World) {
       const button = buttons().find(n => typeof label === 'string' ? n.props.label === label : label.test(n.props.label));
       assert.ok(button && !button.props.disabled, `${name}: ${label} is on screen and enabled`);
       button.props.onPress();
+      for (let i = 0; i < 20; i++) await new Promise(r => setTimeout(r, 0));
+    },
+    /** The screen comes into view: its focus effect runs, as on a fresh open. */
+    async open() {
+      render(); focus!();
       for (let i = 0; i < 20; i++) await new Promise(r => setTimeout(r, 0));
     },
     /** The screen's focus effect is not run; set what it would have read. */
@@ -279,3 +294,93 @@ test('a kit screen shows its price button before the list of what is inside', ()
     assert.ok(buy >= 0 && buy < nodes.findIndex(n => n.type === 'Sheet'), name);
   }
 });
+
+// --- the app closed before a purchase was settled (sweep P1, 24 Dec 2026) ---------------------
+// Both stores sell these as non-consumables, but until the store has told the app, only the phone knows
+// a sale was started. Opening the app again must not offer the same sale before Restore has answered.
+const unanswered = () => new Promise<never>(() => {});
+for (const name of ['unlock', 'files', 'bundle'] as const) {
+  for (const os of ['apple', 'google'] as const) {
+    test(`${name}, ${os}: closed on the store sheet and reopened, the buy button waits for Restore`, async () => {
+      let calls = 0, owns = false;
+      // The first call charges and the app dies before the answer. A second one is free on Apple and
+      // refused by Google (ITEM_ALREADY_OWNED); the screen must not make it either way.
+      const sale = async () => { calls++; if (calls === 1) return unanswered(); if (os === 'google') throw store('6'); };
+      const world: World = { sale, owns: () => owns, download: online, saved: false };
+      const first = screen(name, world); await first.open(); await first.press(BUY);
+      const again = screen(name, world); await again.open();
+      assert.equal(again.buy()?.props.disabled, true, 'the buy button is greyed after the restart');
+      assert.equal(again.message(), outcome.UNKNOWN_LINE);
+      again.buy()!.props.onPress();
+      for (let i = 0; i < 20; i++) await new Promise(r => setTimeout(r, 0));
+      assert.equal(calls, 1, 'the store is not asked to sell it a second time');
+      owns = true;
+      await again.press('Restore purchase');
+      assert.equal(world.saved, true, 'Restore brings the purchase');
+      assert.equal(world.disk!.size, 0, 'and nothing is left waiting');
+    });
+    test(`${name}, ${os}: a payment still waiting for approval stays held after a restart`, async () => {
+      const world: World = { sale: async () => { throw store('20'); }, owns: () => false, download: online, saved: false };
+      const first = screen(name, world); await first.open(); await first.press(BUY);
+      const again = screen(name, world); await again.open();
+      assert.equal(again.buy()?.props.disabled, true);
+      assert.equal(again.message(), outcome.PENDING_LINE);
+      await again.press('Restore purchase');
+      assert.equal(again.buy()?.props.disabled, false, 'the store answered: she may buy, so she is never locked out');
+      const third = screen(name, world); await third.open();
+      assert.equal(third.buy()?.props.disabled, false, 'and it stays answered');
+    });
+  }
+  test(`${name}: paid, not downloaded, closed: reopened it says to Restore and does not sell`, async () => {
+    const world: World = { sale: async () => {}, owns: () => false, download: async () => { throw new Error('offline'); }, saved: false };
+    const first = screen(name, world); await first.open(); await first.press(BUY);
+    const again = screen(name, world); await again.open();
+    assert.equal(again.buy()?.props.disabled, true);
+    assert.equal(again.message(), outcome.KEPT_PAID_LINE);
+  });
+  test(`${name}: a cancelled purchase leaves nothing held`, async () => {
+    const world: World = { sale: async () => { throw store('1', { userCancelled: true }); }, owns: () => false, download: online, saved: false };
+    const first = screen(name, world); await first.open(); await first.press(BUY);
+    const again = screen(name, world); await again.open();
+    assert.equal(again.buy()?.props.disabled, false);
+    assert.equal(again.message(), '');
+  });
+  test(`${name}: a payment the store reports as failed leaves nothing held`, async () => {
+    const world: World = { sale: async () => { throw store('4'); }, owns: () => false, download: online, saved: false };
+    const first = screen(name, world); await first.open(); await first.press(BUY);
+    assert.equal(world.disk!.size, 0);
+    const again = screen(name, world); await again.open();
+    assert.equal(again.buy()?.props.disabled, false);
+    assert.equal(again.message(), '');
+  });
+  test(`${name}: a buyer who was not charged can ask for the buy button again, without Restore`, async () => {
+    let calls = 0;
+    // Offline at Restore, so Restore cannot answer: the hold must still have a way out.
+    const world: World = { sale: async () => { calls++; if (calls === 1) return unanswered(); throw store('1', { userCancelled: true }); },
+      owns: () => false, restore: async () => { throw new Error('offline'); }, download: online, saved: false };
+    const first = screen(name, world); await first.open(); await first.press(BUY);
+    const again = screen(name, world); await again.open();
+    await again.press('Restore purchase');
+    assert.equal(again.buy()?.props.disabled, true, 'a Restore that could not answer keeps the hold');
+    await again.press(outcome.NOT_CHARGED_LABEL);
+    assert.equal(world.disk!.size, 0);
+    assert.equal(again.buy()?.props.disabled, false, 'the buy button is back');
+    await again.press(BUY);
+    assert.equal(calls, 2);
+  });
+  test(`${name}: a confirmed payment is never offered the not-charged button`, async () => {
+    const world: World = { sale: async () => {}, owns: () => false, download: online, saved: false };
+    const first = screen(name, world); await first.open(); await first.press(BUY);
+    const again = screen(name, world); await again.open();
+    await assert.rejects(async () => again.press(outcome.NOT_CHARGED_LABEL));
+  });
+  test(`${name}: when the store already shows the purchase, nothing is held and nothing is sold`, async () => {
+    const world: World = { sale: async () => {}, owns: () => true, download: online, saved: false, disk: new Map() };
+    const product = name === 'unlock' ? kits.KIT.productId : name === 'files' ? kits.FILE_KITS[0].productId : kits.COMPLETE_BUNDLE.productId;
+    world.disk!.set(product, outcome.UNKNOWN_LINE);
+    const s = screen(name, world); await s.open();
+    assert.equal(s.buy(), undefined);
+    assert.equal(s.message(), '');
+    assert.equal(world.disk!.size, 0, 'the old record is cleared');
+  });
+}

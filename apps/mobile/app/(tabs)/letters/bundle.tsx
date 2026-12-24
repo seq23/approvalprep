@@ -1,5 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { NONE_YET_LINE, NOT_SHOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
+import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
+import { noteSale, openSale } from '../../../src/purchases/openSale';
 import { useCallback, useState } from 'react';
 import { Linking, Text } from 'react-native';
 import { Button, Row, Screen, Sheet } from '../../../src/ui';
@@ -33,8 +34,11 @@ export default function Bundle() {
       const localFile = await bundleFile();
       if (active) setLocal(!!localFile);
       const account = await bundleAccount();
+      const held = await openSale(COMPLETE_BUNDLE.productId);
       const [owned, products] = await Promise.all([account.ownership(), storePrices()]);
       if (active) { setOwnership(owned); setPrices(Object.entries(products).map(([id, price]) => ({ id, price }))); setMock(account.mock); setPreview(!!account.preview); setReady(true); }
+      if (!!localFile || owned.bundle) await settle(null);
+      else if (held && active) { setStanding(current => current ?? 'hold'); setMessage(current => current || held); }
     })().catch(() => { if (active) setMessage('The store could not be loaded. Your saved documents are still available. Try Restore again when online.'); });
     return () => { active = false; };
   }, []));
@@ -50,15 +54,22 @@ export default function Bundle() {
   const kits = otherKits(local ? all : ownership, KIT_ORDER).filter(id => offersFor(ownership, id).includes(id));
   const canBuy = (KIT_SALES_ENABLED && !mock) || preview;
   const recorded = !local && !preview && (standing === 'paid' || ownership.bundle);
+  const settle = (line: string | null) => noteSale(COMPLETE_BUNDLE.productId, line).catch(() => {});
+  // Never a trap: a buyer who has checked and was not charged can ask for the buy button again.
+  async function unhold() {
+    if (busy) return;
+    try { await noteSale(COMPLETE_BUNDLE.productId, null); setStanding(null); setMessage(''); } catch { setMessage(NOT_CHECKED_LINE); }
+  }
   async function act(action: 'buy' | 'restore' | 'deliver') {
     if (busy || (action === 'buy' && (owned || standing || !selected))) return;
     setBusy(true); setMessage('');
     let bought = false;
     try {
       const account = await bundleAccount();
-      if (action === 'buy') { await account.buy(selected!); bought = true; }
+      if (action === 'buy') { await noteSale(COMPLETE_BUNDLE.productId, UNKNOWN_LINE); await account.buy(selected!); bought = true; }
       if (account.preview) {
         const now = await account.ownership();
+        await settle(null);
         setOwnership(now);
         setMessage(now.bundle ? 'Preview: every kit is open for this visit. Nothing was charged.' : 'This is a preview, so there are no purchases to restore here.');
         return;
@@ -68,20 +79,21 @@ export default function Bundle() {
       const restored = await restoreBundle(action === 'restore' ? account : { restore: action === 'buy' ? account.ownership : account.refresh, userId: account.userId }, installBundle);
       setOwnership(await account.ownership()); setLocal(!!await bundleFile());
       const waiting = !restored && (bought || standing === 'paid' || (action === 'deliver' && ownership.bundle));
+      await settle(waiting ? KEPT_PAID_LINE : null);
       setStanding(waiting ? 'paid' : null);
       setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Both kits and your documents are saved on this phone. Use Save or share to open the ZIP in Files.' : standing === 'hold' ? NONE_YET_LINE : 'No bundle purchase was found. A previous kit purchase is restored from its kit screen.');
     } catch (error) {
       console.warn('Bundle purchase or restore failed', error instanceof Error ? error.message : '');
       const told = await afterFailure(error, { buying: action === 'buy', confirmed: bought || standing === 'paid' || ownership.bundle, before: standing,
         owns: async () => (await (await bundleAccount()).refresh()).bundle });
+      if (action === 'buy') await settle(told.standing === 'hold' ? told.line : told.standing === 'paid' ? KEPT_PAID_LINE : null);
       setStanding(told.standing);
       setMessage(told.line);
     } finally { setBusy(false); }
   }
   return <Screen route="/letters/bundle" label="Complete ApprovalPrep Bundle" title={owned ? 'Your Complete Bundle' : `${BUNDLE_LINE}`}>
-    <Text style={type.body}>Templates you fill in and send yourself.</Text>
+    <Text style={type.body}>Every kit, one payment: both letter kits to fill in here, and all {bundleWebsiteKits().length} kits as files to keep. You send each letter yourself.</Text>
     {/* The price and the buy button come first: on a small phone they were under the fold. */}
-    <Text style={type.sub}>{HONEST_LIMIT}</Text>
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {local ? <Button primary label="Save or share documents ›" onPress={() => { void shareBundle().catch(() => setMessage('The documents could not be shared. Try Restore to download them again.')); }} /> : null}
     {/* In the preview the bundle's files are opened kit by kit, from each kit's own screen. */}
@@ -93,6 +105,7 @@ export default function Bundle() {
     {selected && !owned && !recorded ? <>
       <Button primary disabled={busy || standing === 'hold' || !ready || !price || !canBuy} label={!price ? 'Store price unavailable' : isUpgrade(selected) ? upgradeLine(KIT_ORDER.length - mine.length, price, paid) : `Get the bundle, ${price} once`} onPress={() => void act('buy')} />
       <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
+      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
     </> : null}
@@ -106,6 +119,7 @@ export default function Bundle() {
       {bundleWebsiteKits().map(name => <Text key={name} style={type.body}>{name}</Text>)}
       <Text style={type.sub}>These files open in Files or Word, not inside this app.</Text>
     </Sheet>
+    <Text style={type.sub}>{HONEST_LIMIT}</Text>
     {kits.length ? <Text style={type.sub}>Other options</Text> : null}
     {kits.map(id => <Row key={id} title={offerTitle(productName(id), prices.find(p => p.id === id)?.price)} sub={PRODUCTS.find(p => p.productId === id)?.what} onPress={() => router.push(productRoute(id))} />)}
     <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />

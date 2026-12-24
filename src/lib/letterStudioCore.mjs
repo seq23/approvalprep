@@ -89,7 +89,8 @@ const F = {
 };
 /** The explanation questions, worded for one situation: labels a situation does not override stay as above. */
 const explain = (labels = {}, { skipDates = false, extra = [] } = {}) =>
-  [F.name, F.senderAddress, F.contact, F.recipient, F.reference, ...(skipDates ? [] : [F.dates]), F.happened, F.now, ...extra, F.enclosures]
+  // The two answers a letter cannot do without come first; everything after them can stay empty.
+  [F.name, F.happened, F.recipient, F.reference, ...(skipDates ? [] : [F.dates]), F.now, ...extra, F.senderAddress, F.contact, F.enclosures]
     .map((f) => (labels[f.name] ? { ...f, ...labels[f.name] } : f));
 const explanationFields = explain();
 const disputeFields = [
