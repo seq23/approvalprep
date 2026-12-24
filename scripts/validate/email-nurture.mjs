@@ -171,6 +171,7 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   for (const m of sent.slice(0, 2)) if (!m.text.includes('We do not contact bureaus or creditors for you')) fail(`"${m.subject}" has no self-help line (R-ADV-13)`);
   for (const m of sent) if (!m.text.includes(MAILING_ADDRESS) || m.headers['List-Unsubscribe-Post'] !== 'List-Unsubscribe=One-Click') fail(`"${m.subject}" lacks the address or one-click unsubscribe`);
   if (!/\$19/.test(sent[1].html)) fail('the Credit Letter Kit email does not carry the live D1 price');
+  if (/credit report/i.test(starterSequence().at(-1).paragraphs.join(' '))) fail('the starter\'s last email points credit people back at the credit kit they were just offered');
   if (/\b(fix|repair|raise|boost) (your )?(credit|score)\b/i.test(sent.map((m) => m.text).join(' '))) fail('a starter email promises to fix, repair or raise credit (R-ADV-13)');
 }
 // 2b2. People part-way through the old series (24 Dec 2026: four kit emails seq1-seq4, and a bundle

@@ -159,7 +159,13 @@ export function starterSequence(prices = {}) {
       ],
       cta: { label: 'See the Credit Letter Kit', url: `${SITE}/credit-letter-kit/` }
     },
-    { kind: 'cs2', ...LAST_EMAIL }
+    {
+      kind: 'cs2', ...LAST_EMAIL,
+      paragraphs: [
+        'If a lender or landlord is asking you to explain something, or wants proof of income, there is a separate kit for each. You can compare them on one page.',
+        LAST_EMAIL.paragraphs[1]
+      ]
+    }
   ];
 }
 
@@ -186,7 +192,8 @@ export const NURTURE_DDL = [
 
 const price = (prices, slug) => (prices?.[slug] != null ? ` ($${(prices[slug] / 100).toFixed(0)})` : '');
 
-// The last email of the free-sample series, and of the credit starter series (kind differs).
+// The last email of the free-sample series. The credit starter series reuses it with its own first
+// line: those people were just offered the Credit Letter Kit, so it names the other kits.
 const LAST_EMAIL = {
   subject: 'Last email: is your letter about something else?',
   paragraphs: [
