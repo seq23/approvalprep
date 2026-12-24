@@ -96,6 +96,9 @@ export default function Studio() {
     finally { setBusy(false); }
   }
   const field = situation?.fields[step];
+  // A letter needs the name and what happened; once both are typed, the rest can be skipped.
+  const enoughToRead = situation?.kind === 'explanation' && step >= 1 && step < situation.fields.length - 1
+    && [letter?.answers.name, letter?.answers.happened].every(answer => !!answer?.trim());
   const limit = situation ? <Text style={type.sub}>{isCreditLetter(studioKind(situation.id)) ? HONEST_LIMIT : REQUEST_LINE}</Text> : null;
   return <Screen route="/letters/studio" label="Free Letter Studio" title={!situation ? 'What do you need to write?' : reading ? 'Your first-pass draft' : field!.label}>
     {!situation ? <>
@@ -133,6 +136,7 @@ export default function Studio() {
         <Text style={type.sub}>You may leave a blank to fill before sending.</Text>
         {editing ? <Button primary label="Save and read my draft ›" onPress={() => { void settled().then(() => router.back()); }} />
           : <Button primary label={step === situation.fields.length - 1 ? 'Read my draft ›' : 'Next question ›'} onPress={() => go(step === situation.fields.length - 1 ? { view: 'draft' } : { step: String(step + 1) })} />}
+        {!editing && enoughToRead ? <Button label="Read my draft now ›" onPress={() => go({ view: 'draft' })} /> : null}
         {step > 0 && !editing ? <Button label="← Previous question" onPress={() => router.back()} /> : null}
         {resumed && step === 0 && stored ? <Button label="Start a blank one instead" onPress={() => void choose(situation.id, true)} /> : null}
       </> : null}

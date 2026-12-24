@@ -260,13 +260,13 @@ test('a screen that takes another\'s place keeps the tab she came from', async (
   const settle = () => new Promise(resolve => setTimeout(resolve, 5));
   const nodes = (node: any): any[] => !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(nodes) : [node, ...nodes(node.props?.children)];
   const open = async (file: string, params: Record<string, string>, extra: Record<string, unknown>) => {
-    const state: any[] = []; let cursor = 0; const effects: (() => void)[] = []; const replaced: any[] = [];
+    const state: any[] = []; let cursor = 0; const effects: (() => void)[] = []; const replaced: any[] = []; const pushed: any[] = [];
     const screen = load(file, name => {
       if (name === 'react') return {
         useState: (initial: any) => { const i = cursor++; if (!(i in state)) state[i] = initial; return [state[i], (value: any) => { state[i] = typeof value === 'function' ? value(state[i]) : value; }]; },
         useRef: (current: any) => ({ current }), useEffect: (fn: () => void) => { effects.push(fn); }, useCallback: (fn: any) => fn,
       };
-      if (name === 'expo-router') return { useLocalSearchParams: () => params, useFocusEffect: (fn: () => void) => { effects.push(fn); }, router: { replace: (to: any) => replaced.push(to), push() {} } };
+      if (name === 'expo-router') return { useLocalSearchParams: () => params, useFocusEffect: (fn: () => void) => { effects.push(fn); }, router: { replace: (to: any) => replaced.push(to), push: (to: any) => pushed.push(to) } };
       if (name === 'react-native') return { Text: 'Text', Platform: { OS: 'ios' }, Linking: {}, Share: {} };
       if (name.endsWith('/ui')) return { Screen: 'Screen', Button: 'Button', Field: 'Field', Row: 'Row', Sheet: 'Sheet', flushFields: async () => {} };
       const key = name.split('/').pop()!;
@@ -276,7 +276,7 @@ test('a screen that takes another\'s place keeps the tab she came from', async (
     render();
     for (const effect of [...effects]) effect();
     await settle();
-    return { replaced, press: (label: RegExp) => { const button = nodes(render()).find(n => n.type === 'Button' && label.test(n.props.label)); assert.ok(button, `${file}: ${label}`); button.props.onPress(); } };
+    return { replaced, pushed, buttons: () => nodes(render()).filter(n => n.type === 'Button').map(n => n.props.label), press: (label: RegExp) => { const button = nodes(render()).find(n => n.type === 'Button' && label.test(n.props.label)); assert.ok(button, `${file}: ${label}`); button.props.onPress(); } };
   };
   const theme = { type: {}, space: {}, color: {} };
 
@@ -293,7 +293,7 @@ test('a screen that takes another\'s place keeps the tab she came from', async (
 
   // "Write the … letter", on a kit screen that is hers.
   const kit = await open('app/(tabs)/letters/unlock.tsx', { letter: 'goodwill', from: '/' }, {
-    theme, outcome: told, kitTemplates: { KIT_ID: 'credit-letter-kit', EXPLANATION_KIT_ID: 'letter-of-explanation-kit', loadDeliveredKit: async () => ({}) },
+    theme, outcome: told, openSale: { openSale: async () => null, noteSale: async () => {} }, kitTemplates: { KIT_ID: 'credit-letter-kit', EXPLANATION_KIT_ID: 'letter-of-explanation-kit', loadDeliveredKit: async () => ({}) },
     letters: { LETTERS: [{ kind: 'goodwill', name: 'Goodwill letter', access: 'kit' }], EXPLANATION_LETTERS: [] },
     bundleFiles: { bundleFile: async () => null }, offers: realOffers, kit: kits, bundleOffers: offers,
     bundleAccount: { bundleAccount: async () => ({ ownership: async () => offers.NO_OWNERSHIP, products: async () => [] }) },
@@ -309,4 +309,33 @@ test('a screen that takes another\'s place keeps the tab she came from', async (
     letters: { isCreditLetter: () => false }, seasonal: { seasonalTip: () => null }, mortgage: { showsUnderwriterGuide: () => false }, MortgageMoment: {},
   });
   assert.deepEqual([studio.replaced[0].params.situation, studio.replaced[0].params.from], [situation.id, '/']);
+
+  // One late payment asked nine questions: with the name and what happened typed, the rest can be skipped.
+  const question = async (id: string, answers: Record<string, string>, extra: Record<string, string> = {}) => {
+    const screen = await open('app/(tabs)/letters/studio.tsx', { situation: id, id: 'studio-t', step: '1', ...extra }, {
+      theme, studio: { situations, studioDraft }, studioDrafts,
+      savedLetters: { savedLetters: async () => ({ get: async () => ({ id: 'studio-t', kind: studioDrafts.studioKind(id), answers, status: 'draft' }), list: async () => [] }) },
+      letterQuestions: { draftWriter: () => async () => {} }, letters: { isCreditLetter: () => false }, seasonal: { seasonalTip: () => null }, mortgage: { showsUnderwriterGuide: () => false }, MortgageMoment: {},
+    });
+    await settle();
+    assert.ok(screen.buttons().includes('Next question ›') || screen.buttons().includes('Save and read my draft ›'), `${id}: the question is on screen`);
+    return screen;
+  };
+  const both = { name: 'TEST Delete Me', happened: 'TEST one late payment' };
+  const skippable = await question('credit', both);
+  assert.ok(skippable.buttons().includes('Read my draft now ›'));
+  skippable.press(/^Read my draft now ›$/);
+  await settle();
+  assert.equal(skippable.pushed.at(-1).params.view, 'draft');
+  for (const [why, screen] of [
+    ['nothing typed about what happened', await question('credit', { name: both.name })],
+    ['no name', await question('credit', { happened: both.happened })],
+    ['the first question', await question('credit', both, { step: '0' })],
+    ['changing one answer from the draft', await question('credit', both, { edit: '1' })],
+    ['the bureau dispute, which needs every answer', await question('credit-dispute', { ...both }, { step: '2' })],
+  ] as const) assert.ok(!screen.buttons().includes('Read my draft now ›'), why);
+  for (const s of situations.filter(x => x.id !== 'credit-dispute')) {
+    assert.deepEqual(plain(s.fields.slice(0, 2).map(f => f.name)), ['name', 'happened'], s.id);
+    assert.ok(!studioDraft(s.id, both).text.includes('['), `${s.id}: two answers make a letter with no blanks`);
+  }
 });

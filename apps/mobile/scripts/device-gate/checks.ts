@@ -415,7 +415,7 @@ export const CHECKS: Record<string, Check> = {
     want(c, 'Free credit bureau dispute letter ›', 'Home');
     absent(c, /sign in|log in|create (an )?account|password/i, 'no account and no sign-in');
     absent(c, /^Preview only|sample sender|demonstration content/i, 'no preview content in a Release build');
-    want(c, 'Kits, if you want more', 'Home');
+    want(c, 'Kits for what comes next, paid once', 'Home');
     for (const p of PRODUCTS) want(c, kitRow(p.name), `Home lists ${p.name}`);
     want(c, SELF_HELP_LINE, 'the self-help line');
     return `Home: the Studio, the free dispute letter and all ${PRODUCTS.length} kits by name with a price; no sign-in, no preview text`;
@@ -473,7 +473,7 @@ export const CHECKS: Record<string, Check> = {
     else closeSheet(c, 'print', PRINT_SHEET);
     c.ui.tap('Mark as sent ›');
     waitScreen(c, 'When did you send it?', 'Mark as sent');
-    want(c, /^Saving the day you mailed it is free\. The day count and a reminder come with a kit/, 'Mark as sent, free: the kit line');
+    want(c, /^Know when day 30 arrives: the day count and a reminder come with the Credit Letter Kit/, 'Mark as sent, free: the kit line');
     absent(c, /^Remind me/, 'Mark as sent, free: no reminder switch');
     c.ui.tap('Save sent details ›');
     waitScreen(c, /^Saved as sent\.$/, 'Mark as sent keeps the mailing date');
@@ -500,7 +500,7 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap(/^Credit Letter Kit · /);
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
     for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
-    const intro = /^A kit is a set of letter templates/;
+    const intro = /^Collector contacted you\?/;
     largestText(c, 'kit-screen', intro, () => {
       c.sim.terminate();
       c.sim.launch();
@@ -620,7 +620,7 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap('Mark as sent ›');
     waitScreen(c, 'When did you send it?', 'paid kit Mark as sent');
     want(c, /^Remind me to follow up/, 'paid kit Mark as sent: reminder switch unlocked');
-    absent(c, /^Saving the day you mailed it is free/, 'paid kit Mark as sent: free upsell gone');
+    absent(c, /^Know when day 30 arrives/, 'paid kit Mark as sent: free upsell gone');
     const saved = c.sim.count('approvalprep-letters.db', 'select count(*) from letters');
     if (saved !== 1) miss(c, `paid kit draft: expected 1 saved letter in database, got ${saved}`);
     return `Credit Letter Kit unlocked (${creditLetters.length} letters); Goodwill letter built with all ${goodwill.questions.length} answers; PDF ${pdf}; share and print sheets shown; paid reminder switch unlocked`;

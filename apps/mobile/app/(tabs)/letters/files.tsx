@@ -100,8 +100,7 @@ export default function Files() {
       onPress={() => router.push(route.pathname === '/letters/bundle' ? '/letters/bundle' : { pathname: route.pathname, params: route.params })} />;
   };
   return <Screen route="/letters/files" label={offer.name} title={onPhone ? 'Your kit is on this phone' : owned || recorded ? 'Your kit is ready to download' : `${offer.documentNames.length} documents, paid once`}>
-    <Text style={type.body}>A PDF guide and an editable Word file with these {offer.documentNames.length} documents. You fill in your true facts and send each one yourself.</Text>
-    <Text style={type.sub}>Self-help templates. Not legal or financial advice. We do not contact anyone for you.</Text>
+    <Text style={type.body}>Download right away: an editable Word file with these {offer.documentNames.length} documents, plus a PDF guide. Type in your true facts and send each one yourself.</Text>
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {owned ? <KitFiles key={revision} primary sku={offer.id} productId={offer.productId} name={offer.name} onSaved={() => setOnPhone(true)} /> : recorded ? <>
@@ -109,8 +108,8 @@ export default function Files() {
       <Text style={type.sub}>You have already bought this kit. Do not buy it again.</Text>
     </> : <>
       <Button primary disabled={busy || standing === 'hold' || !canBuy || !price || !offers.includes(offer.productId)} label={price ? `Get this kit, ${price} once` : 'Store price unavailable'} onPress={() => void act('buy')} />
-      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
+      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />

@@ -482,7 +482,7 @@ test('website-order-refused pictures the kit screen, Home with the tab bar and W
   // As on the Simulator: an open screen keeps its size, and the line measured grows only in an app started after the
   // size was set, some reads later.
   const tall = () => { if (!large || !fresh || !grows) return 10; return late-- > 0 ? 10 : 30; };
-  const intro = { ...el('A kit is a set of letter templates you buy in this app'), get box() { return { x1: 0, y1: 0, x2: 10, y2: tall() }; } };
+  const intro = { ...el('Collector contacted you? Their notice gives you 30 days'), get box() { return { x1: 0, y1: 0, x2: 10, y2: tall() }; } };
   const next = (how: string, what: Match) => {
     if (calls.length && (how === 'launch' || how === 'link')) { calls.push(`${how} ${String(what)}`.trim()); fresh = large; }
     return how === 'launch' || (how === 'tab' && what === 'Home') ? homeScreen()
@@ -509,7 +509,7 @@ test('website-order-refused pictures the kit screen, Home with the tab bar and W
   assert.equal(shots[0]![1], 30, 'the first picture is taken after the text grew, not before');
 
   const kit = () => { const f = fakeCtx(next, { simctl, screenshot, terminate }); f.ui.screen = [intro]; return f.ctx; };
-  const largest = (c: Ctx) => largestText(c, 'kit-screen', /^A kit is/, () => { fresh = true; }, [], () => {});
+  const largest = (c: Ctx) => largestText(c, 'kit-screen', /^Collector contacted you\?/, () => { fresh = true; }, [], () => {});
   reset(); grows = false;
   assert.throws(() => largest(kit()), (e: Error) => e instanceof AppFail && /did not grow/.test(e.message));
   assert.deepEqual([shots, calls], [[], sizes], 'no picture of text that never grew, and the size is put back');

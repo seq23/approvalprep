@@ -121,9 +121,9 @@ export default function Unlock() {
   const canBuy = (KIT_SALES_ENABLED && !mock) || preview;
   const recorded = !owned && !preview && (standing === 'paid' || storeOwns);
   const other = kitOfferFor(explanation ? KIT_ID : EXPLANATION_KIT_ID);
-  return <Screen route="/letters/unlock" label={kitName} title={owned ? 'Your kit is on this phone' : recorded ? 'Your kit is ready to download' : explanation ? 'Nine explanation letters, paid once' : 'Four more letters, paid once'}>
-    <Text style={type.body}>A kit is a set of letter templates you buy in this app, fill in and send yourself. {explanation ? 'One purchase covers the nine explanation letters.' : 'One purchase covers every letter in this kit, as often as you need it.'}</Text>
-    {explanation ? null : <Text style={type.body}>Thinking of paying a credit repair company? You can send these letters yourself, with no monthly fee. ApprovalPrep is not a credit repair company.</Text>}
+  return <Screen route="/letters/unlock" label={kitName} title={owned ? 'Your kit is on this phone' : recorded ? 'Your kit is ready to download' : explanation ? 'Asked to explain? 9 letters, paid once' : 'Four more letters, paid once'}>
+    <Text style={type.body}>{explanation ? 'Late payment, gap in income or work, past address, rental problem: answer the questions and your explanation is written, ready to print and send. Pay once for all nine, as often as you need them.' : 'Collector contacted you? Their notice gives you 30 days to ask for proof in writing. This kit writes that letter, plus goodwill, settlement-terms and follow-up letters. Pay once, use them as often as you need.'}</Text>
+    {explanation ? null : <Text style={type.body}>Skip the monthly credit repair fee: pay once and send the letters yourself. ApprovalPrep is not a credit repair company.</Text>}
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {owned ? <>
@@ -134,9 +134,9 @@ export default function Unlock() {
       <Text style={type.sub}>You have already bought this kit. Do not buy it again.</Text>
     </> : <>
       <Button primary disabled={busy || standing === 'hold' || !canBuy || !product || !offers.includes(offer.productId)} label={product ? `Get this kit, ${product.price} once` : 'Store price unavailable'} onPress={() => void act('buy')} />
-      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
       <Text style={type.sub}>{NOT_LEGAL_ADVICE_LINE}</Text>
+      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
@@ -149,7 +149,7 @@ export default function Unlock() {
     {offers.some(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId) ? <Text style={type.sub}>Other options</Text> : null}
     {offers.filter(id => id !== offer.productId && id !== COMPLETE_BUNDLE.productId).map(option)}
     {/* The other kit is named here too, so neither kit looks like the only one. */}
-    {ownership.bundle || (explanation ? ownership.creditKit : ownership.explanationKit) ? null : <Text style={type.sub}>{`This app also has the ${other.name}: ${other.what}. It is in the bundle above and on the Write a letter list.`}</Text>}
+    {ownership.bundle || (explanation ? ownership.creditKit : ownership.explanationKit) ? null : <Text style={type.sub}>{`Also here: the ${other.name}, ${other.what}. It comes in the bundle too.`}</Text>}
     <Button quiet label="Terms ›" onPress={() => void Linking.openURL(TERMS_URL)} />
     <Button quiet label="Privacy ›" onPress={() => void Linking.openURL(PRIVACY_URL)} />
   </Screen>;

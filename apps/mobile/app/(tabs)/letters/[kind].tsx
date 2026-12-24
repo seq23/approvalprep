@@ -102,9 +102,9 @@ export default function Questions() {
   if (!free && !paid) {
     const name = [...LETTERS, ...EXPLANATION_LETTERS].find(l => l.kind === kind)?.name ?? 'Write a letter';
     return <Screen route="/letters/[kind]" label={kitForKind(kind) === 'credit-letter-kit' ? 'Credit Letter Kit' : 'Letter of Explanation Kit'} title={name}>
-      <Text style={type.sub}>{isCreditLetter(kind) ? HONEST_LIMIT : REQUEST_LINE}</Text>
       {paid === undefined && ALL_KIT_KINDS.includes(kind as KitKind) ? <Text style={type.sub} accessibilityLiveRegion="polite">Opening…</Text>
-        : <><Text style={type.body}>{kitForKind(kind) === 'credit-letter-kit' ? KIT_LOCKED_LINE : 'This letter is included in the Letter of Explanation Kit.'}</Text><Button label={`See the ${kitOfferFor(kitForKind(kind)).name} ›`} onPress={() => router.replace({ pathname: '/letters/unlock', params: { kit: kitForKind(kind), letter: kind, ...origin } })} /></>}
+        : <><Text style={type.body}>{kitForKind(kind) === 'credit-letter-kit' ? KIT_LOCKED_LINE : `Get this letter in the Letter of Explanation Kit: ${EXPLANATION_LETTERS.length} letters, paid once.`}</Text><Button label={`See the ${kitOfferFor(kitForKind(kind)).name} ›`} onPress={() => router.replace({ pathname: '/letters/unlock', params: { kit: kitForKind(kind), letter: kind, ...origin } })} /></>}
+      <Text style={type.sub}>{isCreditLetter(kind) ? HONEST_LIMIT : REQUEST_LINE}</Text>
     </Screen>;
   }
   const questions = paid ? paid.questions : disputeQuestions;

@@ -51,7 +51,7 @@ export default function Home() {
   }
   return (
     <Screen route="/" label="ApprovalPrep" title={WHAT_IT_IS}>
-      <Text style={type.body}>For a credit bureau, a landlord, a lender or an employer. You answer a few questions and the app writes the letter. You print it and mail it.</Text>
+      <Text style={type.body}>Answer a few questions and your letter is written, for a credit bureau, a landlord, a lender or an employer. Free to start, no account. Print it and mail it.</Text>
       <Button primary label="Open the free Letter Studio ›" onPress={() => openFrom('/', '/letters/studio')} />
       <Text style={type.sub}>{FREE_LINE}</Text>
       <Button label="Free credit bureau dispute letter ›" onPress={() => void openDispute()} />
@@ -75,7 +75,7 @@ export default function Home() {
         else router.navigate('/mine');
       }} />)}
       {model.returning ? <Button label="All my letters ›" onPress={() => router.navigate('/mine')} /> : null}
-      <Text style={type.section} accessibilityRole="header">Kits, if you want more</Text>
+      <Text style={type.section} accessibilityRole="header">Kits for what comes next, paid once</Text>
       <Text style={type.sub}>{PAID_ONCE_LINE}</Text>
       {PRODUCTS.map(p => <Row key={p.sku} title={offerTitle(p.name, prices[p.productId])} sub={p.what} onPress={() => openFrom('/', p.screen, p.params)} />)}
       <Text style={type.sub}>{PRIVACY_LINE}</Text>
