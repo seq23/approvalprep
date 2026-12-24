@@ -22,9 +22,10 @@ import { restoreBundle } from '../../../src/purchases/bundleDelivery';
 import { offersFor, ownedKitIds, ownsKit, NO_OWNERSHIP, type BundleOwnership } from '../../../src/purchases/bundleOffers';
 export default function Unlock() {
   // letter: the locked letter she tapped; once the kit is hers, that letter opens (finding #13).
-  const { kit, letter } = useLocalSearchParams<{ kit?: string; letter?: string }>();
+  const { kit, letter, from } = useLocalSearchParams<{ kit?: string; letter?: string; from?: string }>();
   const wanted = [...LETTERS, ...EXPLANATION_LETTERS].find(l => l.kind === letter && l.access === 'kit') ?? null;
-  const openWanted = () => { if (wanted) router.replace({ pathname: '/letters/[kind]', params: { kind: wanted.kind } }); };
+  // The letter takes this screen's place, so it keeps the tab she came from.
+  const openWanted = () => { if (wanted) router.replace({ pathname: '/letters/[kind]', params: { kind: wanted.kind, ...(from ? { from } : {}) } }); };
   const explanation = kit === EXPLANATION_KIT_ID;
   const kitId = explanation ? EXPLANATION_KIT_ID : KIT_ID;
   const offer = explanation ? EXPLANATION_KIT : KIT;

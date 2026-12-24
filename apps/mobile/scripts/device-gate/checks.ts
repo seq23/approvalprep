@@ -362,25 +362,48 @@ const LETTER_KITS = PRODUCTS.filter(x => x.screen === '/letters/unlock').length;
 const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›', 'Write a kit letter ›', 'Save or share documents ›', /: your files ›$/, /^Question \d+ of \d+/];
 /** Back to Home's top: the Home tab (a tab press shows that tab's first page). */
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
+/** The kit as a link from outside opens it: no tab to return to, and alone in its tab. */
+const KIT_LINK = 'approvalprep://letters/unlock?kit=credit-letter-kit';
+/** The "Write a letter" tab shows its own letter list, whatever was opened in it from elsewhere. */
+function writeTab(c: Ctx) { c.ui.tab('Write a letter'); waitScreen(c, 'Which letter do you need?', 'the Write a letter tab'); }
+/** The header's own Back (ui.tap never reaches under the header). */
+function headerBack(c: Ctx) {
+  const b = c.ui.waitFor(els => els.find(e => LAYOUT.header!.test(e.text)), 10_000, 'Back in the header', false) ?? fail(`no Back in the header (the screen says: ${words(c.ui.tree())})`);
+  c.ui.tapPoint(Math.round((b.box.x1 + b.box.x2) / 2), Math.round((b.box.y1 + b.box.y2) / 2), 'header-back');
+}
 
 /** Pictures of this screen (header and tab bar included) at the biggest accessibility text size, for a person to read:
- *  a cut word is read from the picture, never from the tree. The size is put back. */
-export function largestText(c: Ctx, name: string, wait: (ms: number) => unknown = pause) {
+ *  a cut word is read from the picture, never from the tree. `reopen` starts the app again and comes back to the screen:
+ *  a screen already open kept its old size for 30 s on the Simulator (gate run 51571322500). Nothing is pictured until
+ *  `grows`, a line of the screen's own text, has really got taller. `then` adds more pictures while the size is large.
+ *  The size is put back and the app started again, so the next check begins at the normal size. */
+export function largestText(c: Ctx, name: string, grows: Match, reopen: () => void, then: [picture: string, go: () => void][] = [], wait: (ms: number) => unknown = pause) {
   const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
-  size('accessibility-extra-extra-extra-large');
-  const shot = (n: number) => {
-    const png = join(c.work, `${name}-largest-${n}.png`); c.sim.screenshot(png);
+  const height = () => { const e = c.ui.anywhere(grows); return e ? e.box.y2 - e.box.y1 : 0; };
+  const before = height();
+  if (!before) throw new TestError(`${name}: "${String(grows)}" is not on the screen to measure the text size by`);
+  const shot = (file: string) => {
+    const png = join(c.work, `${file}.png`); c.sim.screenshot(png);
     if (!existsSync(png)) throw new TestError('the Simulator gave no screenshot at the largest text size');
   };
   try {
-    wait(3_000);
-    shot(1);
+    if (size('accessibility-extra-extra-extra-large').status !== 0) throw new TestError('the Simulator did not take the largest text size');
+    reopen();
+    for (let s = 0; height() < before * 1.5; s++) {
+      if (s === 30) fail(`${name}: the text did not grow at the largest text size (${before} pt high before, ${height()} pt after 30 s)`);
+      wait(1_000);
+    }
+    wait(1_000);
+    shot(`${name}-largest-1`);
     c.ui.swipeRaw(8, 650, 250);
     wait(1_000);
-    shot(2);
+    shot(`${name}-largest-2`);
+    for (const [picture, go] of then) { go(); wait(1_000); shot(picture); }
   } finally {
     size('large');
     wait(2_000);
+    c.sim.terminate();
+    c.sim.launch();
   }
 }
 
@@ -477,8 +500,50 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap(/^Credit Letter Kit · /);
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
     for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
-    largestText(c, 'kit-screen');
+    const intro = /^A kit is a set of letter templates/;
+    largestText(c, 'kit-screen', intro, () => {
+      c.sim.terminate();
+      c.sim.launch();
+      waitScreen(c, HOME, 'Home at the largest text size', 60_000);
+      openLink(c, 'approvalprep://letters/unlock?from=%2F'); // from Home, so Home stays lit, as for a buyer
+      waitScreen(c, intro, 'Credit Letter Kit at the largest text size');
+    }, [
+      ['tab-bar-largest', () => home(c)],
+      ['write-a-letter-largest', () => { c.ui.tab('Write a letter'); waitScreen(c, 'Which letter do you need?', 'Write a letter'); }],
+    ]);
     return 'refused with the not-an-order-link line; the Credit Letter Kit stays locked';
+  } },
+
+  /** A kit opened from elsewhere was the "Write a letter" tab's only screen, so tapping that tab did nothing (found
+   *  by gate run on 32b86102). Each check starts from a clean install: the tab's own list was never opened. */
+  'tab-after-home-row': { min: 4, run(c) {
+    open(c);
+    c.ui.tap(/^Credit Letter Kit · /);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from its Home row');
+    writeTab(c);
+    return 'the kit from its Home row, then the Write a letter tab: the letter list';
+  } },
+
+  'tab-after-link': { min: 4, run(c) {
+    open(c);
+    openLink(c, KIT_LINK);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from a link, the app already open');
+    writeTab(c);
+    return 'the kit by a link with the app open, then the Write a letter tab: the letter list';
+  } },
+
+  /** Back goes where the person came from: Home for the Home row, the letter list for a link (never out to Home). */
+  'back-from-linked-kit': { min: 7, run(c) {
+    open(c);
+    c.ui.tap(/^Credit Letter Kit · /);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from its Home row');
+    headerBack(c);
+    waitScreen(c, HOME, 'Back from the kit opened on Home');
+    openLink(c, KIT_LINK);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from a link');
+    headerBack(c);
+    waitScreen(c, 'Which letter do you need?', 'Back from the kit opened by a link');
+    return 'Back from the Home row kit is Home; Back from the linked kit is the letter list';
   } },
 
   /** tap-through settings-and-delete, really: a letter saved, More › Delete all my letters › Yes, delete, then the app
