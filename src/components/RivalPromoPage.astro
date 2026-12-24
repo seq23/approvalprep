@@ -30,7 +30,7 @@ const title = page.title.replace("{ourPrice}", kit);
 const record = page.factsFromPage ? demand.pages.find((p) => p.path === page.factsFromPage) : null;
 const cfpb = record ? record.sources.find((s) => /consumerfinance\.gov/.test(s.url)) : null;
 const faq = [
-  { question: `Is there a ${rival} promo code?`, answer: `ApprovalPrep does not sell or hand out ${rival} codes and has no tie to that company. ${rival} sets its own prices and offers, so check that website before you pay. If cost is the worry, you can write a dispute letter yourself, free, in the Letter Studio.` },
+  { question: `Is there a promo code for ${rival}?`, answer: `ApprovalPrep does not sell or hand out ${rival} codes and has no tie to that company. ${rival} sets its own prices and offers, so check that website before you pay. If cost is the worry, you can write a dispute letter yourself, free, in the Letter Studio.` },
   { question: "Can you dispute a credit report error yourself?", answer: "Yes. Get your free reports at AnnualCreditReport.com, mark only the lines that are wrong, and send the bureau a written dispute with copies of your proof. The bureau must investigate free of charge under 15 U.S.C. 1681i. Accurate, current information can lawfully stay on your report." },
   { question: "What is free here, and what costs money?", answer: `Drafting a dispute letter in the Letter Studio is free and needs no account. The Credit Letter Kit is the paid, downloadable set of letters for later steps: ${kit}, paid once, with no subscription. You write and send every letter yourself, and ApprovalPrep does not contact bureaus or creditors for you.` },
 ];
