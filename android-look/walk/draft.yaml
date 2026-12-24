@@ -1,0 +1,14 @@
+appId: com.approvalprep.app
+---
+- tapOn: {text: "Don.t Allow", optional: true}
+- scrollUntilVisible:
+    element: "Read my draft ›"
+    direction: DOWN
+    centerElement: true
+    timeout: 90000
+- tapOn: "Read my draft ›"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Read it before you mail it"
+    direction: DOWN
+    timeout: 90000

@@ -1,0 +1,6 @@
+appId: com.approvalprep.app
+---
+- extendedWaitUntil:
+    visible: "Credit Letter Kit"
+    timeout: 60000
+- assertNotVisible: "Which letter do you need\\?"

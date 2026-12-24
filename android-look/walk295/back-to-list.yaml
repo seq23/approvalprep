@@ -1,0 +1,6 @@
+appId: com.approvalprep.app
+---
+- tapOn: "(←\\s*)?Back"
+- extendedWaitUntil:
+    visible: "Which letter do you need\\?"
+    timeout: 30000

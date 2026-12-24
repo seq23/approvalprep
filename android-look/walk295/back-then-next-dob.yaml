@@ -1,0 +1,15 @@
+appId: com.approvalprep.app
+---
+- tapOn: "(←\\s*)?Back"
+- extendedWaitUntil:
+    visible: "Question 1 of 7"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Next question ›"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Next question ›"
+- extendedWaitUntil:
+    visible: "Question 2 of 7"
+    timeout: 60000
+- assertVisible: "01/02/1990"

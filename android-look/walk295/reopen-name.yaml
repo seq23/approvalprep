@@ -1,0 +1,12 @@
+appId: com.approvalprep.app
+---
+- scrollUntilVisible:
+    element: "Free credit bureau dispute letter.*"
+    direction: DOWN
+    centerElement: true
+    timeout: 90000
+- tapOn: "Free credit bureau dispute letter.*"
+- extendedWaitUntil:
+    visible: "Question 1 of 7"
+    timeout: 60000
+- assertVisible: "TEST kept words"

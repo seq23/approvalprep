@@ -1,0 +1,13 @@
+appId: com.approvalprep.app
+---
+- scrollUntilVisible:
+    element: "Next question ›"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Next question ›"
+- extendedWaitUntil:
+    visible: "Question 2 of 7"
+    timeout: 60000
+- tapOn: {text: "Date of birth.*", index: 1}
+- inputText: "01/02/1990"
+- assertVisible: "01/02/1990"

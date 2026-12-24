@@ -1,0 +1,6 @@
+appId: com.approvalprep.app
+---
+- tapOn: "(←\\s*)?Back"
+- extendedWaitUntil:
+    visible: "Open the free Letter Studio.*"
+    timeout: 30000

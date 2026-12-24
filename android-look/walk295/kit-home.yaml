@@ -1,0 +1,12 @@
+appId: com.approvalprep.app
+---
+- scrollUntilVisible:
+    element: "Credit Letter Kit · .*"
+    direction: DOWN
+    centerElement: true
+    timeout: 90000
+- tapOn: "Credit Letter Kit · .*"
+- extendedWaitUntil:
+    notVisible: "Open the free Letter Studio.*"
+    timeout: 30000
+- assertVisible: "Credit Letter Kit"
