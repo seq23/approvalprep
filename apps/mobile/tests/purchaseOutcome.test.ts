@@ -188,7 +188,7 @@ function screen(name: Name, world: World) {
     if (id.endsWith('/kitTemplates')) return { KIT_ID: 'credit-letter-kit', EXPLANATION_KIT_ID: 'letter-of-explanation-kit', loadDeliveredKit: async () => world.saved ? {} : null, saveDeliveredKit: async () => true };
     if (id.endsWith('/bundleFiles')) return { bundleFile: async () => world.saved ? 'file:///d/b.zip' : null, installBundle: async () => {}, shareBundle: async () => {} };
     if (id.endsWith('/previewSamples')) return { PREVIEW_ENABLED: false };
-    if (id.endsWith('/prices')) return { storePrices: async () => ({}) };
+    if (id.endsWith('/prices')) return { storePrices: async () => ({ [product]: '$19.99' }) };
     if (id.endsWith('/letters')) return { LETTERS: [], EXPLANATION_LETTERS: [] };
     return new Proxy({ __esModule: true } as any, { get: (t, key) => key in t ? (t as any)[key] : String(key) });
   });
@@ -332,7 +332,7 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     });
   }
   test(`${name}: paid, not downloaded, closed: reopened it says to Restore and does not sell`, async () => {
-    const world: World = { sale: async () => {}, owns: () => false, download: online, saved: false };
+    const world: World = { sale: async () => {}, owns: () => false, download: async () => { throw new Error('offline'); }, saved: false };
     const first = screen(name, world); await first.open(); await first.press(BUY);
     const again = screen(name, world); await again.open();
     assert.equal(again.buy()?.props.disabled, true);

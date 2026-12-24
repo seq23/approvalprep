@@ -84,3 +84,19 @@ test('"What the kit adds" for a kit sold in the app lists only what that in-app 
     assert.equal(studioDraft(s.id, {}).kitRoute.pathname === '/letters/unlock', inApp, s.id);
   }
 });
+
+// "Read my draft now" (24 Dec 2026): with only the name and "what happened" answered, an explanation letter is whole:
+// no blank in brackets, no line waiting on an answer that was skipped.
+test('a draft read with the optional answers skipped has no blank brackets or half sentences', () => {
+  const answers = { name: 'Sample Writer', happened: 'My pay stopped for two months' };
+  const explanations = situations.filter(s => s.kind !== 'dispute');
+  assert.equal(explanations.length, 8);
+  for (const s of explanations) {
+    const draft = studioDraft(s.id, answers, new Date(2026, 11, 24));
+    assert.doesNotMatch(draft.text, /\[|\]|undefined|null/, s.id);
+    // No line left dangling: a label with nothing after it ("Re:", "Dates:"), or a comma with nothing before or after.
+    const dangling = draft.text.split('\n').filter(line => !/^(To whom it may concern:|Sincerely,)$/.test(line) && /:\s*$|,\s*$|^\s*,|\s,/.test(line));
+    assert.deepEqual(dangling, [], s.id);
+    assert.match(draft.text, /My pay stopped for two months\./, s.id);
+  }
+});
