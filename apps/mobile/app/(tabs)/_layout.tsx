@@ -16,10 +16,13 @@ export default function TabsLayout() {
   return (
     <Tabs backBehavior="firstRoute" screenOptions={{ headerShown: false, tabBarActiveTintColor: color.carbon, tabBarInactiveTintColor: color.carbonMuted,
       tabBarStyle: { backgroundColor: color.paperRaised, borderTopColor: color.rule },
-      tabBarLabelStyle: { fontFamily: font.bodyBold, fontSize: 14 }, tabBarIconStyle: { display: 'none' } }}>
+      tabBarLabelStyle: { fontFamily: font.bodyBold, fontSize: 14 }, tabBarIconStyle: { display: 'none' },
+      // Each tab is as wide as its words (plus an equal share of what is left), so all four fit a 320 pt screen.
+      tabBarItemStyle: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto' } }}>
       {TABS.map(t => <Tabs.Screen key={t.tab} name={t.tab} options={{ title: t.label,
-        // Capped so "Write a letter" and "My letters" keep their words at the largest text size.
-        tabBarLabel: () => <Text maxFontSizeMultiplier={1.2} style={{ fontFamily: font.bodyBold, fontSize: 14, color: shown.tab === t.tab ? color.carbon : color.carbonMuted }}>{t.label}</Text>,
+        // Like iOS's own tab bars the words do not grow with the text size: a long press shows the tab's title large
+        // (the tab bar library sets that up from `title`).
+        tabBarLabel: () => <Text allowFontScaling={false} style={{ fontFamily: font.bodyBold, fontSize: 14, color: shown.tab === t.tab ? color.carbon : color.carbonMuted }}>{t.label}</Text>,
         tabBarAccessibilityLabel: shown.tab === t.tab ? `${t.label}, current tab` : t.label }}
         listeners={({ navigation, route }) => ({ tabPress: () => {
           origin.current = null;

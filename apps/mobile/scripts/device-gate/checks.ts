@@ -364,20 +364,30 @@ const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
 
 /** Pictures of this screen (header and tab bar included) at the biggest accessibility text size, for a person to read:
- *  a cut word is read from the picture, never from the tree. The size is put back. */
-export function largestText(c: Ctx, name: string, wait: (ms: number) => unknown = pause) {
+ *  a cut word is read from the picture, never from the tree. Nothing is pictured until `grows`, a line of the screen's
+ *  own text, has really got taller (the first picture was once taken before the app had redrawn). `then` adds more
+ *  pictures while the size is large. The size is put back. */
+export function largestText(c: Ctx, name: string, grows: Match, then: [picture: string, go: () => void][] = [], wait: (ms: number) => unknown = pause) {
   const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
-  size('accessibility-extra-extra-extra-large');
-  const shot = (n: number) => {
-    const png = join(c.work, `${name}-largest-${n}.png`); c.sim.screenshot(png);
+  const height = () => { const e = c.ui.anywhere(grows); return e ? e.box.y2 - e.box.y1 : 0; };
+  const before = height();
+  if (!before) throw new TestError(`${name}: "${String(grows)}" is not on the screen to measure the text size by`);
+  const shot = (file: string) => {
+    const png = join(c.work, `${file}.png`); c.sim.screenshot(png);
     if (!existsSync(png)) throw new TestError('the Simulator gave no screenshot at the largest text size');
   };
   try {
-    wait(3_000);
-    shot(1);
+    if (size('accessibility-extra-extra-extra-large').status !== 0) throw new TestError('the Simulator did not take the largest text size');
+    for (let s = 0; height() < before * 1.5; s++) {
+      if (s === 30) fail(`${name}: the text did not grow at the largest text size (${before} pt high before, ${height()} pt after 30 s)`);
+      wait(1_000);
+    }
+    wait(1_000);
+    shot(`${name}-largest-1`);
     c.ui.swipeRaw(8, 650, 250);
     wait(1_000);
-    shot(2);
+    shot(`${name}-largest-2`);
+    for (const [picture, go] of then) { go(); wait(1_000); shot(picture); }
   } finally {
     size('large');
     wait(2_000);
@@ -477,7 +487,10 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap(/^Credit Letter Kit · /);
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
     for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
-    largestText(c, 'kit-screen');
+    largestText(c, 'kit-screen', /^A kit is a set of letter templates/, [
+      ['tab-bar-largest', () => home(c)],
+      ['write-a-letter-largest', () => { c.ui.tab('Write a letter'); waitScreen(c, 'Which letter do you need?', 'Write a letter'); }],
+    ]);
     return 'refused with the not-an-order-link line; the Credit Letter Kit stays locked';
   } },
 

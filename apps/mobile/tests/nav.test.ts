@@ -117,8 +117,9 @@ test('a screen opened from Home keeps Home lit on the tab bar through the screen
   assert.equal(shownTab('/letters/studio', undefined, null).tab, 'letters', 'opened inside Write a letter');
 });
 
-// At the largest text size the three tab names were cut to "Write" and "My": the labels stop growing at 1.2x.
-test('every tab label is capped so it keeps its words at large text sizes', () => {
+// At the largest text size the tab names were cut to "Write" and "My", and at a 1.2x cap still to "Write a lett" (four
+// equal tabs). The labels do not grow, each tab is as wide as its words, and a long press shows the title large.
+test('tab labels keep their words at large text sizes: no growth, tabs sized by their words, a title for the long press', () => {
   const compiled = ts.transpileModule(fs.readFileSync(path.join(root, 'app/(tabs)/_layout.tsx'), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
@@ -135,12 +136,15 @@ test('every tab label is capped so it keeps its words at large text sizes', () =
     if (name.endsWith('/screens')) return { TABS, shownTab };
     throw Error(name);
   } });
-  const labels = exports.default().props.children.map((screen: any) => screen.props.options.tabBarLabel());
-  assert.deepEqual(labels.map((l: any) => [l.props.children, l.props.maxFontSizeMultiplier]), TABS.map(t => [t.label, 1.2]));
+  const tabs = exports.default().props, screens = tabs.children;
+  const labels = screens.map((screen: any) => screen.props.options.tabBarLabel());
+  assert.deepEqual(labels.map((l: any) => [l.props.children, l.props.allowFontScaling]), TABS.map(t => [t.label, false]));
+  assert.deepEqual(screens.map((screen: any) => screen.props.options.title), TABS.map(t => t.label));
+  assert.equal(JSON.stringify(tabs.screenOptions.tabBarItemStyle), '{"flexGrow":1,"flexShrink":1,"flexBasis":"auto"}');
 });
 
 // The header's height is fixed, so at the largest text size the word "Back" was cut in half (seen in the sibling Dream
-// Wedding app, built the same way): the header button's label stops growing at 1.2x, like the tab names.
+// Wedding app, built the same way): the header button's label stops growing at 1.2x.
 test('the header Back and Close labels are capped so they keep their words at large text sizes', () => {
   const compiled = ts.transpileModule(fs.readFileSync(path.join(root, 'src/nav.tsx'), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
