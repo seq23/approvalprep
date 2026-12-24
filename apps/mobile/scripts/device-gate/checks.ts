@@ -7,7 +7,7 @@
 // Throws AppFail when the app does the wrong thing, TestError when the harness or the Simulator could not do its part.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AppFail, run, TestError, find, norm, type Layout, type Sim, type El, type Match, type Ui } from '@seq23/device-gate';
+import { AppFail, run, TestError, find, norm, pause, type Layout, type Sim, type El, type Match, type Ui } from '@seq23/device-gate';
 
 import { TABS } from '../../src/screens';
 // The tab bar comes from the app's own TABS, never a copy: a tab added or renamed changes the gate with it.
@@ -363,6 +363,27 @@ const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›
 /** Back to Home's top: the Home tab (a tab press shows that tab's first page). */
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
 
+/** Pictures of this screen (header and tab bar included) at the biggest accessibility text size, for a person to read:
+ *  a cut word is read from the picture, never from the tree. The size is put back. */
+export function largestText(c: Ctx, name: string, wait: (ms: number) => unknown = pause) {
+  const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
+  size('accessibility-extra-extra-extra-large');
+  const shot = (n: number) => {
+    const png = join(c.work, `${name}-largest-${n}.png`); c.sim.screenshot(png);
+    if (!existsSync(png)) throw new TestError('the Simulator gave no screenshot at the largest text size');
+  };
+  try {
+    wait(3_000);
+    shot(1);
+    c.ui.swipeRaw(8, 650, 250);
+    wait(1_000);
+    shot(2);
+  } finally {
+    size('large');
+    wait(2_000);
+  }
+}
+
 export const CHECKS: Record<string, Check> = {
   /** tap-through first-open; review notes 3 "Open the app. There is no account and no sign-in." and "Kits (listed on
    *  Home)". */
@@ -456,6 +477,7 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap(/^Credit Letter Kit · /);
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
     for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
+    largestText(c, 'kit-screen');
     return 'refused with the not-an-order-link line; the Credit Letter Kit stays locked';
   } },
 

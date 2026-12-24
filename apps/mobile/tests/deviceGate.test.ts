@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, mkdtempSync, writeFileSync, chmodSync, mkdir
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, caught, decide, evidenced, AppFail, Sim, TestError, filesUnder, Ui, clear, elements, find, keyboard, matches, region, type Attempt, type AxNode, type El, type Match } from '@seq23/device-gate';
-import { CHECKS, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, READY_TYPE, waitScreen, simStall, STALL_SPAWN_MS, STALL_DEADLINE_MS, STALL_PROBE, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS, largestText, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, READY_TYPE, waitScreen, simStall, STALL_SPAWN_MS, STALL_DEADLINE_MS, STALL_PROBE, type Ctx } from '../scripts/device-gate/checks';
 import { parseKitTemplates, renderKitLetter } from '../src/kitTemplates';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -474,4 +474,25 @@ test('a missed screen during a Simulator stall waits the stall out and reads onc
   const hung = make(STALL_DEADLINE_MS, true, -1);
   assert.throws(() => simStall(hung.c, hung.now), (e: Error) => e instanceof TestError && /^NAMED STOP \[GATE_SIM_STALLED\]/.test(e.message));
   assert.ok(STALL_SPAWN_MS > 5_900 && STALL_SPAWN_MS < 9_000, 'between the slowest healthy spawn seen (5.9 s) and the fastest stall (9 s)');
+});
+
+test('website-order-refused ends with two pictures of the kit screen at the largest text size, and puts the size back; no picture is not-run', () => {
+  const calls: string[] = [];
+  const next = (how: string, what: Match) => how === 'launch' || (how === 'tab' && what === 'Home') ? homeScreen()
+    : how === 'tab' ? [el('Bought on approvalprep.com?'), el('Open my website kit ›')]
+    : String(what) === 'Open my website kit ›' ? [el('That does not look like an ApprovalPrep order link.')]
+    : [el('Restore purchase')];
+  const simctl = (args: string[]) => { if (args[0] === 'ui') calls.push(args.slice(2).join(' ')); return { status: 0, out: '', err: '' }; };
+  const sizes = ['content_size accessibility-extra-extra-extra-large', 'content_size large'];
+
+  const ok = fakeCtx(next, { simctl });
+  CHECKS['website-order-refused']!.run(ok.ctx);
+  assert.deepEqual(ok.ctx.misses, []);
+  assert.deepEqual(calls, sizes);
+  for (const n of [1, 2]) assert.ok(existsSync(join(ok.work, `kit-screen-largest-${n}.png`)), `picture ${n}`);
+
+  calls.length = 0;
+  const blind = fakeCtx(next, { simctl, screenshot() {} });
+  assert.throws(() => largestText(blind.ctx, 'kit-screen', () => {}), (e: Error) => e instanceof TestError && /no screenshot/.test(e.message));
+  assert.deepEqual(calls, sizes, 'the size is put back when the picture fails');
 });

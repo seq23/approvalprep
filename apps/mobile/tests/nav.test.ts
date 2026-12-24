@@ -138,3 +138,30 @@ test('every tab label is capped so it keeps its words at large text sizes', () =
   const labels = exports.default().props.children.map((screen: any) => screen.props.options.tabBarLabel());
   assert.deepEqual(labels.map((l: any) => [l.props.children, l.props.maxFontSizeMultiplier]), TABS.map(t => [t.label, 1.2]));
 });
+
+// The header's height is fixed, so at the largest text size the word "Back" was cut in half (seen in the sibling Dream
+// Wedding app, built the same way): the header button's label stops growing at 1.2x, like the tab names.
+test('the header Back and Close labels are capped so they keep their words at large text sizes', () => {
+  const compiled = ts.transpileModule(fs.readFileSync(path.join(root, 'src/nav.tsx'), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText;
+  const exports: any = {};
+  const element = (type: any, props: any) => ({ type, props });
+  runInNewContext(compiled, { exports, require: (name: string) => {
+    if (name === 'react/jsx-runtime') return { jsx: element, jsxs: element };
+    if (name === 'react') return { useEffect() {} };
+    if (name === 'react-native') return { Text: 'Text', Pressable: 'Pressable', Platform: { OS: 'ios' }, BackHandler: {} };
+    if (name === 'expo-router') return { router: {}, Stack: {} };
+    if (name.endsWith('/theme')) return { color: {}, font: {}, type: { button: {} } };
+    if (name.endsWith('/screens')) return { SCREENS, backTarget, byRoute, screenForPath, titleFor };
+    throw Error(name);
+  } });
+  const seen = new Set<string>();
+  for (const s of SCREENS.filter(x => x.back)) {
+    const button = exports.headerFor(s.route).headerLeft();
+    const label = button.type(button.props).props.children;
+    seen.add(label.props.children);
+    assert.equal(label.props.maxFontSizeMultiplier, 1.2, `${s.route}: "${label.props.children}"`);
+  }
+  assert.deepEqual([...seen].sort(), ['← Back', '✕ Close']);
+});
