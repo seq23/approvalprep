@@ -25,11 +25,14 @@ products, `src/letters.ts` letters, the Studio's situations and its shared lette
 question changes the check with it. Every value typed is marked TEST.
 
 A screen that does not come after a tap is told apart from a Simulator stall (`checks.ts waitScreen`, `simStall`): the
-gate starts a no-op process in the Simulator. Under 7 s means a healthy Simulator, and the miss stays a fail. Slower
+gate starts a small process in the Simulator, the runtime's own `log show` (never a Mac path: `/usr/bin/true` cannot
+load there, gate run 51521983303). Under 7 s means a healthy Simulator, and the miss stays a fail. Slower
 means a stall (gate runs 48712817503 and 48913860278: the tap reached the app and its screen came 30-55 s later,
 as soon as the Simulator started processes again). Then the screen is read once more, and it fails if the screen
-still is not there. A Simulator that starts nothing for 120 s is `NAMED STOP [GATE_SIM_STALLED]` (not-run). The
-gate never taps again, because the first tap was taken and a second one would land on the next screen.
+still is not there. Words that are on the screen when a healthy Simulator's verdict is written are reported as
+"showed late (after N s)", not "never showed". A probe that cannot run is `NAMED STOP [GATE_STALL_CHECK_FAILED]` and a
+Simulator that starts nothing for 120 s is `NAMED STOP [GATE_SIM_STALLED]`: both not-run, never an app bug and never a
+pass. The gate never taps again, because the first tap was taken and a second one would land on the next screen.
 
 | Check | Journey (tap-through.json) / review note | What it proves |
 |---|---|---|
