@@ -7,6 +7,7 @@ import { MORTGAGE_SOURCE, UNDERWRITER_CONDITIONS, showsMortgageCaution, showsUnd
 import { EXPLANATION_KIT_ID, kitForKind } from '../src/kitTemplates';
 import { LETTERS } from '../src/letters';
 import { situations } from '../src/studio';
+import * as offers from '../src/offers';
 
 const screen = (f: string) => fs.readFileSync(path.join(__dirname, '..', 'app/(tabs)/letters', f), 'utf8');
 
@@ -51,11 +52,20 @@ test('a Studio question’s box follows its title: the guide sits below the box 
   assert.doesNotMatch(between, /<(UnderwriterGuide|Sheet|MortgageCaution)\b/);
 });
 
-test('every buy button is followed by the paid-once line', () => {
+// Each of these screens sells one thing: its heading says "paid once", so the line under the button does
+// not say it again. "Each is paid once" stays where several items are listed (Home).
+test('every buy button is followed by the no-subscription line, and its heading says paid once', () => {
+  assert.match(offers.BUNDLE_LINE, /paid once$/);
+  assert.equal(offers.PAID_ONCE_LINE, `Each is paid once. ${offers.NO_SUBSCRIPTION_LINE}`);
+  assert.doesNotMatch(offers.NO_SUBSCRIPTION_LINE, /paid once/i);
   for (const f of ['unlock.tsx', 'files.tsx', 'bundle.tsx']) {
     const lines = screen(f).split('\n');
     const buy = lines.findIndex(l => /<Button primary[^\n]*act\((?:'buy'|true)\)/.test(l));
     assert.ok(buy >= 0, `${f} has no buy button`);
-    assert.match(lines[buy + 1], /\{PAID_ONCE_LINE\}/, `${f}: the paid-once line is not under the buy button`);
+    assert.match(lines[buy + 1], /\{NO_SUBSCRIPTION_LINE\}/, `${f}: the no-subscription line is not under the buy button`);
+    const heading = lines.find(l => /<Screen route=[^\n]*title=/.test(l))!;
+    assert.match(heading, /paid once|\$\{BUNDLE_LINE\}/, `${f}: the heading no longer says paid once`);
+    const body = lines.filter(l => l !== heading && /<Text\b/.test(l)).join('\n');
+    assert.doesNotMatch(body, /paid once|buy once|PAID_ONCE_LINE/i, `${f}: paid once is said again under the heading`);
   }
 });

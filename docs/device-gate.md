@@ -25,11 +25,14 @@ products, `src/letters.ts` letters, the Studio's situations and its shared lette
 question changes the check with it. Every value typed is marked TEST.
 
 A screen that does not come after a tap is told apart from a Simulator stall (`checks.ts waitScreen`, `simStall`): the
-gate starts a no-op process in the Simulator. Under 7 s means a healthy Simulator, and the miss stays a fail. Slower
+gate starts a small process in the Simulator, the runtime's own `log show` (never a Mac path: `/usr/bin/true` cannot
+load there, gate run 51521983303). Under 7 s means a healthy Simulator, and the miss stays a fail. Slower
 means a stall (gate runs 48712817503 and 48913860278: the tap reached the app and its screen came 30-55 s later,
 as soon as the Simulator started processes again). Then the screen is read once more, and it fails if the screen
-still is not there. A Simulator that starts nothing for 120 s is `NAMED STOP [GATE_SIM_STALLED]` (not-run). The
-gate never taps again, because the first tap was taken and a second one would land on the next screen.
+still is not there. Words that are on the screen when a healthy Simulator's verdict is written are reported as
+"showed late (after N s)", not "never showed". A probe that cannot run is `NAMED STOP [GATE_STALL_CHECK_FAILED]` and a
+Simulator that starts nothing for 120 s is `NAMED STOP [GATE_SIM_STALLED]`: both not-run, never an app bug and never a
+pass. The gate never taps again, because the first tap was taken and a second one would land on the next screen.
 
 | Check | Journey (tap-through.json) / review note | What it proves |
 |---|---|---|
@@ -37,7 +40,7 @@ gate never taps again, because the first tap was taken and a second one would la
 | kits-open-unpaid | credit-kit … bundle (opening); notes 1 "tap a kit on Home, then Get this kit", 3 "Restore purchase is on every kit screen" | each of the 8 kit screens opens with Restore purchase and its buy button, and shows no paid content |
 | paid-unreachable | "nothing paid is reachable unpaid" | all 13 kit letters, the 5 file kits and the bundle opened straight by `approvalprep://` link: each locked, no question, file or document reachable |
 | review-notes-free-letter | main-task, my-letters; notes 3 as written | "Free credit bureau dispute letter", the 7 questions, the letter with her details, "Save or share PDF" (the share sheet, and the PDF on the phone holds her name and account), "Print" (the print sheet), "Mark as sent" free (the kit line, no reminder switch), My letters lists the sent letter, More has "Restore a purchase" |
-| website-order-refused | notes 7 | More › "Bought on approvalprep.com?", any text, "Open my website kit": the not-an-order-link line, and the Credit Letter Kit stays locked (nothing reaches the server: the link is read on the phone first) |
+| website-order-refused | notes 7 | More › "Bought on approvalprep.com?", any text, "Open my website kit": the not-an-order-link line, and the Credit Letter Kit stays locked (nothing reaches the server: the link is read on the phone first). Then two pictures of that kit screen at the largest accessibility text size (`kit-screen-largest-1.png`, `-2.png`), for a person to read the header and the tab names; a missing picture is not-run, and no code judges what is in them |
 | settings-and-delete | settings-and-delete, really | a letter saved (the database counts it), More › Delete all my letters › Yes, delete, the app relaunched: My letters is empty and the database holds 0 letters |
 | studio-list | letter-studio | the Studio lists all 9 situations; the credit-report one opens the free dispute letter |
 | studio-&lt;situation&gt; (8) | letter-studio | each question answered; the draft holds every answer as the shared builder writes it; the PDF holds her name and story; saved to My letters |

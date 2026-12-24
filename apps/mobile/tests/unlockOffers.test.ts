@@ -143,6 +143,6 @@ test('Restore messages survive ownership refresh even when the store is offline'
 test('the unlock screen shows the not-legal-advice line under the buy button', () => {
   const src = readFileSync(new URL('../app/(tabs)/letters/unlock.tsx', import.meta.url), 'utf8');
   assert.match(realOffers.NOT_LEGAL_ADVICE_LINE, /not legal advice/i);
-  const buy = src.indexOf('{PAID_ONCE_LINE}'), line = src.indexOf('{NOT_LEGAL_ADVICE_LINE}');
-  assert.ok(buy > 0 && line > buy, 'the line renders right after the paid-once line');
+  const buy = src.indexOf('{NO_SUBSCRIPTION_LINE}'), line = src.indexOf('{NOT_LEGAL_ADVICE_LINE}');
+  assert.ok(buy > 0 && line > buy, 'the line renders right after the no-subscription line');
 });
