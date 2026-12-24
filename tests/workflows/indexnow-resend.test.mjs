@@ -85,15 +85,13 @@ test("a dry run posts nothing and records nothing as sent", () => {
   assert.deepEqual(s.run().posted, [A]);
 });
 
-test("a ledger with no sent dates is seeded with today's dates, so the site is not sent again", () => {
-  const C = "https://approvalprep.com/c/";
-  // A was accepted before `sent` existed. C only ever appears in a failed send.
-  const s = site({ ledger: { receipts: [{ status: "SOURCE_ERROR", urls: [C] }, { status: "SUBMITTED", urls: [A] }] } });
-  s.sitemap({ [A]: "2026-12-01", [B]: "2026-12-01", [C]: "2026-12-01" });
-  assert.deepEqual(s.run().posted, [B, C]);
-  assert.deepEqual(s.ledgerNow().sent[A], { lastmod: "2026-12-01", sentAt: null });
-  s.sitemap({ [A]: "2026-12-05", [B]: "2026-12-01", [C]: "2026-12-01" });
+test("a page with no confirmed send time is sent once, then only when it changes", () => {
+  // A's date was filled in from the sitemap by an older version, never sent at that date.
+  const s = site({ ledger: { sent: { [A]: { lastmod: "2026-12-01", sentAt: null }, [B]: { lastmod: "2026-12-01", sentAt: "2026-12-01T09:00:00.000Z" } }, receipts: [] } });
+  s.sitemap({ [A]: "2026-12-01", [B]: "2026-12-01" });
   assert.deepEqual(s.run().posted, [A]);
+  assert.ok(s.ledgerNow().sent[A].sentAt);
+  assert.deepEqual(s.run().posted, []);
 });
 
 test("a missing or empty sitemap is a named stop, not an empty run", () => {
