@@ -293,7 +293,7 @@ test('a screen that takes another\'s place keeps the tab she came from', async (
 
   // "Write the … letter", on a kit screen that is hers.
   const kit = await open('app/(tabs)/letters/unlock.tsx', { letter: 'goodwill', from: '/' }, {
-    theme, outcome: told, kitTemplates: { KIT_ID: 'credit-letter-kit', EXPLANATION_KIT_ID: 'letter-of-explanation-kit', loadDeliveredKit: async () => ({}) },
+    theme, outcome: told, openSale: { openSale: async () => null, noteSale: async () => {} }, kitTemplates: { KIT_ID: 'credit-letter-kit', EXPLANATION_KIT_ID: 'letter-of-explanation-kit', loadDeliveredKit: async () => ({}) },
     letters: { LETTERS: [{ kind: 'goodwill', name: 'Goodwill letter', access: 'kit' }], EXPLANATION_LETTERS: [] },
     bundleFiles: { bundleFile: async () => null }, offers: realOffers, kit: kits, bundleOffers: offers,
     bundleAccount: { bundleAccount: async () => ({ ownership: async () => offers.NO_OWNERSHIP, products: async () => [] }) },

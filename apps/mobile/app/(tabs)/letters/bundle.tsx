@@ -92,9 +92,8 @@ export default function Bundle() {
     } finally { setBusy(false); }
   }
   return <Screen route="/letters/bundle" label="Complete ApprovalPrep Bundle" title={owned ? 'Your Complete Bundle' : `${BUNDLE_LINE}`}>
-    <Text style={type.body}>Templates you fill in and send yourself.</Text>
+    <Text style={type.body}>Every kit, one payment: both letter kits to fill in here, and all {bundleWebsiteKits().length} kits as files to keep. You send each letter yourself.</Text>
     {/* The price and the buy button come first: on a small phone they were under the fold. */}
-    <Text style={type.sub}>{HONEST_LIMIT}</Text>
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {local ? <Button primary label="Save or share documents ›" onPress={() => { void shareBundle().catch(() => setMessage('The documents could not be shared. Try Restore to download them again.')); }} /> : null}
     {/* In the preview the bundle's files are opened kit by kit, from each kit's own screen. */}
@@ -105,8 +104,8 @@ export default function Bundle() {
     </> : null}
     {selected && !owned && !recorded ? <>
       <Button primary disabled={busy || standing === 'hold' || !ready || !price || !canBuy} label={!price ? 'Store price unavailable' : isUpgrade(selected) ? upgradeLine(KIT_ORDER.length - mine.length, price, paid) : `Get the bundle, ${price} once`} onPress={() => void act('buy')} />
-      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
+      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
     </> : null}
@@ -120,6 +119,7 @@ export default function Bundle() {
       {bundleWebsiteKits().map(name => <Text key={name} style={type.body}>{name}</Text>)}
       <Text style={type.sub}>These files open in Files or Word, not inside this app.</Text>
     </Sheet>
+    <Text style={type.sub}>{HONEST_LIMIT}</Text>
     {kits.length ? <Text style={type.sub}>Other options</Text> : null}
     {kits.map(id => <Row key={id} title={offerTitle(productName(id), prices.find(p => p.id === id)?.price)} sub={PRODUCTS.find(p => p.productId === id)?.what} onPress={() => router.push(productRoute(id))} />)}
     <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />

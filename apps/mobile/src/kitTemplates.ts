@@ -18,7 +18,7 @@ export const EXPLANATION_KINDS = EXPLANATION_LETTERS.map(l => l.kind as KitKind)
 export const ALL_KIT_KINDS = [...KIT_KINDS, ...EXPLANATION_KINDS];
 export const kitForKind = (kind: string): KitId => EXPLANATION_KINDS.includes(kind as KitKind) ? EXPLANATION_KIT_ID : KIT_ID;
 export const kindsForKit = (id: KitId) => id === KIT_ID ? KIT_KINDS : EXPLANATION_KINDS;
-export const KIT_LOCKED_LINE = 'This letter is included in the Credit Letter Kit.';
+export const KIT_LOCKED_LINE = `Get this letter in the Credit Letter Kit: ${KIT_KINDS.length} letters, paid once.`;
 export interface KitLetter { kind: KitKind; name: string; questions: Question[]; template: string; honestLine?: string; notes?: string[] }
 export interface KitTemplates { version: number; kit: KitId; letters: KitLetter[] }
 

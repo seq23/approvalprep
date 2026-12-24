@@ -11,7 +11,7 @@ const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export const CREDIT_KIT = {
   id: 'credit-letter-kit', productId: KIT.productId, name: 'Credit Letter Kit',
   letters: LETTERS.filter(l => l.access === 'kit'),
-  get what() { return `${count(this.letters.length, 'more credit letter')}, plus mark as sent and a day-30 reminder`; },
+  get what() { return `${count(this.letters.length, 'more letter')} (collector proof, goodwill, settlement terms, follow-up), plus mark as sent and a day-30 reminder`; },
 } as const;
 export const EXPLANATION_KIT_OFFER = {
   id: 'letter-of-explanation-kit', productId: EXPLANATION_KIT.productId, name: 'Letter of Explanation Kit',
@@ -51,8 +51,8 @@ export const NOT_LEGAL_ADVICE_LINE = 'Self-help letter templates, not legal advi
 export function websiteDifference(kitId: string): string {
   const offer = kitOfferFor(kitId);
   const site = websiteKit(kitId === EXPLANATION_KIT_OFFER.id ? 'letter-of-explanation' : 'credit-letter-kit');
-  const files = site ? ` It also gives you the website's ${site.name} as files: a PDF guide and an editable Word file with its ${count(site.documents, 'document')}.` : '';
-  return `In this app the ${offer.name} is the ${count(offer.letters.length, 'letter')} above, filled in here, plus tracking.${files} A kit bought here does not appear on the website.`;
+  const files = site ? ` You also get the website's ${site.name} as files: a PDF guide and an editable Word file with its ${count(site.documents, 'document')}.` : '';
+  return `You get the ${count(offer.letters.length, 'letter')} above, filled in here, plus tracking.${files} Your purchase opens in the app, not on the website.`;
 }
 /** The website kits the bundle delivers as files, by name. */
 export const bundleWebsiteKits = () => WEBSITE_KITS.map(k => k.name);
