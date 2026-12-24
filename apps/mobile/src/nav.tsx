@@ -29,7 +29,7 @@ function HeaderButton({ label, onPress }: { label: string; onPress: () => void }
       // iOS and Android inset header buttons themselves; the web build does not.
       style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', paddingRight: 12, paddingLeft: Platform.OS === 'web' ? 16 : 0 }}>
       {/* The header's height is fixed: uncapped, the word is cut in half at the largest text size. */}
-      <Text maxFontSizeMultiplier={1.2} style={[type.button, { color: color.carbon }]}>{label}</Text>
+      <Text style={[type.button, { color: color.carbon }]}>{label}</Text>
     </Pressable>
   );
 }

@@ -8,7 +8,7 @@ import { CREDIT_REPAIR_DEFENSE_LABEL, CREDIT_REPAIR_DEFENSE_URL, PRIVACY_URL, TE
 import { type } from '../../../src/theme';
 import { HONEST_LIMIT, REQUEST_LINE } from '../../../src/copy';
 import { PREVIEW_ENABLED } from '../../../src/previewSamples';
-import { NO_SUBSCRIPTION_LINE, NOT_LEGAL_ADVICE_LINE, TRACKING_LINE, kitOfferFor, websiteDifference, productName, productRoute, BUNDLE_LINE, KIT_ORDER, upgradeLine, siteSkuFor } from '../../../src/offers';
+import { PAID_ONCE_LINE, NOT_LEGAL_ADVICE_LINE, TRACKING_LINE, kitOfferFor, websiteDifference, productName, productRoute, BUNDLE_LINE, KIT_ORDER, upgradeLine, siteSkuFor } from '../../../src/offers';
 import { KitFiles } from '../../../src/KitFiles';
 import { KIT, EXPLANATION_KIT, COMPLETE_BUNDLE, KIT_SALES_ENABLED, isUpgrade, upgradeFor } from '../../../src/kit';
 import { LETTERS, EXPLANATION_LETTERS } from '../../../src/letters';
@@ -108,8 +108,8 @@ export default function Unlock() {
   const recorded = !owned && !preview && (standing === 'paid' || storeOwns);
   const other = kitOfferFor(explanation ? KIT_ID : EXPLANATION_KIT_ID);
   return <Screen route="/letters/unlock" label={kitName} title={owned ? 'Your kit is on this phone' : recorded ? 'Your kit is ready to download' : explanation ? 'Nine explanation letters, paid once' : 'Four more letters, paid once'}>
-    <Text style={type.body}>A kit is a set of letter templates you buy in this app, fill in and send yourself. {explanation ? 'One purchase covers the nine explanation letters.' : 'One purchase covers every letter in this kit, as often as you need it.'}</Text>
-    {explanation ? null : <Text style={type.body}>Thinking of paying a credit repair company? You can send these letters yourself, with no monthly fee. ApprovalPrep is not a credit repair company.</Text>}
+    <Text style={type.body}>A kit is a set of letter templates you buy once in this app, fill in and send yourself. {explanation ? 'One purchase covers the nine explanation letters.' : 'One purchase covers every letter in this kit, as often as you need it.'}</Text>
+    {explanation ? null : <Text style={type.body}>Thinking of paying a credit repair company? You can send these letters yourself, paid once, with no monthly fee. ApprovalPrep is not a credit repair company.</Text>}
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {owned ? <>
@@ -120,7 +120,7 @@ export default function Unlock() {
       <Text style={type.sub}>You have already bought this kit. Do not buy it again.</Text>
     </> : <>
       <Button primary disabled={busy || standing === 'hold' || !canBuy || !product || !offers.includes(offer.productId)} label={product ? `Get this kit, ${product.price} once` : 'Store price unavailable'} onPress={() => void act('buy')} />
-      <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
+      <Text style={type.sub}>{PAID_ONCE_LINE}</Text>
       <Text style={type.sub}>{NOT_LEGAL_ADVICE_LINE}</Text>
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}

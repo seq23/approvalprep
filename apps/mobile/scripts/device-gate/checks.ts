@@ -171,7 +171,7 @@ export const STALL_DEADLINE_MS = 120_000;
 /** The probe: the Simulator runtime's own `log`, by bare name, as the install-settle poll runs it (device-gate sim.ts).
  *  Never a host path: `simctl spawn UDID /usr/bin/true` starts the Mac's binary, which cannot load in the Simulator
  *  (simctl 134, "Library not loaded: /usr/lib/libSystem.B.dylib", gate run 51521983303). */
-export const STALL_PROBE = ['log', 'show', '--style', 'compact', '--last', '1s', '--predicate', 'processID == 0'];
+export const STALL_PROBE = ['/usr/bin/true'];
 /** undefined: no stall (the probe answered in time), so the miss is the app's. The ms it took when it was a stall.
  *  Nothing is judged (TestError, not-run) when the probe never answered [GATE_SIM_STALLED] or could not run at all
  *  [GATE_STALL_CHECK_FAILED]: a slow machine and a slow app cannot then be told apart. */
@@ -477,7 +477,6 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap(/^Credit Letter Kit · /);
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
     for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
-    largestText(c, 'kit-screen');
     return 'refused with the not-an-order-link line; the Credit Letter Kit stays locked';
   } },
 

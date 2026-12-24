@@ -7,7 +7,7 @@ import { type } from '../../../src/theme';
 import { PRIVACY_URL, TERMS_URL } from '../../../src/more';
 import { HONEST_LIMIT } from '../../../src/copy';
 import { PREVIEW_ENABLED } from '../../../src/previewSamples';
-import { NO_SUBSCRIPTION_LINE, BUNDLE_LINE, KIT_OFFERS, KIT_ORDER, PRODUCTS, upgradeLine, TRACKING_LINE, bundleFilesLine, bundleWebsiteKits, offerTitle, productName, productRoute } from '../../../src/offers';
+import { PAID_ONCE_LINE, BUNDLE_LINE, KIT_OFFERS, KIT_ORDER, PRODUCTS, upgradeLine, TRACKING_LINE, bundleFilesLine, bundleWebsiteKits, offerTitle, productName, productRoute } from '../../../src/offers';
 import { COMPLETE_BUNDLE, KIT_SALES_ENABLED, isUpgrade, upgradeFor } from '../../../src/kit';
 import { offersFor, otherKits, ownedKitIds, NO_OWNERSHIP, type BundleOwnership } from '../../../src/purchases/bundleOffers';
 import { bundleAccount, type BundlePrice } from '../../../src/purchases/bundleAccount';
@@ -79,7 +79,7 @@ export default function Bundle() {
     } finally { setBusy(false); }
   }
   return <Screen route="/letters/bundle" label="Complete ApprovalPrep Bundle" title={owned ? 'Your Complete Bundle' : `${BUNDLE_LINE}`}>
-    <Text style={type.body}>Templates you fill in and send yourself.</Text>
+    <Text style={type.body}>Paid once. Templates you fill in and send yourself.</Text>
     {/* The price and the buy button come first: on a small phone they were under the fold. */}
     <Text style={type.sub}>{HONEST_LIMIT}</Text>
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
@@ -92,7 +92,7 @@ export default function Bundle() {
     </> : null}
     {selected && !owned && !recorded ? <>
       <Button primary disabled={busy || standing === 'hold' || !ready || !price || !canBuy} label={!price ? 'Store price unavailable' : isUpgrade(selected) ? upgradeLine(KIT_ORDER.length - mine.length, price, paid) : `Get the bundle, ${price} once`} onPress={() => void act('buy')} />
-      <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
+      <Text style={type.sub}>{PAID_ONCE_LINE}</Text>
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
     </> : null}
