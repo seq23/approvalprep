@@ -298,14 +298,14 @@ test('a kit screen shows its price button before the list of what is inside', ()
 // --- the app closed before a purchase was settled (sweep P1, 24 Dec 2026) ---------------------
 // Both stores sell these as non-consumables, but until the store has told the app, only the phone knows
 // a sale was started. Opening the app again must not offer the same sale before Restore has answered.
-const never = () => new Promise<never>(() => {});
+const unanswered = () => new Promise<never>(() => {});
 for (const name of ['unlock', 'files', 'bundle'] as const) {
   for (const os of ['apple', 'google'] as const) {
     test(`${name}, ${os}: closed on the store sheet and reopened, the buy button waits for Restore`, async () => {
       let calls = 0, owns = false;
       // The first call charges and the app dies before the answer. A second one is free on Apple and
       // refused by Google (ITEM_ALREADY_OWNED); the screen must not make it either way.
-      const sale = async () => { calls++; if (calls === 1) return never(); if (os === 'google') throw store('6'); };
+      const sale = async () => { calls++; if (calls === 1) return unanswered(); if (os === 'google') throw store('6'); };
       const world: World = { sale, owns: () => owns, download: online, saved: false };
       const first = screen(name, world); await first.open(); await first.press(BUY);
       const again = screen(name, world); await again.open();
@@ -356,7 +356,7 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
   test(`${name}: a buyer who was not charged can ask for the buy button again, without Restore`, async () => {
     let calls = 0;
     // Offline at Restore, so Restore cannot answer: the hold must still have a way out.
-    const world: World = { sale: async () => { calls++; if (calls === 1) return never(); throw store('1', { userCancelled: true }); },
+    const world: World = { sale: async () => { calls++; if (calls === 1) return unanswered(); throw store('1', { userCancelled: true }); },
       owns: () => false, restore: async () => { throw new Error('offline'); }, download: online, saved: false };
     const first = screen(name, world); await first.open(); await first.press(BUY);
     const again = screen(name, world); await again.open();
