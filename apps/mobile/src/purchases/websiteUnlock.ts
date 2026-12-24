@@ -42,7 +42,7 @@ export async function unlockWebsiteOrder(pasted: string, deps: WebsiteUnlockDeps
 export function websiteUnlockMessage(result: { sku: string } | Error, preview: boolean): string {
   if (!(result instanceof Error)) return 'Your website kit is on this phone now. Open it from Home or Write a letter.';
   if (result.message === 'ORDER_LINK_INVALID') return 'That does not look like an ApprovalPrep order link. Paste the whole link from your download page or email.';
-  if (result.message === 'ORDER_NOT_FOUND') return 'No paid order was found for that link. Check you pasted the whole link.';
+  if (result.message === 'ORDER_NOT_FOUND' || result.message === 'ORDER_UNCHECKED') return 'No paid order was found for that link. Check you pasted the whole link.';
   if (result.message === 'TOO_MANY_REQUESTS') return 'Too many tries. Please wait an hour and try again.';
   if (result.message === 'NATIVE_DOWNLOAD_REQUIRED' || preview) return 'Website kits open in the phone app. This preview cannot download them.';
   return hasMark(result, 'owned') ? ON_RECORD_LINE : 'Your website kit could not be opened right now. Try again when you are online.';

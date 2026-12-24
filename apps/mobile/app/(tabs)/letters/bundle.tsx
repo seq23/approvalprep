@@ -80,7 +80,16 @@ export default function Bundle() {
   }
   return <Screen route="/letters/bundle" label="Complete ApprovalPrep Bundle" title={owned ? 'Your Complete Bundle' : `${BUNDLE_LINE}`}>
     <Text style={type.body}>Paid once. Templates you fill in and send yourself.</Text>
-    {/* The price and the buy button come first: on a small phone they were under the fold. */}
+    <Sheet>
+      <Text style={type.subhead}>The two letter kits, to use in this app</Text>
+      {KIT_OFFERS.map(kit => <Text key={kit.id} style={type.body}>{kit.name}: {kit.letters.length} letters</Text>)}
+      <Text style={type.body}>{TRACKING_LINE}</Text>
+    </Sheet>
+    <Sheet>
+      <Text style={type.subhead}>{bundleFilesLine()}</Text>
+      {bundleWebsiteKits().map(name => <Text key={name} style={type.body}>{name}</Text>)}
+      <Text style={type.sub}>These files open in Files or Word, not inside this app.</Text>
+    </Sheet>
     <Text style={type.sub}>{HONEST_LIMIT}</Text>
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
     {local ? <Button primary label="Save or share documents ›" onPress={() => { void shareBundle().catch(() => setMessage('The documents could not be shared. Try Restore to download them again.')); }} /> : null}
@@ -96,16 +105,6 @@ export default function Bundle() {
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
     </> : null}
-    <Sheet>
-      <Text style={type.subhead}>The two letter kits, to use in this app</Text>
-      {KIT_OFFERS.map(kit => <Text key={kit.id} style={type.body}>{kit.name}: {kit.letters.length} letters</Text>)}
-      <Text style={type.body}>{TRACKING_LINE}</Text>
-    </Sheet>
-    <Sheet>
-      <Text style={type.subhead}>{bundleFilesLine()}</Text>
-      {bundleWebsiteKits().map(name => <Text key={name} style={type.body}>{name}</Text>)}
-      <Text style={type.sub}>These files open in Files or Word, not inside this app.</Text>
-    </Sheet>
     {kits.length ? <Text style={type.sub}>Other options</Text> : null}
     {kits.map(id => <Row key={id} title={offerTitle(productName(id), prices.find(p => p.id === id)?.price)} sub={PRODUCTS.find(p => p.productId === id)?.what} onPress={() => router.push(productRoute(id))} />)}
     <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
