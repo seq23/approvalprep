@@ -43,17 +43,13 @@ const urls = pages.map((page) => page.url);
 const previous = readJson(LEDGER, { receipts: [] });
 // `sent` is what IndexNow last accepted, per URL: { lastmod, sentAt }. It lives in
 // the ledger beside the receipts, which are capped at 100 and so cannot remember.
-// A ledger from before `sent` knows which URLs went but not at what date: each is
-// seeded with today's sitemap date, so the whole site is not sent again.
-const sent = previous.sent || (() => {
-  const accepted = new Set((previous.receipts || []).filter((receipt) => receipt.status === "SUBMITTED").flatMap((receipt) => receipt.urls || receipt.urlList || []));
-  return Object.fromEntries(pages.filter((page) => accepted.has(page.url)).map((page) => [page.url, { lastmod: page.lastmod, sentAt: null }]));
-})();
-// Owed: never sent, or the sitemap date is later than the one we last sent. Date is
+const sent = previous.sent || {};
+// Owed: no confirmed send time (the 69 pages an older ledger only guessed a date for go
+// once, then have one), or the sitemap date is later than the one we last sent. Date is
 // compared with date, not with the time of sending, so an edit dated after the one
 // sent is never lost to a time zone.
 const changedOnly = (env("INDEXNOW_CHANGED_ONLY") || "true") !== "false";
-const owed = changedOnly ? pages.filter((page) => !sent[page.url] || page.lastmod > sent[page.url].lastmod) : pages;
+const owed = changedOnly ? pages.filter((page) => !sent[page.url]?.sentAt || page.lastmod > sent[page.url].lastmod) : pages;
 const urlList = owed.map((page) => page.url);
 
 // `preparedUrls` is recorded on every receipt, whatever is then owed: a receipt
