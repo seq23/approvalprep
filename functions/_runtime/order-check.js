@@ -5,6 +5,7 @@ import { json } from './responses.js';
 // "error code: 502". Nothing here says a payment went through or did not; we could not check.
 export const ORDER_UNCHECKED = 'We could not check your order just now, so we could not open your files. Nothing is lost. Try again in a minute. If it keeps happening, email info@approvalprep.com with the receipt Stripe emailed you.';
 export const CHECKOUT_NOT_OPENED = 'The payment page did not open, so you have not been charged. Press the button again in a minute. If it keeps happening, email info@approvalprep.com.';
+export const EMAIL_NOT_CHECKED = 'We could not check your order just now, so no email was sent. Try again in a minute. If it keeps happening, email info@approvalprep.com with the receipt Stripe emailed you.';
 
 // A download link is opened by the browser itself, so it gets a page; code that asks gets JSON.
 // "Try again" has an empty href: it reloads this address, and no part of the address is printed.

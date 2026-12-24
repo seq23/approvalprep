@@ -37,5 +37,12 @@ export async function onRequestPost({ request, env }) {
     const origin = new URL(request.url).origin;
     const files = await Promise.all(contents.files.map(async kit => ({ kit, files: await Promise.all(FILE_TYPES.map(async type => ({ type, url: await signedFileUrl(origin, env.DOWNLOAD_SIGNING_SECRET, kit, type) }))) })));
     return appJson({ sku: order.sku, kits, files, ...(contents.bundle ? { archiveUrl: await bundleUrl(origin, env.DOWNLOAD_SIGNING_SECRET) } : {}) });
-  } catch { return refused(); }
+  } catch (error) {
+    // Stripe, the refunds table or the files could not be read: not "not found". Both app versions
+    // show an unknown code as "could not be opened right now. Try again", which is what happened.
+    console.error(JSON.stringify({ event: 'APP_WEBSITE_ORDER_UNCHECKED', stop: `NAMED STOP [APP_WEBSITE_ORDER_UNCHECKED] ${String(error?.message || error).slice(0, 120)}` }));
+    const response = appJson({ error: 'ORDER_UNCHECKED', message: 'We could not check your order just now. Nothing is lost. Try again in a minute.' }, 503);
+    response.headers.set('retry-after', '60');
+    return response;
+  }
 }

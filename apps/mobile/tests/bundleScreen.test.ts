@@ -53,6 +53,8 @@ test('the bundle Get button and its notice follow the sales switch and the store
     assert.equal(nodes.some(n => n.props?.testID === 'buying-pretend'), preview);
     const get = nodes.find(n => n.type === 'Button' && String(n.props.label).startsWith('Get the bundle'));
     assert.equal(get.props.disabled, !canBuy);
+    // Price and button before the two content boxes: under them they were off the first screen of a small phone.
+    assert.ok(nodes.indexOf(get) < nodes.findIndex(n => n.type === 'Sheet'), 'the buy button is below the contents');
     // Every kit she does not own is named under Other options, in the website's order.
     assert.deepEqual(nodes.filter(n => n.type === 'Row').map(n => n.props.title), realOffers.KIT_ORDER.map(realOffers.productName));
     if (preview) {
