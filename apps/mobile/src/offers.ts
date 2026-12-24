@@ -23,6 +23,8 @@ export const BUNDLE_OFFER = {
   get what() { return `All ${WEBSITE_KITS.length} kits above, paid once.`; },
 } as const;
 export const KIT_OFFERS = [CREDIT_KIT, EXPLANATION_KIT_OFFER] as const;
+/** The purchases that open tracking (hasTrackingKit): either letter kit or the bundle. The file kits do not. */
+export const trackingKitsLine = (price?: string) => `the ${CREDIT_KIT.name} (${price ? `${price} once` : 'paid once'}), ${EXPLANATION_KIT_OFFER.name} or ${BUNDLE_OFFER.name}`;
 export const kitOfferFor = (kitId: string) => kitId === EXPLANATION_KIT_OFFER.id ? EXPLANATION_KIT_OFFER : CREDIT_KIT;
 
 /** Each product's approved US price, shown only where the store has not given its own price string

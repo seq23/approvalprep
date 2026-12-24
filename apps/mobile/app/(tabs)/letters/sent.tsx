@@ -11,7 +11,7 @@ import { dateInput, MAIL_METHODS, markSent, reminderDate, type MailMethod } from
 import { MailingDateField } from '../../../src/MailingDateField';
 import { localReminders } from '../../../src/localReminders';
 import { hasAnswerDate, showDate } from '../../../src/myLetters';
-import { CREDIT_KIT, offerTitle } from '../../../src/offers';
+import { CREDIT_KIT, trackingKitsLine } from '../../../src/offers';
 import { usePrices } from '../../../src/purchases/prices';
 import { askForRatingAfterSave } from '../../../src/askForRating';
 // Dated-letter detail structure from APP_PLAN screen pattern (h); the person records mailing.
@@ -84,7 +84,7 @@ export default function Sent() {
           <Text style={type.sub}>A credit bureau has 30 days from the day it gets your letter. This is a reminder based on the mailing date you enter, not a confirmed deadline.</Text>
         </> : null}
         {!owned ? <>
-          <Text style={type.sub}>{`Saving the day you mailed it is free. The day count and a reminder come with a kit (${offerTitle(CREDIT_KIT.name, prices[CREDIT_KIT.productId])}).`}</Text>
+          <Text style={type.sub}>{`Saving the day you mailed it is free. The day count and a reminder come with ${trackingKitsLine(prices[CREDIT_KIT.productId])}.`}</Text>
           <Button quiet label={`See the ${CREDIT_KIT.name} ›`} onPress={() => router.push('/letters/unlock')} />
         </> : Platform.OS === 'web' ? <Text style={type.sub}>Local notifications need the phone app. This preview saves your sent details without a notification.</Text> : <View style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: space[3] }}>
           <Text style={[type.body, { flex: 1 }]}>{remindLabel}</Text>

@@ -5,7 +5,7 @@ import { Button, Hl, Row, Screen, Sheet } from '../../../src/ui';
 import { type } from '../../../src/theme';
 import { HONEST_LIMIT, REQUEST_LINE } from '../../../src/copy';
 import { isCreditLetter } from '../../../src/letters';
-import { CREDIT_KIT, offerTitle } from '../../../src/offers';
+import { CREDIT_KIT, trackingKitsLine } from '../../../src/offers';
 import { usePrices } from '../../../src/purchases/prices';
 import { answerDue, letterTypeName, showDate } from '../../../src/myLetters';
 import { bureaus, disputeQuestions } from '../../../src/letterQuestions';
@@ -79,7 +79,7 @@ export default function Draft() {
         <Text style={type.sub}>A bureau has 30 days from the day it gets your dispute. This date is a guide based on today, not a confirmed deadline.</Text>
       </Sheet> : null}
       <Button label={mailed ? 'Change sent details ›' : 'Mark as sent ›'} onPress={() => router.push({ pathname: '/letters/sent', params: { id: letter.id } })} />
-      {tracking || mailed ? null : <Text style={type.sub}>Recording the day you mailed it is free. The day count and the day-30 reminder come with a kit ({offerTitle(CREDIT_KIT.name, prices[CREDIT_KIT.productId])}).</Text>}
+      {tracking || mailed ? null : <Text style={type.sub}>Recording the day you mailed it is free. The day count and the day-30 reminder come with {trackingKitsLine(prices[CREDIT_KIT.productId])}.</Text>}
       {dispute ? <>
         <Text style={type.sub}>Is the same error on another bureau’s report? Each bureau needs its own letter.</Text>
         {(bureaus as { id: string; name: string }[]).filter(b => b.id !== letter.answers.bureau).map(b => <Button key={b.id} label={`Make this letter for ${b.name} too ›`} disabled={busy} onPress={() => void copy({ bureau: b.id })} />)}

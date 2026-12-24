@@ -66,11 +66,23 @@ test('every label the review notes quote is on the iOS screen the notes name', (
   }
 });
 
-test('the notes start the free letter from Home and say the reminder comes with a kit', () => {
+test('the notes start the free letter from Home and name the kits the reminder comes with', () => {
   const steps = notes.split('\n').filter((l) => l.startsWith('- '));
   const home = steps.findIndex((l) => l.includes('"Free credit bureau dispute letter"'));
   const sent = steps.findIndex((l) => l.includes('"Mark as sent"'));
   assert.ok(home >= 0 && sent > home, 'the Home step comes before the Mark as sent step');
   assert.match(steps[home], /^- Home: tap "Free credit bureau dispute letter"/);
-  assert.match(steps[sent], /reminder[^.]*come with a kit/);
+  assert.match(steps[sent], /reminder[^.]*come with the Credit Letter Kit, Letter of Explanation Kit or Complete ApprovalPrep Bundle/);
+});
+
+// Tracking opens from the two letter kits and the bundle only (hasTrackingKit), so no screen may say
+// any kit does: the five file kits do not.
+test('the two screens that sell tracking name the purchases that open it', () => {
+  for (const file of ['app/(tabs)/letters/draft.tsx', 'app/(tabs)/letters/sent.tsx']) {
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(source, /trackingKitsLine\(prices\[CREDIT_KIT\.productId\]\)/, file);
+    assert.doesNotMatch(source, /comes? with a kit/, file);
+  }
+  const offers = fs.readFileSync(path.join(root, 'src/offers.ts'), 'utf8');
+  assert.match(offers, /trackingKitsLine = [^\n]*CREDIT_KIT\.name[^\n]*EXPLANATION_KIT_OFFER\.name[^\n]*BUNDLE_OFFER\.name/);
 });
