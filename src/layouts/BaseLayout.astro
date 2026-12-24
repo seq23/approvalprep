@@ -132,7 +132,21 @@ const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
           const params = new URLSearchParams(window.location.search);
           const session_id = params.get("session_id") || "";
           const sku = params.get("sku") || "";
+          // The same words as ORDER_UNCHECKED in functions/_runtime/order-check.js (a test holds them equal).
+          const UNCHECKED = "We could not check your order just now, so we could not open your files. Nothing is lost. Try again in a minute. If it keeps happening, email info@approvalprep.com with the receipt Stripe emailed you.";
+          const STILL_PENDING = "Stripe has not confirmed this payment yet, so your files are not open. Nothing is lost. Try again in a few minutes. If it keeps happening, email info@approvalprep.com with the receipt Stripe emailed you.";
+          const showOrder = (title, lead, done) => {
+            const hero = document.querySelector("[data-order-hero]");
+            if (!hero) return;
+            hero.querySelector("[data-order-title]").textContent = title;
+            hero.querySelector("[data-order-lead]").textContent = lead;
+            hero.querySelector("[data-order-eyebrow]").textContent = done ? "Checkout complete" : "Your order";
+            hero.querySelector("[data-order-badge]").hidden = !done;
+            if (done) hero.setAttribute("data-done", "");
+          };
+          const unconfirmed = (message) => Object.assign(new Error(message), { code: "UNCHECKED" });
           if (!session_id || !sku) {
+            showOrder("No order to open here", "", false);
             if (status) status.textContent = "No verified Stripe session was found. Return to pricing and complete checkout to get your downloads.";
             return;
           }
@@ -142,10 +156,13 @@ const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
               method: "POST",
               headers: { "content-type": "application/json" },
               body: JSON.stringify({ session_id, sku })
-            });
+            }).catch(() => null);
+            // No answer, or a server error: we do not know, and the buyer is told exactly that.
+            if (!response || response.status >= 500) throw unconfirmed(UNCHECKED);
             const payload = await response.json().catch(() => ({}));
             if (response.ok && payload.status === "VERIFIED") return payload;
-            if ((response.status === 202 || payload.status === "PAYMENT_PENDING") && attempt < 8) {
+            if (response.status === 202 || payload.status === "PAYMENT_PENDING") {
+              if (attempt >= 8) throw unconfirmed(STILL_PENDING);
               if (status) status.textContent = `Stripe is still confirming the payment. Retrying automatically (${attempt}/8)...`;
               await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
               return verify(attempt + 1);
@@ -159,6 +176,7 @@ const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
           };
           try {
             const payload = await verify();
+            showOrder("Success! Your checkout is complete.", "Your PDF guide and editable DOCX kit are below.", true);
             if (status) status.textContent = "Payment verified. Your files are ready.";
             if (links) {
               links.innerHTML = "";
@@ -169,7 +187,8 @@ const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
                 // The links are /api/download-file?...&type=pdf|docx, so the type comes from the query, not the end of the URL.
                 const isPdf = new URL(file, window.location.origin).searchParams.get("type") === "pdf" || file.endsWith(".pdf");
                 a.textContent = isPdf ? "Download PDF guide" : "Download editable Word document";
-                a.setAttribute("download", "");
+                // No "download" attribute: the server sends the file as an attachment, and when it cannot,
+                // the browser shows its page instead of a failed download with no words.
                 links.appendChild(a);
               }
               const support = document.createElement("p");
@@ -202,7 +221,17 @@ const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
               links.appendChild(again);
             }
           } catch (error) {
+            showOrder("Your files are not open", "", false);
             if (status) status.textContent = `${error.message || "Download verification failed."} Session: ${session_id}`;
+            if (links && error.code === "UNCHECKED") {
+              links.innerHTML = "";
+              const retry = document.createElement("button");
+              retry.type = "button";
+              retry.className = "button primary-button";
+              retry.textContent = "Try again";
+              retry.addEventListener("click", () => window.location.reload());
+              links.appendChild(retry);
+            }
             if (links && error.code === "PAYMENT_NOT_COMPLETED") {
               links.innerHTML = "";
               const pricing = document.createElement("a");
