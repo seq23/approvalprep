@@ -379,7 +379,6 @@ export function largestText(c: Ctx, name: string, grows: Match, reopen: () => vo
   };
   try {
     if (size('accessibility-extra-extra-extra-large').status !== 0) throw new TestError('the Simulator did not take the largest text size');
-    reopen();
     for (let s = 0; height() < before * 1.5; s++) {
       if (s === 30) fail(`${name}: the text did not grow at the largest text size (${before} pt high before, ${height()} pt after 30 s)`);
       wait(1_000);
