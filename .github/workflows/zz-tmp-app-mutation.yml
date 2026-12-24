@@ -23,8 +23,8 @@ jobs:
           - { mutant: backflush, expect: 'Back waits for' }
           - { mutant: swipe, expect: 'swipe back is held' }
           - { mutant: focusnotify, expect: 'being typed in' }
-          - { mutant: skipread, expect: 'tab tap shows' }
-          - { mutant: order, expect: 'tab tap shows' }
+          - { mutant: skipread, expect: 'takes another' }
+          - { mutant: order, expect: 'takes another' }
     defaults:
       run:
         working-directory: apps/mobile
