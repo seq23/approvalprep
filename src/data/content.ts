@@ -121,7 +121,7 @@ export const footerGroups = [
       ],
       [
         "/loan-prep-letter-kit",
-        "Loan Prep Kit"
+        "Loan Prep Letter Kit"
       ],
       [
         "/business-funding-prep-kit",
@@ -434,7 +434,7 @@ export const routeFamilyCopy = {
     ]
   },
   "loan_prep": {
-    "label": "Loan prep kit",
+    "label": "Loan prep letter kit",
     "promise": "Prepare application support materials for loan, mortgage, auto, SBA, or general funding review without pretending a packet controls underwriting.",
     "prepare": [
       "Application type",
@@ -2248,7 +2248,7 @@ const manualRouteCopy = {
     "heading": "Loan Prep Letter Kit",
     "lead": "Explanation letters for auto, mortgage, and personal loans that cover income, credit, and bank statement questions, plus a loan document checklist.",
     "shortAnswer": "This kit covers the explanation letters a lender asks for mid-review, across mortgage, auto and personal loans. Match the letter to the condition as the lender worded it, and answer only that condition.",
-    "primaryCta": "Get the loan prep kit",
+    "primaryCta": "Get the loan prep letter kit",
     "secondaryCta": "Compare kits",
     "steps": [
       "Clarify the request or situation.",
