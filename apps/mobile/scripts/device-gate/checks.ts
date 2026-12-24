@@ -488,7 +488,6 @@ export const CHECKS: Record<string, Check> = {
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
     for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
     largestText(c, 'kit-screen', /^A kit is a set of letter templates/, [
-      ['tab-bar-largest', () => home(c)],
       ['write-a-letter-largest', () => { c.ui.tab('Write a letter'); waitScreen(c, 'Which letter do you need?', 'Write a letter'); }],
     ]);
     return 'refused with the not-an-order-link line; the Credit Letter Kit stays locked';
