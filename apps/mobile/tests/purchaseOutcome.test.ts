@@ -75,6 +75,15 @@ test('Restore all and the website unlock promise "no need to buy again" only whe
   await assert.rejects(restoreAll.restoreFileKits(owning as any, async () => { throw Error('offline'); }), (e: unknown) => outcome.hasMark(e, 'owned'));
 });
 
+// The server now says 503 ORDER_UNCHECKED when Stripe cannot be reached. A build already installed does not know
+// that code, so it must read as "try again", never as "no paid order".
+test('a website order the server could not check asks to try again and never says it was not found', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ error: 'ORDER_UNCHECKED' }), { status: 503 }));
+  const failed = await websiteUnlock.unlockWebsiteOrder('cs_test_1234567890abc', {} as any).then(() => Error('unlocked'), (e: Error) => e);
+  assert.equal(failed.message, 'ORDER_UNCHECKED');
+  assert.match(websiteUnlock.websiteUnlockMessage(failed, false), /could not be opened right now\. Try again/);
+});
+
 // --- the real providers, with only the store SDK mocked ---------------------------------------
 function load(path: string, require: (name: string) => any, extra: object = {}): any {
   const source = readFileSync(new URL(path, import.meta.url), 'utf8');

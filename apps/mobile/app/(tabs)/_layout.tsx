@@ -18,7 +18,8 @@ export default function TabsLayout() {
       tabBarStyle: { backgroundColor: color.paperRaised, borderTopColor: color.rule },
       tabBarLabelStyle: { fontFamily: font.bodyBold, fontSize: 14 }, tabBarIconStyle: { display: 'none' } }}>
       {TABS.map(t => <Tabs.Screen key={t.tab} name={t.tab} options={{ title: t.label,
-        tabBarLabel: () => <Text style={{ fontFamily: font.bodyBold, fontSize: 14, color: shown.tab === t.tab ? color.carbon : color.carbonMuted }}>{t.label}</Text>,
+        // Capped so "Write a letter" and "My letters" keep their words at the largest text size.
+        tabBarLabel: () => <Text maxFontSizeMultiplier={1.2} style={{ fontFamily: font.bodyBold, fontSize: 14, color: shown.tab === t.tab ? color.carbon : color.carbonMuted }}>{t.label}</Text>,
         tabBarAccessibilityLabel: shown.tab === t.tab ? `${t.label}, current tab` : t.label }}
         listeners={({ navigation, route }) => ({ tabPress: () => {
           origin.current = null;

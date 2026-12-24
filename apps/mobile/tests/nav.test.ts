@@ -6,6 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
 import { FIRST, HOME, SCREENS, TABS, backTarget, byRoute, screenForPath, shownTab, titleFor } from '../src/screens';
 
 const root = path.join(__dirname, '..');
@@ -113,4 +115,26 @@ test('a screen opened from Home keeps Home lit on the tab bar through the screen
   s = shownTab('/letters', undefined, s.origin);
   assert.deepEqual(s, { tab: 'letters', origin: null });
   assert.equal(shownTab('/letters/studio', undefined, null).tab, 'letters', 'opened inside Write a letter');
+});
+
+// At the largest text size the three tab names were cut to "Write" and "My": the labels stop growing at 1.2x.
+test('every tab label is capped so it keeps its words at large text sizes', () => {
+  const compiled = ts.transpileModule(fs.readFileSync(path.join(root, 'app/(tabs)/_layout.tsx'), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText;
+  const exports: any = {};
+  const element = (type: any, props: any) => ({ type, props });
+  const Tabs = Object.assign(() => null, { Screen: 'TabsScreen' });
+  runInNewContext(compiled, { exports, require: (name: string) => {
+    if (name === 'react/jsx-runtime') return { jsx: element, jsxs: element };
+    if (name === 'react') return { useRef: (current: any) => ({ current }) };
+    if (name === 'react-native') return { Text: 'Text' };
+    if (name === 'expo-router/tabs') return { Tabs };
+    if (name === 'expo-router') return { useGlobalSearchParams: () => ({}), usePathname: () => '/' };
+    if (name.endsWith('/theme')) return { color: {}, font: {} };
+    if (name.endsWith('/screens')) return { TABS, shownTab };
+    throw Error(name);
+  } });
+  const labels = exports.default().props.children.map((screen: any) => screen.props.options.tabBarLabel());
+  assert.deepEqual(labels.map((l: any) => [l.props.children, l.props.maxFontSizeMultiplier]), TABS.map(t => [t.label, 1.2]));
 });

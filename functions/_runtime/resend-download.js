@@ -5,6 +5,7 @@
 // not the order exists (no enumeration). Limits: 20/hour per IP, 3/hour per order, 200/day overall.
 // Behaviour guard: scripts/validate/resend-download-email.mjs.
 import { json } from './responses.js';
+import { EMAIL_NOT_CHECKED } from './order-check.js';
 import { normalizeEmail, SITE, DEFAULT_FROM, REPLY_TO } from './nurture.js';
 import { DAY, HOUR, clientIp, sha256, withinLimit } from './rate-limit.js';
 
@@ -41,14 +42,19 @@ export function orderFromSession(s, sessionId = s?.id) {
 
 async function isRevoked(env, sessionId) {
   if (!env.PRODUCTS_DB) return false;
-  return Boolean(await env.PRODUCTS_DB.prepare('SELECT 1 FROM download_entitlements WHERE stripe_session_id=? AND revoked_at IS NOT NULL').bind(sessionId).first().catch(() => null));
+  return Boolean(await env.PRODUCTS_DB.prepare('SELECT 1 FROM download_entitlements WHERE stripe_session_id=? AND revoked_at IS NOT NULL').bind(sessionId).first());
 }
 
+// The paid order, or null when there is none. THROWS when we could not ask (the refunds table or
+// Stripe): a caller never tells a buyer "not found" for an order nobody looked at. Stripe answers
+// 404 (or 400) for an id that is not an order; anything else not ok is "could not check"
+// (https://docs.stripe.com/api/errors).
 export async function paidOrder(env, sessionId, fetchImpl = fetch) {
   if (await isRevoked(env, sessionId)) return null;
   const res = await fetchImpl(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, { headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } });
-  if (!res.ok) return null;
-  return orderFromSession(await res.json().catch(() => ({})), sessionId);
+  if (res.status === 404 || res.status === 400) return null;
+  if (!res.ok) throw Error(`Stripe answered ${res.status}`);
+  return orderFromSession(await res.json(), sessionId);
 }
 
 const downloadLink = (sessionId, sku) => `${SITE}/checkout/success?session_id=${encodeURIComponent(sessionId)}&sku=${encodeURIComponent(sku)}`;
@@ -69,8 +75,13 @@ export async function resendDownload(request, env, fetchImpl = fetch, now = Date
     if (!(await withinLimit(db, 'rdl:global', LIMITS.globalDay, DAY, now))) return tooMany();
   } catch { return storeDown('RESEND_DOWNLOAD_LIMIT_UNAVAILABLE', RESEND_UNAVAILABLE); }
 
-  let order = null;
-  try { order = await paidOrder(env, sessionId, fetchImpl); } catch { order = null; }
+  // Could not ask: say so (503, try again). The answer is the same for any order id then, so it
+  // still tells nobody whether an order exists.
+  let order;
+  try { order = await paidOrder(env, sessionId, fetchImpl); } catch (error) {
+    console.error(JSON.stringify({ event: 'RESEND_DOWNLOAD_ORDER_UNCHECKED', stop: `NAMED STOP [RESEND_DOWNLOAD_ORDER_UNCHECKED] ${String(error?.message || error).slice(0, 120)}` }));
+    return json({ status: 'UNAVAILABLE', message: EMAIL_NOT_CHECKED }, 503, { 'retry-after': '60' });
+  }
   if (!order) return json(ACCEPTED, 202);
 
   const link = downloadLink(sessionId, order.sku);
@@ -112,7 +123,8 @@ async function findPaidOrders(env, email, fetchImpl) {
   const orders = [];
   for (const s of Array.isArray(list?.data) ? list.data : []) {
     const order = orderFromSession(s);
-    if (!order || order.email !== email || await isRevoked(env, s.id)) continue;
+    // A refunds table that cannot be read sends nothing: unsure is never sent.
+    if (!order || order.email !== email || await isRevoked(env, s.id).catch(() => true)) continue;
     orders.push({ sessionId: s.id, sku: order.sku });
     if (orders.length >= MAX_ORDERS) break;
   }
