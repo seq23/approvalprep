@@ -393,8 +393,6 @@ export function largestText(c: Ctx, name: string, grows: Match, reopen: () => vo
   } finally {
     size('large');
     wait(2_000);
-    c.sim.terminate();
-    c.sim.launch();
   }
 }
 
