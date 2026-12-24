@@ -125,13 +125,13 @@ export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
   for (const need of [page.rival, "Promo Code?", kit, ...(page.lowestMonthly ? [`${page.lowestMonthly}/mo`] : [])]) if (!title.includes(need)) out.push(`${where}: title lacks "${need}": "${title}"`);
   if (title.length > TITLE_MAX) out.push(`${where}: title is ${title.length} characters (search shows about ${TITLE_MAX}): "${title}"`);
 
-  // Credit Saint: the first bill is said directly under the H1, with the read figures
+  // Credit Saint: the lowest plan price and the first work fee are said directly under the H1, as read
   if (page.id === "credit-saint-promo-code") {
     const under = html.match(/<\/h1>\s*<p[^>]*data-under-h1[^>]*>([\s\S]*?)<\/p>/i);
     const said = under ? amounts(textOf(under[1])) : [];
     const lowest = page.plans.find((p) => amounts(p.price)[0] === page.lowestMonthly);
     const want = lowest ? [page.lowestMonthly, ...amounts(lowest.extra)] : [];
-    if (!want.length || want.some((a) => !said.includes(a))) out.push(`${where}: the line directly under the H1 must say the first bill (${want.join(" and ") || "no read figures"}), saw ${said.join(" ") || "no line"}`);
+    if (!want.length || want.some((a) => !said.includes(a))) out.push(`${where}: the line directly under the H1 must give the lowest plan price and first work fee (${want.join(" and ") || "no read figures"}), saw ${said.join(" ") || "no line"}`);
   }
 
   // 2. the small line, in the first screen
@@ -244,7 +244,7 @@ function selfTest(pages, kit, todayMs, cfpbAmounts, good) {
     ["boundary line removed", credit, (h) => h.split("We do not contact bureaus or creditors for you.").join(""), /boundary line/],
     ["title loses the rival's monthly price", credit, (h) => h.replace(/<title>[\s\S]*?<\/title>/, `<title>${credit.rival} Promo Code? vs ${kit} Once</title>`), /title lacks/],
     ["title too long", credit, (h) => h.replace("</title>", " and a very long tail of extra words</title>"), /characters/],
-    ["first bill line removed", credit, (h) => h.replace(/<p[^>]*data-under-h1[\s\S]*?<\/p>/, ""), /under the H1/]
+    ["lowest plan and fee line removed", credit, (h) => h.replace(/<p[^>]*data-under-h1[\s\S]*?<\/p>/, ""), /under the H1/]
   ];
   const stillGreen = [];
   for (const [name, page, mutate, expect] of cases) {
