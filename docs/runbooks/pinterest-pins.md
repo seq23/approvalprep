@@ -75,6 +75,22 @@ from tomorrow (America/Chicago) at `PINS_PER_DAY` with the spread rule, re-runs 
 the hold, builds, validates and pushes the queue to `main`. The first released pins appear in
 the feeds at midnight Central. It stops with `NOTHING_HELD` if there is nothing to release.
 
+## The owner's posting switch (Boss OS)
+
+Both kinds of feed (`functions/pinfeed.xml.js`, `functions/pinfeed/[board].js`) ask
+`https://boss.sequoiataylor.com/api/public/posting/approvalprep-pins` on every request
+(`src/lib/posting-switch.mjs`). The answer is in the feed's `x-posting-switch` header.
+
+| Header | When | What the feed holds |
+|---|---|---|
+| `on` | the switch says post | the released pins; after a lifted hold the later pins come out later by the length of the hold |
+| `held` | the owner stopped marketing or everything | pins released before the hold, nothing scheduled from it on |
+| `unreadable` | no answer in 3 seconds, an error, or another shape | a valid feed with no items |
+
+Nothing already on Pinterest is touched in any of the three. The switch stops no refill, email
+or page. It does not replace `config.paused_from`, the repository's own pause below: lifting the
+switch leaves that pause in place.
+
 ## The pause (`config.paused_from`)
 
 The owner's stop on Pinterest posting. `"paused_from": "YYYY-MM-DD"` (America/Chicago) in

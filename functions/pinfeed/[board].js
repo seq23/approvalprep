@@ -4,19 +4,18 @@
 import feed from "../../data/pinterest/pinfeed.json";
 import queue from "../../data/pinterest/queue.json";
 import boardsConfig from "../../data/pinterest/boards.json";
-import { pinBoards, renderBoardFeedAt } from "../../src/lib/pinfeed-core.mjs";
+import { pinBoards } from "../../src/lib/pinfeed-core.mjs";
+import { switchedFeed } from "../../src/lib/posting-switch.mjs";
 
 const boards = pinBoards(boardsConfig);
 
 export const onRequestGet = ({ params }) => {
   const board = boards.boardByFeedPath(`/pinfeed/${params.board}`);
   if (!board || board.slug === boards.MAIN_BOARD.slug) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
-  return new Response(renderBoardFeedAt(feed, queue, boards, board, new Date()), {
-    headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=900", "x-pinfeed-mode": "request-time" },
-  });
+  return switchedFeed({ feed, queue, boards, board });
 };
 
-export const onRequestHead = (ctx) => {
-  const res = onRequestGet(ctx);
+export const onRequestHead = async (ctx) => {
+  const res = await onRequestGet(ctx);
   return new Response(null, { status: res.status, headers: res.headers });
 };

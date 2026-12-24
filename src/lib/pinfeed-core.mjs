@@ -44,12 +44,13 @@ export function variantLink(feed, v) {
 }
 
 /**
- * Is this drip pin out on `today`? Its date has come, and it is not dated on or after
+ * Is this drip pin out on `today`? Its date has come (`outOn` when a lifted hold of the posting
+ * switch moved it later, src/lib/posting-switch.mjs), and it is not dated on or after
  * queue.config.paused_from (YYYY-MM-DD, America/Chicago), the owner's Pinterest pause.
  * A paused_from that is not a date releases nothing. Resume: docs/runbooks/pinterest-pins.md.
  */
 export function isReleased(v, queue, today) {
-  if (!(v.releaseDate <= today)) return false;
+  if (!((v.outOn ?? v.releaseDate) <= today)) return false;
   const from = queue?.config?.paused_from;
   if (!from) return true;
   return /^\d{4}-\d{2}-\d{2}$/.test(from) && v.releaseDate < from;
@@ -65,7 +66,7 @@ export function dueEntries(feed, queue, now = new Date()) {
   }));
   const drip = (queue?.items || []).filter((v) => isReleased(v, queue, today)).map((v) => ({
     guid: `approvalprep-pin-${v.id}`, title: v.title, description: v.description,
-    link: variantLink(feed, v), image: `${SITE}${pinImagePath(v.id)}`, pubDate: variantPubDate(v.releaseDate),
+    link: variantLink(feed, v), image: `${SITE}${pinImagePath(v.id)}`, pubDate: variantPubDate(v.outOn ?? v.releaseDate),
   }));
   return [...drip, ...launch]
     .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate) || (a.guid < b.guid ? -1 : 1))
@@ -193,7 +194,7 @@ export function dueBoardEntries(feed, queue, boards, board, now = new Date()) {
       // Paper pins carry a gated, search-led title and a finished description: used as written.
       guid: `approvalprep-pin-${v.id}`, title: v.format === "paper" || v.releaseDate < boards.SPLIT_FROM ? v.title : pinTitle(v.title, board),
       description: v.format === "paper" || v.releaseDate < boards.SPLIT_FROM ? v.description : pinDescription(v.description, v.kind),
-      link: variantLink(feed, v), image: `${SITE}${pinImagePath(v.id)}`, pubDate: variantPubDate(v.releaseDate),
+      link: variantLink(feed, v), image: `${SITE}${pinImagePath(v.id)}`, pubDate: variantPubDate(v.outOn ?? v.releaseDate),
     }));
   return [...drip, ...launch]
     .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate) || (a.guid < b.guid ? -1 : 1))

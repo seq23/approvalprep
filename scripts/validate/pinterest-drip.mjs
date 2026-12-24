@@ -379,7 +379,7 @@ if (liveLeft < 7) fail(`only ${liveLeft} unreleased pins left - the daily refill
 // 8. Request-time function wiring.
 const fn = fs.existsSync("functions/pinfeed.xml.js") ? fs.readFileSync("functions/pinfeed.xml.js", "utf8") : "";
 if (!fn) fail("functions/pinfeed.xml.js missing - the feed would only change on a deploy");
-else for (const needle of ["data/pinterest/pinfeed.json", "data/pinterest/queue.json", "renderBoardFeedAt", "onRequestGet"]) if (!fn.includes(needle)) fail(`functions/pinfeed.xml.js lacks ${needle}`);
+else for (const needle of ["data/pinterest/pinfeed.json", "data/pinterest/queue.json", "switchedFeed", "onRequestGet"]) if (!fn.includes(needle)) fail(`functions/pinfeed.xml.js lacks ${needle}`);
 if (!fs.existsSync("functions/pinfeed/[board].js")) fail("functions/pinfeed/[board].js missing - the topic boards would have no feed");
 if (fs.existsSync(path.join(dist, "_routes.json"))) {
   const r = JSON.parse(fs.readFileSync(path.join(dist, "_routes.json"), "utf8"));

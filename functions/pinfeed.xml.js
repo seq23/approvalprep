@@ -7,24 +7,18 @@
 // functions/pinfeed/[board].js, and every pin is in exactly one feed. The static
 // dist/pinfeed.xml built by Astro is the same render at build time and is what
 // validate:pinterest-launch reads. Guarded by validate:pinterest-drip.
+// Every request asks the owner's posting switch first (src/lib/posting-switch.mjs).
 import feed from "../data/pinterest/pinfeed.json";
 import queue from "../data/pinterest/queue.json";
 import boardsConfig from "../data/pinterest/boards.json";
-import { pinBoards, renderBoardFeedAt } from "../src/lib/pinfeed-core.mjs";
+import { pinBoards } from "../src/lib/pinfeed-core.mjs";
+import { switchedFeed } from "../src/lib/posting-switch.mjs";
 
 const boards = pinBoards(boardsConfig);
 
-export const onRequestGet = () =>
-  new Response(renderBoardFeedAt(feed, queue, boards, boards.MAIN_BOARD, new Date()), {
-    headers: {
-      "content-type": "application/rss+xml; charset=utf-8",
-      // Short cache: a release flips at Chicago midnight; Pinterest polls far less often.
-      "cache-control": "public, max-age=900",
-      "x-pinfeed-mode": "request-time",
-    },
-  });
+export const onRequestGet = () => switchedFeed({ feed, queue, boards, board: boards.MAIN_BOARD });
 
-export const onRequestHead = (ctx) => {
-  const res = onRequestGet(ctx);
+export const onRequestHead = async () => {
+  const res = await onRequestGet();
   return new Response(null, { status: res.status, headers: res.headers });
 };
