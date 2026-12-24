@@ -138,7 +138,7 @@ test('#1 the server reads RevenueCat with fetch options Cloudflare Workers accep
 });
 
 // Like D1: a bad statement (a table not made yet) fails when it runs, not when it is prepared.
-const rateDb = () => { const raw = new DatabaseSync(':memory:'); return { raw, prepare: (sql: string) => { const st = () => raw.prepare(sql); const bound = (...a: any[]) => ({ run: async () => st().run(...a), first: async () => st().get(...a) ?? null, all: async () => ({ results: st().all(...a) }) }); return { ...bound(), bind: (...a: any[]) => bound(...a) }; } }; };
+const rateDb = () => { const raw = new DatabaseSync(':memory:'); raw.exec('CREATE TABLE download_entitlements (stripe_session_id TEXT, revoked_at TEXT)'); /* as migrations/0001 makes it */ return { raw, prepare: (sql: string) => { const st = () => raw.prepare(sql); const bound = (...a: any[]) => ({ run: async () => st().run(...a), first: async () => st().get(...a) ?? null, all: async () => ({ results: st().all(...a) }) }); return { ...bound(), bind: (...a: any[]) => bound(...a) }; } }; };
 const kitJson = (kit: string) => ({ version: 1, kit, letters: [] });
 const r2 = (missing: string[] = []) => ({
   get: async (key: string) => missing.includes(key) ? null : { json: async () => kitJson(key.replace(/^app-kits\/|\.json$/g, '')) },
@@ -175,7 +175,6 @@ test('#12 a paid website order opens its kit in the app at no charge; an unpaid 
   assert.deepEqual(orderContents('rental-application-kit'), { templates: [], files: ['rental-application-kit'], bundle: false });
   assert.equal(orderContents('unknown'), null);
   // A refunded order (revoked in the refunds table) opens nothing.
-  env.PRODUCTS_DB.raw.exec('CREATE TABLE download_entitlements (stripe_session_id TEXT, revoked_at TEXT)');
   env.PRODUCTS_DB.raw.prepare('INSERT INTO download_entitlements VALUES (?, ?)').run(order, '2026-11-14');
   assert.equal((await websiteUnlock({ request: ask({ order }), env })).status, 403);
   // Missing server setup is a named stop, never a silent refusal.

@@ -57,7 +57,7 @@ async function assertNotEmailed(stripe, e = () => env()) {
   const mail = await run(stripe, () => email(e()));
   assert.equal(mail.res.status, 503);
   assert.equal(mail.body.message, EMAIL_NOT_CHECKED);
-  assert.ok(!mail.asked.some((url) => url.includes('api.resend.com')), 'an email was sent for an unchecked order');
+  assert.ok(!mail.asked.some((url) => new URL(url).hostname === 'api.resend.com'), 'an email was sent for an unchecked order');
 }
 
 for (const [name, stripe] of Object.entries(UNCHECKED)) {
@@ -85,10 +85,10 @@ test('an order Stripe does not have, or nobody paid for, is still refused exactl
 });
 
 test('email lookup: an order whose refund state cannot be read is not emailed', async () => {
-  const stripe = async (url) => new Response(JSON.stringify(String(url).includes('api.resend.com') ? { id: 'm1' } : { data: [PAID] }), { status: 200 });
+  const stripe = async (url) => new Response(JSON.stringify(new URL(String(url)).hostname === 'api.resend.com' ? { id: 'm1' } : { data: [PAID] }), { status: 200 });
   const sends = async (db) => {
     const out = await run(stripe, () => emailDownloadLinks(post('/api/email-download-links', { email: 'buyer@example.com' }), env(db), globalThis.fetch));
-    return out.asked.filter((url) => url.includes('api.resend.com')).length;
+    return out.asked.filter((url) => new URL(url).hostname === 'api.resend.com').length;
   };
   assert.equal(await sends(d1()), 1);
   assert.equal(await sends(d1(true)), 0);
