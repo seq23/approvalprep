@@ -2,9 +2,9 @@ import { bureaus, BUREAU_ADDRESSES_CHECKED } from '../../src/lib/letterStudioCor
 // FREE SAMPLE -> EMAIL -> PAID, and the ONE post-purchase review ask (Growth playbook, 1 Nov 2026).
 //
 // A visitor types their own address to get the free Letter of Explanation sample
-// (functions/api/sample.js). The sample goes out at once, then one email every 3 days, each
-// about ONE paid kit with its live price from D1, and the series stops for good when the
-// address buys, unsubscribes, or the steps run out.
+// (functions/api/sample.js). The sample goes out at once, then one email every 3 days: help,
+// then one matching offer (the Letter of Explanation Kit, live price from D1), then a last
+// email. The series stops for good when the address buys, unsubscribes, or the steps run out.
 //
 // On a paid checkout the Stripe webhook hands the buyer's address to recordPurchase(), which
 // never writes it anywhere: the purchase is remembered as a SHA-256 of the address
@@ -117,7 +117,7 @@ export function employmentSequence(prices = {}) {
         'The kit has seven documents: the employment verification letter for your employer to sign, a proof of income letter, a self-employment income letter, a bank statement explanation, a job change letter, an employment gap explanation and a sent-and-received log.',
         `Paid once, no monthly fee. You fill them in and send them yourself. ${EMPLOYMENT_PLAIN} This is the last email in this short series.`
       ],
-      cta: { label: 'See the Income + Employment Letter Kit', url: `${SITE}/pricing/` }
+      cta: { label: 'See the Income + Employment Letter Kit', url: `${SITE}/income-employment-letter-kit/` }
     }
   ];
 }
@@ -136,7 +136,7 @@ export function confirmStep(source, url) {
   };
 }
 
-/** The credit starter series: the starter at once, then two kit emails, one every 3 days. */
+/** The credit starter series: the starter at once, one kit email, then the last email, one every 3 days. */
 export function starterSequence(prices = {}) {
   return [
     {
@@ -160,13 +160,11 @@ export function starterSequence(prices = {}) {
       cta: { label: 'See the Credit Letter Kit', url: `${SITE}/credit-letter-kit/` }
     },
     {
-      kind: 'cs2', subject: 'Every ApprovalPrep kit in one download',
-      heading: `The Complete ApprovalPrep Bundle${price(prices, 'complete-approvalprep-bundle')}`,
+      kind: 'cs2', ...LAST_EMAIL,
       paragraphs: [
-        'The bundle has every kit: credit letters, letters of explanation, income and employment, rental, loan prep, business funding and life admin.',
-        'It suits anyone facing more than one application this year. This is the last email in this short series.'
-      ],
-      cta: { label: 'See the Complete Bundle', url: `${SITE}/pricing/` }
+        'If a lender or landlord is asking you to explain something, or wants proof of income, there is a separate kit for each. You can compare them on one page.',
+        LAST_EMAIL.paragraphs[1]
+      ]
     }
   ];
 }
@@ -194,7 +192,23 @@ export const NURTURE_DDL = [
 
 const price = (prices, slug) => (prices?.[slug] != null ? ` ($${(prices[slug] / 100).toFixed(0)})` : '');
 
-/** The series. Step 0 delivers the sample; steps 1-4 each sell one kit. `prices` = slug -> cents from D1. */
+// The last email of the free-sample series. The credit starter series reuses it with its own first
+// line: those people were just offered the Credit Letter Kit, so it names the other kits.
+const LAST_EMAIL = {
+  subject: 'Last email: is your letter about something else?',
+  paragraphs: [
+    'If your question is about a credit report or a rental application, there is a separate kit for each. You can compare them on one page.',
+    'This is the last email in this short series. Good luck with your application.'
+  ],
+  cta: { label: 'Compare the kits', url: `${SITE}/pricing/` }
+};
+
+/**
+ * The free-sample series: the sample, help, one matching offer, last email (panel wording,
+ * 24 Dec 2026). `prices` = slug -> cents from D1.
+ * seq1-seq4 are the four kit emails this replaced: `retired` counts the ones an address already
+ * got towards its three, and `replaces` stops the same kit being offered to it twice.
+ */
 export function sequence(prices = {}) {
   return [
     {
@@ -204,44 +218,28 @@ export function sequence(prices = {}) {
         'Two pages: a filled-in sample letter of explanation (every detail made up) and the short list to read before you write yours (what happened, when, what changed, what you are sending).',
         'Keep it short, answer only the question you were asked, and attach real proof where it helps. ApprovalPrep is a self-service tool: you fill it in and you send it yourself.'
       ],
-      cta: { label: 'Download the sample (PDF)', url: SAMPLE_URL }
+      cta: { label: 'Download the sample (PDF)', url: SAMPLE_URL },
+      retired: ['seq1', 'seq2', 'seq3', 'seq4']
     },
     {
-      kind: 'seq1', subject: 'Nine explanation letters, ready to fill in',
-      heading: `The Letter of Explanation Kit${price(prices, 'letter-of-explanation')}`,
+      kind: 'loe1', subject: 'Three things to check before you send your letter',
       paragraphs: [
-        'The sample is the general frame. The full kit has editable DOCX templates for 9 situations, including late payments, bank statement questions, large deposits and address history.',
-        'Each comes with fill-in prompts, a self-review checklist, and a list of what to attach and what to leave out.'
+        'Read your letter once as the person deciding.',
+        '1. Does the first line answer the question they asked?',
+        '2. Does it give dates, and say what is different now?',
+        '3. Is there a document behind each important fact?',
+        "Take out anything they didn't ask about. Extra detail often raises new questions."
+      ]
+    },
+    {
+      kind: 'loe2', replaces: 'seq1', subject: "If you'd rather start from a template",
+      paragraphs: [
+        `The Letter of Explanation Kit${price(prices, 'letter-of-explanation')} has editable templates for 9 situations, including late payments, large deposits and address history.`,
+        "Each one has fill-in prompts and a list of what to attach. You write and send the letter yourself. We can't promise what anyone decides."
       ],
       cta: { label: 'See the Letter of Explanation Kit', url: `${SITE}/letter-of-explanation/` }
     },
-    {
-      kind: 'seq2', subject: 'If the question is about your credit report',
-      heading: `The Credit Letter Kit${price(prices, 'credit-letter-kit')}`,
-      paragraphs: [
-        'Credit questions usually need a different letter: a dispute, a goodwill request, a debt validation request or a follow-up to the bureau.',
-        'The Credit Letter Kit has templates for each, plus a credit report error checklist. You write and send them yourself; nothing is promised about what a bureau or creditor decides.'
-      ],
-      cta: { label: 'See the Credit Letter Kit', url: `${SITE}/pricing/` }
-    },
-    {
-      kind: 'seq3', subject: 'Applying for a rental?',
-      heading: `The Rental Application Kit${price(prices, 'rental-application-kit')}`,
-      paragraphs: [
-        'Landlords tend to ask for the same papers: proof of income, rental history, employment verification, and an explanation for anything unusual.',
-        'The Rental Application Kit has a rental cover letter, rental-history and income explanations, a landlord follow-up letter and a move-in document checklist in one packet.'
-      ],
-      cta: { label: 'See the Rental Application Kit', url: `${SITE}/pricing/` }
-    },
-    {
-      kind: 'seq4', subject: 'Every ApprovalPrep kit in one download',
-      heading: `The Complete ApprovalPrep Bundle${price(prices, 'complete-approvalprep-bundle')}`,
-      paragraphs: [
-        'The bundle has every kit: letters of explanation, income and employment, credit, rental, loan prep, business funding and life admin.',
-        'It suits anyone facing more than one application this year. This is the last email in this short series.'
-      ],
-      cta: { label: 'See the Complete Bundle', url: `${SITE}/pricing/` }
-    }
+    { kind: 'loe3', ...LAST_EMAIL }
   ];
 }
 
@@ -298,8 +296,8 @@ export const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 /** One email, html + text, both with the unsubscribe link and the mailing address. */
 export function renderEmail(step, unsubscribe) {
   const footer = 'You are getting this because you asked for a free sample, starter or letter, or bought from ApprovalPrep.';
-  const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#1f2933;line-height:1.55"><h1 style="font-size:22px">${esc(step.heading)}</h1>${step.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}${step.letter ? `<div style="border:2px solid #1D1C21;border-radius:8px;padding:16px 18px;margin:16px 0;background:#fff">${step.letter.map((l) => `<p style="margin:0 0 8px">${esc(l)}</p>`).join('')}</div>` : ''}${(step.after ?? []).map((p) => `<p>${esc(p)}</p>`).join('')}${step.cta ? `<p><a href="${esc(step.cta.url)}" style="display:inline-block;background:#1f2933;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">${esc(step.cta.label)}</a></p>` : ''}<hr style="border:none;border-top:1px solid #ddd;margin:28px 0 12px"><p style="font-size:12px;color:#777">${esc(footer)} <a href="${esc(unsubscribe)}">Unsubscribe</a> (one click).<br>ApprovalPrep, ${esc(MAILING_ADDRESS)}</p></div>`;
-  const text = `${step.heading}\n\n${step.paragraphs.join('\n\n')}${step.letter ? `\n\n------ letter ------\n${step.letter.join('\n')}\n------ end of letter ------` : ''}${(step.after ?? []).map((p) => `\n\n${p}`).join('')}${step.cta ? `\n\n${step.cta.label}: ${step.cta.url}` : ''}\n\n--\n${footer}\nUnsubscribe (one click): ${unsubscribe}\nApprovalPrep, ${MAILING_ADDRESS}\n`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#1f2933;line-height:1.55">${step.heading ? `<h1 style="font-size:22px">${esc(step.heading)}</h1>` : ''}${step.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}${step.letter ? `<div style="border:2px solid #1D1C21;border-radius:8px;padding:16px 18px;margin:16px 0;background:#fff">${step.letter.map((l) => `<p style="margin:0 0 8px">${esc(l)}</p>`).join('')}</div>` : ''}${(step.after ?? []).map((p) => `<p>${esc(p)}</p>`).join('')}${step.cta ? `<p><a href="${esc(step.cta.url)}" style="display:inline-block;background:#1f2933;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">${esc(step.cta.label)}</a></p>` : ''}<hr style="border:none;border-top:1px solid #ddd;margin:28px 0 12px"><p style="font-size:12px;color:#777">${esc(footer)} <a href="${esc(unsubscribe)}">Unsubscribe</a> (one click).<br>ApprovalPrep, ${esc(MAILING_ADDRESS)}</p></div>`;
+  const text = `${step.heading ? `${step.heading}\n\n` : ''}${step.paragraphs.join('\n\n')}${step.letter ? `\n\n------ letter ------\n${step.letter.join('\n')}\n------ end of letter ------` : ''}${(step.after ?? []).map((p) => `\n\n${p}`).join('')}${step.cta ? `\n\n${step.cta.label}: ${step.cta.url}` : ''}\n\n--\n${footer}\nUnsubscribe (one click): ${unsubscribe}\nApprovalPrep, ${MAILING_ADDRESS}\n`;
   return { html, text };
 }
 
@@ -320,9 +318,21 @@ export async function ensureTables(db) {
 const sqlTime = (ms) => new Date(ms).toISOString().replace('T', ' ').slice(0, 19);
 const parseSql = (v) => Date.parse(`${String(v).replace(' ', 'T')}Z`);
 
+// Nobody gets more than this many emails after their free one, old series and new counted together.
+export const MAX_FOLLOW_UPS = 3;
+
 /** Which step is due now for an address. Pure. */
 export function dueStep(steps, sentKinds, lastSentAt, now) {
-  const next = steps.find((s) => !sentKinds.has(s.kind));
+  const [first, ...followUps] = steps;
+  let next = first;
+  if (sentKinds.has(first.kind)) {
+    const had = [...(first.retired ?? []), ...followUps.map((s) => s.kind)].filter((k) => sentKinds.has(k)).length;
+    const room = MAX_FOLLOW_UPS - had;
+    // With less room than emails left, the later ones go: the last email always closes the series.
+    next = room > 0 && !sentKinds.has(followUps.at(-1).kind)
+      ? followUps.filter((s) => !sentKinds.has(s.kind) && !sentKinds.has(s.replaces)).slice(-room)[0]
+      : undefined;
+  }
   if (!next) return null;
   if (!['seq0', 'cs0', 'ev0'].includes(next.kind) && lastSentAt != null && now - lastSentAt < DAYS_BETWEEN * DAY) return null;
   return next;

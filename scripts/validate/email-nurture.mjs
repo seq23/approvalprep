@@ -3,10 +3,11 @@
 // Runs the real module and its real SQL on an in-memory SQLite shaped like D1, and fails if:
 // an email goes out without the one-click unsubscribe link and the mailing address, two emails
 // reach one address inside 3 days, the series continues after a purchase or an unsubscribe,
-// a buyer is asked for a review twice, or a buyer's address is written to D1.
+// a buyer is asked for a review twice, or a buyer's address is written to D1; someone part-way
+// through the old four-kit series gets the same thing twice or more than three emails in all.
 // Hard-fails on zero emails examined (rule 0).
 import { DatabaseSync } from 'node:sqlite';
-import { MAILING_ADDRESS, confirmSignup, emailHash, employmentSequence, EMPLOYMENT_SOURCE, mailDomainOk, optOut, recordPurchase, renderEmail, runNurture, sequence, signUpForSample, signupCounts, starterSequence, STARTER_SOURCE, unsubscribeUrl, verifyUnsubscribe } from '../../functions/_runtime/nurture.js';
+import { MAILING_ADDRESS, confirmSignup, emailHash, employmentSequence, EMPLOYMENT_SOURCE, ensureTables, mailDomainOk, optOut, recordPurchase, renderEmail, runNurture, sequence, signUpForSample, signupCounts, starterSequence, STARTER_SOURCE, unsubscribeUrl, verifyUnsubscribe } from '../../functions/_runtime/nurture.js';
 import { onRequestGet as confirmGet, onRequestPost as confirmPost } from '../../functions/api/confirm.js';
 
 const DAY = 86_400_000;
@@ -39,7 +40,7 @@ async function pressConfirm(env, sent, to, fetchImpl) {
 const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) => m.subject);
 
 // 1. Double opt-in, then the series: ONE confirm email; nothing more until the button is pressed;
-// then the sample at once, one kit per 3 days, and it ends.
+// then the sample at once, one email per 3 days (help, one offer, last email), and it ends.
 {
   const db = fakeD1(); const { sent, fetchImpl } = resend(); const env = envFor(db);
   await signUpForSample(env, 'a@example.com', fetchImpl);
@@ -70,7 +71,10 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
     const u = new URL(link);
     if (!(await verifyUnsubscribe('s', u.searchParams.get('id'), u.searchParams.get('t')))) fail('an unsubscribe link does not verify');
   }
-  if (!/\$15/.test(sent[2].html)) fail('the kit email does not carry the live D1 price');
+  if (!/\$15/.test(sent[3].html)) fail('the kit email does not carry the live D1 price');
+  if (sent.length !== 5) fail(`the free sample is followed by ${sent.length - 2} emails, want 3`);
+  if (sent.some((m) => /undefined/.test(m.html + m.text))) fail('an email shows "undefined"');
+  if (sent[2].html.includes('<h1') || sent[2].text.startsWith('\n')) fail('the help email has an empty heading');
 }
 // 1a. What the page is told is true: confirm sent, still pending, already on the list, unsubscribed;
 // and a lost confirm email can be sent once more a day later, never sooner.
@@ -167,7 +171,60 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   for (const m of sent.slice(0, 2)) if (!m.text.includes('We do not contact bureaus or creditors for you')) fail(`"${m.subject}" has no self-help line (R-ADV-13)`);
   for (const m of sent) if (!m.text.includes(MAILING_ADDRESS) || m.headers['List-Unsubscribe-Post'] !== 'List-Unsubscribe=One-Click') fail(`"${m.subject}" lacks the address or one-click unsubscribe`);
   if (!/\$19/.test(sent[1].html)) fail('the Credit Letter Kit email does not carry the live D1 price');
+  if (/credit report/i.test(starterSequence().at(-1).paragraphs.join(' '))) fail('the starter\'s last email points credit people back at the credit kit they were just offered');
   if (/\b(fix|repair|raise|boost) (your )?(credit|score)\b/i.test(sent.map((m) => m.text).join(' '))) fail('a starter email promises to fix, repair or raise credit (R-ADV-13)');
+}
+// 2b2. People part-way through the old series (24 Dec 2026: four kit emails seq1-seq4, and a bundle
+// email as cs2): no one gets the same email twice or more than three after the free one, the same
+// kit is never offered again, the 3-day gap holds, and the last email still closes the series.
+{
+  const old = [
+    ['sample', ['seq0'], ['loe1', 'loe2', 'loe3']],
+    ['sample', ['seq0', 'seq1'], ['loe1', 'loe3']],
+    ['sample', ['seq0', 'seq1', 'seq2'], ['loe3']],
+    ['sample', ['seq0', 'seq1', 'seq2', 'seq3'], []],
+    ['sample', ['seq0', 'seq1', 'seq2', 'seq3', 'seq4'], []],
+    [STARTER_SOURCE, ['cs0'], ['cs1', 'cs2']],
+    [STARTER_SOURCE, ['cs0', 'cs1'], ['cs2']],
+    [STARTER_SOURCE, ['cs0', 'cs1', 'cs2'], []]
+  ];
+  for (const [source, had, want] of old) {
+    for (const daysAgo of [1, 10]) {
+      const db = fakeD1(); const { sent, fetchImpl } = resend(); const env = envFor(db);
+      const t0 = Date.now();
+      await ensureTables(db);
+      const email = 'mid@example.com';
+      db.raw.prepare('INSERT INTO email_signups (email, consent_text, source) VALUES (?, ?, ?)').run(email, 'x', source === 'sample' ? 'sample:letter-of-explanation' : source);
+      const stamp = (ms) => new Date(ms).toISOString().replace('T', ' ').slice(0, 19);
+      for (const kind of had) db.raw.prepare('INSERT INTO email_sends (email_hash, kind, sent_at) VALUES (?, ?, ?)').run(await emailHash(email), kind, stamp(t0 - daysAgo * DAY));
+      const at = [];
+      for (let h = 1; h <= 60 * 24; h += 6) {
+        const now = t0 + h * 3_600_000; const before = sent.length;
+        await runNurture(env, now, fetchImpl);
+        if (sent.length === before) continue;
+        at.push(now);
+        // the table stamps the real clock; move the new row to the run's own time
+        db.raw.prepare('UPDATE email_sends SET sent_at = ? WHERE rowid = (SELECT MAX(rowid) FROM email_sends)').run(stamp(now));
+      }
+      const got = db.raw.prepare('SELECT kind FROM email_sends ORDER BY rowid').all().map((r) => r.kind).filter((k) => !had.includes(k));
+      const who = `after ${had.join('+')} (last ${daysAgo} day(s) ago)`;
+      if (JSON.stringify(got) !== JSON.stringify(want)) fail(`${who} sent ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
+      if (had.length - 1 + got.length > 3 && got.length) fail(`${who}: more than three emails after the free one`);
+      const all = [t0 - daysAgo * DAY, ...at];
+      if (all.some((t, i) => i && t - all[i - 1] < 3 * DAY - 1000)) fail(`${who}: two emails inside 3 days`);
+    }
+  }
+}
+// 2b3. A button that names a kit opens that kit's page (which sells it), never the general list; the
+// price in the offer is the one in the product table, and none is shown when there is none.
+{
+  const kitPages = { 'See the Letter of Explanation Kit': '/letter-of-explanation/', 'See the Credit Letter Kit': '/credit-letter-kit/', 'See the Income + Employment Letter Kit': '/income-employment-letter-kit/', 'Compare the kits': '/pricing/' };
+  const ctas = [...sequence(), ...starterSequence(), ...employmentSequence()].map((s) => s.cta).filter((c) => c && /kit/i.test(c.label));
+  if (ctas.length < 4) fail(`only ${ctas.length} kit buttons were examined`);
+  for (const c of ctas) if (new URL(c.url).pathname !== kitPages[c.label]) fail(`the button "${c.label}" opens ${new URL(c.url).pathname}`);
+  const offer = (prices) => sequence(prices).find((s) => s.kind === 'loe2').paragraphs[0];
+  if (!offer({ 'letter-of-explanation': 2300 }).includes('($23)')) fail('the offer price does not follow the product table');
+  if (/\$/.test(offer({}))) fail('the offer shows a price the product table does not have');
 }
 // 2c. Rule 0 (7 Nov 2026: Resend refused every send with 401 while the page said "on its way" and
 // every tick was green). A refused send is a named stop on the run and emailed:false at the endpoint.
@@ -286,4 +343,4 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
 }
 const link = await unsubscribeUrl('s', await emailHash('x@example.com'));
 if (!renderEmail(sequence()[0], link).text.includes(link)) fail('rendered email lost its unsubscribe link');
-console.log('[email-nurture] PASS (double opt-in, link scanners never confirm, outage keeps and retries once, unsubscribe wins, series, 3-day gap, stop on purchase/unsubscribe, one scheduled review ask, buyer address never stored, credit starter series, a refused send is a named stop, blocked lead domains, named stop)');
+console.log('[email-nurture] PASS (double opt-in, link scanners never confirm, outage keeps and retries once, unsubscribe wins, series, 3-day gap, old series carried over without repeats, kit buttons, stop on purchase/unsubscribe, one scheduled review ask, buyer address never stored, credit starter series, a refused send is a named stop, blocked lead domains, named stop)');
