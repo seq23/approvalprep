@@ -26,6 +26,8 @@ MUTANTS = {
     'statusbar': lambda: cut(['app/_layout.tsx'], r'^\s*<StatusBar barStyle="dark-content" />\n'),
     'backflush': lambda: cut(['src/nav.tsx'], r'if \(!typing\(\)\) return move\(route, from\);', 'return move(route, from);'),
     'swipe': lambda: cut(['src/nav.tsx'], r'^\s*usePreventRemove\(.*\n'),
+    'skipread': lambda: cut(['app/(tabs)/letters/studio.tsx'], r"^\s*\{!editing && enoughToRead .*\n"),
+    'order': lambda: cut(['../../src/lib/letterStudioCore.mjs'], r"\[F\.name, F\.happened, F\.recipient,", '[F.name, F.recipient, F.happened,'),
     'focusnotify': lambda: cut(['src/ui.tsx'], r'focused\.current = true; typingChanged\(\);', 'focused.current = true;'),
 }
 
