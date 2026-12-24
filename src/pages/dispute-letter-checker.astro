@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Byline from "../components/Byline.astro";
+import FAQBlock from "../components/FAQBlock.astro";
 import DisputeLetterChecker from "../components/DisputeLetterChecker.astro";
 import TrustAndBoundaryBand from "../components/TrustAndBoundaryBand.astro";
 import { SOURCES } from "../lib/letterCheckCore.mjs";
@@ -29,12 +31,12 @@ const looksForLoe = [
   ["Where things stand now", "that it is paid or resolved, and what has been steady since."],
 ];
 const faq = [
-  { q: "Is my letter sent anywhere?", a: "No. The check runs in your browser tab. Nothing you paste is sent to ApprovalPrep or saved, and it is gone when you close the tab." },
-  { q: "If the checker says “Ready to mail”, will the item come off my report?", a: "No one can promise that. A complete letter makes your dispute clear; the bureau then checks the facts with the company that reported the item. Accurate information can stay on a report." },
-  { q: "Do I need to cite the law in a dispute letter?", a: "No. The FTC's own sample dispute letter cites none. If you do cite one, the right to dispute with a credit bureau is section 611 of the Fair Credit Reporting Act (15 U.S.C. § 1681i)." },
-  { q: "Does a 609 letter work?", a: "Section 609 (15 U.S.C. § 1681g) is your right to see what is in your credit file. It is not a right to have items deleted. To dispute an error, use section 611 and say exactly what is wrong." },
+  { question: "Is my letter sent anywhere when I check it?", answer: "No. The check runs inside your browser tab, so nothing you paste is sent to ApprovalPrep or saved on our side. The text is gone when you close the tab. You do not need an account or an email address to use the checker." },
+  { question: "If the checker says “Ready to mail”, will the item come off my report?", answer: "No one can promise that. A complete letter makes your dispute clear and easy to follow, and the bureau then checks the facts with the company that reported the item. Accurate information can stay on your report, however well the letter is written." },
+  { question: "Do I need to cite the law in a dispute letter?", answer: "No. The FTC's own sample dispute letter cites no law at all. Saying exactly what is wrong and attaching copies of your proof matters more. If you do cite one, the right to dispute with a credit bureau is section 611 of the Fair Credit Reporting Act (15 U.S.C. § 1681i)." },
+  { question: "Does a 609 letter work?", answer: "Section 609 of the Fair Credit Reporting Act (15 U.S.C. § 1681g) is your right to see what is in your credit file. It is not a right to have accurate items taken off. To dispute an error, rely on section 611 instead and say exactly what is wrong." },
 ];
-const schema = [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
+const schema = [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }];
 ---
 <BaseLayout title="Free Credit Dispute Letter Checker - ApprovalPrep" description="Paste your dispute, goodwill or explanation letter to see what is missing and which lines work against you. Runs in your browser; nothing is sent or saved." canonical="https://approvalprep.com/dispute-letter-checker" schema={schema}>
   <section class="hero shell">
@@ -42,11 +44,12 @@ const schema = [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Qu
     <h1>Check your credit dispute letter before you mail it.</h1>
     <p class="supporting-copy"><strong>Free. No account. Nothing you paste leaves this page.</strong></p>
     <p class="lead">Paste your letter. You get a plain grade and a fix for each missing part, a wrong law or a line that works against you, all worked out in your browser.</p>
+    <Byline />
   </section>
   <section class="band" id="checker"><div class="shell"><DisputeLetterChecker /></div></section>
-  <section class="band"><div class="shell two">
+  <section class="band"><div class="shell">
     <div>
-      <h2>What the checker looks for</h2>
+      <h2>What does the checker look for?</h2>
       <p>The parts of the <a href={SOURCES.ftcSample.url} rel="noopener">FTC's sample dispute letter</a>, plus the lines that most often weaken a dispute.</p>
       <h3>Dispute letters</h3>
       <ul class="compact-list">
@@ -62,10 +65,7 @@ const schema = [{ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Qu
       </ul>
       <p class="fine">Sources: <a href={SOURCES.ftcSample.url} rel="noopener">{SOURCES.ftcSample.label}</a> · <a href={SOURCES.cfpbDispute.url} rel="noopener">{SOURCES.cfpbDispute.label}</a></p>
     </div>
-    <div>
-      <h2>Questions</h2>
-      {faq.map((f) => <details class="included-details"><summary>{f.q}</summary><p>{f.a}</p></details>)}
-    </div>
   </div></section>
+  <section class="band"><div class="shell"><FAQBlock title="What do people ask about checking a dispute letter?" faq={faq} /></div></section>
   <TrustAndBoundaryBand />
 </BaseLayout>
