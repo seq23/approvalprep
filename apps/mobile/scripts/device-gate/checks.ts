@@ -524,12 +524,13 @@ export const CHECKS: Record<string, Check> = {
     return 'the kit from its Home row, then the Write a letter tab: the letter list';
   } },
 
-  'tab-after-link': { min: 4, run(c) {
+  'tab-after-link': { min: 7, run(c) {
     open(c);
     openLink(c, KIT_LINK);
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit from a link, the app already open');
     writeTab(c);
-    return 'the kit by a link with the app open, then the Write a letter tab: the letter list';
+    home(c); writeTab(c); // a second visit still lands on the list; 7 steps even when iOS shows no open-in prompt
+    return 'the kit by a link with the app open, then the Write a letter tab: the letter list, and again after Home';
   } },
 
   /** Back goes where the person came from: Home for the Home row, the letter list for a link (never out to Home). */
