@@ -1,0 +1,188 @@
+{
+ "node": "22.23.5",
+ "install": true,
+ "base": "HEAD~2",
+ "baseline": [
+  [
+   "node",
+   "--test",
+   "--test-reporter=dot",
+   "tests/workflows/posting-switch.test.mjs",
+   "tests/workflows/pinterest-pause.test.mjs"
+  ],
+  [
+   "node",
+   "scripts/validate/pinterest-drip.mjs"
+  ]
+ ],
+ "mutants": {
+  "A1": [
+   "status check removed",
+   "src/lib/posting-switch.mjs",
+   "if (!res.ok) return null;",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A2": [
+   "window shape check removed",
+   "src/lib/posting-switch.mjs",
+   " || !a.held.every(isWindow)",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A3": [
+   "time limit stretched to 60 s",
+   "src/lib/posting-switch.mjs",
+   "AbortSignal.timeout(timeoutMs)",
+   "AbortSignal.timeout(60000)",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A4": [
+   "sender floor removed",
+   "src/lib/posting-switch.mjs",
+   "[from > OBEYS_FROM ? from : OBEYS_FROM, to]",
+   "[from, to]",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A5": [
+   "'may not post' with no window ignored",
+   "src/lib/posting-switch.mjs",
+   "if (!answer.post && !out.some(([, to]) => to === null)) out.push([OBEYS_FROM, null]);",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A6": [
+   "no slide after a lift",
+   "src/lib/posting-switch.mjs",
+   "day = addDays(day, daysBetween(from, to));",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A7": [
+   "redated pins slid again",
+   "src/lib/posting-switch.mjs",
+   " || (to !== null && v.redated >= to)",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A8": [
+   "unreadable serves the full feed",
+   "src/lib/posting-switch.mjs",
+   ": renderBoardFeedAt({ ...feed, items: [] }, { ...queue, items: [] }, boards, board, now);",
+   ": renderBoardFeedAt(feed, queue, boards, board, now);",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A9": [
+   "cache back to 15 min",
+   "src/lib/posting-switch.mjs",
+   "public, max-age=60",
+   "public, max-age=900",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A10": [
+   "release ignores the moved day",
+   "src/lib/pinfeed-core.mjs",
+   "(v.outOn ?? v.releaseDate) <= today",
+   "v.releaseDate <= today",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A11": [
+   "main feed route back to main's",
+   "functions/pinfeed.xml.js",
+   null,
+   null,
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A12": [
+   "board feed route back to main's",
+   "functions/pinfeed/[board].js",
+   null,
+   null,
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A13": [
+   "build-time copy back to main's",
+   "src/pages/pinfeed.xml.ts",
+   null,
+   null,
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ],
+  "A14": [
+   "release script stops stamping",
+   "scripts/pinterest/release_held.mjs",
+   null,
+   null,
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/workflows/posting-switch.test.mjs"
+   ]
+  ]
+ }
+}
