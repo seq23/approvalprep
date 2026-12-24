@@ -7,7 +7,7 @@ import { CREDIT_REPAIR_DEFENSE_LABEL, CREDIT_REPAIR_DEFENSE_URL, PRIVACY_URL, TE
 import { type } from '../../../src/theme';
 import { REQUEST_LINE } from '../../../src/copy';
 import { PREVIEW_ENABLED } from '../../../src/previewSamples';
-import { PAID_ONCE_LINE, FILE_KIT_OFFERS, productName, productRoute, BUNDLE_LINE, KIT_ORDER, upgradeLine } from '../../../src/offers';
+import { NO_SUBSCRIPTION_LINE, FILE_KIT_OFFERS, productName, productRoute, BUNDLE_LINE, KIT_ORDER, upgradeLine } from '../../../src/offers';
 import { COMPLETE_BUNDLE, KIT_SALES_ENABLED, isUpgrade, upgradeFor } from '../../../src/kit';
 import { KitFiles } from '../../../src/KitFiles';
 import { bundleAccount, type BundlePrice } from '../../../src/purchases/bundleAccount';
@@ -94,7 +94,7 @@ export default function Files() {
       <Text style={type.sub}>You have already bought this kit. Do not buy it again.</Text>
     </> : <>
       <Button primary disabled={busy || standing === 'hold' || !canBuy || !price || !offers.includes(offer.productId)} label={price ? `Get this kit, ${price} once` : 'Store price unavailable'} onPress={() => void act('buy')} />
-      <Text style={type.sub}>{PAID_ONCE_LINE}</Text>
+      <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>
         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
