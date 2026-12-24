@@ -555,7 +555,7 @@ export const routeFamilyCopy = {
 
 const manualRouteCopy = {
   "/questions/how-much-does-credit-repair-cost": {
-    "heading": "Should You Pay for Credit Repair or Do It Yourself?",
+    "heading": "How Much Does Credit Repair Cost?",
     "lead": "Disputing a credit report error yourself is free. See what monthly companies charge and how to do it yourself.",
     "shortAnswer": "Start by doing it yourself: disputing an error is free. ApprovalPrep is not a credit repair company and does not contact bureaus or creditors for you.",
     "primaryCta": "Draft free in the Letter Studio",
@@ -2190,8 +2190,10 @@ const manualRouteCopy = {
     "noindexCtaAllowed": false
   },
   "/credit-letter-kit": {
-    "heading": "Credit Letter Kit",
-    "lead": "Do-it-yourself credit letters: dispute, goodwill, debt validation, and bureau follow-up templates, plus a checklist for spotting credit report errors.",
+    "heading": "Credit dispute letter template: copy one free, or get the kit",
+    "metaTitle": `Credit Dispute Letter Template + ${kitPriceOf("credit-letter-kit")} Kit`,
+    "exactTitle": true,
+    "lead": "Copy a free credit report dispute letter below, fill in the blanks and mail it yourself. The paid kit adds the letters for what comes after.",
     "shortAnswer": "This kit covers do-it-yourself credit correspondence: disputes, goodwill requests, validation and follow-ups. Read your report first, decide whether the entry is wrong or simply unflattering, and use the letter that matches.",
     "primaryCta": "Get the credit letter kit",
     "secondaryCta": "Compare kits",
@@ -2346,7 +2348,7 @@ const manualRouteCopy = {
 // The "<rival> promo code" pages render from rival_promo_pages.json (RivalPromoPage.astro); this is the route-copy record the
 // journey check and the route index read for them: the CTAs the page carries and its boundary line.
 const rivalPromoRouteCopy = Object.fromEntries((rivalPromoData.pages || []).map((page) => [page.path, {
-  "heading": page.title,
+  "heading": page.title.replace("{ourPrice}", kitPriceOf("credit-letter-kit")),
   "metaDescription": page.metaDescription,
   "primaryCta": "Draft free in the Letter Studio",
   "secondaryCta": "Get the Credit Letter Kit",

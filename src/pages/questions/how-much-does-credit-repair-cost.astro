@@ -18,19 +18,23 @@ const SKU = "credit-letter-kit";
 const kit = kitPriceOf(SKU);
 const product = productForSku(SKU);
 const canonical = canonicalUrl(PATH);
-const title = "Should You Pay for Credit Repair or Do It Yourself?";
+const title = "How Much Does Credit Repair Cost?";
 const description = "Disputing a credit report error yourself is free. See what monthly companies charge, what the law bars them from doing, and the five steps to do it.";
 const priced = rivals.pages.filter((p) => p.plans.length);
 // A company people ask about by name, quoted from its own site; its dated prices drop off once the read is too old.
 const sky = rivals.quoted[0];
 const skyFresh = isFresh(sky, Date.now());
+const pros = rivals.quoted[1];
+const prosFresh = isFresh(pros, Date.now());
 const CFPB_SCAM = "https://www.consumerfinance.gov/ask-cfpb/how-can-i-tell-a-credit-repair-scam-from-a-reputable-credit-counselor-en-1343/";
 // The opening answers the cost question with the dated figures; they come from the same file as the list below.
 const lowestPlans = priced
   .map((p) => `${p.rival} at ${p.lowestMonthly} a month${p.plans[0].extra ? ` ${p.plans[0].extra}` : ""}`)
   .join(" and ");
 const readDates = [...new Set(priced.map((p) => p.readDate))].join(" and ");
-const cheapest = priced.map((p) => p.lowestMonthly ?? "").sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))[0];
+// The lowest monthly plan that challenges items, over every company listed below.
+const cheapest = [...priced.map((p) => p.lowestMonthly ?? ""), ...(skyFresh ? [sky.plans[0]] : []), ...(prosFresh ? [pros.lowestChallenging ?? ""] : [])]
+  .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))[0];
 const faq = [
   { question: "How much does credit repair cost per month?", answer: `It depends on the company and the plan. ${priced.map((p) => `${p.rival}'s own pricing page listed plans from ${p.lowestMonthly} a month when read on ${p.readDate}`).join("; ")}. Disputing an error yourself costs nothing but postage.` },
   { question: "Can a credit repair company remove accurate information?", answer: "No. The FTC says companies that promise to repair your credit can't remove true information. Accurate negative items age off; most can be reported for about seven years, and some bankruptcies for ten." },
@@ -62,12 +66,12 @@ I have enclosed a copy of my report with the item marked and copies of: [proof].
 Sincerely,
 [Name]`;
 ---
-<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+<BaseLayout title={title} exactTitle description={description} canonical={canonical} schema={schema}>
   <section class="hero shell">
     <p class="eyebrow">Before you pay a monthly fee</p>
-    <h1>Should you pay a credit repair company, or do it yourself?</h1>
+    <h1>{title}</h1>
     <p class="lead">{`Paying a company costs a monthly fee: the lowest plans on their own pricing pages, read ${readDates}, were ${lowestPlans}. Doing it yourself is free apart from postage, and the FTC says anything a credit repair company can do legally, you can do for yourself for little or no cost.`} A company can take the typing off your plate, but it cannot remove information that is accurate and current.</p>
-    <Byline updated="22 December 2026" />
+    <Byline updated="23 December 2026" />
     <div class="hero-actions">
       <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a>
       <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit}`}</a>
@@ -81,7 +85,7 @@ Sincerely,
     <div class="table-wrap"><table class="comparison-table ap-labelled">
       <thead><tr><th></th><th>Do it yourself</th><th>Monthly company</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Price</th><td data-label="Do it yourself">Free, plus postage</td><td data-label="Monthly company">{`From ${cheapest} a month at the companies below, sometimes with a first work fee`}</td></tr>
+        <tr><th scope="row">Price</th><td data-label="Do it yourself">Free, plus postage</td><td data-label="Monthly company">{`To have items challenged, from ${cheapest} a month at the companies below, sometimes with a first work fee`}</td></tr>
         <tr><th scope="row">Who writes the letters</th><td data-label="Do it yourself">You</td><td data-label="Monthly company">The company</td></tr>
         <tr><th scope="row">Bureau's clock</th><td data-label="Do it yourself">30 days to investigate, up to 15 more in some cases</td><td data-label="Monthly company">The same 30 days</td></tr>
         <tr><th scope="row">Accurate negative items</th><td data-label="Do it yourself">Stay</td><td data-label="Monthly company">Stay</td></tr>
@@ -97,6 +101,8 @@ Sincerely,
       {priced.map((p) => (
         <li><strong>{p.rival}:</strong> {p.plans.map((plan) => `${plan.price}${plan.extra ? ` (${plan.extra})` : ""}`).join(", ")}. Read {p.readDate}. <a href={internalHref(`${p.path}/`)}>Details and source</a></li>
       ))}
+      {skyFresh && <li><strong>{sky.rival}:</strong> {sky.plans.map((plan) => `${plan} a month`).join(", ")}. Read {sky.readDate}. <a href={sky.sourceUrl} rel="nofollow noopener" target="_blank">Its own website</a></li>}
+      {prosFresh && <li><strong>{pros.rival}:</strong> {pros.plansLine}. Read {pros.readDate}. <a href={pros.sourceUrl} rel="nofollow noopener" target="_blank">Its own services page</a></li>}
     </ul>
     <p class="fine">Plans and prices change. Check the company's own page before you decide. A monthly plan bills for as long as you stay on it.</p>
   </div></section>
@@ -117,6 +123,7 @@ Sincerely,
       <p class="eyebrow">Copy it</p>
       <h2>A plain dispute letter</h2>
       <pre class="ap-sheet" style="white-space:pre-wrap;font-family:inherit;padding:1rem;overflow-wrap:anywhere">{sample}</pre>
+      <p><a href={internalHref("/dispute-letter-checker/")}>Check your letter free</a></p>
     </article>
   </div></section>
 
