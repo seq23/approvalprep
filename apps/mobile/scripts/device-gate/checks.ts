@@ -364,10 +364,11 @@ const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
 
 /** Pictures of this screen (header and tab bar included) at the biggest accessibility text size, for a person to read:
- *  a cut word is read from the picture, never from the tree. Nothing is pictured until `grows`, a line of the screen's
- *  own text, has really got taller (the first picture was once taken before the app had redrawn). `then` adds more
- *  pictures while the size is large. The size is put back. */
-export function largestText(c: Ctx, name: string, grows: Match, then: [picture: string, go: () => void][] = [], wait: (ms: number) => unknown = pause) {
+ *  a cut word is read from the picture, never from the tree. `reopen` starts the app again and comes back to the screen:
+ *  a screen already open kept its old size for 30 s on the Simulator (gate run 51571322500). Nothing is pictured until
+ *  `grows`, a line of the screen's own text, has really got taller. `then` adds more pictures while the size is large.
+ *  The size is put back and the app started again, so the next check begins at the normal size. */
+export function largestText(c: Ctx, name: string, grows: Match, reopen: () => void, then: [picture: string, go: () => void][] = [], wait: (ms: number) => unknown = pause) {
   const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
   const height = () => { const e = c.ui.anywhere(grows); return e ? e.box.y2 - e.box.y1 : 0; };
   const before = height();
@@ -378,6 +379,7 @@ export function largestText(c: Ctx, name: string, grows: Match, then: [picture: 
   };
   try {
     if (size('accessibility-extra-extra-extra-large').status !== 0) throw new TestError('the Simulator did not take the largest text size');
+    reopen();
     for (let s = 0; height() < before * 1.5; s++) {
       if (s === 30) fail(`${name}: the text did not grow at the largest text size (${before} pt high before, ${height()} pt after 30 s)`);
       wait(1_000);
@@ -391,6 +393,8 @@ export function largestText(c: Ctx, name: string, grows: Match, then: [picture: 
   } finally {
     size('large');
     wait(2_000);
+    c.sim.terminate();
+    c.sim.launch();
   }
 }
 
@@ -487,7 +491,14 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tap(/^Credit Letter Kit · /);
     waitScreen(c, 'Restore purchase', 'Credit Letter Kit');
     for (const m of PAID_CONTENT) absent(c, m, 'after a refused order link');
-    largestText(c, 'kit-screen', /^A kit is a set of letter templates/, [
+    const intro = /^A kit is a set of letter templates/;
+    largestText(c, 'kit-screen', intro, () => {
+      c.sim.terminate();
+      c.sim.launch();
+      waitScreen(c, HOME, 'Home at the largest text size', 60_000);
+      openLink(c, 'approvalprep://letters/unlock?from=%2F'); // from Home, so Home stays lit, as for a buyer
+      waitScreen(c, intro, 'Credit Letter Kit at the largest text size');
+    }, [
       ['tab-bar-largest', () => home(c)],
       ['write-a-letter-largest', () => { c.ui.tab('Write a letter'); waitScreen(c, 'Which letter do you need?', 'Write a letter'); }],
     ]);

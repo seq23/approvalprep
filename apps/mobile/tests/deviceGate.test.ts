@@ -478,30 +478,38 @@ test('a missed screen during a Simulator stall waits the stall out and reads onc
 
 test('website-order-refused pictures the kit screen, Home with the tab bar and Write a letter, only once the largest text has really grown', () => {
   const calls: string[] = [], shots: [string, number][] = [];
-  let large = false, late = 0, grows = true, simctlStatus = 0;
-  // The line measured grows some reads after the Simulator takes the size, as the app's redraw does.
-  const tall = () => { if (!large || !grows) return 10; return late-- > 0 ? 10 : 30; };
+  let large = false, fresh = false, late = 0, grows = true, simctlStatus = 0;
+  // As on the Simulator: an open screen keeps its size, and the line measured grows only in an app started after the
+  // size was set, some reads later.
+  const tall = () => { if (!large || !fresh || !grows) return 10; return late-- > 0 ? 10 : 30; };
   const intro = { ...el('A kit is a set of letter templates you buy in this app'), get box() { return { x1: 0, y1: 0, x2: 10, y2: tall() }; } };
-  const next = (how: string, what: Match) => how === 'launch' || (how === 'tab' && what === 'Home') ? homeScreen()
+  const next = (how: string, what: Match) => {
+    if (calls.length && (how === 'launch' || how === 'link')) { calls.push(`${how} ${String(what)}`.trim()); fresh = large; }
+    return how === 'launch' || (how === 'tab' && what === 'Home') ? homeScreen()
     : how === 'tab' && what === 'Write a letter' ? [el('Which letter do you need?')]
     : how === 'tab' ? [el('Bought on approvalprep.com?'), el('Open my website kit ›')]
     : String(what) === 'Open my website kit ›' ? [el('That does not look like an ApprovalPrep order link.')]
     : [el('Restore purchase'), intro];
+  };
   const simctl = (args: string[]) => { if (args[0] === 'ui') { calls.push(args.slice(2).join(' ')); large = args.at(-1) !== 'large'; } return { status: simctlStatus, out: '', err: '' }; };
   const screenshot = (f: string) => { shots.push([f.split('/').at(-1)!, intro.box.y2]); writeFileSync(f, 'png'); };
-  const sizes = ['content_size accessibility-extra-extra-extra-large', 'content_size large'];
-  const reset = () => { calls.length = 0; shots.length = 0; large = false; late = 0; grows = true; simctlStatus = 0; };
+  const up = 'content_size accessibility-extra-extra-extra-large', restart = ['terminate', 'launch'];
+  // What happens around a failure: the size is set, then put back and the app started again.
+  const sizes = [up, 'content_size large', ...restart];
+  const terminate = () => { if (calls.length) calls.push('terminate'); };
+  const reset = () => { calls.length = 0; shots.length = 0; large = false; fresh = false; late = 0; grows = true; simctlStatus = 0; };
 
-  const ok = fakeCtx(next, { simctl, screenshot });
+  const ok = fakeCtx(next, { simctl, screenshot, terminate });
   late = 3;
   CHECKS['website-order-refused']!.run(ok.ctx);
   assert.deepEqual(ok.ctx.misses, []);
-  assert.deepEqual(calls, sizes);
+  assert.deepEqual(calls, [up, ...restart, 'link approvalprep://letters/unlock?from=%2F', 'content_size large', ...restart],
+    'started again at the large size with the kit screen reopened, then the size put back and started again');
   assert.deepEqual(shots.map(s => s[0]), ['kit-screen-largest-1.png', 'kit-screen-largest-2.png', 'tab-bar-largest.png', 'write-a-letter-largest.png']);
   assert.equal(shots[0]![1], 30, 'the first picture is taken after the text grew, not before');
 
-  const kit = () => { const f = fakeCtx(next, { simctl, screenshot }); f.ui.screen = [intro]; return f.ctx; };
-  const largest = (c: Ctx) => largestText(c, 'kit-screen', /^A kit is/, [], () => {});
+  const kit = () => { const f = fakeCtx(next, { simctl, screenshot, terminate }); f.ui.screen = [intro]; return f.ctx; };
+  const largest = (c: Ctx) => largestText(c, 'kit-screen', /^A kit is/, () => { fresh = true; }, [], () => {});
   reset(); grows = false;
   assert.throws(() => largest(kit()), (e: Error) => e instanceof AppFail && /did not grow/.test(e.message));
   assert.deepEqual([shots, calls], [[], sizes], 'no picture of text that never grew, and the size is put back');
@@ -511,11 +519,11 @@ test('website-order-refused pictures the kit screen, Home with the tab bar and W
   assert.deepEqual([shots, calls], [[], sizes]);
 
   reset();
-  assert.throws(() => largestText(kit(), 'kit-screen', /^Not on this screen/, [], () => {}), (e: Error) => e instanceof TestError && /to measure/.test(e.message));
+  assert.throws(() => largestText(kit(), 'kit-screen', /^Not on this screen/, () => {}, [], () => {}), (e: Error) => e instanceof TestError && /to measure/.test(e.message));
   assert.deepEqual(calls, [], 'nothing to measure by: the size is never changed');
 
   reset();
-  const blind = fakeCtx(next, { simctl, screenshot() {} });
+  const blind = fakeCtx(next, { simctl, screenshot() {}, terminate });
   blind.ui.screen = [intro];
   assert.throws(() => largest(blind.ctx), (e: Error) => e instanceof TestError && /no screenshot/.test(e.message));
   assert.deepEqual(calls, sizes, 'the size is put back when the picture fails');
