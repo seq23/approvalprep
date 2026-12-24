@@ -2,6 +2,23 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "783529c6-6c2e-4e3a-874d-92507c0d9a61",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-24T17:44:42.211Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "35dbbfca-8b10-4eed-bf2b-ad6b3597195a",
+      "connectorId": "indexnow",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-24T17:44:42.085Z",
+      "mode": "live",
+      "recordsImported": 4,
+      "preparedUrlCount": 73
+    },
+    {
       "id": "7c371417-217f-41cd-9a20-17df06b1ebee",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
@@ -1913,21 +1930,6 @@
       "ranAt": "2026-11-20T17:49:33.683Z",
       "reason": "No social signal import found at data/imports/social-signals.json.",
       "recordsImported": 0
-    },
-    {
-      "id": "19d41c1d-ffb1-429f-ad98-aefc4d873155",
-      "connectorId": "manual_serp_csv",
-      "status": "NO_DATA",
-      "ranAt": "2026-11-20T17:49:33.581Z",
-      "reason": "No SERP CSV found at data/imports/serp.csv.",
-      "recordsImported": 0
-    },
-    {
-      "id": "254ecdad-a5fc-4bc7-ad8c-d285f96abdec",
-      "connectorId": "competitor_public_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-11-20T17:49:33.483Z",
-      "recordsImported": 2
     }
   ]
 }
