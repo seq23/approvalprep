@@ -1,0 +1,14 @@
+appId: com.approvalprep.app
+---
+- tapOn: {text: "Don.t Allow", optional: true}
+- scrollUntilVisible:
+    element: "Next question ›"
+    direction: DOWN
+    centerElement: true
+    timeout: 90000
+- tapOn: "Next question ›"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Question 4 of 7"
+    direction: DOWN
+    timeout: 90000

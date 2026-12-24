@@ -1,20 +1,64 @@
 #!/bin/bash
-# Temporary proof only: launch the release APK at the largest Android text and take pictures.
+# Temporary proof only: walk the release APK at the largest Android text and take pictures.
 set -u
-APK="$1"; OUT="$2"
-mkdir -p "$OUT"
+APK="$1"; OUT="$2"; PKG="com.approvalprep.app"; SCHEME="approvalprep"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+mkdir -p "$OUT/tmp" "$OUT/maestro"
 adb install -r "$APK" || exit 1
-PKG=$(adb shell pm list packages -3 | tr -d '\r' | sed 's/^package://' | grep -v '^dev\.mobile\.maestro' | head -1)
-echo "package: $PKG" | tee "$OUT/package.txt"
-[ -n "$PKG" ] || exit 1
+adb shell settings put global hide_error_dialogs 1
 adb shell settings put system font_scale 2.0
-echo "font_scale: $(adb shell settings get system font_scale)" | tee -a "$OUT/package.txt"
+echo "font_scale: $(adb shell settings get system font_scale)" | tee "$OUT/reach.txt"
+
+top() { for _ in 1 2 3 4 5 6; do adb shell input swipe 540 800 540 1900 120; done; sleep 2; }
+page() { # picture one screen from its top until it stops moving
+  local name="$1" i=1 prev=""
+  top
+  while [ $i -le 9 ]; do
+    adb exec-out screencap -p > "$OUT/tmp/now.png"
+    if [ -n "$prev" ] && cmp -s "$prev" "$OUT/tmp/now.png"; then break; fi
+    cp "$OUT/tmp/now.png" "$OUT/$name-$i.png"; prev="$OUT/$name-$i.png"
+    adb shell input swipe 540 1600 540 850 700; sleep 3; i=$((i+1))
+  done
+  adb shell pidof "$PKG" >/dev/null || echo "APP NOT RUNNING after $name" >> "$OUT/reach.txt"
+  top
+}
+reach() { # run one tap flow; a screen that cannot be reached is written down, never skipped quietly
+  local name="$1"
+  if maestro test "$HERE/walk/$name.yaml" > "$OUT/maestro/$name.log" 2>&1; then echo "reached $name" >> "$OUT/reach.txt"
+  else echo "REACH FAIL $name" >> "$OUT/reach.txt"; adb exec-out screencap -p > "$OUT/fail-$name.png"; fi
+}
+link() { # open one screen by its address
+  adb shell "am start -W -a android.intent.action.VIEW -d '$SCHEME:///$2' $PKG" >/dev/null 2>&1 || echo "REACH FAIL $1" >> "$OUT/reach.txt"
+  sleep 8
+  page "$1"
+}
+
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 45
-adb exec-out screencap -p > "$OUT/large-1.png"
-for i in 2 3 4; do
-  adb shell input swipe 540 1700 540 700 600
-  sleep 5
-  adb exec-out screencap -p > "$OUT/large-$i.png"
-done
-if adb shell pidof "$PKG" >/dev/null; then echo "app still running" | tee -a "$OUT/package.txt"; else echo "app not running" | tee -a "$OUT/package.txt"; adb logcat -d -t 300 > "$OUT/logcat.txt"; exit 1; fi
+page 01-home
+link 02-question1 'letters/bureau-dispute?from=/'
+reach q2
+page 03-question2
+reach q3
+page 03-question3
+reach q4
+page 03-question4
+reach q5
+page 03-question5
+reach q6
+page 03-question6
+reach q7
+page 03-question7
+reach draft
+page 04-result
+link 05-write letters
+link 06-studio letters/studio
+link 07-mine mine
+link 08-settings more
+link 09-paywall-bundle letters/bundle
+link 10-paywall-credit 'letters/unlock?kit=credit-letter-kit'
+link 11-paywall-explanation 'letters/unlock?kit=letter-of-explanation-kit'
+link 12-paywall-files 'letters/files?kit=rental-application-kit'
+
+cat "$OUT/reach.txt"
+if grep -q "REACH FAIL\|APP NOT RUNNING" "$OUT/reach.txt"; then adb logcat -d -t 400 > "$OUT/logcat.txt"; exit 1; fi
