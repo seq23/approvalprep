@@ -220,7 +220,7 @@ export async function reviewGrantLive(env, id, { now = Date.now(), fetcher = fet
 
 /** A stop no retry fixes (the cap, a read-only key): a row on Boss OS's Open Loops list (upserted by repo + stop), so it
  * is seen, not only logged. */
-async function fileLoop(env, fetcher, code, title, nextStep) {
+export async function fileLoop(env, fetcher, code, title, nextStep) {
   if (!env.BOSS_OPEN_LOOPS_TOKEN) { stop('OPEN_LOOPS_TOKEN_MISSING'); return; }
   try {
     const r = await fetcher(OPEN_LOOPS_INTAKE, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${env.BOSS_OPEN_LOOPS_TOKEN}` },

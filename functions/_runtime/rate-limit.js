@@ -37,6 +37,10 @@ export function clientIp(request, bits = 64) {
   return ipPrefix(request.headers.get('cf-connecting-ip') || request.headers.get('x-real-ip') || 'unknown', bits);
 }
 
+/** A visitor on the Tor network, by Cloudflare's own request data (country "T1"), never a header a caller could set.
+ * No country at all is a normal visitor. Every form that sends mail asks this before it sends or writes anything. */
+export const isTor = (request) => request.cf?.country === 'T1';
+
 /** Counts one hit; returns true while the bucket is within its limit for the current window. */
 export async function withinLimit(db, name, limit, windowMs, now = Date.now()) {
   const win = Math.floor(now / windowMs);
