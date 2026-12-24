@@ -2,6 +2,7 @@ import { json, readJson, publicBase } from '../_runtime/responses.js';
 import { getProductBySlug } from '../_runtime/catalog.js';
 import { createStripeCheckout, getStripeMode, assertStripeModeMatchesKey, stripeRequest } from '../_runtime/stripe.js';
 import { clientIp, sha256, withinLimit, HOUR, DAY } from '../_runtime/rate-limit.js';
+import { CHECKOUT_NOT_OPENED } from '../_runtime/order-check.js';
 
 // Promo-code tries (security audit 27 Nov 2026, check 14): without a limit, a script could try code after
 // code and read "not found" against a checkout link to learn which Stripe promotion codes exist. Only a
@@ -53,6 +54,11 @@ export async function onRequestPost({ request, env, now = Date.now() }){
     const session=await createStripeCheckout(env,params);
     return json({ok:true,checkoutUrl:session.url,sessionId:session.id,sku,discountCode:discountCode || null});
   }
-  catch(e){ return json({ok:false,error:'STRIPE_CHECKOUT_FAILED',message:e.message},502); }
+  catch(e){
+    // Stripe's own words stay in the log; the buyer gets ours.
+    console.error(JSON.stringify({event:'STRIPE_CHECKOUT_FAILED',error:e?.message || 'request failed'}));
+    const promoHint = discountCode ? ' If you typed a promo code, you can also clear the box and try without it.' : '';
+    return json({ok:false,error:'STRIPE_CHECKOUT_FAILED',message:CHECKOUT_NOT_OPENED + promoHint},503);
+  }
 }
 export async function onRequestGet(){ return json({ok:false,error:'POST_REQUIRED'},405); }

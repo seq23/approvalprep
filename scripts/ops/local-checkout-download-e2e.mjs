@@ -76,7 +76,7 @@ async function checkSuccessPage(product) {
   const response = await fetch(url);
   const text = await response.text();
   const requiredStatic = [
-    "Success! Your checkout is complete.",
+    "data-order-title",
     "data-download-panel",
     "What happens next:",
     "Your download options",

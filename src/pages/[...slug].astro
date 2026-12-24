@@ -164,12 +164,13 @@ const childRoutes = manifest.routes
     )}
     {isCredit && <div class="hero-boundary"><CreditBoundaryExplainer /></div>}
     {isCredit && !isLegal && !isDownload && <CreditStarterSignup inline />}
+    {/* The order hero says nothing about the payment until the check answers: the script fills it in. */}
     {isDownload && (
-      <div class="checkout-success-hero" aria-label="Checkout success confirmation">
-        <div class="success-badge" aria-hidden="true">✓</div>
-        <p class="eyebrow">Checkout complete</p>
-        <h1>Success! Your checkout is complete.</h1>
-        <p class="lead">ApprovalPrep is verifying Stripe now. Once verified, your PDF guide and editable DOCX kit open on this page.</p>
+      <div class="checkout-success-hero" data-order-hero>
+        <div class="success-badge" aria-hidden="true" data-order-badge hidden>✓</div>
+        <p class="eyebrow" data-order-eyebrow>Your order</p>
+        <h1 data-order-title>Opening your files</h1>
+        <p class="lead" data-order-lead>ApprovalPrep is checking your order with Stripe. Once it is confirmed, your PDF guide and editable DOCX kit open on this page.</p>
       </div>
       <div class="notice success-flow-notice">
         <strong>What happens next:</strong>

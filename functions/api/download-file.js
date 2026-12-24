@@ -2,6 +2,7 @@ import { json } from '../_runtime/responses.js';
 import { getProductBySlug } from '../_runtime/catalog.js';
 import { productAssetKey } from '../_runtime/asset-keys.js';
 import { isSessionRevoked } from '../_runtime/refunds.js';
+import { orderUnchecked } from '../_runtime/order-check.js';
 
 function contentTypeFor(type) {
   return type === 'docx' ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/pdf';
@@ -32,16 +33,20 @@ async function readEntitlement(env, sid) {
   }
 }
 
-async function fetchStripeSession(env, sid) {
+async function fetchStripeSession(env, sid, request) {
   if (!env.STRIPE_SECRET_KEY) return { ok: false, response: json({ ok:false, error:'STRIPE_SECRET_REQUIRED' }, 500) };
   let res;
   try {
     res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sid)}`, { headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } });
   } catch (error) {
-    return { ok:false, response: json({ ok:false, error:'STRIPE_VERIFY_FAILED', message:error?.message || 'Stripe request failed' }, 502) };
+    console.error(JSON.stringify({ event:'STRIPE_VERIFY_FAILED', error:error?.message || 'request failed' }));
+    return { ok:false, response: orderUnchecked(request, 'STRIPE_VERIFY_FAILED') };
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) return { ok:false, response: json({ ok:false, error:'STRIPE_VERIFY_FAILED', message:data.error?.message || 'Stripe verification failed' }, 502) };
+  if (!res.ok) {
+    console.error(JSON.stringify({ event:'STRIPE_VERIFY_FAILED', status:res.status }));
+    return { ok:false, response: orderUnchecked(request, 'STRIPE_VERIFY_FAILED') };
+  }
   const productId = data.metadata?.sku || data.metadata?.product_id || data.client_reference_id || '';
   const isPaid = data.payment_status === 'paid';
   const isZeroDollarPromotion = data.payment_status === 'no_payment_required' && data.status === 'complete' && Number(data.amount_total || 0) === 0;
@@ -65,7 +70,7 @@ export async function onRequestGet({ request, env }){
     productId = entitlement.productId;
     if (!productId) {
       if (await isSessionRevoked(env, sid)) return json({ ok:false, error:'DOWNLOAD_NOT_AUTHORIZED', paymentStatus:'refunded' }, 403);
-      const stripe = await fetchStripeSession(env, sid);
+      const stripe = await fetchStripeSession(env, sid, request);
       if (!stripe.ok) return stripe.response;
       productId = stripe.productId;
     }

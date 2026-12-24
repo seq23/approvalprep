@@ -1,4 +1,5 @@
 import { isSessionRevoked } from "../_runtime/refunds.js";
+import { ORDER_UNCHECKED } from "../_runtime/order-check.js";
 
 const allowedSkus = new Set([
   "letter-of-explanation",
@@ -76,10 +77,14 @@ async function fetchStripeSession(env, sessionId) {
       headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` }
     });
   } catch (error) {
-    return { ok: false, status: 502, body: { status: "SOURCE_ERROR", provider: "stripe", message: `Stripe verification request failed. ${error?.message || "Unknown fetch error"}` } };
+    console.error(JSON.stringify({ event: "STRIPE_VERIFY_FAILED", error: error?.message || "request failed" }));
+    return { ok: false, status: 503, body: { status: "SOURCE_ERROR", provider: "stripe", message: ORDER_UNCHECKED } };
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) return { ok: false, status: 502, body: { status: "SOURCE_ERROR", provider: "stripe", message: data.error?.message || "Stripe verification failed. Please contact info@approvalprep.com with your Stripe receipt." } };
+  if (!res.ok) {
+    console.error(JSON.stringify({ event: "STRIPE_VERIFY_FAILED", status: res.status }));
+    return { ok: false, status: 503, body: { status: "SOURCE_ERROR", provider: "stripe", message: ORDER_UNCHECKED } };
+  }
   return { ok: true, data };
 }
 
