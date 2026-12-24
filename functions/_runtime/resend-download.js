@@ -7,7 +7,7 @@
 import { json } from './responses.js';
 import { EMAIL_NOT_CHECKED } from './order-check.js';
 import { normalizeEmail, SITE, DEFAULT_FROM, REPLY_TO } from './nurture.js';
-import { DAY, HOUR, clientIp, sha256, withinLimit } from './rate-limit.js';
+import { DAY, HOUR, clientIp, isTor, sha256, withinLimit } from './rate-limit.js';
 
 export const LIMITS = { perIpHour: 20, perOrderHour: 3, globalDay: 200 };
 export const KITS = {
@@ -30,6 +30,8 @@ const storeDown = (event, message) => {
 };
 const RESEND_UNAVAILABLE = 'Email resend is unavailable right now. Contact info@approvalprep.com with your Stripe receipt.';
 const LOOKUP_UNAVAILABLE = 'This is unavailable right now. Contact info@approvalprep.com with your Stripe receipt.';
+// Both forms refuse Tor before they count, ask Stripe or send anything.
+const refuseTor = () => json({ status: 'UNAVAILABLE', message: 'We can’t email a download link to a visitor on the Tor network. Try another browser, or contact info@approvalprep.com with your Stripe receipt.' }, 403);
 
 /** The order a Stripe Checkout Session stands for: paid, for a known kit, with an address; else null. */
 export function orderFromSession(s, sessionId = s?.id) {
@@ -61,6 +63,7 @@ const downloadLink = (sessionId, sku) => `${SITE}/checkout/success?session_id=${
 const SELF_HELP = 'ApprovalPrep gives self-service tools only. We do not contact bureaus, landlords, lenders, employers, or creditors for you.';
 
 export async function resendDownload(request, env, fetchImpl = fetch, now = Date.now()) {
+  if (isTor(request)) return refuseTor();
   const body = await request.json().catch(() => ({}));
   const sessionId = String(body?.session_id ?? body?.order_id ?? '').trim();
   const db = env?.PRODUCTS_DB;
@@ -150,6 +153,7 @@ async function sendOrderLinks(env, email, fetchImpl) {
 }
 
 export async function emailDownloadLinks(request, env, fetchImpl = fetch, now = Date.now(), waitUntil = null) {
+  if (isTor(request)) return refuseTor();
   const db = env?.PRODUCTS_DB;
   if (!db || !env.RESEND_API_KEY || !env.STRIPE_SECRET_KEY) {
     console.error(JSON.stringify({ event: 'EMAIL_LOOKUP_STOP', stop: 'NAMED STOP [EMAIL_LOOKUP_NOT_CONFIGURED] PRODUCTS_DB, RESEND_API_KEY or STRIPE_SECRET_KEY missing' }));

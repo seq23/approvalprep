@@ -7,7 +7,7 @@
 // address with a server-built link. Hard-fails on zero emails examined (rule 0).
 import { DatabaseSync } from 'node:sqlite';
 import { resendDownload, emailDownloadLinks, LIMITS, ACCEPTED, EMAIL_LIMITS, EMAIL_ACCEPTED } from '../../functions/_runtime/resend-download.js';
-import { onRequestPost as samplePost } from '../../functions/api/sample.js';
+import { onRequestPost as samplePost, SAMPLE_LIMITS } from '../../functions/api/sample.js';
 
 const fail = (m) => { console.error(`[resend-download-email] FAIL ${m}`); process.exit(1); };
 function fakeD1() {
@@ -163,5 +163,93 @@ const dnsOk = async () => new Response(JSON.stringify({ Status: 0, Answer: [{ ty
   if (r3.status !== 503 || b3.error !== 'Sign-up is unavailable right now. Please try again shortly.') fail(`sign-up with the limit store down answered ${r3.status} ${JSON.stringify(b3)}`);
   if (sent.length || asked) fail(`limit store down still sent ${sent.length} email(s) and asked Stripe ${asked} time(s)`);
 }
+// A free-item sign-up as Cloudflare hands it to the function: `cf` is the server's own request data.
+const signup = (email, { country, header, magnet = 'employment-letter', ip = '198.51.100.1' } = {}) => {
+  const request = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': ip, ...(header ? { 'cf-ipcountry': header } : {}) }, body: JSON.stringify({ email, consent: true, magnet }) });
+  return country ? Object.assign(request, { cf: { country } }) : request;
+};
+const formEnv = (db) => {
+  db.raw.exec('CREATE TABLE products (slug TEXT, price_cents INTEGER, status TEXT)');
+  return { PRODUCTS_DB: db, RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: 's', BOSS_OPEN_LOOPS_TOKEN: 't' };
+};
+const tables = (db) => db.raw.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('email_signups', 'email_sends', 'email_rate_limits')").all().length;
+const rows = (db, email) => db.raw.prepare('SELECT COUNT(*) AS n FROM email_signups WHERE email = ?').get(email).n;
+
+// 8. Tor: every form that sends mail refuses it before anything is sent, asked or written. The
+//    country is Cloudflare's request data only; a header a caller can set changes nothing.
+{
+  const db = fakeD1(); const { sent, fetchImpl } = mocks(); const e = formEnv(db);
+  let calls = 0; const counted = async (url, init) => { calls++; return fetchImpl(url, init); };
+  for (const magnet of ['loe', 'credit-starter', 'employment-letter']) {
+    const res = await samplePost({ request: signup('stranger@example.com', { country: 'T1', header: 'US', magnet }), env: e }, counted, counted);
+    const body = await res.json();
+    if (res.status !== 200 || !body.ok || body.emailed !== false || body.state !== 'no_email_tor') fail(`Tor sign-up (${magnet}) answered ${res.status} ${JSON.stringify(body)}`);
+  }
+  const buyer = fakeD1();
+  const torReq = (body) => Object.assign(req(body), { cf: { country: 'T1' } });
+  const r1 = await resendDownload(torReq({ session_id: PAID }), env(buyer), counted);
+  const r2 = await emailDownloadLinks(torReq({ email: 'buyer@example.com' }), env(buyer), counted);
+  for (const r of [r1, r2]) {
+    const body = await r.json();
+    if (r.status !== 403 || !/Tor network/.test(body.message) || !body.message.includes('info@approvalprep.com')) fail(`a Tor download-link request answered ${r.status} ${JSON.stringify(body)}`);
+  }
+  if (calls || sent.length) fail(`Tor made ${calls} outside call(s) and sent ${sent.length} email(s)`);
+  if (tables(db) || tables(buyer)) fail('a Tor request wrote to the database');
+}
+// 9. Everyone else still gets the confirm email: another country, no country at all, and a caller
+//    who types the Tor header without being on Tor.
+{
+  const db = fakeD1(); const { sent, fetchImpl } = mocks(); const e = formEnv(db);
+  const who = [['us@example.com', { country: 'US' }], ['nocountry@example.com', {}], ['header@example.com', { country: 'US', header: 'T1' }]];
+  for (const [email, how] of who) {
+    const body = await (await samplePost({ request: signup(email, how), env: e }, fetchImpl, dnsOk)).json();
+    if (body.state !== 'confirm_sent' || body.emailed !== true) fail(`a normal visitor (${email}) got ${JSON.stringify(body)}`);
+  }
+  if (sent.length !== who.length) fail(`${who.length} normal visitors got ${sent.length} email(s)`);
+  examined += sent.length;
+}
+// 10. The daily ceiling per form: over it the page still works, nothing is sent or stored (so the
+//     nurture timer has nothing to mail later), Boss OS gets one alert, other forms carry on, and
+//     the next day starts again.
+{
+  const max = SAMPLE_LIMITS.confirmFormDay;
+  const db = fakeD1(); const { sent, fetchImpl } = mocks(); const e = formEnv(db);
+  const alerts = [];
+  const mail = async (url, init) => {
+    if (!String(url).startsWith('https://boss.sequoiataylor.com/')) return fetchImpl(url, init);
+    alerts.push({ auth: init.headers.authorization, ...JSON.parse(init.body) });
+    return new Response('{}', { status: 200 });
+  };
+  const ask = async (email, how, send = mail, env = e) => (await samplePost({ request: signup(email, how), env }, send, dnsOk)).json();
+  const realNow = Date.now; const noon = Math.floor(realNow() / 86_400_000) * 86_400_000 + 43_200_000;
+  Date.now = () => noon; // one UTC day and one hour for the whole block, whenever it runs
+  try {
+    for (let i = 0; i < max; i++) await ask(`n${i}@example.com`, { ip: `198.51.100.${i + 10}` });
+    if (sent.length !== max || alerts.length) fail(`up to the ceiling: ${sent.length}/${max} sent, ${alerts.length} alert(s)`);
+    for (const [email, country] of [['over1@example.com', 'US'], ['over2@example.com', undefined]]) {
+      const body = await ask(email, { country, ip: `192.0.2.${email.length + (country ? 1 : 2)}` });
+      if (!body.ok || body.emailed !== false || body.state !== 'no_email_today') fail(`over the ceiling answered ${JSON.stringify(body)}`);
+      if (rows(db, email)) fail('a sign-up over the ceiling was stored');
+    }
+    if (sent.length !== max) fail(`over the ceiling still sent ${sent.length - max} email(s)`);
+    if (alerts.length !== 1 || alerts[0].stop !== 'SIGNUP_CONFIRM_CEILING' || alerts[0].auth !== 'Bearer t' || alerts[0].repo !== 'seq23/approvalprep') fail(`want one ceiling alert, got ${JSON.stringify(alerts)}`);
+    const other = await ask('other-form@example.com', { magnet: 'credit-starter', ip: '203.0.113.77' });
+    if (other.state !== 'confirm_sent') fail(`one full form stopped another: ${JSON.stringify(other)}`);
+    // Boss OS down: the visitor is answered the same, and still nothing is sent.
+    Date.now = () => noon + 3_600_000;
+    const bossDown = await ask('down@example.com', { ip: '203.0.113.78' }, async (url, init) => { if (String(url).startsWith('https://boss.')) throw Error('BOSS_DOWN'); return fetchImpl(url, init); });
+    if (bossDown.state !== 'no_email_today' || sent.length !== max + 1) fail(`with Boss OS down: ${JSON.stringify(bossDown)}`);
+    Date.now = () => noon + 86_400_000;
+    const tomorrow = await ask('tomorrow@example.com', { ip: '203.0.113.79' });
+    if (tomorrow.state !== 'confirm_sent') fail(`the ceiling did not reset the next day: ${JSON.stringify(tomorrow)}`);
+  } finally { Date.now = realNow; }
+  // The ceiling counter alone failing: refused like the other limits, never an uncounted send.
+  const broken = fakeD1(); const brokenEnv = formEnv(broken);
+  const noCount = { raw: broken.raw, prepare: (sql) => { const st = broken.prepare(sql); return { ...st, bind: (...v) => { if (String(v[0]).startsWith('confirm:')) throw Error('D1_DOWN'); return st.bind(...v); } }; } };
+  const before = sent.length;
+  const res = await samplePost({ request: signup('nocount@example.com'), env: { ...brokenEnv, PRODUCTS_DB: noCount } }, fetchImpl, dnsOk);
+  if (res.status !== 503 || sent.length !== before) fail(`with the ceiling counter down: ${res.status}, ${sent.length - before} sent`);
+  examined += sent.length;
+}
 if (!examined) fail('zero emails examined');
-console.log(`[resend-download-email] PASS (no send for unknown/unpaid/revoked orders, same answer either way, caller fields ignored, stored address + server link, 429 per order/IP, sample per-IP cap; email lookup: same answer found/not, refunded not sent, per-address/IP 429; limit store down = 503 and nothing sent on all three; ${examined} emails examined)`);
+console.log(`[resend-download-email] PASS (no send for unknown/unpaid/revoked orders, same answer either way, caller fields ignored, stored address + server link, 429 per order/IP, sample per-IP cap; email lookup: same answer found/not, refunded not sent, per-address/IP 429; limit store down = 503 and nothing sent; Tor sends and writes nothing on all three forms; daily ceiling per form; ${examined} emails examined)`);

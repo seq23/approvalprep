@@ -12,7 +12,9 @@ const said = {
   confirm_pending: `We already sent you a confirm email; press <strong>Confirm my email</strong> in it. ${open}`,
   already_subscribed: `This address is already on our list. ${open}`,
   opted_out: `This address unsubscribed earlier, so we will not email it. ${open}`,
-  not_sent: `The confirm email did not send yet; we will try again shortly. ${open}`
+  not_sent: `The confirm email did not send yet; we will try again shortly. ${open}`,
+  no_email_tor: `We don’t send email to visitors on the Tor network. ${open}`,
+  no_email_today: `We can’t email it today; you can ask for the email again tomorrow. ${open}`
 };
 ---
 <section class="band sample-signup-band" data-sample-signup data-said={JSON.stringify(said)}><div class="shell">
@@ -49,7 +51,7 @@ const said = {
         if (!res.ok || !body.ok) { if (error) error.textContent = body.error || "Something went wrong. Please try again."; return; }
         form.hidden = true;
         const said = JSON.parse(root.dataset.said || "{}");
-        if (done) { done.innerHTML = said[body.state] || said.not_sent; done.hidden = false; if (body.state === "not_sent" || body.state === "opted_out") done.classList.add("warning-card"); }
+        if (done) { done.innerHTML = said[body.state] || said.not_sent; done.hidden = false; if (body.emailed === false) done.classList.add("warning-card"); }
       } catch { if (error) error.textContent = "Could not reach the server. Please try again."; }
     });
   }

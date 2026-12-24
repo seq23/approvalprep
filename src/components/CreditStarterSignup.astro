@@ -27,7 +27,9 @@ const said = {
   confirm_pending: `Here is your ${c.noun}. We already sent you a confirm email; press Confirm my email in it to get a copy.`,
   already_subscribed: `Here is your ${c.noun}. This address is already on our list, so there is nothing to confirm.`,
   opted_out: `Here is your ${c.noun}. This address unsubscribed earlier, so we will not email it. Save or print this page.`,
-  not_sent: `Here is your ${c.noun}. The confirm email did not send yet; we will try again shortly. Save or print this page in the meantime.`
+  not_sent: `Here is your ${c.noun}. The confirm email did not send yet; we will try again shortly. Save or print this page in the meantime.`,
+  no_email_tor: `Here is your ${c.noun}. We don’t send email to visitors on the Tor network, so save or print this page.`,
+  no_email_today: `Here is your ${c.noun}. We can’t email it today, so save or print this page. You can ask for the email again tomorrow.`
 };
 ---
 <section class={inline ? "starter-inline" : "band starter-band"} data-starter-signup data-magnet={c.magnet} data-said={JSON.stringify(said)} id={c.id}><div class={inline ? "" : "shell"}>
@@ -73,7 +75,7 @@ const said = {
         if (!res.ok || !body.ok) { if (error) error.textContent = body.error || "Something went wrong. Please try again."; return; }
         form.hidden = true; if (done) done.hidden = false;
         const line = root.querySelector<HTMLElement>("[data-starter-said]");
-        if (line) { line.textContent = said[body.state] || said.not_sent; if (body.state === "not_sent" || body.state === "opted_out") line.classList.add("warning-card"); }
+        if (line) { line.textContent = said[body.state] || said.not_sent; if (body.emailed === false) line.classList.add("warning-card"); }
       } catch { if (error) error.textContent = "Could not reach the server. Please try again."; }
     });
   }
