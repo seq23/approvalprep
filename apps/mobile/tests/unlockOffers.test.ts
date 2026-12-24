@@ -23,6 +23,7 @@ test('kit screen orders offers and routes options without reselling owned kits',
         if (name === 'expo-router') return { useLocalSearchParams: () => ({ kit: requested }), useFocusEffect: (cb: any) => { focus = cb; }, router: { push: (route: any) => routes.push(route) } };
         if (name === 'react-native') return { Text: 'Text', Linking: {} };
         if (name.endsWith('/outcome')) return told;
+        if (name.endsWith('/openSale')) return { openSale: async () => null, noteSale: async () => {} };
         if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
         if (name.endsWith('/theme')) return { type: {} };
         if (name.endsWith('/copy')) return { HONEST_LIMIT: 'limit', REQUEST_LINE: 'request' };
@@ -91,6 +92,7 @@ test('Restore messages survive ownership refresh even when the store is offline'
       if (name === 'expo-router') return { useLocalSearchParams: () => ({}), useFocusEffect: (cb: any) => { focus = cb; }, router: {} };
       if (name === 'react-native') return { Text: 'Text', Linking: {} };
       if (name.endsWith('/outcome')) return told;
+      if (name.endsWith('/openSale')) return { openSale: async () => null, noteSale: async () => {} };
       if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
       if (name.endsWith('/theme')) return { type: {} };
       if (name.endsWith('/copy')) return { HONEST_LIMIT: 'limit', REQUEST_LINE: 'request' };
