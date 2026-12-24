@@ -15,6 +15,9 @@ if (queue.config.paused_from) { console.error(`NAMED STOP: PINTEREST_PAUSED_FROM
 if (!(queue.held || []).length) { console.error("NAMED STOP: NOTHING_HELD - data/pinterest/queue.json has no held pins to release."); process.exit(1); }
 const scheduled = releaseHeld(queue, today);
 await gateAndReschedule(queue, today);
+// These days are chosen now, so a hold already lifted must not move them again (src/lib/posting-switch.mjs).
+const released = new Set(scheduled.map((v) => v.id));
+for (const v of queue.items) if (released.has(v.id)) v.redated = today;
 fs.writeFileSync(path.join(process.cwd(), QUEUE_FILE), JSON.stringify(queue, null, 2) + "\n");
 const dates = queue.items.filter((v) => v.releaseDate > today).map((v) => v.releaseDate).sort();
 console.log(`[pinterest-release] OK released ${scheduled.length} held pins, ${dates[0]} to ${dates.at(-1)}; hold ended ${today}`);
