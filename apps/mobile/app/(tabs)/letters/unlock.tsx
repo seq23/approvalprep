@@ -1,5 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { NONE_YET_LINE, NOT_SHOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
+import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
+import { noteSale, openSale } from '../../../src/purchases/openSale';
 import { useCallback, useState } from 'react';
 import { Linking, Text } from 'react-native';
 import { Button, Row, Screen, Sheet } from '../../../src/ui';
@@ -47,6 +48,7 @@ export default function Unlock() {
       const kit = explanation ? explanationKit : credit;
       const local = { creditKit: !!credit, explanationKit: !!explanationKit, bundle: !!file };
       if (active) setOwnership(local);
+      const held = await openSale(offer.productId);
       if (!active) return;
       setOwned(!!kit);
       if (kit) setProduct(null);
@@ -54,21 +56,30 @@ export default function Unlock() {
       const account = await bundleAccount();
       const [products, bundlePrices, remote] = await Promise.all([provider.products(), account.products(), account.ownership()]);
       if (active) { setOwnership({ creditKit: local.creditKit || remote.creditKit, explanationKit: local.explanationKit || remote.explanationKit, bundle: local.bundle || remote.bundle }); setPrices([...products, ...bundlePrices]); setProduct(products.find(p => p.id === offer.productId) ?? null); setMock(provider.mode !== 'store'); setPreview(provider.mode === 'preview'); }
+      if (!!kit || local.bundle || (explanation ? remote.explanationKit : remote.creditKit)) await settle(null);
+      else if (held && active) { setStanding(current => current ?? 'hold'); setMessage(current => current || held); }
     })().catch(() => { if (active) setMessage(current => current || 'The store could not be loaded. Try Restore purchase again.'); });
     return () => { active = false; };
   }, [kitId, offer.productId, revision]));
   // The store or our records already say this kit is hers: it is never sold to her again.
   const storeOwns = explanation ? ownership.explanationKit : ownership.creditKit;
+  const settle = (line: string | null) => noteSale(offer.productId, line).catch(() => {});
+  // Never a trap: a buyer who has checked and was not charged can ask for the buy button again.
+  async function unhold() {
+    if (busy) return;
+    try { await noteSale(offer.productId, null); setStanding(null); setMessage(''); } catch { setMessage(NOT_CHECKED_LINE); }
+  }
   async function act(action: 'buy' | 'restore' | 'deliver') {
     if (busy || (action === 'buy' && (owned || storeOwns || standing))) return;
     setBusy(true); setMessage('');
     let bought: Entitlement | undefined;
     try {
       const provider = await purchases();
-      if (action === 'buy') bought = await buyKit(provider, offer.productId);
+      if (action === 'buy') { await noteSale(offer.productId, UNKNOWN_LINE); bought = await buyKit(provider, offer.productId); }
       if (provider.mode === 'preview') {
         // A pretend purchase: the kit opens for this visit only; nothing is fetched or charged.
         const has = !!await loadDeliveredKit(kitId);
+        await settle(null);
         setOwned(has);
         setMessage(has ? 'Preview: this kit is open for this visit. Nothing was charged.' : 'This is a preview, so there are no purchases to restore here.');
         if (has && bought) openWanted();
@@ -83,6 +94,7 @@ export default function Unlock() {
       const has = !!await loadDeliveredKit(kitId);
       setOwned(has);
       const waiting = !has && (!!bought || standing === 'paid' || (action === 'deliver' && storeOwns));
+      await settle(waiting ? KEPT_PAID_LINE : null);
       setStanding(waiting ? 'paid' : null);
       setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Your kit is saved on this phone and ready offline.' : standing === 'hold' ? NONE_YET_LINE : 'No letter kit purchase was found for this store account.');
       if (has && bought) openWanted();
@@ -92,6 +104,7 @@ export default function Unlock() {
       setOwned(has);
       const told = await afterFailure(error, { buying: action === 'buy', confirmed: !!bought || standing === 'paid' || storeOwns, before: standing,
         owns: async () => ownsKit(await (await bundleAccount()).refresh(), offer.productId) });
+      if (action === 'buy') await settle(has ? null : told.standing === 'hold' ? told.line : told.standing === 'paid' ? KEPT_PAID_LINE : null);
       setStanding(has ? null : told.standing);
       setMessage(told.line);
     } finally { setBusy(false); setRevision(value => value + 1); }
@@ -121,6 +134,7 @@ export default function Unlock() {
       <Text style={type.sub}>You have already bought this kit. Do not buy it again.</Text>
     </> : <>
       <Button primary disabled={busy || standing === 'hold' || !canBuy || !product || !offers.includes(offer.productId)} label={product ? `Get this kit, ${product.price} once` : 'Store price unavailable'} onPress={() => void act('buy')} />
+      {standing === 'hold' && message !== KEPT_PAID_LINE ? <Button quiet disabled={busy} label={NOT_CHARGED_LABEL} onPress={() => void unhold()} /> : null}
       <Text style={type.sub}>{NO_SUBSCRIPTION_LINE}</Text>
       <Text style={type.sub}>{NOT_LEGAL_ADVICE_LINE}</Text>
       {preview ? <Text testID="buying-pretend" style={type.sub}>This is a preview: buying here is pretend, nothing is charged, and it lasts until you close the page.</Text>

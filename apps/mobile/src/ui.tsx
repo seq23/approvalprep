@@ -6,6 +6,8 @@ import { SELF_HELP_LINE } from './copy';
 import { byRoute } from './screens';
 import { useBackKeys } from './nav';
 import { ssnInput } from './letterStorage';
+import { openFields, typingChanged, type OpenField } from './typing';
+export { FLUSH_WAIT_MS, flushFields } from './typing';
 
 // Every screen is a <Screen>: paper ground, phone margin, and the R-ADV-13 self-help line last.
 // The line cannot be switched off; tests/self-help.test.ts fails if a screen skips <Screen>.
@@ -113,6 +115,7 @@ export function Field({ label, value, onChangeText, defaultHint, multiline = fal
     }
     // End of editing comes before blur, so the box's full text is handed up before anyone waiting on it reads.
     for (const done of waiting.current.splice(0)) done();
+    typingChanged();
   };
   const input = useRef<{ blur?(): void; isFocused?(): boolean } | null>(null);
   const focused = useRef(false);
@@ -133,24 +136,12 @@ export function Field({ label, value, onChangeText, defaultHint, multiline = fal
   return <View style={{ gap: space[2] }}>
     <Text nativeID={labelId} style={type.label}>{label}</Text>
     {defaultHint ? <Text style={type.sub}>{defaultHint}</Text> : null}
-    <TextInput key={box.n} ref={input as never} onFocus={() => { focused.current = true; }} accessibilityLabel={spoken ?? label} accessibilityLabelledBy={labelId} defaultValue={box.text} onChangeText={raw => hand(masked(raw))}
+    <TextInput key={box.n} ref={input as never} onFocus={() => { focused.current = true; typingChanged(); }} accessibilityLabel={spoken ?? label} accessibilityLabelledBy={labelId} defaultValue={box.text} onChangeText={raw => hand(masked(raw))}
       onEndEditing={e => settle(e?.nativeEvent?.text)} onBlur={e => settle((e?.nativeEvent as { text?: unknown } | undefined)?.text)}
       multiline={multiline} {...KEYBOARD[kind]} style={[type.letter, { minHeight: tap, padding: space[3], borderWidth: 1, borderColor: color.rule, backgroundColor: color.paperRaised, borderRadius: radius.sm }]} />
   </View>;
 }
 
-/** A Field on screen that a Next / Save / Send can make finish editing. */
-interface OpenField { focused(): boolean; finish(wait: number): Promise<void> }
-const openFields = new Set<OpenField>();
-/** How long a Next waits for the box's end-of-editing text before going on with what it has. */
-export const FLUSH_WAIT_MS = 500;
-/** Call before reading any typed value on Next, Save or Send. When the phone is busy, the box can hold
- * letters whose change events have not reached the app yet (sim retest: "…shows the payment cle" saved
- * for "…cleared March 2"). This ends editing in the focused box and waits for its end-of-editing
- * event, which carries the box's whole text, so the parent has heard every letter when it resolves. */
-export function flushFields(wait = FLUSH_WAIT_MS): Promise<void> {
-  return Promise.all([...openFields].filter(f => f.focused()).map(f => f.finish(wait))).then(() => {});
-}
 /** A screen's typed value, also readable at once (`now()`) after flushFields(), before the screen redraws. */
 export function useTypedText(initial = ''): [string, (value: string) => void, () => string] {
   const [value, setValue] = useState(initial);

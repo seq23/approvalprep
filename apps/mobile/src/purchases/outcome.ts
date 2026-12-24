@@ -23,8 +23,12 @@ export const UNKNOWN_LINE = 'We could not confirm whether you were charged. Do n
 export const ALREADY_LINE = 'The store says this account already has this purchase. Do not buy it again. Tap Restore purchase.';
 export const PAID_LINE = 'Your payment went through, but the download did not finish. Tap the download button to try again. You do not need to buy it again.';
 export const NOT_SHOWN_LINE = 'Your payment went through, but the purchase has not shown up yet. Wait a minute, then tap the download button. Do not buy it again.';
+// Said after the app was closed on a sale that was confirmed paid but never downloaded.
+export const KEPT_PAID_LINE = 'Your payment went through, but your kit has not arrived on this phone yet. Tap Restore purchase. Do not buy it again.';
 export const ON_RECORD_LINE = 'Your purchase is on record, but the download did not finish. Try again when you are online. You do not need to buy it again.';
 export const NOT_CHECKED_LINE = 'We could not check your purchase. Try Restore purchase again when you are online.';
+// The way out of a hold for a buyer who has checked: a saved hold must never lock a non-buyer out.
+export const NOT_CHARGED_LABEL = 'I was not charged. Show the buy button again';
 // Restore answered and found nothing, after a sale we could not confirm or one still pending.
 export const NONE_YET_LINE = 'No purchase was found yet. If your store history shows a charge, or an approval is still waiting, do not buy it again: tap Restore purchase later.';
 

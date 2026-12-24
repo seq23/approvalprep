@@ -166,6 +166,7 @@ test('the header Back and Close labels are capped so they keep their words at la
     if (name === 'expo-router') return { router: {}, Stack: {} };
     if (name.endsWith('/theme')) return { color: {}, font: {}, type: { button: {} } };
     if (name.endsWith('/screens')) return { SCREENS, backTarget, byRoute, screenForPath, titleFor };
+    if (name.endsWith('/typing')) return { typing: () => false, onTypingChange: () => () => {}, flushFields: async () => {} };
     throw Error(name);
   } });
   const seen = new Set<string>();
@@ -243,6 +244,7 @@ test('Back goes to the screen underneath, to the tab she came from, or to the sc
     const nav = load('src/nav.tsx', name => {
       if (name === 'expo-router') return { router: { canDismiss: () => underneath, canGoBack: () => true, back: () => did.push('back'), navigate: (to: string) => did.push(`navigate ${to}`), replace: (to: string) => did.push(`replace ${to}`) }, Stack: {} };
       if (name.endsWith('/screens')) return { SCREENS, backTarget, byRoute, screenForPath, titleFor };
+      if (name.endsWith('/typing')) return { typing: () => false, onTypingChange: () => () => {}, flushFields: async () => {} };
       return {};
     });
     nav.goBack('/letters/unlock', from);

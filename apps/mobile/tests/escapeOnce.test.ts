@@ -16,15 +16,17 @@ test('one Escape is answered by the focused screen only', () => {
   const mount = (focused: boolean) => {
     const exports: { useBackKeys?: (route: string) => void } = {};
     runInNewContext(compiled, { exports, require: (name: string) => {
-      if (name === 'react') return { useEffect: (fn: () => void) => fn(), default: {} };
+      if (name === 'react') return { useEffect: (fn: () => void) => fn(), useSyncExternalStore: (_: unknown, read: () => unknown) => read(), default: {} };
       if (name === 'react/jsx-runtime') return { jsx: () => null, jsxs: () => null };
       if (name === 'react-native') return { BackHandler: { addEventListener: () => ({ remove: () => {} }) }, Platform: { OS: 'web' }, Pressable: 'Pressable', Text: 'Text' };
       if (name === 'expo-router') return {
         router: { canDismiss: () => true, canGoBack: () => true, back: () => backs.push('back'), navigate: () => backs.push('navigate'), replace: () => backs.push('replace') },
+        useNavigation: () => ({}), usePreventRemove: () => {},
         useIsFocused: () => focused, useLocalSearchParams: () => ({}), usePathname: () => '/letters/studio', Stack: Object.assign(() => null, { Screen: () => null }),
       };
       if (name.endsWith('/theme')) return { color: {}, font: {}, type: {} };
       if (name.endsWith('/screens')) return screens;
+      if (name.endsWith('/typing')) return { typing: () => false, onTypingChange: () => () => {}, flushFields: async () => {} };
       throw new Error(`Unexpected import: ${name}`);
     }, document: { addEventListener: (_: string, fn: (e: { key: string }) => void) => listeners.push(fn), removeEventListener: () => {} } });
     exports.useBackKeys!('/letters/studio');

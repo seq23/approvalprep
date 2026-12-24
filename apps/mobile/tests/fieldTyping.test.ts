@@ -141,3 +141,19 @@ test('Next still goes on when the box never sends its end-of-editing text, and a
   await typed.flushFields(5000);
   assert.ok(Date.now() - idle < 1000, 'no focused box: no wait');
 });
+
+test('a box says when it is being typed in, and when it has finished, so Back can wait for it', async () => {
+  const { render, phone, flushFields } = mountField();
+  const typingModule = require(resolve('src/typing.ts'));
+  render({ label: 'Answer', value: '', onChangeText: () => {} });
+  let told = 0;
+  const stop = typingModule.onTypingChange(() => { told++; });
+  assert.equal(typingModule.typing(), false);
+  phone.focused = true; phone.props.onFocus();
+  assert.equal(typingModule.typing(), true);
+  assert.equal(told, 1);
+  await flushFields();
+  assert.equal(typingModule.typing(), false);
+  assert.ok(told >= 2, 'told again when editing ended');
+  stop();
+});

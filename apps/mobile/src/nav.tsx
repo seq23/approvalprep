@@ -1,14 +1,25 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useSyncExternalStore } from 'react';
 import { BackHandler, Platform, Pressable, Text } from 'react-native';
-import { router, useIsFocused, useLocalSearchParams, usePathname, type Href } from 'expo-router';
+import { router, useIsFocused, useLocalSearchParams, useNavigation, usePathname, usePreventRemove, type Href } from 'expo-router';
 import { Stack } from 'expo-router';
 import { color, font, type } from './theme';
 import { SCREENS, backTarget, byRoute, screenForPath, titleFor, type Tab } from './screens';
+import { flushFields, onTypingChange, typing } from './typing';
 
 // One way back from every screen: "← Back" (or "✕ Close" on a sheet), Android back and
 // Escape all go to the previous screen, or to the screen's parent in the map if it was
 // opened straight from a link, never out of the app.
+// A half-typed box ends typing first, so its last letters are saved before the screen goes. A second
+// press while that happens is the same press, not two screens back.
+let leaving = false;
 export function goBack(route: string, from?: string | string[]) {
+  if (leaving) return;
+  if (!typing()) return move(route, from);
+  leaving = true;
+  void flushFields().finally(() => { leaving = false; move(route, from); });
+}
+
+function move(route: string, from?: string | string[]) {
   const target = backTarget(route, from);
   if (target !== byRoute(route).back) {
     // Opened from another tab: leave this tab's stack as it was found, then return to that tab.
@@ -55,6 +66,11 @@ export function useBackKeys(route: string) {
   // focused copy listens.
   const focused = useIsFocused();
   const showing = focused && screenForPath(usePathname()).route === route;
+  // iPhone's swipe back is the system's own and never passes through goBack: while a box is being typed
+  // in, hold the swipe, end typing, then let the screen go.
+  const typingNow = useSyncExternalStore(onTypingChange, typing, typing);
+  const navigation = useNavigation();
+  usePreventRemove(Platform.OS === 'ios' && focused && typingNow, ({ data }) => { void flushFields().then(() => navigation.dispatch(data.action)); });
   useEffect(() => {
     if (!s.back || !showing) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => { goBack(route, from); return true; });
