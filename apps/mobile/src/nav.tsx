@@ -1,6 +1,6 @@
 import React, { useEffect, useSyncExternalStore } from 'react';
 import { BackHandler, Platform, Pressable, Text } from 'react-native';
-import { router, useIsFocused, useLocalSearchParams, useNavigation, usePathname, usePreventRemove, type Href } from 'expo-router';
+import { router, useIsFocused, useLocalSearchParams, usePathname, usePreventRemove, type Href } from 'expo-router';
 import { Stack } from 'expo-router';
 import { color, font, type } from './theme';
 import { SCREENS, backTarget, byRoute, screenForPath, titleFor, type Tab } from './screens';
@@ -69,8 +69,9 @@ export function useBackKeys(route: string) {
   // iPhone's swipe back is the system's own and never passes through goBack: while a box is being typed
   // in, hold the swipe, end typing, then let the screen go.
   const typingNow = useSyncExternalStore(onTypingChange, typing, typing);
-  const navigation = useNavigation();
-  usePreventRemove(Platform.OS === 'ios' && focused && typingNow, ({ data }) => { void flushFields().then(() => navigation.dispatch(data.action)); });
+  // `repeat` lets go of the screen first. Sending the action again ourselves is held again when the box never says it
+  // ended (a busy phone), and round and round.
+  usePreventRemove(Platform.OS === 'ios' && focused && typingNow, ({ repeat }) => { void flushFields().then(repeat); });
   useEffect(() => {
     if (!s.back || !showing) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => { goBack(route, from); return true; });

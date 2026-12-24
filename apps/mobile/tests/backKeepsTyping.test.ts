@@ -14,7 +14,7 @@ const turn = () => new Promise<void>(done => setImmediate(done));
 function nav(os: 'ios' | 'android') {
   const did: string[] = [];
   const box = { typing: false, finish: () => {} };
-  const held: { prevent: boolean; go: (e: { data: { action: unknown } }) => void } = { prevent: false, go: () => {} };
+  const held: { prevent: boolean; go: (e: { data: { action: unknown }; repeat: () => void }) => void } = { prevent: false, go: () => {} };
   const exports: any = {};
   runInNewContext(code, { exports, require: (name: string) => {
     if (name === 'react') return { useEffect: () => {}, useSyncExternalStore: (_: unknown, read: () => unknown) => read(), default: {} };
@@ -23,7 +23,6 @@ function nav(os: 'ios' | 'android') {
     if (name === 'expo-router') return {
       router: { canDismiss: () => true, canGoBack: () => true, back: () => did.push('back'), navigate: () => did.push('navigate'), replace: () => did.push('replace') },
       useIsFocused: () => true, useLocalSearchParams: () => ({}), usePathname: () => '/letters/studio', Stack: {},
-      useNavigation: () => ({ dispatch: (action: unknown) => did.push(`dispatch ${action}`) }),
       usePreventRemove: (prevent: boolean, go: typeof held.go) => { held.prevent = prevent; held.go = go; },
     };
     if (name.endsWith('/theme')) return { color: {}, font: {}, type: {} };
@@ -57,11 +56,12 @@ test('iPhone swipe back is held while a box is being typed in, then let go once 
   box.typing = true;
   exports.useBackKeys('/letters/studio');
   assert.equal(held.prevent, true);
-  held.go({ data: { action: 'swipe' } });
+  // As the router does: only `repeat` lets go of the screen. An action sent again by hand is held again.
+  held.go({ data: { action: 'swipe' }, repeat: () => did.push('let go, then swipe') });
   await turn();
   assert.deepEqual(did, []);
   box.finish(); await turn();
-  assert.deepEqual(did, ['dispatch swipe']);
+  assert.deepEqual(did, ['let go, then swipe']);
 });
 
 test('the swipe is left alone when nothing is being typed, and on Android', () => {

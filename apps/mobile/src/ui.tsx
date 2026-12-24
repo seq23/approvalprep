@@ -125,7 +125,7 @@ export function Field({ label, value, onChangeText, defaultHint, multiline = fal
       focused: () => focused.current || !!input.current?.isFocused?.(),
       finish: wait => new Promise<void>(done => {
         // No end-of-editing in time: go on with what was heard; the box was told to blur, so it is closed.
-        const timer = setTimeout(() => { focused.current = false; done(); }, wait);
+        const timer = setTimeout(() => { focused.current = false; done(); typingChanged(); }, wait);
         waiting.current.push(() => { clearTimeout(timer); done(); });
         input.current?.blur?.();
       }),

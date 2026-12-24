@@ -21,7 +21,7 @@ test('one Escape is answered by the focused screen only', () => {
       if (name === 'react-native') return { BackHandler: { addEventListener: () => ({ remove: () => {} }) }, Platform: { OS: 'web' }, Pressable: 'Pressable', Text: 'Text' };
       if (name === 'expo-router') return {
         router: { canDismiss: () => true, canGoBack: () => true, back: () => backs.push('back'), navigate: () => backs.push('navigate'), replace: () => backs.push('replace') },
-        useNavigation: () => ({}), usePreventRemove: () => {},
+        usePreventRemove: () => {},
         useIsFocused: () => focused, useLocalSearchParams: () => ({}), usePathname: () => '/letters/studio', Stack: Object.assign(() => null, { Screen: () => null }),
       };
       if (name.endsWith('/theme')) return { color: {}, font: {}, type: {} };

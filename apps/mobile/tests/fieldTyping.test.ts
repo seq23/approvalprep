@@ -133,9 +133,13 @@ test('letters still in flight when she taps Next are saved from the end-of-editi
 test('Next still goes on when the box never sends its end-of-editing text, and at once when no box is open', async () => {
   const typed = typeFast('Capital One', { dropAfter: 7 });
   typed.phone.endLag = null;
+  const typingModule = require(resolve('src/typing.ts'));
+  let told = 0; const stop = typingModule.onTypingChange(() => { told++; });
   const started = Date.now();
   await typed.flushFields(40);
   assert.ok(Date.now() - started < 1000, 'the wait is bounded');
+  assert.ok(told >= 1, 'a wait that ran out says typing is over too, so the iPhone swipe is not held for good');
+  stop();
   assert.equal(typed.heard, 'Capital', 'it goes on with what it heard');
   const idle = Date.now();
   await typed.flushFields(5000);
