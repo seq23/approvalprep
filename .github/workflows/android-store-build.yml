@@ -65,7 +65,9 @@ jobs:
           BT="java -jar $RUNNER_TEMP/bundletool.jar dump manifest --bundle $RUNNER_TEMP/app.aab --xpath"
           PKG=$($BT /manifest/@package); CODE=$($BT /manifest/@android:versionCode)
           SHA1=$(keytool -printcert -jarfile "$RUNNER_TEMP/app.aab" | awk '/SHA1:/ {print $2; exit}')
-          echo "package=$PKG versionCode=$CODE uploadKeySha1=$SHA1"
+          NAME=$($BT /manifest/@android:versionName); WANT=$(npx expo config --type public --json | jq -r .version)
+          echo "package=$PKG versionName=$NAME versionCode=$CODE uploadKeySha1=$SHA1"
+          [ -n "$WANT" ] && [ "$NAME" = "$WANT" ] || { echo "NAMED STOP [VERSION_NAME_MISMATCH] bundle='$NAME' app.config='$WANT'"; exit 1; }
           [ "$PKG" = "$PACKAGE" ] || { echo "NAMED STOP [WRONG_PACKAGE] $PKG"; exit 1; }
           [[ "$CODE" =~ ^[0-9]+$ ]] || { echo "NAMED STOP [VERSION_CODE_UNKNOWN]"; exit 1; }
           [ "$SHA1" = "$UPLOAD_KEY_SHA1" ] || { echo "NAMED STOP [UPLOAD_KEY_CHANGED] $SHA1"; exit 1; }
