@@ -6,7 +6,7 @@ export const primaryNav = [
       ["/income-employment-letter-kit", "Income + Employment Kit"],
       ["/credit-letter-kit", "Credit Letter Kit"],
       ["/rental-application-kit", "Rental Application Kit"],
-      ["/loan-prep-letter-kit", "Loan Prep Kit"],
+      ["/loan-prep-letter-kit", "Loan Prep Letter Kit"],
       ["/business-funding-prep-kit", "Business Funding Kit"],
       ["/life-admin-letter-kit", "Life Admin Kit"],
       ["/complete-approvalprep-bundle", "Complete Bundle"]
