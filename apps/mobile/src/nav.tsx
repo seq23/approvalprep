@@ -14,7 +14,8 @@ export function goBack(route: string, from?: string | string[]) {
     // Opened from another tab: leave this tab's stack as it was found, then return to that tab.
     if (router.canGoBack()) router.back();
     router.navigate(target as Href);
-  } else if (router.canGoBack()) router.back();
+  } else if (router.canDismiss()) router.back();
+  // Nothing under this screen in its own tab (a link opened it): back() would jump to Home, so its parent takes its place.
   else router.replace(target as Href);
 }
 

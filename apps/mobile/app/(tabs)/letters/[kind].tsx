@@ -23,7 +23,9 @@ import { MortgageCaution } from '../../../src/MortgageMoment';
 let lastSave: Promise<unknown> = Promise.resolve();
 const newId = () => `letter-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export default function Questions() {
-  const { kind, id, step: stepParam, edit, resumed } = useLocalSearchParams<{ kind: string; id?: string; step?: string; edit?: string; resumed?: string }>();
+  const { kind, id, step: stepParam, edit, resumed, from } = useLocalSearchParams<{ kind: string; id?: string; step?: string; edit?: string; resumed?: string; from?: string }>();
+  // A screen that takes this one's place keeps the tab she came from, so Back still returns there.
+  const origin = from ? { from } : {};
   const [letter, setLetter] = useState<SavedLetter | null>(null);
   const [stored, setStored] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -102,7 +104,7 @@ export default function Questions() {
     return <Screen route="/letters/[kind]" label={kitForKind(kind) === 'credit-letter-kit' ? 'Credit Letter Kit' : 'Letter of Explanation Kit'} title={name}>
       <Text style={type.sub}>{isCreditLetter(kind) ? HONEST_LIMIT : REQUEST_LINE}</Text>
       {paid === undefined && ALL_KIT_KINDS.includes(kind as KitKind) ? <Text style={type.sub} accessibilityLiveRegion="polite">Opening…</Text>
-        : <><Text style={type.body}>{kitForKind(kind) === 'credit-letter-kit' ? KIT_LOCKED_LINE : 'This letter is included in the Letter of Explanation Kit.'}</Text><Button label={`See the ${kitOfferFor(kitForKind(kind)).name} ›`} onPress={() => router.replace({ pathname: '/letters/unlock', params: { kit: kitForKind(kind), letter: kind } })} /></>}
+        : <><Text style={type.body}>{kitForKind(kind) === 'credit-letter-kit' ? KIT_LOCKED_LINE : 'This letter is included in the Letter of Explanation Kit.'}</Text><Button label={`See the ${kitOfferFor(kitForKind(kind)).name} ›`} onPress={() => router.replace({ pathname: '/letters/unlock', params: { kit: kitForKind(kind), letter: kind, ...origin } })} /></>}
     </Screen>;
   }
   const questions = paid ? paid.questions : disputeQuestions;
@@ -123,7 +125,7 @@ export default function Questions() {
       {editing ? <Button primary disabled={failed} label="Save and read my draft ›" onPress={() => after(() => router.back())} />
         : <Button primary disabled={failed} label={last ? 'Read my draft ›' : 'Next question ›'} onPress={() => last ? finish() : go(step + 1)} />}
       {step > 0 && !editing ? <Button label="← Previous question" onPress={() => router.back()} /> : null}
-      {resumed === '1' && step === 0 && stored ? <Button label="Start a blank one instead" onPress={() => router.replace({ pathname: '/letters/[kind]', params: { kind, id: newId() } })} /> : null}
+      {resumed === '1' && step === 0 && stored ? <Button label="Start a blank one instead" onPress={() => router.replace({ pathname: '/letters/[kind]', params: { kind, id: newId(), ...origin } })} /> : null}
     </> : null}
   </Screen>;
 }

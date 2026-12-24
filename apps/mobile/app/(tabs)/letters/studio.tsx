@@ -21,7 +21,7 @@ import { seasonalTip } from '../../../src/seasonal';
 // previous question; every answer is saved on the phone as it is typed (src/studioDrafts.ts), so
 // Back, a tab change or a reload never loses it, and the draft is listed in My letters.
 export default function Studio() {
-  const params = useLocalSearchParams<{ situation?: string; id?: string; step?: string; view?: string; resumed?: string; edit?: string }>();
+  const params = useLocalSearchParams<{ situation?: string; id?: string; step?: string; view?: string; resumed?: string; edit?: string; from?: string }>();
   const editing = params.edit === '1';
   const situation = situations.find(s => s.id === params.situation);
   const reading = params.view === 'draft';
@@ -70,7 +70,7 @@ export default function Studio() {
   useEffect(() => {
     if (!situation || params.id) return;
     if (situation.id === 'credit-dispute') { void choose(situation.id); return; }
-    void savedLetters().catch(() => null).then(store => studioEntry(store, situation.id)).then(href => router.replace(href));
+    void savedLetters().catch(() => null).then(store => studioEntry(store, situation.id)).then(href => router.replace({ ...href, params: { ...href.params, ...(params.from ? { from: params.from } : {}) } }));
   }, [situation?.id, params.id]);
   const draft = situation && letter ? studioDraft(situation.id, letter.answers) : null;
   async function copy() {

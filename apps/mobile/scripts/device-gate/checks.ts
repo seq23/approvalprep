@@ -362,6 +362,15 @@ const LETTER_KITS = PRODUCTS.filter(x => x.screen === '/letters/unlock').length;
 const PAID_CONTENT: Match[] = ['Open the PDF guide ›', 'Open the Word file ›', 'Write a kit letter ›', 'Save or share documents ›', /: your files ›$/, /^Question \d+ of \d+/];
 /** Back to Home's top: the Home tab (a tab press shows that tab's first page). */
 function home(c: Ctx) { c.ui.tab('Home'); waitScreen(c, HOME, 'Home'); }
+/** The kit as a link from outside opens it: no tab to return to, and alone in its tab. */
+const KIT_LINK = 'approvalprep://letters/unlock?kit=credit-letter-kit';
+/** The "Write a letter" tab shows its own letter list, whatever was opened in it from elsewhere. */
+function writeTab(c: Ctx) { c.ui.tab('Write a letter'); waitScreen(c, 'Which letter do you need?', 'the Write a letter tab'); }
+/** The header's own Back (ui.tap never reaches under the header). */
+function headerBack(c: Ctx) {
+  const b = c.ui.waitFor(els => els.find(e => LAYOUT.header!.test(e.text)), 10_000, 'Back in the header', false) ?? fail(`no Back in the header (the screen says: ${words(c.ui.tree())})`);
+  c.ui.tapPoint(Math.round((b.box.x1 + b.box.x2) / 2), Math.round((b.box.y1 + b.box.y2) / 2), 'header-back');
+}
 
 /** Pictures of this screen (header and tab bar included) at the biggest accessibility text size, for a person to read:
  *  a cut word is read from the picture, never from the tree. `reopen` starts the app again and comes back to the screen:
@@ -503,6 +512,38 @@ export const CHECKS: Record<string, Check> = {
       ['write-a-letter-largest', () => { c.ui.tab('Write a letter'); waitScreen(c, 'Which letter do you need?', 'Write a letter'); }],
     ]);
     return 'refused with the not-an-order-link line; the Credit Letter Kit stays locked';
+  } },
+
+  /** A kit opened from elsewhere was the "Write a letter" tab's only screen, so tapping that tab did nothing (found
+   *  by gate run on 32b86102). Each check starts from a clean install: the tab's own list was never opened. */
+  'tab-after-home-row': { min: 4, run(c) {
+    open(c);
+    c.ui.tap(/^Credit Letter Kit · /);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from its Home row');
+    writeTab(c);
+    return 'the kit from its Home row, then the Write a letter tab: the letter list';
+  } },
+
+  'tab-after-link': { min: 4, run(c) {
+    open(c);
+    openLink(c, KIT_LINK);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from a link, the app already open');
+    writeTab(c);
+    return 'the kit by a link with the app open, then the Write a letter tab: the letter list';
+  } },
+
+  /** Back goes where the person came from: Home for the Home row, the letter list for a link (never out to Home). */
+  'back-from-linked-kit': { min: 7, run(c) {
+    open(c);
+    c.ui.tap(/^Credit Letter Kit · /);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from its Home row');
+    headerBack(c);
+    waitScreen(c, HOME, 'Back from the kit opened on Home');
+    openLink(c, KIT_LINK);
+    waitScreen(c, 'Restore purchase', 'Credit Letter Kit from a link');
+    headerBack(c);
+    waitScreen(c, 'Which letter do you need?', 'Back from the kit opened by a link');
+    return 'Back from the Home row kit is Home; Back from the linked kit is the letter list';
   } },
 
   /** tap-through settings-and-delete, really: a letter saved, More › Delete all my letters › Yes, delete, then the app
