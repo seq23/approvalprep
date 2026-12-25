@@ -209,6 +209,48 @@ export function quotedWarnings(quoted, todayMs) {
   });
 }
 
+// The comparison on /lexington-law-alternative/: which to pick, a dated and linked row for every company
+// that has compare facts, how to stop paying, and the cost page's links to both.
+const COMPARE_PAGE = "lexington-law-alternative/index.html";
+const COST_PAGE = "questions/how-much-does-credit-repair-cost/index.html";
+export function checkCompare({ lex, cost, data, todayMs }) {
+  const out = [];
+  const records = [data.lexingtonReport, ...(data.pages || []), ...(data.quoted || [])].filter((r) => r?.compare);
+  if (records.length < 5) out.push(`compare: only ${records.length} companies have compare facts (expected 5)`);
+  if (lex == null || cost == null) return [...out, "compare: the comparison page or the cost page is not in the build"];
+  for (const id of ["which-to-pick", "prices", "stop-paying"]) if (!lex.includes(`id="${id}"`)) out.push(`compare: section "${id}" is missing`);
+  const rows = [...lex.matchAll(/<tr[^>]*data-option="([^"]+)"[\s\S]*?<\/tr>/g)];
+  for (const r of records) {
+    const row = rows.find((m) => m[1] === r.rival)?.[0];
+    if (!row) { out.push(`compare: no table row for ${r.rival}`); continue; }
+    if (!row.includes(`href="${r.sourceUrl}" rel="nofollow noopener"`)) out.push(`compare: ${r.rival} row has no nofollow link to ${r.sourceUrl}`);
+    if (!textOf(row).includes(`read ${r.readDate}`)) out.push(`compare: ${r.rival} row has no read date`);
+    if (isFresh(r, todayMs) && !textOf(row).includes(r.compare.price)) out.push(`compare: ${r.rival} row does not show its price`);
+  }
+  if (!cost.includes('id="yourself-or-company"')) out.push("compare: the cost page lost the do-it-yourself or company section");
+  for (const href of ["/lexington-law-alternative/#prices", "/lexington-law-alternative/#stop-paying"]) if (!cost.includes(`href="${href}"`)) out.push(`compare: the cost page does not link ${href}`);
+  return out;
+}
+
+export function selfTestCompare({ lex, cost, data, todayMs }) {
+  const first = data.lexingtonReport;
+  const cases = [
+    ["which-to-pick removed", { lex: (h) => h.replace('id="which-to-pick"', 'id="gone"') }, /"which-to-pick" is missing/],
+    ["price table removed", { lex: (h) => h.replace(/<tr[^>]*data-option="[\s\S]*?<\/tr>/g, "") }, /no table row/],
+    ["a row loses its read date", { lex: (h) => h.split(`read ${first.readDate}`).join("read once") }, /no read date/],
+    ["a row loses its nofollow link", { lex: (h) => h.split(`href="${first.sourceUrl}" rel="nofollow noopener"`).join(`href="${first.sourceUrl}"`) }, /no nofollow link/],
+    ["stop-paying removed", { lex: (h) => h.replace('id="stop-paying"', 'id="gone"') }, /"stop-paying" is missing/],
+    ["cost page loses its link", { cost: (h) => h.split('href="/lexington-law-alternative/#prices"').join('href="/"') }, /does not link/]
+  ];
+  const same = (h) => h;
+  const stillGreen = [];
+  for (const [name, mutate, expect] of cases) {
+    const failures = checkCompare({ lex: (mutate.lex || same)(lex ?? ""), cost: (mutate.cost || same)(cost ?? ""), data, todayMs });
+    if (!failures.some((f) => expect.test(f))) stillGreen.push(`${name} (expected ${expect}; saw ${failures[0] ?? "no failure"})`);
+  }
+  return { cases: cases.length, stillGreen };
+}
+
 export function checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted }) {
   const out = checkQuoted(quoted, todayMs);
   for (const page of pages) {
@@ -308,6 +350,11 @@ if (isMain) {
   const t = selfTest(pages, kit, todayMs, cfpbAmounts, good);
   if (t.stillGreen.length) failures.push(...t.stillGreen.map((s) => `self-test: check stayed green: ${s}`));
 
+  const compare = { lex: read(COMPARE_PAGE), cost: read(COST_PAGE), data: JSON.parse(raw), todayMs };
+  failures.push(...checkCompare(compare));
+  const compareTest = selfTestCompare(compare);
+  if (compareTest.stillGreen.length) failures.push(...compareTest.stillGreen.map((s) => `self-test: check stayed green: ${s}`));
+
   if (failures.length) fail(`[rival-promo-pages] FAIL (${failures.length}):\n- ${failures.slice(0, 12).join("\n- ")}`);
-  console.log(`[rival-promo-pages] OK pages=${pages.length} self-test-cases=${t.cases + rankTest.cases}`);
+  console.log(`[rival-promo-pages] OK pages=${pages.length} self-test-cases=${t.cases + rankTest.cases + compareTest.cases}`);
 }
