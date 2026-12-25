@@ -54,10 +54,11 @@ const traces = files.map(file => {
   // Pinned exactly (5 Dec 2026): the wrapper by its full commit, the engine by its release tag (v1.22.0),
   // never the floating v1 that moves under the site unseen.
   const searchLoopCaller = /uses:\s*seq23\/search-loop\/\.github\/workflows\/search-loop\.yml@[a-f0-9]{40}\s*$/m.test(text) && /engine_ref:\s*v\d+\.\d+\.\d+\s*$/m.test(text);
-  // A caller of a shared seq23 workflow (search-loop, seq-bin's ship-ready-baseline, device-gate) runs on the shared
+  // A caller of a shared seq23 workflow (search-loop, seq-bin's ship-ready-baseline and journeys, device-gate) runs on the shared
   // workflow's runner, node and timeout; it is judged on what it hands that workflow.
   const sharedCaller = searchLoopCaller
     || /uses:\s*seq23\/seq-bin\/\.github\/workflows\/ship-ready-baseline\.yml@v1\s*$/m.test(text)
+    || /uses:\s*seq23\/seq-bin\/\.github\/workflows\/journeys\.yml@v1\s*$/m.test(text)
     || /uses:\s*seq23\/device-gate\/\.github\/workflows\/gate\.yml@[a-f0-9]{40}\b/m.test(text);
   if (searchLoopCaller) {
     for (const key of ["setup_command", "post_build_command", "commit_command"]) {
