@@ -75,7 +75,7 @@ export default function Unlock() {
     let bought: Entitlement | undefined;
     try {
       const provider = await purchases();
-      if (action === 'buy') { await noteSale(offer.productId, UNKNOWN_LINE); bought = await buyKit(provider, offer.productId); }
+      if (action === 'buy') { await noteSale(offer.productId, UNKNOWN_LINE).catch(() => {}); bought = await buyKit(provider, offer.productId); }
       if (provider.mode === 'preview') {
         // A pretend purchase: the kit opens for this visit only; nothing is fetched or charged.
         const has = !!await loadDeliveredKit(kitId);

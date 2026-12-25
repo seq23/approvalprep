@@ -61,7 +61,7 @@ export default function Files() {
     let bought = false;
     try {
       const account = await bundleAccount();
-      if (action === 'buy') { await noteSale(offer.productId, UNKNOWN_LINE); await account.buy(offer.productId); bought = true; }
+      if (action === 'buy') { await noteSale(offer.productId, UNKNOWN_LINE).catch(() => {}); await account.buy(offer.productId); bought = true; }
       if (account.preview) {
         const now = await account.ownership();
         await settle(null);
