@@ -12,7 +12,7 @@ import DemandGuideLinks from "../components/DemandGuideLinks.astro";
 import { titleForPath, canonicalUrl, internalHref, OG_IMAGE, organizationNode } from "../lib/schema";
 import { fitTitle } from "../lib/title";
 import { navCta, primaryNav, secondaryNav } from "../data/navigation";
-const { title = "ApprovalPrep", exactTitle = false, description = "Self-service approval prep tools.", canonical = "https://approvalprep.com", noindex = false, showPrivacyNotice = true, schema = [], ogType: ogTypeProp = null, publishedTime = null } = Astro.props;
+const { title = "ApprovalPrep", exactTitle = false, description = "Self-service approval prep tools.", canonical = "https://approvalprep.com", noindex = false, showPrivacyNotice = true, schema = [], ogType: ogTypeProp = null, publishedTime = null, hideNavCta = false } = Astro.props;
 // Breadcrumbs belong to the layout so every surface gets the same trail from the
 // same source. The path comes from the route being rendered; the crumb label
 // comes from the page's registered title, falling back to the <title> with the
@@ -93,7 +93,7 @@ const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
               <div class="nav-menu-panel">{item.links.map(([href, label]) => <a href={internalHref(href)}>{label}</a>)}</div>
             </details>
           ))}
-          {currentPath !== navCta.href && <a class="button nav-cta" href={internalHref(navCta.href)}>{navCta.label}</a>}
+          {!hideNavCta && currentPath !== navCta.href && <a class="button nav-cta" href={internalHref(navCta.href)}>{navCta.label}</a>}
         </nav>
       </div>
       <nav class="secondary-nav shell" aria-label="Use cases">

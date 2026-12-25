@@ -2342,6 +2342,13 @@ const manualRouteCopy = {
       "Self-service only"
     ],
     "noindexCtaAllowed": false
+  },
+  // Hand-written page (src/pages/sued-by-debt-collector.astro); this is the record it reads its H1 from and the journey check reads.
+  "/sued-by-debt-collector": {
+    "heading": "Sued by a debt collector? What to do first",
+    "primaryCta": "Draft free in the Letter Studio",
+    "secondaryCta": "Credit Letter Kit",
+    "boundary": "ApprovalPrep is not a law firm and does not answer a lawsuit or contact a collector for you."
   }
 };
 
