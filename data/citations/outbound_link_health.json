@@ -4,7 +4,7 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 187,
+    "live": 188,
     "dead": 5,
     "unreachable": 11,
     "crawler_blocked": 15
@@ -1258,6 +1258,18 @@
         "/tools/apartment-application-readiness-checklist/"
       ],
       "emittedAsLink": true
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-credit-counseling-en-1451/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-25T14:06:21.000Z",
+      "firstSeenAt": "2026-12-25T14:06:21.000Z",
+      "citedBy": [
+        "/lexington-law-alternative/",
+        "/questions/how-much-does-credit-repair-cost/"
+      ]
     },
     {
       "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-im-sued-by-a-debt-collector-or-creditor-en-334/",

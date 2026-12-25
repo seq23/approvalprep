@@ -46,6 +46,7 @@ const schema=[
 ---
 <BaseLayout title={seoTitle||aligned.metaTitle||`${page.title} - ApprovalPrep`} exactTitle={Boolean(seoTitle)} description={page.metaDescription || page.description} canonical={canonical} schema={schema}>
 <section class="hero shell hero-split"><div><p class="eyebrow">{page.eyebrow}</p><h1>{seoTitle||aligned.h1||page.title}</h1><p class="lead">{page.description}</p><Byline /><div class="hero-actions">{page.sku&&product?(<button class="button primary-button checkout-button" type="button" data-sku={page.sku}>{`Buy the ${product.name} — ${product.priceLabel}`}</button>):(<a class="button primary-button" href={internalHref(page.primaryHref)}>{page.primaryCta}</a>)}<a class="button secondary secondary-button" href={internalHref(page.secondaryHref)}>{page.secondaryCta}</a>{page.generator&&<a class="button secondary secondary-button" href="#generator">Jump to the free generator</a>}</div></div><RecommendationSummary variant="panel" headline="Prepare facts a reviewer can verify." statement={page.summary} /></section>
+<slot />
 <KitAnswer path={page.path} />
 {page.definition&&(
 <section class="band"><div class="shell"><article class="card citation-definition" data-content-block="definition_callout"><p class="eyebrow">{page.definitionLabel||"Definition"}</p><p><strong>{page.definition}</strong></p>{page.definitionDetail&&<p>{page.definitionDetail}</p>}</article></div></section>

@@ -36,6 +36,7 @@ const readDates = [...new Set(priced.map((p) => p.readDate))].join(" and ");
 const cheapest = [...priced.map((p) => p.lowestMonthly ?? ""), ...(skyFresh ? [sky.plans[0]] : []), ...(prosFresh ? [pros.lowestChallenging ?? ""] : [])]
   .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))[0];
 const faq = [
+  { question: "Should I do credit repair myself or pay a company?", answer: "Do it yourself if you can name what is wrong on the report: disputing it is free apart from postage. Pay a company only if you would rather someone else write, send and follow up each month. It cannot remove information that is accurate and current." },
   { question: "How much does credit repair cost per month?", answer: `It depends on the company and the plan. ${priced.map((p) => `${p.rival}'s own pricing page listed plans from ${p.lowestMonthly} a month when read on ${p.readDate}`).join("; ")}. Disputing an error yourself costs nothing but postage.` },
   { question: "Can a credit repair company remove accurate information?", answer: "No. The FTC says companies that promise to repair your credit can't remove true information. Accurate negative items age off; most can be reported for about seven years, and some bankruptcies for ten." },
   { question: "Can a credit repair company charge me before it does the work?", answer: "No. The Credit Repair Organizations Act bars a credit repair organization from charging or receiving money for a service before that service is fully performed. You also have until midnight of the third business day after signing to cancel the contract." },
@@ -70,8 +71,8 @@ Sincerely,
   <section class="hero shell">
     <p class="eyebrow">Before you pay a monthly fee</p>
     <h1>{title}</h1>
-    <p class="lead">{`Paying a company costs a monthly fee: the lowest plans on their own pricing pages, read ${readDates}, were ${lowestPlans}. Doing it yourself is free apart from postage, and the FTC says anything a credit repair company can do legally, you can do for yourself for little or no cost.`} A company can take the typing off your plate, but it cannot remove information that is accurate and current.</p>
-    <Byline updated="23 December 2026" />
+    <p class="lead">{`Paying a company costs a monthly fee: the lowest plans on their own pricing pages, read ${readDates}, were ${lowestPlans}. Doing it yourself is free apart from postage, and the FTC says anything a credit repair company can do legally, you can do for yourself for little or no cost.`} Pay one only if you would rather not write and follow up yourself; no company can remove information that is accurate and current.</p>
+    <Byline updated="25 December 2026" />
     <div class="hero-actions">
       <a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a>
       <a class="button secondary-button" href={internalHref("/credit-letter-kit/")}>{`Get DIY credit letters — ${kit}`}</a>
@@ -79,9 +80,10 @@ Sincerely,
     <p class="fine">No account needed for the free letter. Self-help templates. Not legal or financial advice. ApprovalPrep is not a credit repair company. We do not contact bureaus or creditors for you.</p>
   </section>
 
-  <section class="band"><div class="shell">
+  <section class="band ap-compare" id="yourself-or-company"><div class="shell">
     <p class="eyebrow">Side by side</p>
-    <h2>What you get each way</h2>
+    <h2>Should you do it yourself or pay a company?</h2>
+    <p class="lead">Do it yourself if you can name what is wrong on your report: disputing it is free apart from postage, and the bureau must investigate. Pay a company if you would rather someone else write, send and follow up every month. It cannot remove anything accurate, and it can do nothing legal that you cannot do yourself.</p>
     <div class="table-wrap"><table class="comparison-table ap-labelled">
       <thead><tr><th></th><th>Do it yourself</th><th>Monthly company</th></tr></thead>
       <tbody>
@@ -89,9 +91,16 @@ Sincerely,
         <tr><th scope="row">Who writes the letters</th><td data-label="Do it yourself">You</td><td data-label="Monthly company">The company</td></tr>
         <tr><th scope="row">Bureau's clock</th><td data-label="Do it yourself">30 days to investigate, up to 15 more in some cases</td><td data-label="Monthly company">The same 30 days</td></tr>
         <tr><th scope="row">Accurate negative items</th><td data-label="Do it yourself">Stay</td><td data-label="Monthly company">Stay</td></tr>
+        <tr><th scope="row">Your rights</th><td data-label="Do it yourself">Dispute with each bureau free of charge (<a href="https://consumer.ftc.gov/articles/fixing-your-credit-faqs">FTC</a>)</td><td data-label="Monthly company">Cancel without penalty within three business days of signing; no charge for a service before it is performed (<a href="https://www.law.cornell.edu/uscode/text/15/1679e">15 U.S.C. 1679e</a>, <a href="https://www.law.cornell.edu/uscode/text/15/1679b">1679b</a>)</td></tr>
         <tr><th scope="row">Best for</th><td data-label="Do it yourself">A few specific errors and an evening to write</td><td data-label="Monthly company">Someone who would rather pay than write and track</td></tr>
       </tbody>
     </table></div>
+    <ul class="compact-list">
+      <li><strong>Where a company beats doing it yourself:</strong> it does the writing and follow-up for you, and some offer a guarantee or a pause. Our <a href={internalHref("/credit-letter-kit/")}>{kit} kit</a> gives you the letters to fill in and send yourself, for one price.</li>
+      <li><strong>Debts you cannot pay, not mistakes:</strong> a credit counselor, usually non-profit and sometimes charging fees, fits better (<a href="https://www.consumerfinance.gov/ask-cfpb/what-is-credit-counseling-en-1451/">CFPB: what credit counseling is</a>).</li>
+      <li><strong>Being sued, or a mistake stays after you sent proof:</strong> talk to a consumer law attorney. <a href={internalHref("/sued-by-debt-collector/")}>If a debt collector sues you</a>.</li>
+    </ul>
+    <p>Company by company: <a href={internalHref("/lexington-law-alternative/#prices")}>prices, refunds and how to stop, for Lexington Law and its alternatives</a>.</p>
   </div></section>
 
   <section class="band"><div class="shell">
@@ -131,6 +140,7 @@ Sincerely,
     <p class="eyebrow">Your rights</p>
     <h2>If you do hire a company</h2>
     <p>Federal law bars it from taking money before the service is fully performed, and lets you cancel the contract until midnight of the third business day after you sign. Be wary of anyone who asks for money first or promises to remove accurate information.</p>
+    <p>To stop a plan later, cancel the way the company and your contract say to, put it in writing, keep a dated copy and check your next statement. <a href={internalHref("/lexington-law-alternative/#stop-paying")}>How to stop a monthly plan, and what to do next yourself</a>.</p>
     <p class="fine">Sources: <a href="https://consumer.ftc.gov/articles/fixing-your-credit-faqs">FTC: Fixing Your Credit FAQs</a> · <a href="https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports">FTC: Disputing Errors on Your Credit Reports</a> · <a href="https://consumer.ftc.gov/articles/free-credit-reports">FTC: Free Credit Reports</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1679b">15 U.S.C. § 1679b (no advance payment)</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1679e">15 U.S.C. § 1679e (right to cancel)</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1681i">15 U.S.C. § 1681i (30-day investigation)</a> · <a href="https://www.law.cornell.edu/uscode/text/15/1681c">15 U.S.C. § 1681c (how long items report)</a></p>
   </div></section>
 

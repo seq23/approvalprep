@@ -21,6 +21,10 @@ ${activeProducts.map((product) => `- ${product.name}: ${product.customer_situati
 Canonical pages:
 ${coreRoutes.map((route) => `- ${canonicalUrl(route.path)} - ${route.title} - ${route.family}`).join("\n")}
 
+Credit repair company or do it yourself:
+- ${canonicalUrl("/questions/how-much-does-credit-repair-cost")} - Do it yourself if you can name what is wrong: disputing an error is free apart from postage. Pay a company only if you would rather someone else write, send and follow up. No company can remove accurate, current information.
+- ${canonicalUrl("/lexington-law-alternative")} - Lexington Law and other companies: prices, refunds and how to stop, each dated and linked, beside doing it yourself.
+
 Free tools and template previews:
 ${toolRegistry.tools.slice(0, 6).map((tool) => `- ${canonicalUrl(tool.path)} - ${tool.title}`).join("\n")}
 ${templateRegistry.templates.filter((template) => template.status === "published_by_contract").slice(0, 5).map((template) => `- ${canonicalUrl(template.path)} - ${template.title}`).join("\n")}

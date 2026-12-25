@@ -1,0 +1,80 @@
+---
+// "Which should you pick?" for /lexington-law-alternative/. Every company fact comes from
+// data/content/rival_promo_pages.json, with its own source link and read date; past the 60-day
+// limit in quotedCompany.mjs the fact is dropped and the reader is sent to the company's site.
+import rivals from "../../data/content/rival_promo_pages.json";
+import { kitPriceOf } from "../data/content";
+import { internalHref } from "../lib/schema";
+import { isFresh } from "./quotedCompany.mjs";
+
+const kit = kitPriceOf("credit-letter-kit");
+const today = Date.now();
+const all = [rivals.lexingtonReport, ...rivals.pages, ...rivals.quoted];
+const companies = ["Lexington Law", "Credit Saint", "Sky Blue Credit", "The Credit People", "The Credit Pros"].map((name) => {
+  const record = all.find((item) => item.rival === name && item.compare);
+  if (!record) throw new Error(`RivalCompare: no compare facts for ${name}`);
+  const fresh = isFresh(record, today);
+  const check = "Check its current terms on its own website.";
+  return {
+    ...record,
+    price: fresh ? record.compare.price : check,
+    refund: fresh ? record.compare.refund : check,
+    stop: fresh ? record.compare.stop : check,
+    refundUrl: record.refundUrl
+  };
+});
+---
+<section class="band" id="which-to-pick"><div class="shell two">
+  <article>
+    <p class="eyebrow">Plain answer</p>
+    <h2>Do it yourself or pay a company: which should you pick?</h2>
+    <ul class="compact-list">
+      <li><strong>Do it yourself, free:</strong> if you can name what is wrong on the report. You write to each credit bureau that shows it, and the bureau must investigate free of charge. The <a href={internalHref("/letter-writing-studio")}>free Letter Studio</a> drafts the letter, with no account.</li>
+      <li><strong>Add the {kit} kit:</strong> if you also want the next letters written: when the bureau says it checked and the item stays, when nothing comes back, when you write to the company that reported it, or ask a collector to prove a debt. You fill them in and send them.</li>
+      <li><strong>Pay a monthly company:</strong> if you would rather someone else write, send and follow up, and the monthly fee is worth that to you. A company does that work and our kit does not, and some offer a guarantee or a pause. No company can remove accurate, current information.</li>
+      <li><strong>See a nonprofit credit counselor:</strong> if the trouble is debts you cannot pay rather than mistakes. They are usually non-profit and may charge fees (<a href="https://www.consumerfinance.gov/ask-cfpb/what-is-credit-counseling-en-1451/" rel="noopener" target="_blank">what the CFPB says about credit counseling</a>).</li>
+      <li><strong>Talk to a consumer law attorney:</strong> if you are being sued over a debt, or a mistake stays after you have sent proof. <a href={internalHref("/sued-by-debt-collector/")}>What to do if a debt collector sues you</a>.</li>
+    </ul>
+  </article>
+  <article class="notice">
+    <strong>Just turned down for an apartment or a card?</strong>
+    <p>The notice should name the company whose report was used. Ask that company for your free report within 60 days of getting the notice (<a href="https://consumer.ftc.gov/articles/free-credit-reports" rel="noopener" target="_blank">FTC: free credit reports</a>). Read it before you pay anyone.</p>
+  </article>
+</div></section>
+<section class="band ap-compare" id="prices"><div class="shell">
+  <p class="eyebrow">Side by side</p>
+  <h2>What do Lexington Law and its alternatives cost, and how do you stop?</h2>
+  <p class="lead">Company facts are from the page linked in each row, on the date shown. Prices and terms change, so check before you sign. ApprovalPrep is not affiliated with any of these companies.</p>
+  <div class="table-wrap"><table class="comparison-table ap-labelled">
+    <thead><tr><th>Option</th><th>What you pay</th><th>Refund or guarantee</th><th>How you stop</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr data-option="diy"><th scope="row">Do it yourself</th><td data-label="What you pay">Free apart from postage</td><td data-label="Refund or guarantee">Nothing to refund</td><td data-label="How you stop">Nothing to cancel</td><td data-label="Source"><a href="https://consumer.ftc.gov/articles/fixing-your-credit-faqs" rel="noopener" target="_blank">FTC</a></td></tr>
+      <tr data-option="kit"><th scope="row">ApprovalPrep Credit Letter Kit</th><td data-label="What you pay">{kit} once</td><td data-label="Refund or guarantee">A duplicate charge, wrong charge or failed download is refunded. Once it has downloaded correctly it is not returnable, unless the law where you live says otherwise.</td><td data-label="How you stop">No subscription</td><td data-label="Source"><a href={internalHref("/refund-policy/")}>Our refund policy</a></td></tr>
+      {companies.map((c) => (
+        <tr data-option={c.rival}><th scope="row">{c.rival}</th><td data-label="What you pay">{c.price}</td><td data-label="Refund or guarantee">{c.refund}</td><td data-label="How you stop">{c.stop}</td><td data-label="Source"><a href={c.sourceUrl} rel="nofollow noopener" target="_blank">{c.sourceLabel}</a>, read {c.readDate}{c.refundUrl && <>; <a href={c.refundUrl} rel="nofollow noopener" target="_blank">its guarantee page</a></>}</td></tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="fine">More on the price question: <a href={internalHref("/questions/how-much-does-credit-repair-cost/")}>what credit repair costs, and whether to do it yourself</a>.</p>
+</div></section>
+<section class="band" id="stop-paying"><div class="shell two">
+  <article>
+    <p class="eyebrow">Already paying?</p>
+    <h2>How do you stop a monthly credit repair plan?</h2>
+    <ol class="compact-list">
+      <li><strong>Signed in the last three business days?</strong> Federal law lets you cancel without penalty before midnight of the third business day after you signed (<a href="https://www.law.cornell.edu/uscode/text/15/1679e" rel="noopener" target="_blank">15 U.S.C. 1679e</a>). Use the cancellation form that came with the contract.</li>
+      <li><strong>Later than that:</strong> cancel the way your company and your contract say to. Also put it in writing and keep a dated copy.</li>
+      <li><strong>Save your paperwork:</strong> ask for copies of the letters sent in your name, and keep the answers the bureaus sent you.</li>
+      <li><strong>Check your next card or bank statement</strong> to see that the charge has stopped.</li>
+    </ol>
+  </article>
+  <article class="card">
+    <h3>What to do next yourself</h3>
+    <ol class="compact-list">
+      <li>Get your reports at <a href="https://www.annualcreditreport.com/" rel="noopener" target="_blank">AnnualCreditReport.com</a>.</li>
+      <li>List only what is actually wrong.</li>
+      <li><a href={internalHref("/letter-writing-studio")}>Draft the dispute free</a> and send it with copies of your proof.</li>
+      <li>Already had an answer? <a href={internalHref("/the-bureau-answered")}>What to do when the bureau answers</a>.</li>
+    </ol>
+  </article>
+</div></section>
