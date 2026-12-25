@@ -149,13 +149,14 @@ test('a file download that stalls is cancelled and its part file removed', async
 
 // --- the three buying screens ------------------------------------------------------------------
 type Name = 'unlock' | 'files' | 'bundle';
-interface World { sale: () => Promise<any>; owns: () => boolean; restore?: () => Promise<void>; download: () => Promise<void>; saved: boolean; disk?: Map<string, string> }
+interface World { sale: () => Promise<any>; owns: () => boolean; restore?: () => Promise<void>; download: () => Promise<void>; saved: boolean; disk?: Map<string, string>; writeFails?: boolean }
 // The phone's own database, kept on the world: a second screen on the same world is the app opened again.
-function phone(disk: Map<string, string>) {
+// `writeFails` is a phone that can still read but cannot write (a full disk).
+function phone(disk: Map<string, string>, writeFails: () => boolean) {
   return load('../src/purchases/openSale.ts', () => ({ storageDeadline: (work: Promise<unknown>) => work, phoneDatabase: async () => ({
     execAsync: async () => {},
     getFirstAsync: async (_sql: string, product: string) => disk.has(product) ? { line: disk.get(product) } : null,
-    runAsync: async (sql: string, product: string, line: string) => { if (sql.startsWith('DELETE')) disk.delete(product); else disk.set(product, line); },
+    runAsync: async (sql: string, product: string, line: string) => { if (writeFails()) throw Error('database or disk is full'); if (sql.startsWith('DELETE')) disk.delete(product); else disk.set(product, line); },
   }) }));
 }
 function screen(name: Name, world: World) {
@@ -174,7 +175,7 @@ function screen(name: Name, world: World) {
     if (id === 'expo-router') return { useLocalSearchParams: () => ({ kit: name === 'files' ? file.sku : 'credit-letter-kit' }), useFocusEffect: (effect: () => unknown) => { focus = effect; }, router: { push() {}, replace() {} } };
     if (id === 'react-native') return { Text: 'Text', Linking: {} };
     if (id.endsWith('/outcome')) return outcome;
-    if (id.endsWith('/openSale')) return phone(disk);
+    if (id.endsWith('/openSale')) return phone(disk, () => !!world.writeFails);
     if (id.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
     if (id.endsWith('/kit')) return { ...kits, KIT_SALES_ENABLED: true };
     if (id.endsWith('/bundleOffers')) return bundleOffers;
@@ -373,6 +374,21 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     const first = screen(name, world); await first.open(); await first.press(BUY);
     const again = screen(name, world); await again.open();
     await assert.rejects(async () => again.press(outcome.NOT_CHARGED_LABEL));
+  });
+  test(`${name}: the sale record cannot be written: no charge starts, she is told so and can try again`, async () => {
+    let calls = 0, owns = false;
+    const world: World = { sale: async () => { calls++; owns = true; }, owns: () => owns, download: online, saved: false, writeFails: true };
+    const s = screen(name, world); await s.open(); await s.press(BUY);
+    assert.equal(calls, 0, 'the store is never asked to charge');
+    assert.equal(s.message(), outcome.NOT_STARTED_LINE);
+    assert.equal(s.buy()?.props.disabled, false, 'the buy button is still hers to press');
+    assert.equal(s.buttons().some(n => n.props.label === outcome.NOT_CHARGED_LABEL), false, 'nothing is held');
+    await s.open();
+    assert.equal(s.message(), outcome.NOT_STARTED_LINE, 'the screen reading itself again does not wipe the reason');
+    world.writeFails = false;
+    await s.press(BUY);
+    assert.equal(calls, 1, 'the second try is sold, once');
+    assert.equal(world.saved, true);
   });
   test(`${name}: when the store already shows the purchase, nothing is held and nothing is sold`, async () => {
     const world: World = { sale: async () => {}, owns: () => true, download: online, saved: false, disk: new Map() };
