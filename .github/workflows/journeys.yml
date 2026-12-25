@@ -1,0 +1,21 @@
+name: journeys
+
+# Walks the customer paths in journeys.json in a real browser on every pull request.
+# The walk never presses a pay, send or order button.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  journeys:
+    uses: seq23/seq-bin/.github/workflows/journeys.yml@v1
+    with:
+      config: journeys.json
+      server_command: npm ci && npm run build && npx wrangler pages dev dist --port 8787
+      server_url: http://localhost:8787
+      base: shop=http://localhost:8787
+      dead_ends: true
+      strict: false
