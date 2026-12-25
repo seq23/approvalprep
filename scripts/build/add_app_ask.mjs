@@ -50,12 +50,6 @@ function joinRow(body, match, line, place) {
   return body.slice(0, match.index) + joined + body.slice(match.index + whole.length);
 }
 
-// A button row takes the ask only when plain text is all that stands between it and the spot: a box,
-// a section or anything hidden in between means the row is somewhere else on the page.
-const PROSE = new Set(["p", "strong", "em", "a", "br", "span", "ul", "ol", "li"]);
-const onlyProse = (html) => [...html.matchAll(/<\/?([a-z][a-z0-9-]*)\b[^>]*>/gi)]
-  .every(([tag, name]) => PROSE.has(name.toLowerCase()) && !/\shidden\b/.test(tag));
-
 /** Is the spot inside a box a visitor does not see: hidden, a closed details, a dialog, a template? */
 export function unseen(html, at) {
   const open = [];
@@ -80,9 +74,10 @@ function addTop(body, line) {
   const heading = body.indexOf("</h1>");
   const hero = rows[0];
   if (hero && heading >= 0 && hero.index > heading && hero.index < answer.index
-    && onlyProse(body.slice(heading + "</h1>".length, hero.index))) return joinRow(body, hero, line, "top");
+    && !body.slice(heading, hero.index).includes("</section>")) return joinRow(body, hero, line, "top");
   const row = rows.find((m) => m.index >= after);
-  if (row && onlyProse(body.slice(after, row.index))) return joinRow(body, row, line, "top");
+  // Only a row in the same section as the answer is "right after" it.
+  if (row && !body.slice(after, row.index).includes("</section>")) return joinRow(body, row, line, "top");
   return body.slice(0, after) + block(line, "top") + body.slice(after);
 }
 

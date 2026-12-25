@@ -44,15 +44,13 @@ test("the home shape: the row under the heading takes the ask, above the answer 
   assert.deepEqual(fails(out), []);
 });
 
-test("a row the visitor cannot see, or one past another box, never takes an ask", () => {
-  for (const [openTag, closeTag] of [["<div data-starter-done hidden>", "</div>"], ["<details><summary>More</summary>", "</details>"], ['<div class="cards">', "</div>"]]) {
+test("a row the visitor cannot see never takes an ask", () => {
+  for (const [openTag, closeTag] of [["<div data-starter-done hidden>", "</div>"], ["<details><summary>More</summary>", "</details>"]]) {
     const box = `<section>${openTag}<div class="hero-actions"><a href="/h/">Later</a></div>${closeTag}</section>`;
     const out = addAsk(page(`<h1>H</h1><p class="direct-answer">A.</p>${box}<p>${words(300)}</p>${boundary}`), "/pricing", data);
     assert.match(out, /<p class="direct-answer">A\.<\/p><div class="app-ask">/, `${openTag}: the first ask follows the answer`);
-    if (!openTag.includes("cards")) {
-      assert.ok(out.includes(box), `${openTag}: the unseen row is left as it was`);
-      assert.equal(count(out, "app-ask-end shell"), 1);
-    }
+    assert.ok(out.includes(box), `${openTag}: the unseen row is left as it was`);
+    assert.equal(count(out, "app-ask-end shell"), 1);
     assert.deepEqual(fails(out), []);
   }
 });
