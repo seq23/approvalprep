@@ -12,7 +12,7 @@ import { pathToFileURL } from "node:url";
 import { fillPrices } from "../../src/lib/kitPrice.mjs";
 
 export const PLAY = "https://play.google.com/store/apps/details?id=com.approvalprep.app";
-export const TERMS = "The Letter Studio draft is free: no account, nothing uploaded. Kits are one-time purchases, never a subscription. The Android app costs nothing to install and writes a credit bureau dispute letter free.";
+export const TERMS = "The Letter Studio draft is free: no account, nothing uploaded. Kits are one-time purchases. The Android app costs nothing to install and writes a credit bureau dispute letter free.";
 
 // Sections the ask must stay above: related links, the self-service boundary and the affiliate slot.
 const TAIL = /<(?:section|aside|div)\b[^>]*(?:demand-guide-links|data-boundary-block|professional-boundary|credit-builder-slot)[^>]*>/;
