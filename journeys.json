@@ -1,0 +1,23 @@
+{
+  "sites": { "shop": "https://approvalprep.com" },
+  "buy_paths": ["/pricing/", "/letter-writing-studio/"],
+  "journeys": [
+    {
+      "id": "served-with-a-debt-lawsuit",
+      "site": "shop",
+      "who": "A renter in Memphis who just got a summons from a debt buyer, on her phone on the bus, nine days to the response date",
+      "must": true,
+      "steps": [
+        { "go": "/debt-validation-letter/" },
+        { "tap": "Already have court papers? What to do first" },
+        { "see": "Your deadline is the date on your court papers" },
+        { "see": "Court date close?" },
+        { "see": "Find legal aid near you" },
+        { "tap": "Does a debt validation letter stop the lawsuit?" },
+        { "see": "A letter to the collector does not answer the court case" },
+        { "tap": "Draft free in the Letter Studio" },
+        { "see": "Write my letter" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+---
+// "Sued by a debt collector": free court-papers-first steps (panel ap-debt-page-panel, 24 Dec 2026).
+// Rules this page keeps (scripts/validate/debt-lawsuit-page.mjs checks them on the built page):
+// no number of days to respond, no win or dismissal rates, no outcome promise, no court Answer or
+// defence picker, no lawyer ranking, no form; the legal floor lines stay word for word, the court
+// steps and legal aid come before anything paid, and no letter text is printed here.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Byline from "../components/Byline.astro";
+import { articleSchema, breadcrumbSchema, faqSchema, canonicalUrl } from "../lib/schema";
+import { productForSku, routeCopy } from "../data/content";
+const path = "/sued-by-debt-collector";
+const canonical = canonicalUrl(path);
+const title = "Sued by a Debt Collector? What to Do First | ApprovalPrep";
+const description = "Got court papers from a debt collector? First steps: find your court date, contact free legal aid, respond to the court, and check whether the debt is too old to sue on.";
+const kit = productForSku("credit-letter-kit");
+const PEW = "https://www.pew.org/en/research-and-analysis/reports/2020/05/how-debt-collectors-are-transforming-the-business-of-state-courts";
+const CFPB_SUED = "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-im-sued-by-a-debt-collector-or-creditor-en-334/";
+const CFPB_GARNISH = "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-or-garnish-my-wages-or-benefits-en-1439/";
+const CFPB_OLD = "https://www.consumerfinance.gov/ask-cfpb/can-debt-collectors-collect-a-debt-thats-several-years-old-en-1423/";
+const CFPB_COMPLAINT = "https://www.consumerfinance.gov/complaint/";
+const FTC_SUED = "https://consumer.ftc.gov/articles/what-do-if-debt-collector-sues-you";
+const CA_RESPOND = "https://selfhelp.courts.ca.gov/debt-lawsuits/respond";
+const LEGAL_AID = [
+  { href: "https://www.lsc.gov/find-legal-aid", name: "LSC.gov" },
+  { href: "https://www.lawhelp.org/", name: "LawHelp.org" },
+  { href: "https://www.usa.gov/legal-aid", name: "USA.gov" }
+];
+const faq = [
+  { question: "What happens if I ignore a debt collection lawsuit?", answer: "The court can decide for the collector without hearing your side. This is called a default judgment. After a judgment, a collector may be able to take money from your wages or bank account, or put a lien on property, depending on your state." },
+  { question: "Can a debt collector garnish my wages?", answer: "Most collectors can do that only after a court issues a judgment. State and federal law limit how much can be taken, and many federal benefits are protected. Legal aid can tell you what is protected where you live." },
+  { question: "Does a debt validation letter stop the lawsuit?", answer: "No. A letter to the collector does not answer the court case and does not change your deadline. The court case needs its own response, by the date on your court papers." },
+  { question: "Can I settle after I have been sued?", answer: "Many people do reach a settlement while a case is open. Get the whole agreement in writing before you pay: the amount, the payment date, that it settles the debt in full, and what happens to the court case. Talking about a settlement does not pause your court deadline." }
+];
+const schema = [articleSchema({ title, description, url: canonical, datePublished: "2026-12-24" }), breadcrumbSchema(path), faqSchema(faq)];
+---
+<BaseLayout title={title} exactTitle={true} description={description} canonical={canonical} schema={schema} ogType="article" hideNavCta={true}>
+  <section class="shell sued-top" data-content-block="urgent">
+    <h1>{routeCopy[path].heading}</h1>
+    <p class="sued-pew">In the courts Pew studied, over 70% of debt lawsuits ended in default judgments, usually because the person never responded (<a href={PEW} rel="noopener">Pew, 2020</a>).</p>
+    <p data-legal-floor>Educational only. Not legal advice. ApprovalPrep is not a law firm.</p>
+    <p data-deadline><strong>Your deadline is the date on your court papers. A letter to the collector does not answer the lawsuit.</strong></p>
+    <div class="sued-urgent" id="court-date-close">
+      <h2>Court date close?</h2>
+      <p><strong>Do not ignore the papers. Find legal aid near you today:</strong></p>
+      <ul class="sued-aid">{LEGAL_AID.map((item) => <li><a href={item.href} rel="noopener"><span>{item.name}</span><small>legal aid</small></a></li>)}</ul>
+      <ul class="compact-list">
+        <li><strong>Call the court clerk</strong> named on your papers. Ask what your date is and how to respond. Clerks can explain court steps; they cannot give legal advice.</li>
+        <li><strong>Responding is not admitting you owe the debt.</strong></li>
+        <li>Many courts have a self-help page for debt cases. Example, California only: its <a href={CA_RESPOND} rel="noopener">court self-help guide</a> lists a filing fee of $225-$450 and explains how to ask for a fee waiver.</li>
+      </ul>
+    </div>
+    <p class="notice sued-letter-only"><strong>Only got a letter, no court papers?</strong> A collector's letter is not a court summons. <a href="/debt-validation-letter/">Start with a debt validation letter →</a> Not sure whether a case was filed? Ask your county court clerk.</p>
+  </section>
+  <section class="band" id="steps"><div class="shell">
+    <h2>The first steps, in order</h2>
+    <ol class="sued-steps">
+      <li class="card"><h3>Do not ignore it</h3><p>If you do not respond by the date on your papers, the court can decide for the collector without hearing your side. This is called a default judgment.</p></li>
+      <li class="card"><h3>Read the papers. Find the court and the date</h3><p>Look for the court's name and address, the case number, who is suing you, the amount claimed, and the date or time limit to respond. Write the date where you will see it.</p><p>Some papers give a time limit that starts when you get them. If you cannot work out your date, ask the court clerk or legal aid today.</p></li>
+      <li class="card"><h3>Respond. It is not admitting you owe</h3><p>Responding does not mean you agree that you owe the debt or that it is valid. The form a response takes depends on the court. Your papers, the court clerk, the court's self-help page or legal aid can tell you. Keep a copy, and proof of when you filed or sent it.</p></li>
+      <li class="card"><h3>The collector must prove the debt. Gather your records</h3><p>It is the collector's job to prove its case. Collect what you have:</p>
+        <ul class="compact-list" data-records>
+          <li>the court papers and the envelope they came in</li>
+          <li>letters from the collector or the first lender</li>
+          <li>account statements and proof of any payments</li>
+          <li>your credit reports (free at AnnualCreditReport.com)</li>
+          <li>notes of calls, with dates</li>
+          <li>anything showing a mistake, identity theft, or that you already paid or settled</li>
+        </ul></li>
+      <li class="card"><h3>Check whether the debt may be too old to sue on</h3><p>Each state limits how long a collector has to sue, and the limit depends on the type of debt. Ask legal aid to check yours.</p><p>Be careful until you know: in some states a partial payment, or saying you owe an old debt, can restart the clock. A collector may not sue on a debt past that limit, but if you are sued anyway, ignoring it still risks a default judgment.</p></li>
+      <li class="card"><h3>Get free legal aid or your court's self-help centre</h3><p>Legal aid groups help people who qualify at no cost, and many courts have a self-help centre. Start with the <a href="#court-date-close">legal aid links above</a>. In the military? Your installation's legal assistance office can help.</p><p>If a collector breaks the rules, you can <a href={CFPB_COMPLAINT} rel="noopener">send a free complaint to the CFPB</a>. A complaint does not pause your case.</p></li>
+    </ol>
+  </div></section>
+  <section class="band cta-callout" id="letters" data-credit-path-offer><div class="shell">
+    <p class="eyebrow">Optional · after the steps above</p>
+    <h2>Letters to send the collector while your case runs</h2>
+    <p><strong>A letter does not answer the lawsuit. Respond to the court first.</strong> Some people also write to the collector, to ask it to verify the debt and to get any settlement in writing before money moves.</p>
+    <p>Asking does not pause the case. Federal verification rights are strongest shortly after the collector's first notice, so a later request may not have to be answered.</p>
+    <p data-studio-note>The Letter Studio's free draft is a credit report dispute letter to a credit bureau. It is not a letter to a debt collector. A <a href="/debt-validation-letter/#template">free template for a collector</a> is on the debt validation letter page.</p>
+    <p>The {kit.name} is one purchase of {kit.priceLabel}, paid once. For collectors it holds a debt validation letter and a letter asking for settlement terms in writing. You write and send them yourself.</p>
+    <div class="hero-actions">
+      <a class="button" href="/letter-writing-studio/?situation=credit-dispute">{routeCopy[path].primaryCta}</a>
+      <a class="button secondary" href="/credit-letter-kit/">{`${kit.name}, ${kit.priceLabel}`}</a>
+    </div>
+    <p class="ap-selfhelp">Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you.</p>
+  </div></section>
+  <section class="band" data-content-block="faq"><div class="shell">
+    <h2>Common questions</h2>
+    {faq.map((item) => <details class="sued-faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+  </div></section>
+  <section class="band"><div class="shell">
+    <h2>Sources</h2>
+    <ul class="compact-list">
+      <li><a href={CFPB_SUED} rel="noopener">CFPB, What should I do if I'm sued by a debt collector or creditor?</a></li>
+      <li><a href={FTC_SUED} rel="noopener">FTC, What to do if a debt collector sues you</a></li>
+      <li><a href={CFPB_GARNISH} rel="noopener">CFPB, Can a debt collector take or garnish my wages or benefits?</a></li>
+      <li><a href={CFPB_OLD} rel="noopener">CFPB, Can debt collectors collect a debt that's several years old?</a></li>
+      <li><a href="https://www.ecfr.gov/current/title-12/chapter-X/part-1006/subpart-B/section-1006.26" rel="noopener">12 CFR 1006.26, time-barred debt</a></li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/15/1692g" rel="noopener">15 U.S.C. 1692g, validation of debts</a></li>
+      <li><a href={PEW} rel="noopener">The Pew Charitable Trusts, How Debt Collectors Are Transforming the Business of State Courts (2020)</a></li>
+      <li><a href={CA_RESPOND} rel="noopener">California Courts Self-Help Guide, respond to a debt lawsuit</a></li>
+    </ul>
+    <p class="fine">Last reviewed: 24 December 2026.</p>
+    <Byline />
+  </div></section>
+</BaseLayout>
+
+<style>
+  /* On a phone the trail is hidden, so all three legal-aid links are on the first screen. */
+  @media (max-width: 480px) { :global(.breadcrumbs) { display: none; } }
+  .sued-top { padding-top: var(--space-2); padding-bottom: var(--space-5); }
+  .sued-top h1 { font-size: clamp(1.25rem, 6.4vw, 2.6rem); line-height: 1.15; margin: 0 0 var(--space-2); }
+  .sued-top p { margin: 0 0 var(--space-2); }
+  .sued-pew { font-size: 0.95rem; }
+  .sued-urgent { border: 2px solid var(--carbon); border-radius: var(--radius-md); background: var(--paper-raised); padding: var(--space-3); margin: var(--space-2) 0 var(--space-3); }
+  .sued-urgent h2 { font-size: 1.25rem; margin: 0 0 var(--space-2); }
+  .sued-urgent ul.compact-list { margin-bottom: 0; }
+  .sued-aid { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); max-width: 520px; }
+  .sued-aid a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; height: 100%; padding: 4px 2px; border: 1px solid var(--carbon); border-radius: var(--radius-md); font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-align: center; }
+  .sued-aid small { font-weight: 400; font-size: 0.75rem; }
+  .sued-steps { list-style: none; counter-reset: sued; margin: 0; padding: 0; display: grid; gap: var(--space-3); max-width: 760px; }
+  .sued-steps > li { counter-increment: sued; }
+  .sued-steps h3::before { content: counter(sued) ". "; }
+  .sued-faq { border-top: 1px solid var(--rule); max-width: 760px; }
+  .sued-faq summary { cursor: pointer; min-height: 44px; padding: var(--space-3) 0; font-weight: 700; }
+</style>

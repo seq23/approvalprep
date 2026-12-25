@@ -346,6 +346,17 @@
       "scope": "Credit repair/dispute boundary coverage"
     },
     {
+      "id": "debt-lawsuit-page",
+      "npmScript": "validate:debt-lawsuit-page",
+      "entrypoint": "scripts/validate/debt-lawsuit-page.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "someone served with a lawsuit would see a sale before the court deadline and legal aid, lose a safety line, or read a deadline in days or a promise",
+      "owner": "approvalprep-ops",
+      "group": "release-critical",
+      "scope": "The legal floor, order, sitemap entry and inbound link of /sued-by-debt-collector/"
+    },
+    {
       "id": "e2e-user-journey",
       "npmScript": "validate:e2e-user-journey",
       "entrypoint": "scripts/validate/e2e-user-journey.mjs",

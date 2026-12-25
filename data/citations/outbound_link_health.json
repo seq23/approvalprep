@@ -4,10 +4,10 @@
   "measuredBy": "scripts/seo/probe-outbound-links.mjs",
   "note": "Measured HTTP status of every outbound <a href> in dist/. `dead` suppresses the hyperlink at render time; nothing else does.",
   "counts": {
-    "live": 184,
+    "live": 187,
     "dead": 5,
-    "unreachable": 9,
-    "crawler_blocked": 14
+    "unreachable": 11,
+    "crawler_blocked": 15
   },
   "links": [
     {
@@ -167,6 +167,18 @@
       "firstSeenAt": "2026-12-23T02:12:53.443Z",
       "citedBy": [
         "/how-to-get-approved-for-an-apartment/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/what-do-if-debt-collector-sues-you",
+      "classification": "unreachable",
+      "httpStatus": 404,
+      "evidence": "origin down: https://consumer.ftc.gov/articles/what-do-if-debt-collector-sues-you answered browser=404 googlebot=403 and the origin root https://consumer.ftc.gov/ answered 404",
+      "checkedAt": "2026-12-25T05:58:25.190Z",
+      "firstSeenAt": "2026-12-25T05:58:25.190Z",
+      "citedBy": [
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -664,6 +676,7 @@
         "/sba-loan-checklist/",
         "/security-deposit-demand-letter/",
         "/security/",
+        "/sued-by-debt-collector/",
         "/templates/",
         "/terms/",
         "/the-bureau-answered/",
@@ -725,7 +738,8 @@
         "/debt-validation-letter/",
         "/letter-of-explanation/",
         "/letter-of-explanation/credit/",
-        "/pricing/"
+        "/pricing/",
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -1053,6 +1067,18 @@
       "emittedAsLink": true
     },
     {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-or-garnish-my-wages-or-benefits-en-1439/",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-25T05:58:25.190Z",
+      "firstSeenAt": "2026-12-25T05:58:25.190Z",
+      "citedBy": [
+        "/sued-by-debt-collector/"
+      ],
+      "emittedAsLink": true
+    },
+    {
       "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-lender-make-me-provide-documents-like-my-w-2-or-pay-stub-in-order-to-give-me-a-loan-estimate-en-147/",
       "classification": "live",
       "httpStatus": 200,
@@ -1075,7 +1101,8 @@
         "/debt-validation-letter/",
         "/letter-of-explanation/",
         "/letter-of-explanation/credit/",
-        "/pricing/"
+        "/pricing/",
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -1243,7 +1270,8 @@
         "/debt-validation-letter/",
         "/letter-of-explanation/",
         "/letter-of-explanation/credit/",
-        "/pricing/"
+        "/pricing/",
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -1328,6 +1356,7 @@
         "/resources/",
         "/security-deposit-demand-letter/",
         "/security/",
+        "/sued-by-debt-collector/",
         "/templates/",
         "/terms/",
         "/the-bureau-answered/",
@@ -1582,6 +1611,18 @@
       "firstSeenAt": "2026-11-21T16:37:07.463Z",
       "citedBy": [
         "/adverse-action-notice/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1006/subpart-B/section-1006.26",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-25T05:58:25.190Z",
+      "firstSeenAt": "2026-12-25T05:58:25.190Z",
+      "citedBy": [
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -2201,7 +2242,20 @@
         "/debt-validation-letter/",
         "/letter-of-explanation/",
         "/letter-of-explanation/credit/",
-        "/pricing/"
+        "/pricing/",
+        "/sued-by-debt-collector/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.lawhelp.org/",
+      "classification": "unreachable",
+      "httpStatus": 0,
+      "evidence": "no response; origin root https://www.lawhelp.org/ answered nothing either",
+      "checkedAt": "2026-12-25T05:58:25.190Z",
+      "firstSeenAt": "2026-12-25T05:58:25.190Z",
+      "citedBy": [
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -2226,6 +2280,18 @@
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.lsc.gov/find-legal-aid",
+      "classification": "live",
+      "httpStatus": 200,
+      "evidence": "browser-ua",
+      "checkedAt": "2026-12-25T05:58:25.190Z",
+      "firstSeenAt": "2026-12-25T05:58:25.190Z",
+      "citedBy": [
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -2310,6 +2376,18 @@
       "firstSeenAt": "2026-09-03T03:03:36.681Z",
       "citedBy": [
         "/reports/document-readiness-index/"
+      ],
+      "emittedAsLink": true
+    },
+    {
+      "url": "https://www.pew.org/en/research-and-analysis/reports/2020/05/how-debt-collectors-are-transforming-the-business-of-state-courts",
+      "classification": "crawler_blocked",
+      "httpStatus": 403,
+      "evidence": "browser=403 googlebot=403",
+      "checkedAt": "2026-12-25T05:58:25.190Z",
+      "firstSeenAt": "2026-12-25T05:58:25.190Z",
+      "citedBy": [
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
@@ -2700,7 +2778,8 @@
         "/debt-validation-letter/",
         "/letter-of-explanation/",
         "/letter-of-explanation/credit/",
-        "/pricing/"
+        "/pricing/",
+        "/sued-by-debt-collector/"
       ],
       "emittedAsLink": true
     },
