@@ -1,0 +1,11 @@
+appId: com.approvalprep.app
+---
+- scrollUntilVisible:
+    element: {text: "${MESSAGE}"}
+    timeout: 60000
+- scrollUntilVisible:
+    element: {text: "${BUTTON}", enabled: false}
+    timeout: 60000
+- scrollUntilVisible:
+    element: {text: "I was not charged. Show the buy button again"}
+    timeout: 60000

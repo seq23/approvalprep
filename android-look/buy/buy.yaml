@@ -1,0 +1,10 @@
+appId: com.approvalprep.app
+---
+- scrollUntilVisible:
+    element: {text: "${BUTTON}", enabled: true}
+    timeout: 60000
+- tapOn: {text: "${BUTTON}"}
+- scrollUntilVisible:
+    element: {text: "${MESSAGE}"}
+    direction: UP
+    timeout: 60000

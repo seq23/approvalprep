@@ -1,0 +1,6 @@
+appId: com.approvalprep.app
+---
+- tapOn: {text: "Don.t Allow", optional: true}
+- scrollUntilVisible:
+    element: {text: "${BUTTON}", enabled: true}
+    timeout: 90000

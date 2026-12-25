@@ -1,0 +1,7 @@
+appId: com.approvalprep.app
+---
+- tapOn: {text: "I was not charged. Show the buy button again"}
+- scrollUntilVisible:
+    element: {text: "${BUTTON}", enabled: true}
+    timeout: 60000
+- assertNotVisible: "I was not charged. Show the buy button again"
