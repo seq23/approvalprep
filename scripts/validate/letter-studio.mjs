@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import { fail, readJson } from "./_common.mjs";
 import { studioSituations, bureaus, buildLetter, ANSWER_WINDOW, BEFORE_YOU_MAIL, answerDueDate, buildAnswerDueIcs, parseDay } from "../../src/lib/letterStudioCore.mjs";
-import { buildLetterPdf } from "../../src/lib/letterPdf.mjs";
+import { buildLetterPdf, widthOf } from "../../src/lib/letterPdf.mjs";
 import { kitMoments, orderedOfferings } from "../../src/lib/kitMoments.mjs";
 
 const manifest = readJson("data/routes/route_manifest.json");
@@ -90,6 +90,24 @@ if (!/^https:\/\//.test(ANSWER_WINDOW.source.url) || !/^https:\/\//.test(ANSWER_
 
 const pdf = Buffer.from(buildLetterPdf(buildLetter(disputes[0].id, full, { today }), { footer: "x", sheet: { title: "Before you mail", lines: BEFORE_YOU_MAIL } })).toString("latin1");
 if (!pdf.startsWith("%PDF-1.4") || !pdf.trimEnd().endsWith("%%EOF") || !/\/Count 2\b/.test(pdf)) fail("[letter-studio] dispute PDF is not a valid two-page file");
+// Every other letter saves as a one-page PDF, and nothing she types runs off the paper: every
+// drawn line is measured, including an address or a name with no spaces in it.
+{
+  const long = "Riverside Gardens Property Management and Leasing Office of Greater Memphis Attention Resident Services Department";
+  const solid = "resident.services.department.".repeat(5) + "example";
+  for (const s of studioSituations.filter((x) => x.kind !== "dispute")) {
+    const l = buildLetter(s.id, { ...full, recipient: long, address: `${solid}\n${long}`, contact: solid, name: long }, { today });
+    const file = Buffer.from(buildLetterPdf(l, { footer: "x" })).toString("latin1");
+    if (!/\/Count 1\b/.test(file)) fail(`[letter-studio] ${s.id}: the letter PDF is not one page`);
+    let drawn = 0;
+    for (const [, face, size, x, hexText] of file.matchAll(/BT \/(F[12]) ([\d.]+) Tf ([\d.]+) [\d.]+ Td <([0-9a-f]+)> Tj ET/g)) {
+      const text = Buffer.from(hexText, "hex").toString("latin1");
+      drawn += 1;
+      if (Number(x) + widthOf(text, Number(size), face === "F2") > 612 - 72 + 1) fail(`[letter-studio] ${s.id}: a line runs past the right margin: ${text.slice(0, 40)}`);
+    }
+    if (drawn < 10) fail(`[letter-studio] ${s.id}: the PDF has almost no text (${drawn} lines read)`);
+  }
+}
 const xref = Number(pdf.match(/startxref\n(\d+)/)?.[1]);
 if (pdf.slice(xref, xref + 4) !== "xref") fail("[letter-studio] dispute PDF cross-reference table is misplaced");
 console.log(`[letter-studio] OK situations=${studioSituations.length} bureaus=${bureaus.length}`);

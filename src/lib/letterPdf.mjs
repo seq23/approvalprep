@@ -6,12 +6,21 @@
 const W = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
 const CP1252 = { "‘": 0x91, "’": 0x92, "“": 0x93, "”": 0x94, "•": 0x95, "–": 0x96, "—": 0x97, "…": 0x85, "€": 0x80 };
 const byteOf = (ch) => { const c = ch.codePointAt(0); if (CP1252[ch]) return CP1252[ch]; if (c >= 32 && c <= 126) return c; if (c >= 160 && c <= 255) return c; return 63; };
-const widthOf = (text, size, bold = false) => { let w = 0; for (const ch of text) { const c = ch.codePointAt(0); w += c >= 32 && c <= 126 ? W[c - 32] : 556; } return (w * size * (bold ? 1.07 : 1)) / 1000; };
+export const widthOf = (text, size, bold = false) => { let w = 0; for (const ch of text) { const c = ch.codePointAt(0); w += c >= 32 && c <= 126 ? W[c - 32] : 556; } return (w * size * (bold ? 1.07 : 1)) / 1000; };
 const hex = (text) => { let h = ""; for (const ch of text) h += byteOf(ch).toString(16).padStart(2, "0"); return `<${h}>`; };
 
 function wrap(text, size, maxWidth) {
   const out = []; let line = "";
-  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+  for (let word of String(text).split(/\s+/).filter(Boolean)) {
+    // A word wider than the line (typed with no spaces) is broken, never run off the page.
+    while (widthOf(word, size) > maxWidth) {
+      let cut = word.length - 1;
+      while (cut > 1 && widthOf(word.slice(0, cut), size) > maxWidth) cut--;
+      if (line) out.push(line);
+      line = "";
+      out.push(word.slice(0, cut));
+      word = word.slice(cut);
+    }
     const next = line ? `${line} ${word}` : word;
     if (line && widthOf(next, size) > maxWidth) { out.push(line); line = word; } else line = next;
   }
@@ -27,15 +36,17 @@ function layout(letter, size, banner) {
   let y = PAGE.h - PAGE.margin;
   const put = (text, opts = {}) => { rows.push({ text, y, size, ...opts }); y -= lead; };
   const gap = (n = 1) => { y -= lead * n; };
+  // Everything she typed is wrapped: a long address or recipient stays on the paper.
+  const para = (text, opts = {}, width = maxW) => wrap(text, size, width).forEach((line) => put(line, opts));
   if (banner) { rows.push({ text: banner, y, size: 9, bold: true, mark: true }); y -= lead * 2; }
-  letter.sender.forEach((t) => put(t)); gap();
+  letter.sender.forEach((t) => para(t)); gap();
   put(letter.date); gap();
-  if (letter.recipient.length) { letter.recipient.forEach((t) => put(t)); gap(); }
-  put(`Re: ${letter.subject}`, { bold: true });
-  letter.reference.forEach((t) => wrap(t, size, maxW).forEach((line) => put(line)));
-  gap(); put(letter.salutation); gap();
+  if (letter.recipient.length) { letter.recipient.forEach((t) => para(t)); gap(); }
+  para(`Re: ${letter.subject}`, { bold: true }, maxW / 1.07);
+  letter.reference.forEach((t) => para(t));
+  gap(); para(letter.salutation); gap();
   letter.paragraphs.forEach((p, i) => { wrap(p, size, maxW).forEach((line) => put(line, { mark: i === letter.highlight })); gap(); });
-  put(letter.closing); gap(2.4); put(letter.signature);
+  put(letter.closing); gap(2.4); para(letter.signature);
   if (letter.enclosures.length) {
     gap();
     if (letter.enclosures.length === 1) wrap(`Enclosure: ${letter.enclosures[0]}`, size, maxW).forEach((line) => put(line));

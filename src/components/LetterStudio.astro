@@ -167,7 +167,7 @@ const first = studioSituations[0];
       const situation = situationById(state.situation);
       const show = state.drafted;
       sheet.hidden = !show; actions.hidden = !show;
-      pdfButton.hidden = !(show && situation.kind === "dispute");
+      pdfButton.hidden = !show;
       mailSteps.hidden = !(show && situation.kind === "dispute");
       timeline.hidden = mailSteps.hidden;
       if (!timeline.hidden) renderDue();
@@ -252,6 +252,11 @@ const first = studioSituations[0];
     pdfButton.addEventListener("click", async () => {
       if (!letter) return;
       const { buildLetterPdf, LETTER_PDF_FOOTER } = await import("../lib/letterPdf.mjs");
+      if (situationById(state.situation).kind !== "dispute") {
+        download(new Blob([buildLetterPdf(letter, { footer: LETTER_PDF_FOOTER })], { type: "application/pdf" }), "my-letter.pdf");
+        say("Saved as a PDF in your downloads. Read it, sign it and send it yourself.", "done");
+        return;
+      }
       download(new Blob([buildLetterPdf(letter, { footer: LETTER_PDF_FOOTER, sheet: { title: "Before you mail", lines: BEFORE_YOU_MAIL, notes: [`If you mail this on ${formatLetterDate(mailedOn())}, the bureau\u2019s answer is due about ${formatLetterDate(answerDueDate(mailedOn()))}. Mailed on another day: add 30 days to that date.`, ANSWER_WINDOW.text + " Sources: " + ANSWER_WINDOW.source.url + " and " + ANSWER_WINDOW.law.label + ". What each answer means: approvalprep.com/the-bureau-answered/", "What the bureau decides is up to the bureau. This letter asks for an investigation; it does not promise a result."] } })], { type: "application/pdf" }), "credit-report-dispute-letter.pdf");
       say("Saved as a PDF in your downloads: your letter, then a “Before you mail” page. Print it, sign it and mail it yourself.", "done");
     });
