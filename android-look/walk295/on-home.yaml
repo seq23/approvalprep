@@ -1,0 +1,9 @@
+appId: com.approvalprep.app
+---
+# One tap already happened. Home is the Home tab with no header Back and neither the kit nor a question on screen.
+- extendedWaitUntil:
+    visible: "Home, current tab"
+    timeout: 30000
+- assertNotVisible: "Back"
+- assertNotVisible: "Question \\d of 7"
+- assertNotVisible: "Four more letters, paid once"
