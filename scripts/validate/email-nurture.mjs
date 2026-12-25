@@ -7,7 +7,7 @@
 // through the old four-kit series gets the same thing twice or more than three emails in all.
 // Hard-fails on zero emails examined (rule 0).
 import { DatabaseSync } from 'node:sqlite';
-import { MAILING_ADDRESS, confirmSignup, emailHash, employmentSequence, EMPLOYMENT_SOURCE, ensureTables, mailDomainOk, optOut, recordPurchase, renderEmail, runNurture, sequence, signUpForSample, signupCounts, starterSequence, STARTER_SOURCE, unsubscribeUrl, verifyUnsubscribe } from '../../functions/_runtime/nurture.js';
+import { MAILING_ADDRESS, confirmSignup, emailHash, employmentSequence, EMPLOYMENT_SOURCE, ensureTables, flagSuspectedBots, mailDomainOk, optOut, recordPurchase, renderEmail, runNurture, sequence, signUpForSample, signupCounts, starterSequence, STARTER_SOURCE, unsubscribeUrl, verifyUnsubscribe } from '../../functions/_runtime/nurture.js';
 import { onRequestGet as confirmGet, onRequestPost as confirmPost } from '../../functions/api/confirm.js';
 
 const DAY = 86_400_000;
@@ -90,7 +90,7 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   await optOut(db, await emailHash('p@example.com'));
   if (await st('p@example.com', t0 + 3 * DAY) !== 'OPTED_OUT') fail('an unsubscribed address was not told so');
   const { onRequestPost } = await import('../../functions/api/sample.js');
-  const r = await (await onRequestPost({ request: new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': '198.51.100.7' }, body: JSON.stringify({ email: 'p@example.com', consent: true }) }), env }, fetchImpl, dnsOk)).json();
+  const r = await (await onRequestPost({ request: new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': '198.51.100.7' }, body: JSON.stringify({ email: 'p@example.com', consent: true, elapsedMs: 9000 }) }), env }, fetchImpl, dnsOk)).json();
   if (r.state !== 'opted_out' || r.emailed !== false) fail(`the endpoint told an unsubscribed address ${JSON.stringify(r)}`);
 }
 // 1b. A sign-up from before double opt-in (no confirm columns set) keeps its series; no row is rewritten.
@@ -237,7 +237,7 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   if (!/^NAMED STOP \[RESEND_SEND_FAILED\] 1 email\(s\) not sent \(Resend HTTP 401: API key is invalid\)/.test(run.stop ?? '')) fail(`a refused send did not stop the run by name: ${run.stop}`);
   if (run.sent !== 0) fail('a refused send was counted as sent');
   const { onRequestPost } = await import('../../functions/api/sample.js');
-  const req = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.9' }, body: JSON.stringify({ email: 'r2@example.com', consent: true, magnet: 'credit-starter' }) });
+  const req = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.9' }, body: JSON.stringify({ email: 'r2@example.com', consent: true, magnet: 'credit-starter', elapsedMs: 9000 }) });
   const body = await (await onRequestPost({ request: req, env: envFor(fakeD1()) }, refuse, dnsOk)).json();
   if (body.emailed !== false || !/RESEND_SEND_FAILED/.test(body.stop ?? '')) fail(`the sample endpoint hid a failed send: ${JSON.stringify(body)}`);
   const ok = await runNurture(envFor(fakeD1()), Date.now(), resend().fetchImpl);
@@ -273,7 +273,7 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   if (!(await mailDomainOk('x@gmail.com', dns({ Status: 2 }, { Status: 2 })))) fail('a SERVFAIL answer turned a person away');
   if (!(await mailDomainOk('x@v6.test', async (u) => new Response(JSON.stringify(new URL(u).searchParams.get('type') === 'AAAA' ? { Status: 0, Answer: [{ type: 28, data: '2001:db8::1' }] } : { Status: 0 }), { status: 200 })))) fail('an IPv6-only mail domain was refused');
   const { onRequestPost } = await import('../../functions/api/sample.js');
-  const post = (email, extra = {}, ip = '203.0.113.20') => new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: JSON.stringify({ email, consent: true, ...extra }) });
+  const post = (email, extra = {}, ip = '203.0.113.20') => new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: JSON.stringify({ email, consent: true, elapsedMs: 9000, ...extra }) });
   const db = fakeD1(); const { sent, fetchImpl } = resend(); const env = envFor(db);
   const bad = await onRequestPost({ request: post('x@nope.invalid'), env }, fetchImpl, dns({ Status: 3 }));
   if (bad.status !== 400 || sent.length) fail('an address on a dead domain was emailed');
@@ -282,6 +282,59 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   const codes = [];
   for (let i = 0; i < 7; i++) codes.push((await onRequestPost({ request: post(`p${i}@example.com`), env }, fetchImpl, dnsOk)).status);
   if (codes.filter((c) => c === 429).length < 2) fail(`one IP was not capped: ${codes}`);
+}
+// 2f. Bots: a form sent under 3 seconds after its page opened, or with no honest number, sends,
+// stores and counts nothing; both real forms send the number.
+{
+  const { onRequestPost, MIN_FILL_MS } = await import('../../functions/api/sample.js');
+  const db = fakeD1(); const { sent, fetchImpl } = resend(); const env = envFor(db);
+  const ask = (elapsedMs) => onRequestPost({ request: new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': '203.0.113.40' }, body: JSON.stringify({ email: 'quick@example.com', consent: true, magnet: 'employment-letter', elapsedMs }) }), env }, fetchImpl, dnsOk);
+  if (MIN_FILL_MS !== 3000) fail(`the fill time is ${MIN_FILL_MS} ms`);
+  for (const t of [undefined, null, '9000', -1, 0, 2999]) {
+    const res = await ask(t);
+    if (res.status !== 400 || !/very fast/.test((await res.json()).error)) fail(`a form sent with elapsedMs ${JSON.stringify(t)} answered ${res.status}`);
+  }
+  if (sent.length || db.raw.prepare("SELECT name FROM sqlite_master WHERE name IN ('email_signups', 'email_sends', 'email_rate_limits')").all().length) fail('a too-fast form sent or wrote something');
+  const ok = await ask(3000);
+  if (ok.status !== 200 || sent.length !== 1) fail(`a form sent after 3 seconds answered ${ok.status}, sent ${sent.length}`);
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['CreditStarterSignup', 'SampleSignup']) {
+    if (!readFileSync(new URL(`../../src/components/${f}.astro`, import.meta.url), 'utf8').includes('elapsedMs: Math.round(performance.now())')) fail(`${f} does not send how long the page was open`);
+  }
+}
+// 2g. The 24 Dec 2026 flood is marked, never changed or deleted: only unconfirmed employment-letter
+// rows from 22 Nov to 24 Dec, once each, and a marked address that confirms drops out of the count.
+{
+  const db = fakeD1(); await ensureTables(db);
+  const add = (email, source, created, required = 1, confirmed = null) => db.raw.prepare('INSERT INTO email_signups (email, consent_text, source, created_at, email_hash, confirm_required, confirmed_at) VALUES (?, ?, ?, ?, ?, ?, ?)').run(email, 'c', source, created, `h-${email}`, required, confirmed);
+  add('first', EMPLOYMENT_SOURCE, '2026-11-22 00:00:00');
+  add('last', EMPLOYMENT_SOURCE, '2026-12-24 23:59:59');
+  add('before', EMPLOYMENT_SOURCE, '2026-11-21 23:59:59');
+  add('after', EMPLOYMENT_SOURCE, '2026-12-25 00:00:00');
+  add('confirmed', EMPLOYMENT_SOURCE, '2026-12-01 00:00:00', 1, '2026-12-01 01:00:00');
+  add('old-flow', EMPLOYMENT_SOURCE, '2026-12-01 00:00:00', 0);
+  add('other-form', STARTER_SOURCE, '2026-12-01 00:00:00');
+  const rowsNow = () => JSON.stringify(db.raw.prepare('SELECT * FROM email_signups ORDER BY email').all());
+  const before = rowsNow();
+  await flagSuspectedBots(db);
+  await flagSuspectedBots(db);
+  const flagged = db.raw.prepare("SELECT email_hash FROM email_signup_flags WHERE flag = 'suspected_bot' ORDER BY email_hash").all().map((r) => r.email_hash);
+  if (JSON.stringify(flagged) !== '["h-first","h-last"]') fail(`the flood mark covers ${JSON.stringify(flagged)}`);
+  if (rowsNow() !== before) fail('marking suspected bots changed a sign-up row');
+  if ((await signupCounts(db)).suspected_bots !== 2) fail('the counts do not show 2 suspected bots');
+  db.raw.exec("UPDATE email_signups SET confirmed_at = '2026-12-26 00:00:00' WHERE email = 'first'");
+  if ((await signupCounts(db)).suspected_bots !== 1) fail('a marked address that confirmed is still counted as a bot');
+}
+// The nurture timer does the marking.
+{
+  const db = fakeD1(); await ensureTables(db);
+  db.raw.prepare('INSERT INTO email_signups (email, consent_text, source, created_at, email_hash, confirm_required) VALUES (?, ?, ?, ?, ?, 1)').run('flood@example.com', 'c', EMPLOYMENT_SOURCE, '2026-11-30 00:00:00', await emailHash('flood@example.com'));
+  await runNurture(envFor(db), Date.now(), resend().fetchImpl);
+  if ((await signupCounts(db)).suspected_bots !== 1) fail('the nurture timer did not mark the flood rows');
+  // The mark cannot be written: the run fails (the timer's workflow goes red), never reports a good run.
+  const broken = { raw: db.raw, prepare: (sql) => { if (/INSERT OR IGNORE INTO email_signup_flags/.test(sql)) throw new Error('D1 is down'); return db.prepare(sql); } };
+  const outcome = await runNurture(envFor(broken), Date.now(), resend().fetchImpl).then(() => 'reported a run', (e) => e.message);
+  if (outcome !== 'D1 is down') fail(`a failed bot mark ${outcome}`);
 }
 // 3. A missing key is a named stop, not a silent pass.
 {
@@ -296,7 +349,7 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   const ask = async (email, list, { db = fakeD1(), dns = dnsOk } = {}) => {
     const { sent, fetchImpl } = resend();
     const env = { ...envFor(db), ...(list === undefined ? {} : { BLOCKED_LEAD_DOMAINS: list }) };
-    const request = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.31' }, body: JSON.stringify({ email, consent: true }) });
+    const request = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.31' }, body: JSON.stringify({ email, consent: true, elapsedMs: 9000 }) });
     const res = await onRequestPost({ request, env }, fetchImpl, dns);
     let stored = 0;
     try { stored = db.raw.prepare('SELECT COUNT(*) AS n FROM email_signups').get().n; } catch { /* no table: nothing was stored */ }
