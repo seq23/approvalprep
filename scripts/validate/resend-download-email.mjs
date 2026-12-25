@@ -96,7 +96,7 @@ const dnsOk = async () => new Response(JSON.stringify({ Status: 0, Answer: [{ ty
   const e = { PRODUCTS_DB: db, RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: 's' };
   db.raw.exec("CREATE TABLE products (slug TEXT, price_cents INTEGER, status TEXT)");
   const codes = [];
-  for (let i = 0; i < 6; i++) codes.push((await samplePost({ request: new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': '192.0.2.50' }, body: JSON.stringify({ email: `s${i}@example.com`, consent: true }) }), env: e }, fetchImpl, dnsOk)).status);
+  for (let i = 0; i < 6; i++) codes.push((await samplePost({ request: new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': '192.0.2.50' }, body: JSON.stringify({ email: `s${i}@example.com`, consent: true, elapsedMs: 9000 }) }), env: e }, fetchImpl, dnsOk)).status);
   if (codes.at(-1) !== 429 || sent.length !== 5) fail(`sample per-IP limit: codes ${JSON.stringify(codes)}, sent ${sent.length}`);
   examined += sent.length;
 }
@@ -158,14 +158,14 @@ const dnsOk = async () => new Response(JSON.stringify({ Status: 0, Answer: [{ ty
   const r2 = await emailDownloadLinks(new Request('https://approvalprep.com/api/email-download-links', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.30' }, body: JSON.stringify({ email: 'buyer@example.com' }) }), env(down()), counted);
   const b2 = await r2.json();
   if (r2.status !== 503 || b2.status !== 'UNAVAILABLE' || !b2.message.includes('info@approvalprep.com')) fail(`email lookup with the limit store down answered ${r2.status} ${JSON.stringify(b2)}`);
-  const r3 = await samplePost({ request: new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': '192.0.2.60' }, body: JSON.stringify({ email: 'down@example.com', consent: true }) }), env: { PRODUCTS_DB: down(), RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: 's' } }, counted, dnsOk);
+  const r3 = await samplePost({ request: new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': '192.0.2.60' }, body: JSON.stringify({ email: 'down@example.com', consent: true, elapsedMs: 9000 }) }), env: { PRODUCTS_DB: down(), RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: 's' } }, counted, dnsOk);
   const b3 = await r3.json();
   if (r3.status !== 503 || b3.error !== 'Sign-up is unavailable right now. Please try again shortly.') fail(`sign-up with the limit store down answered ${r3.status} ${JSON.stringify(b3)}`);
   if (sent.length || asked) fail(`limit store down still sent ${sent.length} email(s) and asked Stripe ${asked} time(s)`);
 }
 // A free-item sign-up as Cloudflare hands it to the function: `cf` is the server's own request data.
 const signup = (email, { country, header, magnet = 'employment-letter', ip = '198.51.100.1' } = {}) => {
-  const request = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': ip, ...(header ? { 'cf-ipcountry': header } : {}) }, body: JSON.stringify({ email, consent: true, magnet }) });
+  const request = new Request('https://approvalprep.com/api/sample', { method: 'POST', headers: { 'cf-connecting-ip': ip, ...(header ? { 'cf-ipcountry': header } : {}) }, body: JSON.stringify({ email, consent: true, magnet, elapsedMs: 9000 }) });
   return country ? Object.assign(request, { cf: { country } }) : request;
 };
 const formEnv = (db) => {
