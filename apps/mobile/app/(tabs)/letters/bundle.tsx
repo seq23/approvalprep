@@ -66,7 +66,7 @@ export default function Bundle() {
     let bought = false;
     try {
       const account = await bundleAccount();
-      if (action === 'buy') { await noteSale(COMPLETE_BUNDLE.productId, UNKNOWN_LINE).catch(() => {}); await account.buy(selected!); bought = true; }
+      if (action === 'buy') { await noteSale(COMPLETE_BUNDLE.productId, UNKNOWN_LINE); await account.buy(selected!); bought = true; }
       if (account.preview) {
         const now = await account.ownership();
         await settle(null);
