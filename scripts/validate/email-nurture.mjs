@@ -299,7 +299,13 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   if (ok.status !== 200 || sent.length !== 1) fail(`a form sent after 3 seconds answered ${ok.status}, sent ${sent.length}`);
   const { readFileSync } = await import('node:fs');
   for (const f of ['CreditStarterSignup', 'SampleSignup']) {
-    if (!readFileSync(new URL(`../../src/components/${f}.astro`, import.meta.url), 'utf8').includes('elapsedMs: Math.round(performance.now())')) fail(`${f} does not send how long the page was open`);
+    const src = readFileSync(new URL(`../../src/components/${f}.astro`, import.meta.url), 'utf8');
+    if (!src.includes('elapsedMs: Math.round(performance.now())')) fail(`${f} does not send how long the page was open`);
+    // Confirm mail has landed in Gmail's spam folder (seen 25 Dec 2026): both "we sent it" states say where to look.
+    for (const state of ['confirm_sent', 'confirm_pending']) {
+      const said = src.split('\n').find((line) => line.trim().startsWith(`${state}:`)) || '';
+      if (!/spam/i.test(said)) fail(`${f} ${state} does not tell the buyer to look in spam`);
+    }
   }
 }
 // 2g. The 24 Dec 2026 flood is marked, never changed or deleted: only unconfirmed employment-letter

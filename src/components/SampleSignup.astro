@@ -8,8 +8,8 @@ const { heading = "Get a free letter of explanation sample" } = Astro.props;
 // What the page says after the button, by what really happened (functions/api/sample.js `state`).
 const open = 'You can <a href="/samples/letter-of-explanation-sample.pdf">open the sample now</a>.';
 const said = {
-  confirm_sent: `Check your inbox and press <strong>Confirm my email</strong>; then we send you the sample. ${open}`,
-  confirm_pending: `We already sent you a confirm email; press <strong>Confirm my email</strong> in it. ${open}`,
+  confirm_sent: `Check your inbox and press <strong>Confirm my email</strong>; then we send you the sample. Not there? Check your spam folder. ${open}`,
+  confirm_pending: `We already sent you a confirm email; press <strong>Confirm my email</strong> in it. Not in your inbox? Check your spam folder. ${open}`,
   already_subscribed: `This address is already on our list. ${open}`,
   opted_out: `This address unsubscribed earlier, so we will not email it. ${open}`,
   not_sent: `The confirm email did not send yet; we will try again shortly. ${open}`,
