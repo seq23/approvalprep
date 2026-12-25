@@ -6,7 +6,7 @@
   "state": "OK",
   "named_stop": null,
   "sitemap_source": "public/sitemap.xml",
-  "sitemap_url_count": 73,
+  "sitemap_url_count": 74,
   "inspected_this_run": 119,
   "quota": {
     "daily_cap": 150,
@@ -21,11 +21,13 @@
     "by_coverage_state": {
       "Crawled - currently not indexed": 4,
       "Discovered - currently not indexed": 10,
+      "NOT_INSPECTED": 1,
       "Submitted and indexed": 47,
       "URL is unknown to Google": 12
     },
     "by_verdict": {
       "NEUTRAL": 26,
+      "NONE": 1,
       "PASS": 47
     },
     "buckets": {
@@ -34,7 +36,7 @@
       "discovered_not_indexed": 10,
       "unknown_to_google": 12,
       "other": 0,
-      "not_inspected": 0
+      "not_inspected": 1
     }
   },
   "truth_boundary": "URL Inspection reports Google's index state for each URL at inspected_at. It is not a ranking or traffic measure; impressions come from data/intelligence/gsc_search_analytics.json.",
@@ -794,6 +796,15 @@
       "googleCanonical": null,
       "userCanonical": null,
       "inspected_at": "2026-12-22T16:48:15.141Z"
+    },
+    {
+      "url": "https://approvalprep.com/sued-by-debt-collector/",
+      "verdict": null,
+      "coverageState": "NOT_INSPECTED",
+      "lastCrawlTime": null,
+      "indexingState": null,
+      "inspected_at": null,
+      "not_inspected_reason": "published after the last inspection run; the next daily cycle inspects it"
     },
     {
       "url": "https://approvalprep.com/templates/",
