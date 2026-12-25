@@ -303,7 +303,7 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   }
 }
 // 2g. The 24 Dec 2026 flood is marked, never changed or deleted: only unconfirmed employment-letter
-// rows from 22 to 24 Dec window, once each, and a marked address that confirms drops out of the count.
+// rows from 22 Nov to 24 Dec, once each, and a marked address that confirms drops out of the count.
 {
   const db = fakeD1(); await ensureTables(db);
   const add = (email, source, created, required = 1, confirmed = null) => db.raw.prepare('INSERT INTO email_signups (email, consent_text, source, created_at, email_hash, confirm_required, confirmed_at) VALUES (?, ?, ?, ?, ?, ?, ?)').run(email, 'c', source, created, `h-${email}`, required, confirmed);
@@ -331,6 +331,10 @@ const subjects = (sent, to) => sent.filter((m) => !to || m.to === to).map((m) =>
   db.raw.prepare('INSERT INTO email_signups (email, consent_text, source, created_at, email_hash, confirm_required) VALUES (?, ?, ?, ?, ?, 1)').run('flood@example.com', 'c', EMPLOYMENT_SOURCE, '2026-11-30 00:00:00', await emailHash('flood@example.com'));
   await runNurture(envFor(db), Date.now(), resend().fetchImpl);
   if ((await signupCounts(db)).suspected_bots !== 1) fail('the nurture timer did not mark the flood rows');
+  // The mark cannot be written: the run fails (the timer's workflow goes red), never reports a good run.
+  const broken = { raw: db.raw, prepare: (sql) => { if (/INSERT OR IGNORE INTO email_signup_flags/.test(sql)) throw new Error('D1 is down'); return db.prepare(sql); } };
+  const outcome = await runNurture(envFor(broken), Date.now(), resend().fetchImpl).then(() => 'reported a run', (e) => e.message);
+  if (outcome !== 'D1 is down') fail(`a failed bot mark ${outcome}`);
 }
 // 3. A missing key is a named stop, not a silent pass.
 {
