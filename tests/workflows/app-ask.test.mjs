@@ -27,6 +27,13 @@ test("a page with a button row gets the line above it and the app inside it, not
   assert.deepEqual(fails(out), []);
 });
 
+test("a button row under the heading takes the ask when the first answer paragraph is in a later section", () => {
+  const home = page(`<section><h1>Home</h1><p>Short.</p><div class="hero-actions"><a class="button primary" href="/letter-writing-studio/">Draft</a><p class="ap-free-note">No account.</p></div></section><section><p class="lead">${words(20)}</p></section>${boundary}`);
+  const out = addAsk(home, "/pricing", data);
+  assert.ok(out.indexOf('data-app-ask="top"') < out.indexOf('class="hero-actions"'));
+  assert.match(out, /Draft<\/a><a [^>]*data-app-ask-store="top"[^>]*>[^<]*<\/a><p class="ap-free-note">/);
+});
+
 test("a page with no button row gets the whole ask, with the free draft before the app", () => {
   const out = addAsk(plain, "/pricing", data);
   assert.ok(out.indexOf("Draft free in the Letter Studio") < out.indexOf('data-app-ask-store="top"'));

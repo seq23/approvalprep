@@ -42,7 +42,9 @@ const block = (line, place, extra = "") => `<div class="app-ask${extra}">${lineT
 /** Puts the line above an existing button row, the app inside it and the terms under it. */
 function joinRow(body, match, line, place) {
   const whole = match[0];
-  const close = whole.lastIndexOf("</");
+  // Beside the last button, so a note inside the row stays under all of them.
+  const link = whole.lastIndexOf("</a>");
+  const close = link < 0 ? whole.lastIndexOf("</") : link + "</a>".length;
   const joined = `${lineTag(line, place)}${whole.slice(0, close)}${appButton(place)}${whole.slice(close)}${termsTag}`;
   return body.slice(0, match.index) + joined + body.slice(match.index + whole.length);
 }
@@ -51,7 +53,14 @@ function addTop(body, line) {
   const answer = body.match(ANSWER) || body.match(AFTER_H1);
   if (!answer) throw new Error("no answer paragraph or heading to put the ask after");
   const after = answer.index + answer[0].length;
-  const row = [...body.matchAll(ROW)].find((m) => m.index >= after);
+  const rows = [...body.matchAll(ROW)];
+  // A button row right under the heading, with the matched paragraph only in a later section, means
+  // the heading block is the answer (the home page): that row takes the ask.
+  const heading = body.indexOf("</h1>");
+  const hero = rows[0];
+  if (hero && heading >= 0 && hero.index > heading && hero.index < answer.index
+    && !body.slice(heading, hero.index).includes("</section>") && body.slice(hero.index, answer.index).includes("</section>")) return joinRow(body, hero, line, "top");
+  const row = rows.find((m) => m.index >= after);
   // Only a row in the same section as the answer is "right after" it.
   if (row && !body.slice(after, row.index).includes("</section>")) return joinRow(body, row, line, "top");
   return body.slice(0, after) + block(line, "top") + body.slice(after);
