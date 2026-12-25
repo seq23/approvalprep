@@ -144,6 +144,7 @@
     "strategy:update-citations": "node scripts/strategy/update-citation-strategy.mjs",
     "ux:browserless-report": "node scripts/ux/build-browserless-ux-report.mjs",
     "validate": "npm run validate:all",
+    "validate:product-names": "node scripts/validate/product-names.mjs",
     "validate:admin": "node scripts/validate/admin.mjs",
     "validate:all": "node scripts/validate/run-all.mjs && node node_modules/search-loop/bin/model-call-check.mjs",
     "validate:promise-truth": "node scripts/validate/promise-truth.mjs",

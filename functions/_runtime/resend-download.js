@@ -6,20 +6,12 @@
 // Behaviour guard: scripts/validate/resend-download-email.mjs.
 import { json } from './responses.js';
 import { EMAIL_NOT_CHECKED } from './order-check.js';
+import { seed } from './seed-products.js';
 import { normalizeEmail, SITE, DEFAULT_FROM, REPLY_TO } from './nurture.js';
 import { DAY, HOUR, clientIp, isTor, sha256, withinLimit } from './rate-limit.js';
 
 export const LIMITS = { perIpHour: 20, perOrderHour: 3, globalDay: 200 };
-export const KITS = {
-  'letter-of-explanation': 'Letter of Explanation Kit',
-  'income-employment-letter-kit': 'Income & Employment Letter Kit',
-  'credit-letter-kit': 'Credit Letter Kit',
-  'rental-application-kit': 'Rental Application Kit',
-  'loan-prep-letter-kit': 'Loan Prep Letter Kit',
-  'business-funding-prep-kit': 'Business Funding Prep Kit',
-  'life-admin-letter-kit': 'Life Admin Letter Kit',
-  'complete-approvalprep-bundle': 'Complete ApprovalPrep Bundle'
-};
+export const KITS = Object.fromEntries(seed.products.map((p) => [p.slug, p.name]));
 export const ACCEPTED = { status: 'ACCEPTED', message: 'If this matches a paid ApprovalPrep order, the download link has been emailed to the address used at checkout.' };
 const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 const tooMany = () => json({ status: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' }, 429);
