@@ -844,6 +844,17 @@
       "owner": "approvalprep-growth",
       "group": "growth-critical",
       "scope": "The catalogue names match the checkout seed, download email, product data files and the built header menu, footer, comparison table and search Product data"
+    },
+    {
+      "id": "app-ask",
+      "npmScript": "validate:app-ask",
+      "entrypoint": "scripts/validate/app-ask.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "a search reader would get the answer with no ask for the letter or the app after it, or a sales ask would sit on a policy or contact page",
+      "owner": "approvalprep-growth",
+      "group": "growth-critical",
+      "scope": "Every built sitemap page: the ask after the answer and at the end, tagged Google Play links, nothing on excluded pages"
     }
   ],
   "repairPolicy": "A validator may declare repairCommand only when that command repairs the same defect the validator detects. scripts/selfheal/heal-until-clean.mjs runs it on a blocking failure and re-validates.",
