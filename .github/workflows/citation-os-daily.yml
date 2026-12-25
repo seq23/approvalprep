@@ -30,6 +30,9 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      # This job builds pages. While new pages are paused it stops here (search-loop.config.json "_new_pages").
+      - name: Refuse while new pages are paused
+        run: node scripts/workflows/refuse-while-new-pages-paused.mjs
       - name: Synchronize latest main
         run: bash scripts/workflows/prepare-main-writer.sh
       - uses: actions/setup-node@v7
