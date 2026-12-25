@@ -36,7 +36,8 @@ schedule); see the notes below for what moved.
   release slot: FIND weekly, BUILD daily (gated `/questions/` pages, published straight away, pace 10/day
   rising to 30), CHECK + REPAIR (strengthen, undo, merge) and the `search-loop-week` report artifact.
   **New pages are paused since 23 Dec 2026** (owner ruling): the scheduled run is stage `check` only,
-  so FIND and BUILD do not run and existing pages are still improved. Way back:
+  so FIND and BUILD do not run and existing pages are still improved. A hand start cannot publish
+  either: Search Loop runs `auto` and `build` as `check`, and Citation OS Daily stops before it builds. Way back:
   `search-loop.config.json` `_new_pages`.
 - **Scheduled Content Release** (`scheduled-content-release.yml`) is retired and deleted: it was the
   frozen release lane, and the search loop replaces it. Its dry-run delegated-authority / self-heal /

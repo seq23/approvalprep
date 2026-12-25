@@ -6,7 +6,12 @@
  *   - that price is visible on the page;
  *   - no Product carries review or aggregateRating (there are none to cite).
  * Hard-fails on zero pages, zero paid kits or zero Product nodes, so an empty dist/ cannot pass.
- * Usage: node scripts/validate/seo-hygiene.mjs jsonld
+ *
+ * validate:seo-hygiene:descriptions, over every built page (redirect stubs aside): a meta
+ * description is present, and no two pages share one. A WARNING, never a build failure: Google
+ * sets no limit here ("There's no limit on how long a meta description can be"), so there is no
+ * length rule either. https://developers.google.com/search/docs/appearance/snippet
+ * Usage: node scripts/validate/seo-hygiene.mjs jsonld|descriptions
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -79,6 +84,20 @@ const checks = {
     if (!productNodes) fail("[jsonld] no Product nodes in the built site");
     return productNodes;
   },
+  descriptions(all) {
+    const seen = new Map();
+    let looked = 0;
+    for (const [p, html] of all) {
+      if (/<meta[^>]+http-equiv=["']refresh["']/i.test(html)) continue;
+      looked++;
+      const tag = (html.match(/<meta\s[^>]*>/gi) || []).find((t) => /\sname=["']description["']/i.test(t));
+      const text = decode(tag?.match(/\scontent=(["'])([\s\S]*?)\1/i)?.[2] || "").replace(/\s+/g, " ").trim();
+      if (!text) { fail(`[descriptions] ${p}: no meta description`); continue; }
+      seen.set(text.toLowerCase(), [...(seen.get(text.toLowerCase()) || []), p]);
+    }
+    for (const [text, shared] of seen) if (shared.length > 1) fail(`[descriptions] ${shared.join(" , ")} share one description: "${text.slice(0, 80)}"`);
+    return looked;
+  },
 };
 
 const which = process.argv[2] || "jsonld";
@@ -91,8 +110,10 @@ const counts = {};
 for (const name of names) counts[name] = checks[name](all) || 0;
 for (const name of names) if (!counts[name]) fail(`[${name}] checked zero items`);
 if (errors.length) {
-  console.error(`[seo-hygiene] FAIL ${names.join(",")}: ${errors.length} problem(s)`);
+  const label = names.join(",") === "descriptions" ? "WARN" : "FAIL";
+  console.error(`[seo-hygiene] ${label} ${names.join(",")}: ${errors.length} problem(s)`);
   for (const e of errors.slice(0, 40)) console.error("  " + e);
   process.exit(1);
 }
-console.log(`[seo-hygiene] OK ${names.map((n) => `${n}=${counts[n]} Product node(s)`).join(" ")}`);
+const UNITS = { jsonld: "Product node(s)", descriptions: "page(s)" };
+console.log(`[seo-hygiene] OK ${names.map((n) => `${n}=${counts[n]} ${UNITS[n]}`).join(" ")}`);

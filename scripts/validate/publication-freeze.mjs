@@ -16,6 +16,9 @@
 //      (was: scheduled-content-release.yml has no schedule: the flag would then govern a
 //      cycle that never runs, and a measured page would never publish by itself.)
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { loadFreeze, measuredTargets, freezeDecision, RELEASE_RULES, norm, containsQuery } from "../lib/publication_freeze.mjs";
 
 const errors = [];
@@ -65,8 +68,23 @@ for (const f of fs.readdirSync(".github/workflows")) {
 const newPages = JSON.parse(fs.readFileSync("search-loop.config.json", "utf8"))._new_pages;
 if (typeof newPages?.paused !== "boolean") fail('search-loop.config.json "_new_pages.paused" must be true or false');
 else if (newPages.paused) {
-  if (!/^\s+stage: .*inputs\.stage \|\| 'check' \}\}\s*$/m.test(wf)) fail("new search pages are paused, but search-loop.yml's scheduled stage is not 'check'");
+  // The scheduled run and every hand start: only the stages that build no page pass through.
+  const stageLine = `stage: \${{ github.event_name == 'pull_request' && 'validate' || contains(fromJSON('["find","report","check","validate"]'), inputs.stage) && inputs.stage || 'check' }}`;
+  if (!wf.split("\n").some((l) => l.trim() === stageLine)) fail("new search pages are paused, but search-loop.yml's stage can build pages on the schedule or a hand start");
+  const daily = fs.readFileSync(".github/workflows/citation-os-daily.yml", "utf8").replace(/^\s*#.*$/gm, "");
+  const refuseAt = daily.indexOf("run: node scripts/workflows/refuse-while-new-pages-paused.mjs");
+  const buildAt = daily.indexOf("run: npm run citation-os:daily");
+  if (refuseAt < 0 || (buildAt >= 0 && refuseAt > buildAt)) fail("new search pages are paused, but citation-os-daily.yml does not refuse before it builds");
   if (!/^\s+default: check\s*$/m.test(wf)) fail("new search pages are paused, but search-loop.yml's hand-run stage default is not check");
+}
+
+// The refusal itself: only an explicit paused:false lets a run through.
+const stopDir = fs.mkdtempSync(path.join(os.tmpdir(), "pause-"));
+for (const [name, body, wantExit] of [["paused", '{"_new_pages":{"paused":true}}', 1], ["on", '{"_new_pages":{"paused":false}}', 0], ["no-flag", "{}", 1], ["broken", "{", 1], ["absent", null, 1]]) {
+  const f = path.join(stopDir, `${name}.json`);
+  if (body !== null) fs.writeFileSync(f, body);
+  const got = spawnSync(process.execPath, ["scripts/workflows/refuse-while-new-pages-paused.mjs", f]).status;
+  if (got !== wantExit) fail(`refuse-while-new-pages-paused exited ${got} on a ${name} config, wanted ${wantExit}`);
 }
 
 if (errors.length) { console.error(`[publication-freeze] FAIL\n- ${errors.join("\n- ")}`); process.exit(1); }

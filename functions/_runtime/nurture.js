@@ -187,8 +187,18 @@ export const NURTURE_DDL = [
   `CREATE TABLE IF NOT EXISTS email_signups (email TEXT PRIMARY KEY, consent_text TEXT NOT NULL, source TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
   `CREATE TABLE IF NOT EXISTS email_sends (email_hash TEXT NOT NULL, kind TEXT NOT NULL, sent_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, provider_message_id TEXT, PRIMARY KEY (email_hash, kind))`,
   `CREATE TABLE IF NOT EXISTS email_optouts (email_hash TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
-  `CREATE TABLE IF NOT EXISTS purchaser_hashes (email_hash TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`
+  `CREATE TABLE IF NOT EXISTS purchaser_hashes (email_hash TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
+  `CREATE TABLE IF NOT EXISTS email_signup_flags (email_hash TEXT PRIMARY KEY, flag TEXT NOT NULL, flagged_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`
 ];
+
+// Suspected bots (24 Dec 2026): the employment-letter form took 1,232 sign-ups from 22 Nov with none
+// confirmed. They are marked in their own table, never changed or deleted. The end date is fixed, so
+// nobody who signs up after it can ever be marked, and a marked address that confirms is not counted.
+export const BOT_FLAG_WINDOW = { source: EMPLOYMENT_SOURCE, from: '2026-11-22 00:00:00', to: '2026-12-25 00:00:00' };
+export async function flagSuspectedBots(db) {
+  const { source, from, to } = BOT_FLAG_WINDOW;
+  await db.prepare("INSERT OR IGNORE INTO email_signup_flags (email_hash, flag) SELECT email_hash, 'suspected_bot' FROM email_signups WHERE source = ? AND confirm_required = 1 AND confirmed_at IS NULL AND email_hash IS NOT NULL AND created_at >= ? AND created_at < ?").bind(source, from, to).run();
+}
 
 const price = (prices, slug) => (prices?.[slug] != null ? ` ($${(prices[slug] / 100).toFixed(0)})` : '');
 
@@ -428,6 +438,7 @@ export async function signupCounts(db) {
     confirmed: await one('SELECT COUNT(*) AS n FROM email_signups WHERE confirm_required = 0 OR confirmed_at IS NOT NULL'),
     awaiting_confirmation: await one('SELECT COUNT(*) AS n FROM email_signups WHERE confirm_required = 1 AND confirmed_at IS NULL'),
     unsubscribed: await one('SELECT COUNT(*) AS n FROM email_optouts'),
+    suspected_bots: await one('SELECT COUNT(*) AS n FROM email_signups s JOIN email_signup_flags f ON f.email_hash = s.email_hash WHERE s.confirmed_at IS NULL'),
     by_source: bySource
   };
 }
@@ -485,7 +496,8 @@ export async function runNurture(env, now = Date.now(), fetchImpl = fetch) {
   if (stop) return { stop, sent: 0 };
   const db = env.PRODUCTS_DB;
   await ensureTables(db);
-  const optouts = new Set(((await db.prepare('SELECT email_hash FROM email_optouts').bind().all()).results ?? []).map((r) => r.email_hash));
+  await flagSuspectedBots(db);
+  const optouts =new Set(((await db.prepare('SELECT email_hash FROM email_optouts').bind().all()).results ?? []).map((r) => r.email_hash));
   const buyers = new Set(((await db.prepare('SELECT email_hash FROM purchaser_hashes').bind().all()).results ?? []).map((r) => r.email_hash));
   const byHash = new Map();
   for (const s of (await db.prepare('SELECT email_hash, kind, sent_at FROM email_sends').bind().all()).results ?? []) {

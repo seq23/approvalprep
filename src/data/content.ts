@@ -1749,7 +1749,7 @@ const manualRouteCopy = {
   },
   "/checkout/success": {
     "heading": "Checkout Success",
-    "lead": "Your ApprovalPrep download page. Once Stripe confirms your payment, your PDF guide and editable Word file are ready to save from this page.",
+    "lead": "After checkout at ApprovalPrep, this page holds your files: the PDF guide and the editable Word file, ready once Stripe confirms payment.",
     "shortAnswer": "Your payment has gone through and your files are ready on this page. Download both the PDF guide and the editable DOCX now, and save them somewhere you will find them again.",
     "primaryCta": "See the kits and prices",
     "secondaryCta": "Compare kits",

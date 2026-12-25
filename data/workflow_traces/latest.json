@@ -1,14 +1,14 @@
 {
   "schemaVersion": "4.4.0",
-  "generatedAt": "2026-12-13T03:17:33.384Z",
+  "generatedAt": "2026-12-25T03:51:30.350Z",
   "status": "COMPLETE_FIXTURE_TRACE",
-  "workflowCount": 33,
-  "manualReadyCount": 33,
+  "workflowCount": 34,
+  "manualReadyCount": 34,
   "scheduledCount": 21,
   "pushTriggeredCount": 5,
-  "pullRequestTriggeredCount": 6,
+  "pullRequestTriggeredCount": 7,
   "mainWriterCount": 18,
-  "fauxScenarioCount": 252,
+  "fauxScenarioCount": 258,
   "allManualReady": true,
   "allHaveFixtureTraceInput": true,
   "allUsePinnedRunner": true,
@@ -159,7 +159,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "d737f7289c907c5a"
+      "traceId": "62a25a5fe6ceb18b"
     },
     {
       "workflow": "app-preview.yml",
@@ -274,6 +274,7 @@
         "validate:automation-safety",
         "validate:backlink-handoff",
         "validate:brand-social",
+        "validate:checkout-health",
         "validate:checkout-promo-limits",
         "validate:citation-claims",
         "validate:clarity-scope",
@@ -316,6 +317,7 @@
         "validate:required-disclosures",
         "validate:resend-download-email",
         "validate:reviewer-slot",
+        "validate:rival-promo-pages",
         "validate:routes",
         "validate:runtime-bindings",
         "validate:runtime-product-admin",
@@ -323,6 +325,7 @@
         "validate:schema-entity-graph",
         "validate:search-loop-product-facts",
         "validate:security",
+        "validate:seo-hygiene:descriptions",
         "validate:seo-hygiene:jsonld",
         "validate:soft-limit",
         "validate:source-required-claims",
@@ -545,7 +548,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "6d751037ce9b4168"
+      "traceId": "687c1b92b98630cb"
     },
     {
       "workflow": "citation-os-daily.yml",
@@ -609,6 +612,7 @@
         "validate:automation-safety",
         "validate:backlink-handoff",
         "validate:brand-social",
+        "validate:checkout-health",
         "validate:checkout-promo-limits",
         "validate:citation-claims",
         "validate:clarity-scope",
@@ -651,6 +655,7 @@
         "validate:required-disclosures",
         "validate:resend-download-email",
         "validate:reviewer-slot",
+        "validate:rival-promo-pages",
         "validate:routes",
         "validate:runtime-bindings",
         "validate:runtime-product-admin",
@@ -658,6 +663,7 @@
         "validate:schema-entity-graph",
         "validate:search-loop-product-facts",
         "validate:security",
+        "validate:seo-hygiene:descriptions",
         "validate:seo-hygiene:jsonld",
         "validate:soft-limit",
         "validate:source-required-claims",
@@ -721,7 +727,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "3a6a41fc7cfba643"
+      "traceId": "edfbff3e3d3f8b19"
     },
     {
       "workflow": "citation-os-weekly.yml",
@@ -817,6 +823,7 @@
         "validate:automation-safety",
         "validate:backlink-handoff",
         "validate:brand-social",
+        "validate:checkout-health",
         "validate:checkout-promo-limits",
         "validate:citation-claims",
         "validate:clarity-scope",
@@ -859,6 +866,7 @@
         "validate:required-disclosures",
         "validate:resend-download-email",
         "validate:reviewer-slot",
+        "validate:rival-promo-pages",
         "validate:routes",
         "validate:runtime-bindings",
         "validate:runtime-product-admin",
@@ -866,6 +874,7 @@
         "validate:schema-entity-graph",
         "validate:search-loop-product-facts",
         "validate:security",
+        "validate:seo-hygiene:descriptions",
         "validate:seo-hygiene:jsonld",
         "validate:soft-limit",
         "validate:source-required-claims",
@@ -1701,6 +1710,7 @@
         "validate:automation-safety",
         "validate:backlink-handoff",
         "validate:brand-social",
+        "validate:checkout-health",
         "validate:checkout-promo-limits",
         "validate:citation-claims",
         "validate:clarity-scope",
@@ -1743,6 +1753,7 @@
         "validate:required-disclosures",
         "validate:resend-download-email",
         "validate:reviewer-slot",
+        "validate:rival-promo-pages",
         "validate:routes",
         "validate:runtime-bindings",
         "validate:runtime-product-admin",
@@ -1750,6 +1761,7 @@
         "validate:schema-entity-graph",
         "validate:search-loop-product-facts",
         "validate:security",
+        "validate:seo-hygiene:descriptions",
         "validate:seo-hygiene:jsonld",
         "validate:soft-limit",
         "validate:source-required-claims",
@@ -1880,6 +1892,70 @@
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
       "traceId": "72e2475aa8280d39"
+    },
+    {
+      "workflow": "journeys.yml",
+      "traceMode": "FIXTURE_TRACE_WITH_TRANSITIVE_PACKAGE_RESOLUTION_NOT_PRODUCTION_TELEMETRY",
+      "proof_type": "fixture",
+      "real_telemetry": false,
+      "may_be_used_for_growth_claims": false,
+      "manualReady": true,
+      "scheduled": false,
+      "pushTriggered": false,
+      "pullRequestTriggered": true,
+      "hasCheckout": false,
+      "hasNodeSetup": false,
+      "nodeVersionOk": true,
+      "runnerPinned": true,
+      "timeoutSet": true,
+      "usesNpmInstall": false,
+      "usesNpmCi": true,
+      "buildsProject": false,
+      "requiresDependencyInstall": false,
+      "installDependencyReason": null,
+      "dependencyInstallPolicyOk": true,
+      "fixtureTraceInput": true,
+      "secretRefs": [],
+      "npmScripts": [],
+      "transitiveNpmScripts": [],
+      "missingNpmScripts": [],
+      "expectedDataTouches": [],
+      "mainWriter": false,
+      "sharedWriterConcurrency": true,
+      "fullMainCheckout": true,
+      "preparesLatestMain": true,
+      "safePushHelper": true,
+      "directUnsafePush": false,
+      "fauxScenarios": [
+        {
+          "id": "manual_fixture_dispatch",
+          "status": "PASS"
+        },
+        {
+          "id": "known_command_resolution",
+          "status": "PASS"
+        },
+        {
+          "id": "transitive_dependency_install",
+          "status": "PASS",
+          "requires_dependency_install": false,
+          "reason": null
+        },
+        {
+          "id": "pinned_runtime_and_timeout",
+          "status": "PASS"
+        },
+        {
+          "id": "secret_boundary",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "id": "no_direct_main_write",
+          "status": "PASS"
+        }
+      ],
+      "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
+      "traceId": "cd1875dee387c2b6"
     },
     {
       "workflow": "linkedin-posts.yml",
@@ -2379,7 +2455,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "4b031a61f1f9ec64"
+      "traceId": "08fe7df0a25ec47e"
     },
     {
       "workflow": "release-report.yml",
@@ -2618,7 +2694,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "cc159c3a9a39b0a0"
+      "traceId": "31ed0c7eabce3bd9"
     },
     {
       "workflow": "ship-ready-baseline.yml",
@@ -2881,6 +2957,7 @@
         "validate:automation-safety",
         "validate:backlink-handoff",
         "validate:brand-social",
+        "validate:checkout-health",
         "validate:checkout-promo-limits",
         "validate:citation-claims",
         "validate:clarity-scope",
@@ -2923,6 +3000,7 @@
         "validate:required-disclosures",
         "validate:resend-download-email",
         "validate:reviewer-slot",
+        "validate:rival-promo-pages",
         "validate:routes",
         "validate:runtime-bindings",
         "validate:runtime-product-admin",
@@ -2930,6 +3008,7 @@
         "validate:schema-entity-graph",
         "validate:search-loop-product-facts",
         "validate:security",
+        "validate:seo-hygiene:descriptions",
         "validate:seo-hygiene:jsonld",
         "validate:soft-limit",
         "validate:source-required-claims",

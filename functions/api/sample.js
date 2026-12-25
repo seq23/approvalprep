@@ -8,6 +8,9 @@ import { fileLoop } from '../_runtime/review.js';
 // one form and are usually under 3; a bot moving off Tor stops at the ceiling.
 export const SAMPLE_LIMITS = { perIpHour: 5, globalDay: 100, confirmFormDay: 25 };
 
+// A form sent less than 3 seconds after its page opened was not typed by a person.
+export const MIN_FILL_MS = 3000;
+
 // Junk lead domains (owner ruling, 26 Oct 2026). The list lives only in the deployment's
 // BLOCKED_LEAD_DOMAINS setting (comma-separated), never in this public repo. Unset or empty blocks
 // nothing. A listed domain covers its subdomains.
@@ -42,6 +45,11 @@ export async function onRequestPost(context, fetchImpl = fetch, dnsFetch = fetch
   // Tor: the page still shows the free item; nothing is sent, stored or counted (a bot posted
   // strangers' addresses from Tor, December 2026). No row means the nurture timer never mails them.
   if (isTor(request)) return json({ ok: true, emailed: false, state: 'no_email_tor' });
+  // Too fast (24 Dec 2026): nothing is sent, stored or counted, and a person just presses again. The
+  // page sends the number, so this stops a script that does not know about it, not one written for it.
+  if (typeof body.elapsedMs !== 'number' || !(body.elapsedMs >= MIN_FILL_MS)) {
+    return json({ ok: false, error: 'That was very fast. Wait a moment, then press the button again. If this message stays, reload the page.' }, 400);
+  }
   const unavailable = () => json({ ok: false, error: 'Sign-up is unavailable right now. Please try again shortly.' }, 503);
   if (!env.PRODUCTS_DB) return unavailable();
   // The limit store down is a plain "try again shortly" (503), never an uncounted send and never a bare 500.
