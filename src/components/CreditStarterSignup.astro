@@ -23,8 +23,8 @@ const c = kind === "employment" ? {
 };
 // What the page says after the button, by what really happened (functions/api/sample.js `state`).
 const said = {
-  confirm_sent: `Here is your ${c.noun}. To get a copy by email, press Confirm my email in the email we just sent.`,
-  confirm_pending: `Here is your ${c.noun}. We already sent you a confirm email; press Confirm my email in it to get a copy.`,
+  confirm_sent: `Here is your ${c.noun}. To get a copy by email, press Confirm my email in the email we just sent. Not in your inbox? Check your spam folder.`,
+  confirm_pending: `Here is your ${c.noun}. We already sent you a confirm email; press Confirm my email in it to get a copy. Not in your inbox? Check your spam folder.`,
   already_subscribed: `Here is your ${c.noun}. This address is already on our list, so there is nothing to confirm.`,
   opted_out: `Here is your ${c.noun}. This address unsubscribed earlier, so we will not email it. Save or print this page.`,
   not_sent: `Here is your ${c.noun}. The confirm email did not send yet; we will try again shortly. Save or print this page in the meantime.`,
