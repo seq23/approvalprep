@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { askData, pageFile, playHref, sitemapRoutes, words } from "../build/add_app_ask.mjs";
+import { askData, pageFile, playHref, sitemapRoutes, unseen, words } from "../build/add_app_ask.mjs";
 
 const OWN = /^(?:www\.)?(?:approvalprep\.com|play\.google\.com)$|\.gov$|^(?:www\.)?annualcreditreport\.com$/;
 
@@ -26,6 +26,10 @@ export function checkPage(html, route, excluded) {
   const top = main.indexOf('data-app-ask="top"');
   const end = main.indexOf('data-app-ask="end"');
   let early = false;
+  for (const place of ["top", "end"]) {
+    const button = main.indexOf(`data-app-ask-store="${place}"`);
+    if (button >= 0 && unseen(main, main.lastIndexOf("<", button))) failures.push(`${route}: the ${place} ask sits in a box the visitor does not see`);
+  }
   if (top >= 0) {
     const before = main.slice(0, main.lastIndexOf("<", top));
     const share = words(before) / Math.max(words(main), 1);

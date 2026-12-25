@@ -34,6 +34,29 @@ test("a button row under the heading takes the ask when the first answer paragra
   assert.match(out, /Draft<\/a><a [^>]*data-app-ask-store="top"[^>]*>[^<]*<\/a><p class="ap-free-note">/);
 });
 
+test("the home shape: the row under the heading takes the ask, above the answer paragraph in the same section", () => {
+  const thanks = `<div data-starter-done hidden><div class="hero-actions"><a href="/h/">Thanks</a></div></div>`;
+  const home = page(`<section><h1>Home</h1><p class="supporting-copy"><strong>Short.</strong></p><p>Price.</p><div class="hero-actions ap-hero-actions"><a class="button primary-button" href="/letter-writing-studio/">Draft</a><p class="ap-free-note">No account.</p></div><p class="lead">${words(20)}</p><p>${words(300)}</p>${thanks}</section>${boundary}`);
+  const out = addAsk(home, "/pricing", data);
+  assert.ok(out.indexOf('data-app-ask="top"') < out.indexOf('class="hero-actions ap-hero-actions"'));
+  assert.match(out, /Draft<\/a><a [^>]*data-app-ask-store="top"[^>]*>[^<]*<\/a><p class="ap-free-note">/);
+  assert.ok(out.includes(thanks), "the hidden thank-you row is left as it was");
+  assert.deepEqual(fails(out), []);
+});
+
+test("a row the visitor cannot see, or one past another box, never takes an ask", () => {
+  for (const [openTag, closeTag] of [["<div data-starter-done hidden>", "</div>"], ["<details><summary>More</summary>", "</details>"], ['<div class="cards">', "</div>"]]) {
+    const box = `<section>${openTag}<div class="hero-actions"><a href="/h/">Later</a></div>${closeTag}</section>`;
+    const out = addAsk(page(`<h1>H</h1><p class="direct-answer">A.</p>${box}<p>${words(300)}</p>${boundary}`), "/pricing", data);
+    assert.match(out, /<p class="direct-answer">A\.<\/p><div class="app-ask">/, `${openTag}: the first ask follows the answer`);
+    if (!openTag.includes("cards")) {
+      assert.ok(out.includes(box), `${openTag}: the unseen row is left as it was`);
+      assert.equal(count(out, "app-ask-end shell"), 1);
+    }
+    assert.deepEqual(fails(out), []);
+  }
+});
+
 test("a page with no button row gets the whole ask, with the free draft before the app", () => {
   const out = addAsk(plain, "/pricing", data);
   assert.ok(out.indexOf("Draft free in the Letter Studio") < out.indexOf('data-app-ask-store="top"'));
@@ -77,6 +100,7 @@ test("the gate fails a missing, late, lone, untagged or misplaced ask", () => {
   assert.ok(fails(out.replace("<h1>H</h1>", `<h1>H</h1><p>${words(400)}</p>`)).some((f) => f.includes("% down the page")));
   assert.ok(fails(out.replace("<h1>H</h1>", '<h1>H</h1><a href="https://rival.example/buy">Rival</a>')).some((f) => f.includes("comes before our ask")));
   assert.ok(fails(out.replace("</main>", '<a href="https://apps.apple.com/app/id1">x</a></main>')).some((f) => f.includes("App Store")));
+  assert.ok(fails(out.replace("<h1>H</h1>", "<h1>H</h1><div hidden>")).some((f) => f.includes("does not see")));
   assert.ok(fails(out, "/contact", { "/contact": "contact page" }).some((f) => f.includes("excluded page")));
   assert.deepEqual(fails(plain, "/contact", { "/contact": "contact page" }), []);
 });

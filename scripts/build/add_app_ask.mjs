@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { Parser } from "htmlparser2";
 import { fillPrices } from "../../src/lib/kitPrice.mjs";
 
 export const PLAY = "https://play.google.com/store/apps/details?id=com.approvalprep.app";
@@ -49,20 +50,39 @@ function joinRow(body, match, line, place) {
   return body.slice(0, match.index) + joined + body.slice(match.index + whole.length);
 }
 
+// A button row takes the ask only when plain text is all that stands between it and the spot: a box,
+// a section or anything hidden in between means the row is somewhere else on the page.
+const PROSE = new Set(["p", "strong", "em", "a", "br", "span", "ul", "ol", "li"]);
+const onlyProse = (html) => [...html.matchAll(/<\/?([a-z][a-z0-9-]*)\b[^>]*>/gi)]
+  .every(([tag, name]) => PROSE.has(name.toLowerCase()) && !/\shidden\b/.test(tag));
+
+/** Is the spot inside a box a visitor does not see: hidden, a closed details, a dialog, a template? */
+export function unseen(html, at) {
+  const open = [];
+  const parser = new Parser({
+    onopentag(name, attribs) { open.push("hidden" in attribs || (name === "details" && !("open" in attribs)) || name === "dialog" || name === "template"); },
+    onclosetag() { open.pop(); },
+  });
+  parser.write(html.slice(0, at)); // never ended, so the boxes still open stay on the list
+  return open.includes(true);
+}
+
+/** The button rows a visitor can see: a row in the sign-up's hidden thank-you box never takes an ask. */
+const seenRows = (body) => [...body.matchAll(ROW)].filter((m) => !unseen(body, m.index));
+
 function addTop(body, line) {
   const answer = body.match(ANSWER) || body.match(AFTER_H1);
   if (!answer) throw new Error("no answer paragraph or heading to put the ask after");
   const after = answer.index + answer[0].length;
-  const rows = [...body.matchAll(ROW)];
-  // A button row right under the heading, with the matched paragraph only in a later section, means
-  // the heading block is the answer (the home page): that row takes the ask.
+  const rows = seenRows(body);
+  // A button row right under the heading, above the matched paragraph, means the heading block is the
+  // answer (the home page): that row takes the ask.
   const heading = body.indexOf("</h1>");
   const hero = rows[0];
   if (hero && heading >= 0 && hero.index > heading && hero.index < answer.index
-    && !body.slice(heading, hero.index).includes("</section>") && body.slice(hero.index, answer.index).includes("</section>")) return joinRow(body, hero, line, "top");
+    && onlyProse(body.slice(heading + "</h1>".length, hero.index))) return joinRow(body, hero, line, "top");
   const row = rows.find((m) => m.index >= after);
-  // Only a row in the same section as the answer is "right after" it.
-  if (row && !body.slice(after, row.index).includes("</section>")) return joinRow(body, row, line, "top");
+  if (row && onlyProse(body.slice(after, row.index))) return joinRow(body, row, line, "top");
   return body.slice(0, after) + block(line, "top") + body.slice(after);
 }
 
@@ -76,7 +96,7 @@ function addEnd(body, line) {
   const tail = body.slice(topAt).match(TAIL);
   const tailAt = tail ? topAt + tail.index : body.length;
   // A button row near the end of the page's own content takes the ask; otherwise it gets its own.
-  const row = [...body.matchAll(ROW)].filter((m) => m.index > topAt && m.index < tailAt).pop();
+  const row = seenRows(body).filter((m) => m.index > topAt && m.index < tailAt).pop();
   if (row && words(body.slice(row.index, tailAt)) <= words(body.slice(0, tailAt)) * 0.2) return joinRow(body, row, line, "end");
   return body.slice(0, tailAt) + block(line, "end", " app-ask-end shell") + body.slice(tailAt);
 }
