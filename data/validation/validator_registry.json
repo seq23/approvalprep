@@ -648,6 +648,17 @@
       "restored": "hostile review 10 Nov 2026"
     },
     {
+      "id": "seo-hygiene-descriptions",
+      "npmScript": "validate:seo-hygiene:descriptions",
+      "entrypoint": "scripts/validate/seo-hygiene.mjs",
+      "severity": "STRONG_WARNING",
+      "blocksRelease": false,
+      "blockReason": "Google sets no limit on meta descriptions, so a missing or shared one is a warning",
+      "owner": "approvalprep-growth",
+      "group": "growth-critical",
+      "scope": "every built page has a meta description and no two pages share one"
+    },
+    {
       "id": "publication-freeze",
       "npmScript": "validate:publication-freeze",
       "entrypoint": "scripts/validate/publication-freeze.mjs",
