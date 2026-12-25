@@ -833,6 +833,17 @@
       "owner": "approvalprep-platform",
       "group": "test-hygiene",
       "scope": "scripts/lib/soft-limit.mjs: softMax/softMin boundaries, unmeasured values warn, never throws"
+    },
+    {
+      "id": "product-names",
+      "npmScript": "validate:product-names",
+      "entrypoint": "scripts/validate/product-names.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "a buyer would see one name for a kit in the menu or table and another on the page, in search, at checkout or in the download email",
+      "owner": "approvalprep-growth",
+      "group": "growth-critical",
+      "scope": "The catalogue names match the checkout seed, download email, product data files and the built header menu, footer, comparison table and search Product data"
     }
   ],
   "repairPolicy": "A validator may declare repairCommand only when that command repairs the same defect the validator detects. scripts/selfheal/heal-until-clean.mjs runs it on a blocking failure and re-validates."

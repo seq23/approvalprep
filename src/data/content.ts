@@ -19,6 +19,8 @@ export const nextStepsShort = nextStepsData.shortCopy;
 export const catalogProducts = withSeedPrices(productsData.products, seedData.products);
 export const productCards = catalogProducts.filter((product) => product.status === "active_paid" && product.stripe_enabled);
 export const offeringCategories = offeringData.categories;
+// A product's name is read from the catalogue, never typed, wherever a link or table names it.
+const productName = (sku) => productsData.products.find((product) => product.sku === sku).name;
 // Counts shown to customers are counted from the product data, never typed: the bundle is not a kit.
 export const BUNDLE_SKU = "complete-approvalprep-bundle";
 export const kitCount = productCards.filter((product) => product.sku !== BUNDLE_SKU).length;
@@ -89,52 +91,28 @@ export const homepageChooser = [
 
 // The comparison table's prices are read from the product cards, never typed.
 export const productComparison = [
-  { sku: "letter-of-explanation", product: "Letter of Explanation", bestFor: "One clear explanation letter", includes: "Nine explanation letters by situation, a filled example under each, a sent and received log" },
-  { sku: "income-employment-letter-kit", product: "Income + Employment Letter Kit", bestFor: "Work, income, employment gaps, job changes", includes: "Employment verification for your employer to sign, proof of income, self-employment, job change and gap letters" },
-  { sku: "credit-letter-kit", product: "Credit Letter Kit", bestFor: "DIY credit letters and follow-up", includes: "Three bureau follow-ups, direct dispute, validation, settlement terms, goodwill, late payment, checklist, log" },
-  { sku: "rental-application-kit", product: "Rental Application Kit", bestFor: "Apartment and rental applications", includes: "Rental checklist, cover letter, income/rental history explanations" },
-  { sku: "loan-prep-letter-kit", product: "Loan Prep Letter Kit", bestFor: "Mortgage, auto and personal loan questions", includes: "Auto, mortgage and personal loan explanations, income, credit and bank statement letters, loan checklist, lender follow-up, log" },
-  { sku: "business-funding-prep-kit", product: "Business Funding Prep Kit", bestFor: "Business loans and SBA applications", includes: "Business loan and use of funds explanations, SBA checklist, business income, cash flow and bank statement letters, lender follow-up, log" },
-  { sku: "life-admin-letter-kit", product: "Life Admin Letter Kit", bestFor: "Address, identity, records and account letters", includes: "Address verification, proof of residency, name/address, records request, benefits and utility letters, ID checklist, log" },
-  { sku: "complete-approvalprep-bundle", product: "Complete ApprovalPrep Bundle", bestFor: "The full self-service library", includes: "Every current kit, checklist, guide, and letter packet" },
+  { sku: "letter-of-explanation", product: productName("letter-of-explanation"), bestFor: "One clear explanation letter", includes: "Nine explanation letters by situation, a filled example under each, a sent and received log" },
+  { sku: "income-employment-letter-kit", product: productName("income-employment-letter-kit"), bestFor: "Work, income, employment gaps, job changes", includes: "Employment verification for your employer to sign, proof of income, self-employment, job change and gap letters" },
+  { sku: "credit-letter-kit", product: productName("credit-letter-kit"), bestFor: "DIY credit letters and follow-up", includes: "Three bureau follow-ups, direct dispute, validation, settlement terms, goodwill, late payment, checklist, log" },
+  { sku: "rental-application-kit", product: productName("rental-application-kit"), bestFor: "Apartment and rental applications", includes: "Rental checklist, cover letter, income/rental history explanations" },
+  { sku: "loan-prep-letter-kit", product: productName("loan-prep-letter-kit"), bestFor: "Mortgage, auto and personal loan questions", includes: "Auto, mortgage and personal loan explanations, income, credit and bank statement letters, loan checklist, lender follow-up, log" },
+  { sku: "business-funding-prep-kit", product: productName("business-funding-prep-kit"), bestFor: "Business loans and SBA applications", includes: "Business loan and use of funds explanations, SBA checklist, business income, cash flow and bank statement letters, lender follow-up, log" },
+  { sku: "life-admin-letter-kit", product: productName("life-admin-letter-kit"), bestFor: "Address, identity, records and account letters", includes: "Address verification, proof of residency, name/address, records request, benefits and utility letters, ID checklist, log" },
+  { sku: "complete-approvalprep-bundle", product: productName("complete-approvalprep-bundle"), bestFor: "The full self-service library", includes: "Every current kit, checklist, guide, and letter packet" },
 ].map((row) => ({ ...row, price: kitPriceOf(row.sku), href: `/pricing#${row.sku}` }));
 
 export const footerGroups = [
   {
     "title": "Products",
     "links": [
-      [
-        "/letter-of-explanation",
-        "Letter of Explanation"
-      ],
-      [
-        "/income-employment-letter-kit",
-        "Income + Employment Kit"
-      ],
-      [
-        "/credit-letter-kit",
-        "Credit Letter Kit"
-      ],
-      [
-        "/rental-application-kit",
-        "Rental Application Kit"
-      ],
-      [
-        "/loan-prep-letter-kit",
-        "Loan Prep Letter Kit"
-      ],
-      [
-        "/business-funding-prep-kit",
-        "Business Funding Kit"
-      ],
-      [
-        "/life-admin-letter-kit",
-        "Life Admin Kit"
-      ],
-      [
-        "/complete-approvalprep-bundle",
-        "Complete Bundle"
-      ]
+      ["/letter-of-explanation", productName("letter-of-explanation")],
+      ["/income-employment-letter-kit", productName("income-employment-letter-kit")],
+      ["/credit-letter-kit", productName("credit-letter-kit")],
+      ["/rental-application-kit", productName("rental-application-kit")],
+      ["/loan-prep-letter-kit", productName("loan-prep-letter-kit")],
+      ["/business-funding-prep-kit", productName("business-funding-prep-kit")],
+      ["/life-admin-letter-kit", productName("life-admin-letter-kit")],
+      ["/complete-approvalprep-bundle", productName("complete-approvalprep-bundle")]
     ]
   },
   {

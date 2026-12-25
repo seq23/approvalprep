@@ -1,16 +1,22 @@
+import productsData from "../../data/products/products.json";
+
+// Product names are read from the catalogue, never typed, so the menu cannot name a kit differently.
+const productName = (sku: string) => productsData.products.find((product) => product.sku === sku)!.name;
+const kitSkus = [
+  "letter-of-explanation",
+  "income-employment-letter-kit",
+  "credit-letter-kit",
+  "rental-application-kit",
+  "loan-prep-letter-kit",
+  "business-funding-prep-kit",
+  "life-admin-letter-kit",
+  "complete-approvalprep-bundle"
+];
+
 export const primaryNav = [
   {
     title: "Products",
-    links: [
-      ["/letter-of-explanation", "Letter of Explanation"],
-      ["/income-employment-letter-kit", "Income + Employment Kit"],
-      ["/credit-letter-kit", "Credit Letter Kit"],
-      ["/rental-application-kit", "Rental Application Kit"],
-      ["/loan-prep-letter-kit", "Loan Prep Letter Kit"],
-      ["/business-funding-prep-kit", "Business Funding Kit"],
-      ["/life-admin-letter-kit", "Life Admin Kit"],
-      ["/complete-approvalprep-bundle", "Complete Bundle"]
-    ]
+    links: kitSkus.map((sku) => [`/${sku}`, productName(sku)])
   },
   { title: "Letter Studio", href: "/letter-writing-studio" },
   { title: "Pricing", href: "/pricing" },
