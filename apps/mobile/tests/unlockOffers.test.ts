@@ -25,6 +25,7 @@ test('kit screen orders offers and routes options without reselling owned kits',
         if (name.endsWith('/outcome')) return told;
         if (name.endsWith('/openSale')) return { openSale: async () => null, noteSale: async () => {} };
         if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
+        if (name.endsWith('/haptics')) return { haptics: { tap: () => {}, success: () => {}, error: () => {} } };
         if (name.endsWith('/theme')) return { type: {} };
         if (name.endsWith('/copy')) return { HONEST_LIMIT: 'limit', REQUEST_LINE: 'request' };
         if (name.endsWith('/previewSamples')) return { PREVIEW_ENABLED: false };
@@ -94,6 +95,7 @@ test('Restore messages survive ownership refresh even when the store is offline'
       if (name.endsWith('/outcome')) return told;
       if (name.endsWith('/openSale')) return { openSale: async () => null, noteSale: async () => {} };
       if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
+      if (name.endsWith('/haptics')) return { haptics: { tap: () => {}, success: () => {}, error: () => {} } };
       if (name.endsWith('/theme')) return { type: {} };
       if (name.endsWith('/copy')) return { HONEST_LIMIT: 'limit', REQUEST_LINE: 'request' };
       if (name.endsWith('/previewSamples')) return { PREVIEW_ENABLED: false };
