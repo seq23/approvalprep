@@ -2,9 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TrustAndBoundaryBand from "../components/TrustAndBoundaryBand.astro";
 import RecommendationSummary from "../components/RecommendationSummary.astro";
-import RouteFaq from "../components/RouteFaq.astro";
+import FAQBlock from "../components/FAQBlock.astro";
 import { faqSchema } from "../lib/schema";
-import { routeAnswers } from "../lib/routeAnswers";
 import manifest from "../../data/routes/route_manifest.json";
 import { routeCopy, kitCount } from "../data/content";
 const copy = routeCopy["/resources"];
@@ -13,11 +12,14 @@ const copy = routeCopy["/resources"];
 const policies = manifest.routes
   .filter((route) => route.type === "legal")
   .map((route) => ({ path: route.path, heading: routeCopy[route.path]?.heading || route.title }));
-// Published answers written about /resources, previously reachable only on
-// their own /blog/ pages. One list feeds both the block and the schema.
-const faq = routeAnswers("/resources");
+const faq = [
+  { question: "Where should you start on this page?", answer: "Start with the question you are trying to answer. Paperwork questions and short answers cover one question at a time, the glossary explains the terms, and the free tools help you gather documents before you write. If you already need a letter, the free Letter Studio drafts one in your browser." },
+  { question: "What can you use here for free?", answer: "The Letter Studio, the dispute letter checker, the document checklists, the template previews, the question pages and the public reports are free to read and use. The paid kits are separate downloads with editable files. You can compare what each kit holds, and its price, on the pricing page." },
+  { question: "Does ApprovalPrep send or file anything for you?", answer: "No. ApprovalPrep is self-service document preparation: you prepare, review, download and send your own materials. It does not contact credit bureaus, creditors, landlords, lenders or employers for you. It is not credit repair or legal advice, and it cannot promise that an application will be approved." },
+  { question: "Does ApprovalPrep keep the letters you write?", answer: "ApprovalPrep does not store your letter answers, completed drafts, uploaded documents or application packets. The free Letter Studio and the letter checker run inside your browser, so what you type there stays on your device. The privacy page sets out what is stored when you buy or sign up." },
+];
 ---
-<BaseLayout title="ApprovalPrep Resources: Guides, Policies, and Glossary" description="Find the main ApprovalPrep guides, question pages, short answers, the glossary, prices and every policy page, organized by the question you are asking." canonical="https://approvalprep.com/resources" schema={faq.length ? [faqSchema(faq.map((i) => ({ question: i.question, answer: i.answer })))] : []}>
+<BaseLayout title="ApprovalPrep Resources: Guides, Policies, and Glossary" description="Find the main ApprovalPrep guides, question pages, short answers, the glossary, prices and every policy page, organized by the question you are asking." canonical="https://approvalprep.com/resources" schema={[faqSchema(faq)]}>
   <section class="hero shell">
     <p class="eyebrow">Resources</p>
     <h1>Find the guide, answer or policy that matches your question.</h1>
@@ -35,7 +37,7 @@ const faq = routeAnswers("/resources");
   </div></section>
   <section class="band"><div class="shell">
     <p class="eyebrow">Resource paths</p>
-    <h2>Choose the kind of help you need.</h2>
+    <h2>What kind of help do you need?</h2>
     <div class="resource-grid">
       <a class="card resource-card" href="/questions/"><span>Questions</span><h3>Paperwork questions, answered</h3><p>New answers publish here daily, each with its short answer first and its sources.</p></a>
       <a class="card resource-card" href="/blog/"><span>Short answers</span><h3>ApprovalPrep answers</h3><p>Plain answers to common paperwork questions, each with the guide or kit that goes with it.</p></a>
@@ -48,7 +50,7 @@ const faq = routeAnswers("/resources");
   </div></section>
   <section class="band"><div class="shell">
     <p class="eyebrow">Browse a whole section</p>
-    <h2>Open the full index for a section instead of one page from it.</h2>
+    <h2>Where is the full list for each section?</h2>
     <div class="resource-grid">
       <a class="card resource-card" href="/tools/"><span>Section index</span><h3>Free ApprovalPrep Document Checklists</h3><p>All six free checklists, one for each application situation, with the matching kit named on each.</p></a>
       <a class="card resource-card" href="/templates/"><span>Section index</span><h3>ApprovalPrep Letter Template Previews</h3><p>All five public previews showing how each ApprovalPrep letter is structured before you buy the editable file.</p></a>
@@ -58,7 +60,7 @@ const faq = routeAnswers("/resources");
 
   <section class="band"><div class="shell">
     <p class="eyebrow">Free to use</p>
-    <h2>Free tools and template previews.</h2>
+    <h2>Which tools and previews are free?</h2>
     <div class="resource-grid">
       <a class="card resource-card" href="/tools/apartment-application-readiness-checklist/"><span>Tool</span><h3>Apartment readiness checklist</h3><p>Prepare the documents and facts reviewers usually ask for before you apply.</p></a>
       <a class="card resource-card" href="/tools/proof-of-income-packet-checklist/"><span>Tool</span><h3>Proof of income packet checklist</h3><p>Organize income proof, dates, source details, and review notes before sending anything.</p></a>
@@ -69,7 +71,7 @@ const faq = routeAnswers("/resources");
 
   <section class="band"><div class="shell">
     <p class="eyebrow">Public reports</p>
-    <h2>Reports, each with its method and sources.</h2>
+    <h2>Which reports show their method and sources?</h2>
     <div class="resource-grid">
       <a class="card resource-card" href="/reports/document-readiness-index/"><span>Report</span><h3>Document readiness report</h3><p>What a ready set of documents looks like, and how the report was put together.</p></a>
       <a class="card resource-card" href="/how-to-get-approved-for-an-apartment/"><span>Report</span><h3>Apartment application prep report</h3><p>Review the rental packet readiness areas before applying.</p></a>
@@ -78,9 +80,9 @@ const faq = routeAnswers("/resources");
   </div></section>
   <section class="band" data-content-block="policy-pages"><div class="shell">
     <p class="eyebrow">Policies</p>
-    <h2>Every policy page.</h2>
+    <h2>Where are the policy pages?</h2>
     <ul class="link-list">{policies.map((policy) => <li><a href={`${policy.path}/`}>{policy.heading}</a></li>)}</ul>
   </div></section>
-  <RouteFaq items={faq} heading="Questions people ask about ApprovalPrep resources" />
+  <div class="shell"><FAQBlock title="What do people ask about ApprovalPrep resources?" faq={faq} /></div>
   <TrustAndBoundaryBand />
 </BaseLayout>

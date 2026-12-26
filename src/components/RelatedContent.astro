@@ -1,7 +1,7 @@
 ---
 import { internalHref } from "../lib/schema";
 import graph from "../../data/atlas/internal_link_graph.json";
-const { path = "", title = "Related ApprovalPrep resources" } = Astro.props;
+const { path = "", title = "What should you read next?" } = Astro.props;
 const record = graph.records.find((item) => item.path === path);
 const links = (record?.links || []).slice(0, 5);
 ---

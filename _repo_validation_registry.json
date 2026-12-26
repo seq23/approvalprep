@@ -59,6 +59,17 @@
       "scope": "Route admission and rendering contract"
     },
     {
+      "id": "question-headings",
+      "npmScript": "validate:question-headings",
+      "entrypoint": "scripts/validate/question-headings.mjs",
+      "severity": "HARD_FAIL",
+      "blocksRelease": true,
+      "blockReason": "Search Readiness q1: guide pages, /resources and the letter checker fell short because shared components printed statement or empty <h2> headings and /resources had no FAQ",
+      "owner": "approvalprep-growth",
+      "group": "growth-critical",
+      "scope": "every <h2> and the visible FAQ on the built demand-coverage guide pages, /resources and /dispute-letter-checker"
+    },
+    {
       "id": "rival-promo-pages",
       "npmScript": "validate:rival-promo-pages",
       "entrypoint": "scripts/validate/rival-promo-pages.mjs",

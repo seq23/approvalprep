@@ -15,7 +15,7 @@ import Wordmark from "./Wordmark.astro";
     <nav class="footer-links" aria-label="Footer">
       {footerGroups.map((group) => (
         <section>
-          <h2>{group.title}</h2>
+          <p class="footer-title">{group.title}</p>
           <ul>
             {group.links.map(([href, label]) => <li><a href={internalHref(href)}>{label}</a></li>)}
           </ul>
