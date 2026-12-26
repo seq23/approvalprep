@@ -326,7 +326,7 @@ const childRoutes = manifest.routes
       were therefore reachable only from the sitemap. */}
   <FoldedPages path={route.path} />
   {!isLegal && !isDownload && !isCredit && <SampleSignup />}
-  <RelatedContent path={route.path} title={`Keep preparing after ${route.title}`} />
+  <RelatedContent path={route.path} />
   {!isLegal && <FinalCTA primary={primaryCtaWithPrice} secondary={copy.secondaryCta} href={heroHref} secondaryHref={heroSecondaryHref} primarySku={primarySku} freeHref={freeHref} freeLabel={FREE_LABEL} />}
   {/* FAQPage and HowTo describe the FAQBlock and HowItWorks rendered in the guide
       body above, so they ship only where that body renders (pricing renders the

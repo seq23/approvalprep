@@ -29,7 +29,8 @@ const kitLink = (sku) => {
       {reports.map((report) => (
         <article class="copy-stack" id={report.id} data-folded-from={report.id}>
           <p class="eyebrow">Prep report</p>
-          <h2>{report.title}</h2>
+          <h2>What does this report cover?</h2>
+          <h3>{report.title}</h3>
           <p>{report.summary}</p>
           {(report.sections || []).map((section) => (<><h3>{section.heading}</h3><p>{section.body}</p></>))}
           {report.methodology && <p><em>{report.methodology}</em></p>}
@@ -39,7 +40,8 @@ const kitLink = (sku) => {
       {templates.map((template) => (
         <article class="copy-stack" id={template.id} data-folded-from={template.id}>
           <p class="eyebrow">Template guidance</p>
-          <h2>{template.title}</h2>
+          <h2>What goes into this letter?</h2>
+          <h3>{template.title}</h3>
           <p>{template.summary}</p>
           <ol>{(template.safePreview || []).map((step) => <li>{step}</li>)}</ol>
           <p>{template.paidBoundary}</p>

@@ -12,7 +12,7 @@
  */
 import registry from "../../data/content/demand_coverage_pages.json";
 import { internalHref } from "../lib/schema";
-const { path = "", all = false, heading = "Related guides", eyebrow = "Keep reading" } = Astro.props;
+const { path = "", all = false, heading = "Which related guides can help?", eyebrow = "Keep reading" } = Astro.props;
 const norm = (value) => String(value || "").replace(/\/+$/, "") || "/";
 const current = norm(path);
 const guides = (registry.pages || []).filter((page) => norm(page.path) !== current
