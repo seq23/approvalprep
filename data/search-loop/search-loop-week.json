@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-25T17:41:14.573Z",
+  "generated_at": "2026-12-26T11:11:58.107Z",
   "state": "running",
   "published": 0,
   "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 477,
+  "ai_bot_hits": 442,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 29,
-  "held_by_cap": 40,
+  "held_by_cap": 30,
   "redirected": [],
   "cap": {
     "max_live_pages": 25,
@@ -52,33 +52,9 @@
     "read": "ok",
     "week": "2026-W52",
     "misses": 5,
-    "strengthened": [
-      {
-        "id": "2c0294e2a45ad31dbe95d81f4736be744e84f2a6",
-        "page_url": "https://approvalprep.com/questions/what-is-a-goodwill-credit-adjustment/",
-        "at": "2026-12-19"
-      },
-      {
-        "id": "b3dcc11bf8e3261882fc19ebc870bf6059b1e922",
-        "page_url": "https://approvalprep.com/questions/is-paying-for-credit-repair-worth-it/",
-        "at": "2026-12-19"
-      },
-      {
-        "id": "e19ead562c0cade2d5abf96a7a5035dd3ec5204a",
-        "page_url": "https://approvalprep.com/questions/diy-credit-repair-kit/",
-        "at": "2026-12-19"
-      }
-    ],
+    "strengthened": [],
     "new_candidates": [],
     "skipped": [
-      {
-        "id": "4c1457c1b5378f29ac2b0704f4872ecea53d0bd8",
-        "reason": "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"disputing an error is free under federal law meaning you never need to...\", the page does not)"
-      },
-      {
-        "id": "c7de7b1ad278040989bf0ac062dd739d86a5c6bd",
-        "reason": "failed the gate, left as it was: facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hud.gov/program_offices/housing/sfh/fha_resource_center (HTTP 404); shape: the body needs at least one list or table (give one section \"bullets\")"
-      },
       {
         "id": "eed8e17c33ae5d08ed4ea3560efd711e8b10f270",
         "reason": "failed the gate, left as it was: product claim: \"ApprovalPrep and its letters are only ever called credit dispute letters, the do-it-yourself alternative to a credit repair company.\" is not in the site's product facts (The facts state ApprovalPrep offers various kits (e.g., Rental Application, Life Admin, etc.), not just credit dispute l); say only what product.facts says about ApprovalPrep"
@@ -210,5 +186,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/51823391835"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/51939352030"
 }
