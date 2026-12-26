@@ -109,11 +109,16 @@ h2 { font-family: var(--font-display); letter-spacing: 0; }
 .compact-privacy-notice strong { display: block; max-width: 1100px; margin: 0 auto; }
 .warning { border-left-color: var(--warn); }
 .fine { color: var(--muted); font-size: .92rem; }
+/* The ask after the answer and at the end (scripts/build/add_app_ask.mjs). */
+.app-ask-line { margin: 22px 0 0; font-weight: 600; max-width: 60ch; }
+.app-ask-line + .hero-actions { margin-top: 10px; }
+.app-ask-terms { margin: 10px 0 0; max-width: 70ch; }
+.app-ask { margin-block: 24px; }
 .price { font-weight: 800; font-size: 1.25rem; margin: 0; }
 .step-number { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-brand); color: var(--paper); font-weight: 800; }
 .section-block { width: 100%; }
-/* A card placed straight under <main> (no .shell) keeps the same side margins as the shell. */
-main > .section-block { width: min(1120px, calc(100% - 32px)); margin: 42px auto; }
+/* A card placed straight under <main> (no .shell) keeps the same side margins as the shell; so does a question page. */
+main > .section-block, main > .search-loop-page { width: min(1120px, calc(100% - 32px)); margin: 42px auto; }
 .final-cta { margin-top: 34px; padding: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); box-shadow: none; }
 .next-steps li { margin-bottom: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: .94rem; }
