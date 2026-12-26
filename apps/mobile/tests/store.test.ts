@@ -34,6 +34,14 @@ test('the Play listing fits Google limits and carries no hashtags', () => {
   for (const text of [playFull, listing.play_short_description]) assert.doesNotMatch(text, /#\w/, 'Play forbids hashtags (and never #creditrepair)');
 });
 
+// 500 characters a language is Google's limit (hard). The notes sit in a folder named for the version, so a version
+// bump with no notes written for it fails here. The Play listing has one language, en-US.
+test('this version has its What\'s New for the Play listing, within Google\'s 500', async () => {
+  const { default: config } = await import('../app.config');
+  const notes = fs.readFileSync(path.join(__dirname, `../store/google-play/whats-new/${config.version}/en-US.txt`), 'utf8').trim();
+  assert.ok(notes.length > 0 && [...notes].length <= 500, `what's new ${notes.length}`);
+});
+
 test('Android build blocks permissions the app never uses (Play declarations stay true)', async () => {
   const { default: config } = await import('../app.config');
   const blocked = config.android?.blockedPermissions ?? [];
