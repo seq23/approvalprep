@@ -2,6 +2,23 @@
   "schemaVersion": "4.1.0",
   "runs": [
     {
+      "id": "e1c9b9a6-5c8d-4dec-8d38-31ce86ecdd29",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2026-12-26T11:14:16.842Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "30f3d71c-1c31-43a1-a738-6024aac3ba9d",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2026-12-26T11:14:16.662Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 74
+    },
+    {
       "id": "e6d54783-a6b3-476f-bced-240258082117",
       "connectorId": "bing_webmaster",
       "status": "NOT_CONFIGURED",
@@ -1912,22 +1929,6 @@
       "status": "COMPLETE",
       "ranAt": "2026-11-21T11:41:42.830Z",
       "recordsImported": 101
-    },
-    {
-      "id": "842ba275-8f44-4faf-9147-dff5f73973ff",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-11-21T11:41:42.792Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "0969251a-531a-43d4-af22-4db2fe5f2494",
-      "connectorId": "google_url_inspection",
-      "status": "BUDGET_HELD",
-      "ranAt": "2026-11-21T11:41:42.707Z",
-      "reason": "weekly ceiling 2 reached (2 live attempts in 7d)",
-      "recordsImported": 0
     }
   ]
 }
