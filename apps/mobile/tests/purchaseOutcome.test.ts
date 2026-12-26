@@ -160,7 +160,7 @@ function phone(disk: Map<string, string>, writeFails: () => boolean) {
   }) }));
 }
 function screen(name: Name, world: World) {
-  const states: any[] = []; let index = 0; let focus: (() => unknown) | undefined;
+  const states: any[] = []; const felt: string[] = []; let index = 0; let focus: (() => unknown) | undefined;
   const disk = world.disk ??= new Map<string, string>();
   const none = bundleOffers.NO_OWNERSHIP;
   const product = name === 'unlock' ? kits.KIT.productId : name === 'files' ? kits.FILE_KITS[0].productId : kits.COMPLETE_BUNDLE.productId;
@@ -175,6 +175,7 @@ function screen(name: Name, world: World) {
     if (id === 'expo-router') return { useLocalSearchParams: () => ({ kit: name === 'files' ? file.sku : 'credit-letter-kit' }), useFocusEffect: (effect: () => unknown) => { focus = effect; }, router: { push() {}, replace() {} } };
     if (id === 'react-native') return { Text: 'Text', Linking: {} };
     if (id.endsWith('/outcome')) return outcome;
+    if (id.endsWith('/haptics')) return { haptics: { tap: () => felt.push('tap'), success: () => felt.push('success'), error: () => felt.push('error') } };
     if (id.endsWith('/openSale')) return phone(disk, () => !!world.writeFails);
     if (id.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
     if (id.endsWith('/kit')) return { ...kits, KIT_SALES_ENABLED: true };
@@ -202,7 +203,7 @@ function screen(name: Name, world: World) {
   };
   const buttons = () => render().filter(n => n.type === 'Button');
   return {
-    render, buttons,
+    render, buttons, felt,
     buy: () => buttons().find(n => /^Get (this kit|the bundle)|Store price|once$/.test(n.props.label)),
     retry: () => buttons().find(n => n.props.label === 'Try the download again'),
     message: () => String(render().find(n => n.type === 'Text' && n.props.accessibilityRole === 'alert')?.props.children ?? ''),
@@ -236,6 +237,7 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     const s = screen(name, world); s.seed();
     await s.press(BUY);
     assert.equal(s.message(), outcome.UNKNOWN_LINE);
+    assert.deepEqual(s.felt, ['error']);
     assert.equal(s.buy()?.props.disabled, true, 'she cannot pay twice');
     const shown = s.render();
     const alert = shown.findIndex(n => n.type === 'Text' && n.props.accessibilityRole === 'alert');
@@ -246,6 +248,7 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     restore = online as any;
     await s.press('Restore purchase');
     assert.equal(s.message(), outcome.NONE_YET_LINE);
+    assert.deepEqual(s.felt, ['error'], 'Restore is a quiet button: it never buzzes');
     assert.equal(s.buy()?.props.disabled, false, 'the store answered: she may buy');
   });
 
@@ -255,6 +258,7 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     const s = screen(name, world); s.seed();
     await s.press(BUY);
     assert.equal(s.message(), outcome.PAID_LINE);
+    assert.deepEqual(s.felt, ['error'], 'paid, but the files did not arrive');
     assert.equal(s.buy(), undefined, 'no buy button after a payment');
     // Once the store shows a document kit as hers, its own "Your files" block is the download.
     if (name === 'files') return assert.ok(s.render().some(n => n.type === 'KitFiles'));
@@ -262,6 +266,7 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     fail = false;
     await s.press('Try the download again');
     assert.equal(world.saved, true);
+    assert.deepEqual(s.felt, ['error', 'success']);
     assert.equal(s.retry(), undefined);
   });
 
@@ -270,6 +275,7 @@ for (const name of ['unlock', 'files', 'bundle'] as const) {
     const s = screen(name, world); s.seed();
     await s.press(BUY);
     assert.match(s.message(), /Nothing was charged/);
+    assert.deepEqual(s.felt, [], 'she closed the store sheet: nothing went wrong');
     assert.equal(s.buy()?.props.disabled, false);
   });
 }

@@ -7,6 +7,7 @@ import { Button, Sheet } from './ui';
 import { type } from './theme';
 import { FILE_LABEL, FILE_TYPES, downloadKitFiles, kitFilesOnPhone, openKitFile, type FileType } from './purchases/kitFiles';
 import { bundleAccount } from './purchases/bundleAccount';
+import { haptics } from './haptics';
 export function KitFiles({ sku, productId, name, primary = false, onSaved }: { sku: string; productId: string; name: string; primary?: boolean; onSaved?: () => void }) {
   const [files, setFiles] = useState<FileType[]>([]);
   const [busy, setBusy] = useState(false);
@@ -20,10 +21,11 @@ export function KitFiles({ sku, productId, name, primary = false, onSaved }: { s
   async function download() {
     if (busy) return;
     setBusy(true); setMessage('');
-    try { await downloadKitFiles(sku, await bundleAccount()); setFiles(await kitFilesOnPhone(sku, productId)); setMessage('Both files are saved on this phone.'); onSaved?.(); }
+    try { await downloadKitFiles(sku, await bundleAccount()); setFiles(await kitFilesOnPhone(sku, productId)); setMessage('Both files are saved on this phone.'); haptics.success(); onSaved?.(); }
     catch (error) {
       const code = error instanceof Error ? error.message : '';
       console.warn('Kit files download failed', code);
+      haptics.error();
       setMessage(code === 'NATIVE_DOWNLOAD_REQUIRED' ? 'The files download in the phone app.' : 'The files could not be downloaded. Try again when you are online. You do not need to buy the kit again.');
     } finally { setBusy(false); }
   }

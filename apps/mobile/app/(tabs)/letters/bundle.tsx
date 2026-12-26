@@ -1,5 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
+import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, quietFailure, type Standing } from '../../../src/purchases/outcome';
+import { haptics } from '../../../src/haptics';
 import { noteSale, openSale } from '../../../src/purchases/openSale';
 import { useCallback, useState } from 'react';
 import { Linking, Text } from 'react-native';
@@ -81,6 +82,7 @@ export default function Bundle() {
       const waiting = !restored && (bought || standing === 'paid' || (action === 'deliver' && ownership.bundle));
       await settle(waiting ? KEPT_PAID_LINE : null);
       setStanding(waiting ? 'paid' : null);
+      if (action !== 'restore') (restored ? haptics.success : haptics.error)();
       setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Both kits and your documents are saved on this phone. Use Save or share to open the ZIP in Files.' : standing === 'hold' ? NONE_YET_LINE : 'No bundle purchase was found. A previous kit purchase is restored from its kit screen.');
     } catch (error) {
       console.warn('Bundle purchase or restore failed', error instanceof Error ? error.message : '');
@@ -89,6 +91,7 @@ export default function Bundle() {
       if (action === 'buy') await settle(told.standing === 'hold' ? told.line : told.standing === 'paid' ? KEPT_PAID_LINE : null);
       setStanding(told.standing);
       setMessage(told.line);
+      if (action !== 'restore' && !quietFailure(told.line)) haptics.error();
     } finally { setBusy(false); }
   }
   return <Screen route="/letters/bundle" label="Complete ApprovalPrep Bundle" title={owned ? 'Your Complete Bundle' : `${BUNDLE_LINE}`}>

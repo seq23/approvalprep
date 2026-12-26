@@ -51,6 +51,9 @@ const PENDING = '20';
 // PRODUCT_ALREADY_PURCHASED, RECEIPT_ALREADY_IN_USE.
 const ALREADY = ['6', '7'];
 
+/** She closed the store sheet, or a payment waits for approval: nothing went wrong, so no error buzz. */
+export const quietFailure = (line: string) => line === CANCELLED_LINE || line === PENDING_LINE;
+
 export async function afterFailure(error: unknown, attempt: Attempt): Promise<Told> {
   const message = error instanceof Error ? error.message : '';
   const paid = attempt.confirmed || hasMark(error, 'owned') || message === 'KIT_RESTORE_PARTIAL';

@@ -13,6 +13,7 @@ import { localReminders } from '../../../src/localReminders';
 import { KIT_SALES_ENABLED } from '../../../src/kit';
 import { MailingDateField } from '../../../src/MailingDateField';
 import { dateInput } from '../../../src/sentLetter';
+import { haptics } from '../../../src/haptics';
 // APP_PLAN pattern (i): one question, three equal choices, guidance stays on the item.
 export default function Answer() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -42,8 +43,9 @@ export default function Answer() {
     setBusy(true); setError('');
     try {
       await saveBureauAnswer(letter, choice, arrived, { update: (await savedLetters()).update, reminders: localReminders });
+      haptics.success();
       router.replace('/mine');
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Your answer could not be saved. Try again.'); }
+    } catch (cause) { haptics.error(); setError(cause instanceof Error ? cause.message : 'Your answer could not be saved. Try again.'); }
     finally { setBusy(false); }
   }
   const bureau = letter?.kind === 'bureau-dispute' || letter?.kind === 'follow-up';

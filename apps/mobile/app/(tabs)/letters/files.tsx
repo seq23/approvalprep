@@ -1,5 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, marked, type Standing } from '../../../src/purchases/outcome';
+import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, quietFailure, marked, type Standing } from '../../../src/purchases/outcome';
+import { haptics } from '../../../src/haptics';
 import { noteSale, openSale } from '../../../src/purchases/openSale';
 import { useCallback, useState } from 'react';
 import { Linking, Text } from 'react-native';
@@ -77,6 +78,7 @@ export default function Files() {
         const waiting = bought || standing === 'paid';
         await settle(waiting ? KEPT_PAID_LINE : null);
         setStanding(waiting ? 'paid' : null);
+        if (action !== 'restore') haptics.error();
         setMessage(waiting ? NOT_SHOWN_LINE : standing === 'hold' ? NONE_YET_LINE : 'No purchase of this kit was found for this store account.');
         return;
       }
@@ -84,6 +86,7 @@ export default function Files() {
       await settle(null);
       setStanding(null);
       setMessage('Both files are saved on this phone.');
+      if (action !== 'restore') haptics.success();
     } catch (error) {
       console.warn('Kit files failed', error instanceof Error ? error.message : '');
       const told = await afterFailure(error, { buying: action === 'buy', confirmed: bought || standing === 'paid' || ownsKit(ownership, offer.productId), before: standing,
@@ -91,6 +94,7 @@ export default function Files() {
       if (action === 'buy') await settle(told.standing === 'hold' ? told.line : told.standing === 'paid' ? KEPT_PAID_LINE : null);
       setStanding(told.standing);
       setMessage(told.line);
+      if (action !== 'restore' && !quietFailure(told.line)) haptics.error();
     } finally { setBusy(false); setRevision(value => value + 1); }
   }
   const option = (id: string) => {

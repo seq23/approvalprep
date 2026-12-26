@@ -7,6 +7,7 @@ import { byRoute } from './screens';
 import { useBackKeys } from './nav';
 import { ssnInput } from './letterStorage';
 import { openFields, typingChanged, type OpenField } from './typing';
+import { haptics } from './haptics';
 export { FLUSH_WAIT_MS, flushFields } from './typing';
 
 // Every screen is a <Screen>: paper ground, phone margin, and the R-ADV-13 self-help line last.
@@ -35,7 +36,7 @@ export function Screen({ route, title, label, children }: { route: string; title
 /** quiet: a text-weight link (Restore purchase, Terms, Privacy) so the one main button stays the last big thing. */
 export function Button({ label, onPress, primary, quiet, disabled = false }: { label: string; onPress?: () => void; primary?: boolean; quiet?: boolean; disabled?: boolean }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled || !onPress} accessibilityState={{ disabled: disabled || !onPress }}
+    <Pressable accessibilityRole="button" onPress={primary && onPress ? () => { haptics.tap(); onPress(); } : onPress} disabled={disabled || !onPress} accessibilityState={{ disabled: disabled || !onPress }}
       style={({ pressed }) => [s.btn, primary ? s.primary : quiet ? s.quiet : s.secondary, (disabled || !onPress) ? { opacity: 0.5 } : pressed && { opacity: 0.85 }]}>
       <Text style={[type.button, quiet ? { color: color.signalDeep, textDecorationLine: 'underline' } : { color: color.carbon }]}>{label}</Text>
     </Pressable>

@@ -1,5 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, type Standing } from '../../../src/purchases/outcome';
+import { KEPT_PAID_LINE, NONE_YET_LINE, NOT_CHARGED_LABEL, NOT_CHECKED_LINE, NOT_SHOWN_LINE, UNKNOWN_LINE, afterFailure, quietFailure, type Standing } from '../../../src/purchases/outcome';
+import { haptics } from '../../../src/haptics';
 import { noteSale, openSale } from '../../../src/purchases/openSale';
 import { useCallback, useState } from 'react';
 import { Linking, Text } from 'react-native';
@@ -97,6 +98,7 @@ export default function Unlock() {
       await settle(waiting ? KEPT_PAID_LINE : null);
       setStanding(waiting ? 'paid' : null);
       setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Your kit is saved on this phone and ready offline.' : standing === 'hold' ? NONE_YET_LINE : 'No letter kit purchase was found for this store account.');
+      if (action !== 'restore') (has ? haptics.success : haptics.error)();
       if (has && bought) openWanted();
     } catch (error) {
       console.warn('Kit purchase or restore failed', error instanceof Error ? error.message : '');
@@ -107,6 +109,7 @@ export default function Unlock() {
       if (action === 'buy') await settle(has ? null : told.standing === 'hold' ? told.line : told.standing === 'paid' ? KEPT_PAID_LINE : null);
       setStanding(has ? null : told.standing);
       setMessage(told.line);
+      if (action !== 'restore' && !quietFailure(told.line)) haptics.error();
     } finally { setBusy(false); setRevision(value => value + 1); }
   }
   const offers = offersFor(ownership, explanation ? 'explanation' : 'credit');

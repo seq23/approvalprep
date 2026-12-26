@@ -22,12 +22,14 @@ export default function Draft() {
   const [message, setMessage] = useState('Opening your letter…');
   const [busy, setBusy] = useState(false);
   const [exportMessage, setExportMessage] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const [loadError, setLoadError] = useState(false);
   const [paid, setPaid] = useState<KitLetter | null>(null);
   const [tracking, setTracking] = useState(false);
   const prices = usePrices();
   useFocusEffect(useCallback(() => {
     let active = true;
-    setLetter(null); setPaid(null); setExportMessage('');
+    setLetter(null); setPaid(null); setExportMessage(''); setLoadError(false); setMessage('Opening your letter…');
     savedLetters().then(store => id ? store.get(id) : null).then(async value => {
       const template = value && ALL_KIT_KINDS.includes(value.kind as KitKind) ? kitLetter(await loadDeliveredKit(kitForKind(value.kind)), value.kind) : null;
       const kit = await hasTrackingKit().catch(() => false);
@@ -36,9 +38,9 @@ export default function Draft() {
       if (value && (value.kind === 'bureau-dispute' || template)) setLetter(value);
       else if (value && ALL_KIT_KINDS.includes(value.kind as KitKind)) { setLetter(null); setMessage(kitForKind(value.kind) === 'credit-letter-kit' ? KIT_LOCKED_LINE : 'This letter is included in the Letter of Explanation Kit.'); }
       else setMessage('This draft could not be found. Open Write a letter to start one.');
-    }).catch(() => { if (active) setMessage('Your letter could not be loaded. Go back and try again.'); });
+    }).catch(() => { if (active) { setLoadError(true); setMessage('Your letter could not be loaded.'); } });
     return () => { active = false; };
-  }, [id]));
+  }, [id, attempt]));
   // A mailed letter keeps the date it was mailed on (finding #6), so a reprint matches the copy she sent.
   const rendered = letter ? renderSavedLetter(letter, paid) : null;
   const output = async (action: 'save' | 'print') => {
@@ -93,5 +95,6 @@ export default function Draft() {
         {answerRows(questions, letter.answers).map((row, step) => <Row key={row.title} answer title={row.title} sub={row.sub} onPress={() => router.push({ pathname: '/letters/[kind]', params: { kind: letter.kind, id: letter.id, step: String(step), edit: '1' } })} />)}
       </>}
     </> : <Text style={type.sub}>{message}</Text>}
+    {loadError ? <Button primary label="Try again" onPress={() => setAttempt(value => value + 1)} /> : null}
   </Screen>;
 }
