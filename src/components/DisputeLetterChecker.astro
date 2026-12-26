@@ -33,7 +33,7 @@ const loeKit = productForSku("letter-of-explanation");
     <p class="eyebrow">Step 2 · What to fix</p>
     <p class="checker-status" role="status" aria-live="polite" data-check-status>Paste your letter and press “Check my letter”. Your result appears here.</p>
     <div data-check-output hidden>
-      <h2 class="checker-grade" data-grade></h2>
+      <p class="checker-grade" data-grade></p>
       <p data-grade-summary></p>
       <h3 data-parts-heading>The parts a dispute letter needs</h3>
       <ul class="checker-list" data-parts></ul>
@@ -147,7 +147,7 @@ const loeKit = productForSku("letter-of-explanation");
   .checker-shell { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   @media (max-width: 860px) { .checker-shell { grid-template-columns: 1fr; } }
   .checker-input textarea { min-height: 320px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .9rem; line-height: 1.5; }
-  .checker-grade { margin: 4px 0 6px; }
+  .checker-grade { margin: 4px 0 6px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 1.75rem); line-height: 1.2; }
   .checker-types { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
   .checker-types legend { margin-bottom: 6px; padding: 0; }
   .checker-type { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; min-height: 44px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--radius-sm); cursor: pointer; }

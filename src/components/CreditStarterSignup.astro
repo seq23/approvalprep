@@ -9,13 +9,13 @@ import { EMPLOYMENT_CHECKLIST, EMPLOYMENT_CONSENT_TEXT, EMPLOYMENT_LETTER, EMPLO
 interface Props { inline?: boolean; kind?: "credit" | "employment" }
 const { inline = false, kind = "credit" } = Astro.props;
 const c = kind === "employment" ? {
-  id: "free-employment-letter", magnet: "employment-letter", noun: "letter", heading: "Free employment verification letter",
+  id: "free-employment-letter", magnet: "employment-letter", noun: "letter", heading: "Want a free employment verification letter?",
   intro: "A short checklist and a letter frame your employer fills in on letterhead, for a landlord, lender or agency that asked you to prove your job.",
   consent: EMPLOYMENT_CONSENT_TEXT, checklist: EMPLOYMENT_CHECKLIST, letter: EMPLOYMENT_LETTER, letterHeading: "The letter",
   letterNote: "Your employer fills in each bracket, prints it on company letterhead and signs it. Self-employed? Send tax returns, 1099s or bank statements instead; the free Letter Studio drafts a letter that explains them.",
   actions: [["Draft free in the Letter Studio", "/letter-writing-studio/"], ["See the Income + Employment Letter Kit", "/pricing/#income-employment-letter-kit"]], selfHelp: EMPLOYMENT_PLAIN
 } : {
-  id: "free-credit-starter", magnet: "credit-starter", noun: "starter", heading: "Before you pay a credit repair company",
+  id: "free-credit-starter", magnet: "credit-starter", noun: "starter", heading: "What should you do before paying a credit repair company?",
   intro: "A 1-page checklist of what you can do yourself for $0, plus one dispute letter frame for one error on your report.",
   consent: STARTER_CONSENT_TEXT, checklist: STARTER_CHECKLIST, letter: STARTER_LETTER, letterHeading: "Your dispute letter",
   letterNote: "Fill in each bracket with your true facts, or let the free Letter Studio fill it in and save it as a PDF.",

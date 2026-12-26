@@ -4,7 +4,7 @@
 // link at once, so nobody waits on an email; the email asks them to confirm first (double opt-in).
 import { CONSENT_TEXT } from "../../functions/_runtime/nurture.js";
 interface Props { heading?: string }
-const { heading = "Get a free letter of explanation sample" } = Astro.props;
+const { heading = "Want a free letter of explanation sample?" } = Astro.props;
 // What the page says after the button, by what really happened (functions/api/sample.js `state`).
 const open = 'You can <a href="/samples/letter-of-explanation-sample.pdf">open the sample now</a>.';
 const said = {
