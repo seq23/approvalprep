@@ -4,6 +4,7 @@
 // heading back, and each of those pages shows its FAQ.
 import fs from 'node:fs';
 import path from 'node:path';
+import { Parser } from 'htmlparser2';
 
 const root = process.cwd();
 const dist = path.join(root, process.env.PAGES_OUT_DIR || 'dist');
@@ -11,15 +12,33 @@ const guides = JSON.parse(fs.readFileSync(path.join(root, 'data/content/demand_c
 const routes = [...guides, '/resources', '/dispute-letter-checker'];
 const failures = [];
 
+// The text of every <h2>, and whether the page shows a FAQ block.
+function read(html) {
+  const headings = [];
+  let open = null;
+  let faq = false;
+  const parser = new Parser({
+    onopentag(name, attributes) {
+      if (name === 'h2') open = '';
+      if (attributes['data-content-block'] === 'faq') faq = true;
+    },
+    ontext(text) { if (open !== null) open += text; },
+    onclosetag(name) {
+      if (name === 'h2' && open !== null) { headings.push(open.trim()); open = null; }
+    },
+  });
+  parser.end(html);
+  return { headings, faq };
+}
+
 for (const route of routes) {
   const file = path.join(dist, route, 'index.html');
   if (!fs.existsSync(file)) { failures.push(`${route}: not built (${file})`); continue; }
-  const html = fs.readFileSync(file, 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ');
-  for (const [, inner] of html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)) {
-    const text = inner.replace(/<[^>]+>/g, '').trim();
+  const { headings, faq } = read(fs.readFileSync(file, 'utf8'));
+  for (const text of headings) {
     if (!text.endsWith('?')) failures.push(`${route}: <h2> is not a question: "${text}"`);
   }
-  if (!/data-content-block="faq"/.test(html)) failures.push(`${route}: no visible FAQ`);
+  if (!faq) failures.push(`${route}: no visible FAQ`);
 }
 
 if (failures.length) {
