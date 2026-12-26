@@ -14,6 +14,7 @@ import { hasAnswerDate, showDate } from '../../../src/myLetters';
 import { CREDIT_KIT, trackingKitsLine } from '../../../src/offers';
 import { usePrices } from '../../../src/purchases/prices';
 import { askForRatingAfterSave } from '../../../src/askForRating';
+import { haptics } from '../../../src/haptics';
 // Dated-letter detail structure from APP_PLAN screen pattern (h); the person records mailing.
 const due0 = (date: string) => { try { return ` on ${showDate(reminderDate(date))}`; } catch { return ''; } };
 export default function Sent() {
@@ -59,12 +60,13 @@ export default function Sent() {
         ownsKit: async () => !!await loadDeliveredKit(), update: (await savedLetters()).update, reminders: localReminders,
       });
       setLetter(result.letter);
+      haptics.success();
       setMessage(result.reminder === 'scheduled' ? 'Saved as sent. Your reminder is set for the answer date.'
         : result.reminder === 'denied' ? 'Saved as sent without a reminder. Notifications are not allowed; you can enable them in phone settings and save again.'
         : result.reminder === 'past' ? 'Saved as sent. That reminder date has passed, so no notification was set.' : 'Saved as sent.');
       // The one rating ask follows the success, never an error (src/ratingPrompt.ts).
       if (Platform.OS !== 'web') void askForRatingAfterSave();
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not save. Please try again.'); }
+    } catch (error) { haptics.error(); setMessage(error instanceof Error ? error.message : 'Could not save. Please try again.'); }
     finally { setBusy(false); }
   }
   return <Screen route="/letters/sent" label="Mark as sent" title="When did you send it?">

@@ -22,6 +22,7 @@ new Script(`(function(require,module,exports){${js}\n})`).runInThisContext()((id
   if (id === 'react-native') return { ...Object.fromEntries(['Modal', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'View'].map(n => [n, primitive(n)])), StyleSheet: { create: (s: any) => s }, Platform: { OS: 'android' } };
   if (id === 'react-native-safe-area-context') return { SafeAreaView: primitive('SafeAreaView') };
   if (id === './nav') return { useBackKeys: () => {} };
+  if (id === './haptics') return { haptics: { tap: () => {} } };
   if (id.startsWith('./')) return require(resolve('src', id + '.ts'));
   return require(id);
 }, output, output.exports);

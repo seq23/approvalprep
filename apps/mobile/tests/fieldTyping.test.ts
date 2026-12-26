@@ -37,6 +37,7 @@ function mountField() {
     if (id === 'react-native') return { ...Object.fromEntries(['Modal', 'Pressable', 'ScrollView', 'Text', 'View'].map(n => [n, () => null])), TextInput, StyleSheet: { create: (s: any) => s }, Platform: { OS: 'ios' } };
     if (id === 'react-native-safe-area-context') return { SafeAreaView: () => null };
     if (id === './nav') return { useBackKeys: () => {} };
+    if (id === './haptics') return { haptics: { tap: () => {} } };
     if (id.startsWith('./')) return require(resolve('src', id + '.ts'));
     return require(id);
   }, output, output.exports);

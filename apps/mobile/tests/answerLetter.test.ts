@@ -73,6 +73,7 @@ test('answer screen starts unselected, renders all guidance without a checkout f
     if (name === 'expo-router') return { router: {}, useLocalSearchParams: () => ({ id: sent.id }), useFocusEffect: (fn: () => void) => { effect = fn; } };
     if (name === 'react-native') return { Text: 'Text' };
     if (name.endsWith('/ui')) return { Screen: 'Screen', Button: 'Button', Row: 'Row', Sheet: 'Sheet' };
+    if (name.endsWith('/haptics')) return { haptics: { tap: () => {}, success: () => {}, error: () => {} } };
     if (name.endsWith('/theme')) return { type: {} };
     if (name.endsWith('/MailingDateField')) return { MailingDateField: 'Date' };
     if (name.endsWith('/savedLetters')) return { savedLetters: () => new Promise(() => {}) };
@@ -156,6 +157,7 @@ test('a letter that is not on this phone shows no Try again (it could never work
       if (name === 'expo-router') return { router: { replace: (to: string) => { replaced = to; } }, useLocalSearchParams: () => ({ id }), useFocusEffect: (fn: () => void) => { effect = fn; } };
       if (name === 'react-native') return { Text: 'Text' };
       if (name.endsWith('/ui')) return { Screen: 'Screen', Button: 'Button', Row: 'Row', Sheet: 'Sheet' };
+      if (name.endsWith('/haptics')) return { haptics: { tap: () => {}, success: () => {}, error: () => {} } };
       if (name.endsWith('/theme')) return { type: {} };
       if (name.endsWith('/MailingDateField')) return { MailingDateField: 'Date' };
       if (name.endsWith('/savedLetters')) return { savedLetters: async () => ({ get: async (key: string) => key === sent.id ? stored : null }) };

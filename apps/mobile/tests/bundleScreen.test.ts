@@ -30,6 +30,7 @@ test('the bundle Get button and its notice follow the sales switch and the store
       if (name === 'react-native') return { Text: 'Text', Linking: {} };
       if (name.endsWith('/outcome')) return told;
       if (name.endsWith('/ui')) return { Button: 'Button', Row: 'Row', Sheet: 'Sheet', Screen: 'Screen' };
+      if (name.endsWith('/haptics')) return { haptics: { tap: () => {}, success: () => {}, error: () => {} } };
       if (name.endsWith('/theme')) return { type: {} };
       if (name.endsWith('/more')) return { TERMS_URL: 'terms', PRIVACY_URL: 'privacy' };
       if (name.endsWith('/copy')) return { HONEST_LIMIT: 'limit' };

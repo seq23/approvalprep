@@ -31,6 +31,8 @@ export default function Studio() {
   const resumed = params.resumed === '1';
   const [note, setNote] = useState('');
   const [showKit, setShowKit] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [loadError, setLoadError] = useState(false);
   const [message, setMessage] = useState('');
   const write = useRef<ReturnType<typeof draftWriter> | null>(null);
   const revision = useRef(0);
@@ -38,7 +40,7 @@ export default function Studio() {
   // Read again every time this step comes back on show: a later question may have saved since.
   useFocusEffect(useCallback(() => {
     let active = true;
-    setLetter(null); setNote(''); setMessage(''); setShowKit(false);
+    setLetter(null); setNote(''); setMessage(''); setShowKit(false); setLoadError(false);
     if (!situation || !params.id) return;
     (async () => {
       const store = await savedLetters();
@@ -48,9 +50,9 @@ export default function Studio() {
       write.current = draftWriter(store, !!mine);
       setStored(!!mine); setLetter(mine ?? newStudioDraft(params.id!, situation.id));
       setNote(mine ? 'Saved on this phone.' : 'Your answers save on this phone as you type.');
-    })().catch(() => { if (active) setNote('Your draft could not be opened. Go back and try again.'); });
+    })().catch(() => { if (active) setLoadError(true); });
     return () => { active = false; };
-  }, [situation?.id, params.id]));
+  }, [situation?.id, params.id, attempt]));
   function persist(next: SavedLetter) {
     setLetter(next); setNote('Saving…');
     const version = ++revision.current;
@@ -100,6 +102,9 @@ export default function Studio() {
   const enoughToRead = situation?.kind === 'explanation' && step >= 1 && step < situation.fields.length - 1
     && [letter?.answers.name, letter?.answers.happened].every(answer => !!answer?.trim());
   const limit = situation ? <Text style={type.sub}>{isCreditLetter(studioKind(situation.id)) ? HONEST_LIMIT : REQUEST_LINE}</Text> : null;
+  if (situation && loadError) return <Screen route="/letters/studio" label="Free Letter Studio" title="Your draft could not be opened">
+    <Button primary label="Try again" onPress={() => setAttempt(value => value + 1)} />
+  </Screen>;
   return <Screen route="/letters/studio" label="Free Letter Studio" title={!situation ? 'What do you need to write?' : reading ? 'Your first-pass draft' : field!.label}>
     {!situation ? <>
       <Text style={type.body}>A first-pass letter to save as a PDF, print, copy or share. Free every time, with no account. Your answers save on this phone as you type, and the draft is kept in My letters.</Text>

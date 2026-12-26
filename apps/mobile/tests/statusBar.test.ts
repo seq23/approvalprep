@@ -22,6 +22,7 @@ test('the root layout asks for dark status bar icons on every screen', () => {
     '@expo-google-fonts/atkinson-hyperlegible-next': {},
     '@expo-google-fonts/ibm-plex-mono': {},
     '../src/theme': { color: {} },
+    '../src/ErrorScreen': { ErrorScreen: 'ErrorScreen' },
     '../src/askForRating': { noteAppOpened: async () => {} },
   };
   runInNewContext(code, { exports, require: (name: string) => { assert.ok(name in shim, `unexpected import ${name}`); return shim[name]; }, Promise });
