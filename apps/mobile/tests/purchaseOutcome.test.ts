@@ -287,9 +287,11 @@ test('files: a payment the store does not show yet offers the download again, ne
   await s.press(BUY);
   assert.equal(s.message(), outcome.NOT_SHOWN_LINE);
   assert.equal(s.buy(), undefined, 'no buy button after a payment');
+  assert.deepEqual(s.felt, ['error'], 'paid, but no files yet');
   shown = true;
   await s.press('Try the download again');
   assert.equal(world.saved, true);
+  assert.deepEqual(s.felt, ['error', 'success'], 'the files are on the phone');
 });
 
 
