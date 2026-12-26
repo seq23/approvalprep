@@ -1,6 +1,9 @@
 {
   "sites": { "shop": "https://approvalprep.com" },
   "buy_paths": ["/pricing/", "/letter-writing-studio/"],
+  "scroll_skip": [
+    { "page": "/letter-writing-studio", "reason": "Scrolled on every pull request by journeys-kits.json, which also reaches this page" }
+  ],
   "journeys": [
     {
       "id": "served-with-a-debt-lawsuit",
@@ -20,26 +23,6 @@
       ]
     },
     {
-      "id": "landlord-letter-free-pdf",
-      "site": "shop",
-      "who": "A renter in Memphis at 9 pm on her phone who needs a letter to her landlord, makes it, and taps for the free PDF",
-      "must": true,
-      "steps": [
-        { "go": "/letter-writing-studio/" },
-        { "select": { "Situation": "Rental application" } },
-        { "fill": { "Your full name": "TEST Renter" } },
-        { "fill": { "Who is the letter for?": "TEST Leasing Office" } },
-        { "fill": { "What should the landlord know?": "TEST. My income changed for two months in 2025 and then went back to normal." } },
-        { "tap": "button=Write my letter" },
-        { "see": "not a law firm" },
-        { "tap": "button=Save as PDF" },
-        { "see": "Saved as a PDF in your downloads" },
-        { "see": "Rental Application Kit — $29" },
-        { "tap": "See the Rental Application Kit — $29" },
-        { "see": "Buy Rental Application Kit" }
-      ]
-    },
-    {
       "id": "employment-starter-letter-form",
       "site": "shop",
       "who": "A new hire on her phone who needs an employment verification letter for an apartment and asks for the free starter",
@@ -48,18 +31,6 @@
         { "go": "/employment-verification-letter/" },
         { "fill": { "Email address": "test@example.com" } },
         { "stop_before": "Email me the free letter" }
-      ]
-    },
-    {
-      "id": "credit-saint-price-check",
-      "site": "shop",
-      "who": "A car buyer on his phone comparing a credit repair company's monthly price with writing the letter himself",
-      "must": true,
-      "steps": [
-        { "go": "/credit-saint-promo-code/" },
-        { "see": "Credit Saint" },
-        { "go": "/pricing/" },
-        { "see": "$19" }
       ]
     }
   ]

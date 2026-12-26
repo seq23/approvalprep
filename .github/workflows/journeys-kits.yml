@@ -1,0 +1,21 @@
+name: journeys-kits
+
+# The second half of the customer walk (see journeys.yml): the letter studio, pricing and price-check paths.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  journeys-kits:
+    uses: seq23/seq-bin/.github/workflows/journeys.yml@v1
+    with:
+      config: journeys-kits.json
+      server_command: npm ci && npm run build && npx wrangler pages dev dist --port 8787
+      server_url: http://localhost:8787
+      base: shop=http://localhost:8787
+      dead_ends: false
+      strict: false
