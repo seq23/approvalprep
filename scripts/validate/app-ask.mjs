@@ -20,6 +20,18 @@ export function checkPage(html, route, excluded) {
     if (count(`data-app-ask="${place}"`) !== 1) failures.push(`${route}: ${count(`data-app-ask="${place}"`)} ${place} asks, expected 1`);
     if (!html.includes(`href="${playHref(place).replace(/&/g, "&amp;")}"`)) failures.push(`${route}: the ${place} ask has no tagged Google Play link`);
   }
+  for (const place of ["top", "end"]) {
+    const start = html.indexOf(`data-app-ask="${place}"`);
+    const end = html.indexOf(`data-app-ask-store="${place}"`, start);
+    if (start < 0 || end < 0) continue;
+    const links = html.slice(start, end).matchAll(/<a\b[^>]*\shref="(\/(?:letter-writing-studio|pricing)\/?(?:\?[^"#]*)?(?:#[^"]*)?|(?:\?[^"#]*)?#kits)"/g);
+    for (const [, href] of links) {
+      const url = new URL(href.replace(/&amp;/g, "&"), `https://approvalprep.com${route}`);
+      if (url.searchParams.get("utm_campaign") !== `ask-${place}`) {
+        failures.push(`${route}: the ${place} ask has an untagged or incorrectly tagged web link (${href})`);
+      }
+    }
+  }
   if (html.includes("{price:")) failures.push(`${route}: an unfilled price token`);
   if (/apps\.apple\.com/.test(html)) failures.push(`${route}: links the App Store, where the app is not listed`);
   const main = html.slice(Math.max(html.search(/<main\b/), 0), html.lastIndexOf("</main>"));

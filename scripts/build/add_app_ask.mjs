@@ -38,7 +38,20 @@ const lineTag = (line, place) => `<p class="app-ask-line" data-app-ask="${place}
 const appButton = (place) => `<a class="button secondary secondary-button" data-app-ask-store="${place}" href="${escapeHtml(playHref(place))}" rel="noopener">Get the Android app</a>`;
 const termsTag = `<p class="fine app-ask-terms">${escapeHtml(TERMS)}</p>`;
 const webButtons = `<a class="button primary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a><a class="button secondary secondary-button" href="/pricing/">See the kits and prices</a>`;
-const block = (line, place, extra = "") => `<div class="app-ask${extra}">${lineTag(line, place)}<div class="hero-actions">${webButtons}${appButton(place)}</div>${termsTag}</div>`;
+// Keep each CTA's destination, including the pricing page's same-page kits anchor.
+function tagWebButtons(html, place) {
+  return html.replace(/(<a\b[^>]*\shref=")(\/(?:letter-writing-studio|pricing)\/?(?:\?[^"#]*)?(?:#[^"]*)?|#kits)"/g,
+    (_, opening, href) => {
+      const [destination, fragment] = href.split(/#(.*)/s);
+      const queryStart = destination.indexOf("?");
+      const pathname = queryStart < 0 ? destination : destination.slice(0, queryStart);
+      const query = new URLSearchParams(queryStart < 0 ? "" : destination.slice(queryStart + 1).replace(/&amp;/g, "&"));
+      query.set("utm_campaign", `ask-${place}`);
+      return `${opening}${pathname}?${escapeHtml(query.toString())}${fragment === undefined ? "" : `#${fragment}`}"`;
+    });
+}
+
+const block = (line, place, extra = "") => `<div class="app-ask${extra}">${lineTag(line, place)}<div class="hero-actions">${tagWebButtons(webButtons, place)}${appButton(place)}</div>${termsTag}</div>`;
 
 /** Puts the line above an existing button row, the app inside it and the terms under it. */
 function joinRow(body, match, line, place) {
@@ -46,7 +59,7 @@ function joinRow(body, match, line, place) {
   // Beside the last button, so a note inside the row stays under all of them.
   const link = whole.lastIndexOf("</a>");
   const close = link < 0 ? whole.lastIndexOf("</") : link + "</a>".length;
-  const joined = `${lineTag(line, place)}${whole.slice(0, close)}${appButton(place)}${whole.slice(close)}${termsTag}`;
+  const joined = `${lineTag(line, place)}${tagWebButtons(whole.slice(0, close), place)}${appButton(place)}${whole.slice(close)}${termsTag}`;
   return body.slice(0, match.index) + joined + body.slice(match.index + whole.length);
 }
 
@@ -84,7 +97,7 @@ function addTop(body, line) {
 function addEnd(body, line) {
   const engine = body.match(ENGINE_ROW);
   if (engine) {
-    const html = `${lineTag(line, "end")}<div class="hero-actions site-action">${engine[1]}${appButton("end")}</div>${termsTag}`;
+    const html = `${lineTag(line, "end")}<div class="hero-actions site-action">${tagWebButtons(engine[1], "end")}${appButton("end")}</div>${termsTag}`;
     return body.slice(0, engine.index) + html + body.slice(engine.index + engine[0].length);
   }
   const topAt = body.indexOf('data-app-ask-store="top"');
