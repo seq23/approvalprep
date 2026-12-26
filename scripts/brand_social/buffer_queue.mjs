@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 // Hands this week's brand social posts to the brand's Buffer (api.buffer.com GraphQL), within
 // the free plan: the organisation holds at most `limits.scheduledPosts` (10) scheduled posts
 // in all, and this job keeps at most plan.per_channel_queue_max (3) waiting per channel. Posts
@@ -139,4 +140,10 @@ export function planWeek({ plan, carousels, video, ledger, week, state, roomInQu
     picks[platform] = list;
   }
   return picks;
+}
+
+// Media still deploying on the first pass: nothing was queued, so there are no receipts to send and the
+// workflow skips that step (21 Dec 2026: the hold passed, then the receipts step failed the run).
+export function noteHold(e, file = process.env.GITHUB_OUTPUT) {
+  if (e.code === 'BRAND_SOCIAL_MEDIA_NOT_LIVE' && e.exitCode === 0 && file) fs.appendFileSync(file, 'held=1\n');
 }

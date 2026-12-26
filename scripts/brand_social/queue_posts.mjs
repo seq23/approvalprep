@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NamedStop, TOKEN_ENV, bufferClient, createPost, forgetVanished, planWeek, postInput, readState, waitLive } from './buffer_queue.mjs';
+import { NamedStop, TOKEN_ENV, bufferClient, createPost, forgetVanished, noteHold, planWeek, postInput, readState, waitLive } from './buffer_queue.mjs';
 import { SITE, hashtagsFresh, postText, roomInQueue, weekIndex } from './posts.mjs';
 import { allCarousels, loadHashtags, loadPlan, render, weekVideo } from './render_posts.mjs';
 
@@ -96,7 +96,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const mode = process.argv[2];
   if (!['--render', '--queue'].includes(mode)) { console.error('usage: queue_posts.mjs --render | --queue'); process.exit(2); }
   main(mode, process.env.BRAND_SOCIAL_NOW ? Date.parse(process.env.BRAND_SOCIAL_NOW) : Date.now()).catch((e) => {
-    if (e instanceof NamedStop) { console.error(`NAMED STOP: ${e.message}`); process.exit(e.exitCode); }
+    if (e instanceof NamedStop) {
+      console.error(`NAMED STOP: ${e.message}`);
+      noteHold(e);
+      process.exit(e.exitCode);
+    }
     throw e;
   });
 }
