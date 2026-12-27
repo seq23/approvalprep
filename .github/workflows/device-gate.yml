@@ -1,6 +1,6 @@
 # THE DEVICE GATE (docs/device-gate.md, apps/mobile/scripts/device-gate/checks.ts): ApprovalPrep's real
 # iPhone app, built in Release for the iOS Simulator from this commit, walked via seq23/device-gate v1.2.0
-# on free GitHub macOS runners. When the app changes (PR or merge to main, paths below), by hand before each store build, and on device-gate/mutate** branches.
+# on free GitHub macOS runners. After a merge to main that changes the app (paths below; never on a PR), by hand before each store build, and on device-gate/mutate** branches.
 name: Device gate (Simulator)
 on:
   workflow_dispatch:
@@ -14,27 +14,10 @@ on:
         description: 'Mutation proof: a patch name in apps/mobile/scripts/device-gate/mutations/, all, or none (the real gate)'
         default: none
         type: string
-  # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
-  # a pull request or a merge to main that touches the app or this gate, a push to device-gate/mutate*, or by
-  # hand before each store build. paths = build-paths below + the gate's own folder + this file.
-  pull_request:
-    paths:
-      - 'apps/mobile/app/**'
-      - 'apps/mobile/src/**'
-      - 'apps/mobile/assets/**'
-      - 'apps/mobile/package-lock.json'
-      - 'apps/mobile/package.json'
-      - 'apps/mobile/app.config.ts'
-      - 'apps/mobile/metro.config.js'
-      - 'apps/mobile/tsconfig.json'
-      - 'apps/mobile/scripts/release-gate.mjs'
-      - 'apps/mobile/store/events/in-app-events.json'
-      - 'data/products/products.json'
-      - 'data/products/seed_product_registry.json'
-      - 'src/lib/**'
-      - 'src/data/**'
-      - 'apps/mobile/scripts/device-gate/**'
-      - '.github/workflows/device-gate.yml'
+  # Runs after merge, never on a pull request (checklist h5: the merge gate stays under five minutes, this walk takes
+  # about 45) and never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code): a merge to main that
+  # touches the app or this gate, a push to device-gate/mutate*, or by hand before each store build.
+  # paths = build-paths below + the gate's own folder + this file.
   push:
     branches: [main, 'device-gate/mutate**']
     paths:

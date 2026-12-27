@@ -1,8 +1,9 @@
 // The device gate (.github/workflows/device-gate.yml) runs when the app changes, never on a timer (her ruling 10 Dec
 // 2026). "The app" is every file that ends up in the build, read here from the app's own imports as TypeScript resolves
 // them (tsconfig paths, .ios/.native files, JSON), plus every relative require() (images, fonts) and every local file
-// app.config.ts names (the release gate, icons). Each must sit under the gate's build-paths, and both
-// triggers must list every build path, or a change to it ships without the Simulator ever opening it.
+// app.config.ts names (the release gate, icons). Each must sit under the gate's build-paths, and the push
+// trigger must list every build path, or a change to it ships without the Simulator ever opening it. The walk runs
+// after merge, never on a pull request: it takes about 45 minutes and the merge gate stays under five.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -50,18 +51,13 @@ test('every file the app build reads is under the device gate\'s build-paths', (
   assert.deepEqual(files.filter(f => !under(f, BUILD_PATHS)), [], 'bundled files outside build-paths');
 });
 
-test('the device gate runs on app changes, never on a timer: both triggers list every build path', () => {
+test('the device gate runs after merge on app changes, never on a pull request or a timer', () => {
   const on = WF.slice(WF.indexOf('\non:'), WF.search(/\n(permissions|concurrency|jobs):/));
   assert.doesNotMatch(on, /^\s*schedule:/m, 'no daily run of unchanged code');
-  const pathsOf = (trigger: string) => {
-    const block = on.split(new RegExp(`^  ${trigger}:\\n`, 'm'))[1]?.split(/^  \S/m)[0] ?? '';
-    return { block, paths: [...block.matchAll(/^\s+- '([^']+)'/gm)].map(m => m[1]!) };
-  };
-  const covers = (paths: string[], p: string) => paths.includes(p) || paths.includes(`${p}/**`);
-  for (const trigger of ['pull_request', 'push']) {
-    const { paths } = pathsOf(trigger);
-    for (const p of [...BUILD_PATHS, 'apps/mobile/scripts/device-gate', '.github/workflows/device-gate.yml'])
-      assert.ok(covers(paths, p), `${trigger} paths miss ${p}`);
-  }
-  assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
+  assert.doesNotMatch(on, /^\s*pull_request(_target)?:/m, 'the long walk never holds a pull request');
+  const block = on.split(/^  push:\n/m)[1]?.split(/^  \S/m)[0] ?? '';
+  const paths = [...block.matchAll(/^\s+- '([^']+)'/gm)].map(m => m[1]!);
+  for (const p of [...BUILD_PATHS, 'apps/mobile/scripts/device-gate', '.github/workflows/device-gate.yml'])
+    assert.ok(paths.includes(p) || paths.includes(`${p}/**`), `push paths miss ${p}`);
+  assert.match(block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
 });

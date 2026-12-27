@@ -1,12 +1,12 @@
 {
   "schemaVersion": "4.4.0",
-  "generatedAt": "2026-12-26T08:32:57.986Z",
+  "generatedAt": "2026-12-27T08:00:41.781Z",
   "status": "COMPLETE_FIXTURE_TRACE",
   "workflowCount": 35,
   "manualReadyCount": 35,
   "scheduledCount": 21,
   "pushTriggeredCount": 6,
-  "pullRequestTriggeredCount": 8,
+  "pullRequestTriggeredCount": 7,
   "mainWriterCount": 18,
   "fauxScenarioCount": 264,
   "allManualReady": true,
@@ -316,6 +316,7 @@
         "validate:prompt-guardrails",
         "validate:public-reports",
         "validate:publication-freeze",
+        "validate:question-headings",
         "validate:repurposing",
         "validate:required-disclosures",
         "validate:resend-download-email",
@@ -551,7 +552,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "687c1b92b98630cb"
+      "traceId": "82b700b64eba686c"
     },
     {
       "workflow": "citation-os-daily.yml",
@@ -657,6 +658,7 @@
         "validate:prompt-guardrails",
         "validate:public-reports",
         "validate:publication-freeze",
+        "validate:question-headings",
         "validate:repurposing",
         "validate:required-disclosures",
         "validate:resend-download-email",
@@ -871,6 +873,7 @@
         "validate:prompt-guardrails",
         "validate:public-reports",
         "validate:publication-freeze",
+        "validate:question-headings",
         "validate:repurposing",
         "validate:required-disclosures",
         "validate:resend-download-email",
@@ -1208,7 +1211,7 @@
       "manualReady": true,
       "scheduled": false,
       "pushTriggered": true,
-      "pullRequestTriggered": true,
+      "pullRequestTriggered": false,
       "hasCheckout": false,
       "hasNodeSetup": false,
       "nodeVersionOk": true,
@@ -1261,7 +1264,7 @@
         }
       ],
       "proofBoundary": "This fixture trace resolves direct and transitive npm scripts, Citation OS package sequences, and validate:all registry members so dependency-backed runtime requirements cannot hide behind wrapper scripts. It also proves workflow shape, secret references, serialized main-writer controls, and manual readiness. It does not prove provider credentials or deployed runtime.",
-      "traceId": "6914376484694799"
+      "traceId": "6debdf8b62fe0449"
     },
     {
       "workflow": "email-nurture.yml",
@@ -1761,6 +1764,7 @@
         "validate:prompt-guardrails",
         "validate:public-reports",
         "validate:publication-freeze",
+        "validate:question-headings",
         "validate:repurposing",
         "validate:required-disclosures",
         "validate:resend-download-email",
@@ -3075,6 +3079,7 @@
         "validate:prompt-guardrails",
         "validate:public-reports",
         "validate:publication-freeze",
+        "validate:question-headings",
         "validate:repurposing",
         "validate:required-disclosures",
         "validate:resend-download-email",
