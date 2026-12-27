@@ -1,16 +1,25 @@
 #!/usr/bin/env node
-// Page shape (Search Readiness b3/b5): on the guide pages, /resources and the letter checker every
-// <h2> in the built page is a question, so a shared component cannot bring a statement or empty
-// heading back, and each of those pages shows its FAQ.
+// Page shape (Search Readiness b3/b5): on the guide pages, the "<rival> promo code" pages, /resources
+// and the letter checker every <h2> in the built page is a question, so a shared component cannot
+// bring a statement or empty heading back, and each of those pages shows its FAQ. Every guide FAQ
+// answer is at least 40 words (b5's floor; a longer answer that carries a legal warning stays).
 import fs from 'node:fs';
 import path from 'node:path';
 import { Parser } from 'htmlparser2';
 
 const root = process.cwd();
 const dist = path.join(root, process.env.PAGES_OUT_DIR || 'dist');
-const guides = JSON.parse(fs.readFileSync(path.join(root, 'data/content/demand_coverage_pages.json'), 'utf8')).pages.map((p) => p.path);
-const routes = [...guides, '/resources', '/dispute-letter-checker'];
+const readPages = (file) => JSON.parse(fs.readFileSync(path.join(root, 'data/content', file), 'utf8')).pages;
+const guides = readPages('demand_coverage_pages.json');
+const routes = [...[...guides, ...readPages('rival_promo_pages.json')].map((p) => p.path), '/resources', '/dispute-letter-checker'];
 const failures = [];
+
+for (const page of guides) {
+  for (const { question, answer } of page.faq) {
+    const count = answer.split(/\s+/).filter(Boolean).length;
+    if (count < 40) failures.push(`${page.path}: FAQ answer is ${count} words, under 40: "${question}"`);
+  }
+}
 
 // The text of every <h2>, and whether the page shows a FAQ block.
 function read(html) {
