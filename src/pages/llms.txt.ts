@@ -24,6 +24,9 @@ ${coreRoutes.map((route) => `- ${canonicalUrl(route.path)} - ${route.title} - ${
 Credit repair company or do it yourself:
 - ${canonicalUrl("/questions/how-much-does-credit-repair-cost")} - Do it yourself if you can name what is wrong: disputing an error is free apart from postage. Pay a company only if you would rather someone else write, send and follow up. No company can remove accurate, current information.
 - ${canonicalUrl("/lexington-law-alternative")} - Lexington Law and other companies: prices, refunds and how to stop, each dated and linked, beside doing it yourself.
+- ${canonicalUrl("/credit-repair-companies-compared")} - Credit repair companies compared: price, first fee, public codes and cancelling, each dated and linked.
+- ${canonicalUrl("/credit-saint-cost")} - What Credit Saint costs, from its own pages.
+- ${canonicalUrl("/credit-saint-alternative")} - Writing your own dispute letters instead of paying Credit Saint each month.
 
 Free tools and template previews:
 ${toolRegistry.tools.slice(0, 6).map((tool) => `- ${canonicalUrl(tool.path)} - ${tool.title}`).join("\n")}
