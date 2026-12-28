@@ -1,116 +1,132 @@
 ---
-// "<rival> promo code" pages (panel 19 Dec 2026, her Legal call "yes on legal call").
-// The searcher is about to pay a monthly fee and hopes to pay less. The first screen sells our
-// offer with ONE quantified reason (their monthly fee vs free letters or one payment), then one
-// small visible line: we don't sell the rival's codes, we are not affiliated, not a credit repair
-// company. Rival prices are quoted only as dated from the rival's own page (data/content/
-// rival_promo_pages.json, re-read monthly; scripts/validate/rival-promo-pages.mjs fails a date older
-// than 60 days). No code is shown, no Coupon schema, no outcome promise (risk R-ADV-13, R-REPO-06).
+// The rival pages: "<rival> promo code" (panel 19 Dec 2026, her Legal call "yes on legal call") and
+// the shared comparison, cost and alternative pages (panel 28 Dec 2026). One layout, but every page
+// stands on its own rival's facts from data/content/rival_promo_pages.json, so no two are copies.
+// Order: the dated answer, one small not-affiliated line, the button; the comparison table with our
+// price in its heading and a button under it; then the page's own sections and questions.
+// Rival prices are quoted only as dated from a listed source (re-read monthly;
+// scripts/validate/rival-promo-pages.mjs fails a date older than 60 days). A code is shown only when
+// the rival publishes it, with its source. No Coupon schema, no outcome promise (R-ADV-13, R-REPO-06).
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CreditStarterSignup from "./CreditStarterSignup.astro";
 import FAQBlock from "./FAQBlock.astro";
 import TrustAndBoundaryBand from "./TrustAndBoundaryBand.astro";
 import { breadcrumbSchema, canonicalUrl, faqSchema, internalHref, productSchema } from "../lib/schema";
 import { kitPriceOf, productForSku } from "../data/content";
+import { fill, kitContents } from "../lib/rivalPage.mjs";
+import { APP_KIT_PRICE as appKit, fillAppPrice } from "../lib/appPrice.mjs";
+import { fillPrices } from "../lib/kitPrice.mjs";
+import { askBlock, playHref } from "../../scripts/build/add_app_ask.mjs";
 import demand from "../../data/content/demand_coverage_pages.json";
-const { page } = Astro.props;
+import products from "../../data/products/products.json";
+import seed from "../../data/products/seed_product_registry.json";
+import asks from "../../data/content/app_ask.json";
+
 const SKU = "credit-letter-kit";
 const kit = kitPriceOf(SKU);
 const product = productForSku(SKU);
+const page = fill(Astro.props.page, { kit, appKit, kitContents: kitContents(products.products || products) });
 const rival = page.rival;
-// ONE quantified, provable reason in the H1. Lexington Law's own price was not readable on
-// 19 Dec 2026, so its H1 quotes no Lexington figure.
-const h1 = page.lowestMonthly
-  ? `${rival} costs ${page.lowestMonthly}+/month. Dispute it yourself: free letters, or ${kit} once.`
-  : `Skip the monthly fee: dispute it yourself. Free letters, or ${kit} once.`;
 const canonical = canonicalUrl(page.path);
-const title = page.title.replace("{ourPrice}", kit);
+const table = page.table;
+const sources = page.sources.map((source) => ({ ...source, href: source.url.startsWith("/") ? internalHref(source.url) : source.url }));
+const askLines = fillAppPrice(fillPrices(asks, seed.products));
+const askLine = askLines.lines[page.path] || askLines.default;
 // Lexington Law: the CFPB facts come from the live /lexington-law-alternative/ page's own record,
-// so the two pages cannot drift apart.
+// so the two pages cannot drift apart. They sit below the table, never beside a button.
 const record = page.factsFromPage ? demand.pages.find((p) => p.path === page.factsFromPage) : null;
-const cfpb = record ? record.sources.find((s) => /consumerfinance\.gov/.test(s.url)) : null;
-const faq = [
-  { question: `Is there a promo code for ${rival}?`, answer: `ApprovalPrep does not sell or hand out ${rival} codes and has no tie to that company. ${rival} sets its own prices and offers, so check that website before you pay. If cost is the worry, you can write a dispute letter yourself, free, in the Letter Studio.` },
-  { question: "Can you dispute a credit report error yourself?", answer: "Yes. Get your free reports at AnnualCreditReport.com, mark only the lines that are wrong, and send the bureau a written dispute with copies of your proof. The bureau must investigate free of charge under 15 U.S.C. 1681i. Accurate, current information can lawfully stay on your report." },
-  { question: "What is free here, and what costs money?", answer: `Drafting a dispute letter in the Letter Studio is free and needs no account. The Credit Letter Kit is the paid, downloadable set of letters for later steps: ${kit}, paid once, with no subscription. You write and send every letter yourself, and ApprovalPrep does not contact bureaus or creditors for you.` },
-];
+const cfpb = record?.sources?.find((source) => source.url.includes("consumerfinance.gov"));
+const href = (value) => (value.startsWith("/") ? internalHref(value) : value);
+const external = (value) => /^https?:/.test(value);
 const schema = [
   breadcrumbSchema(page.path),
-  faqSchema(faq),
+  faqSchema(page.faq),
   ...(product ? [productSchema({ product: { sku: SKU, name: product.name, priceLabel: product.priceLabel, image: product.image }, description: product.customer_situation || page.metaDescription, url: canonicalUrl("/pricing") })] : [])
 ];
 ---
-<BaseLayout title={title} exactTitle description={page.metaDescription} canonical={canonical} schema={schema}>
+<BaseLayout title={page.title} exactTitle description={page.metaDescription} canonical={canonical} schema={schema}>
   <section class="hero shell promo-hero">
     <p class="eyebrow">{page.eyebrow}</p>
-    <h1>{h1}</h1>
-    {page.underH1 && <p data-under-h1><strong>{page.underH1}</strong></p>}
-    <p class="lead promo-first-line">The credit bureau must investigate an error free of charge. Draft your letter free in the Letter Studio, no account. One kit covers every letter: {kit} once.</p>
+    <h1>{page.h1}</h1>
+    <p class="lead promo-first-line">{page.answer.text}{page.answer.link && <> <a href={page.answer.link.href}>{page.answer.link.label}</a>.</>}</p>
+    <p class="fine promo-small-line" data-promo-small-line>{page.smallLine}</p>
     <div class="hero-actions">
       <a class="button primary-button" href={internalHref("/letter-writing-studio/")}>Draft free in the Letter Studio</a>
-      <a class="promo-textlink" href={internalHref("/credit-letter-kit/")}>{`Get the Credit Letter Kit — ${kit} ›`}</a>
+      <a class="promo-textlink" href={internalHref("/credit-letter-kit/")}>{`Get the Credit Letter Kit, ${kit} once ›`}</a>
+      <a class="promo-textlink" data-hero-app href={playHref("hero")} rel="noopener">{`Get the Android app (kit ${appKit} there) ›`}</a>
     </div>
-    <p class="fine promo-small-line" data-promo-small-line>We don't sell {rival} codes. ApprovalPrep is not affiliated with {rival} and is not a credit repair company.</p>
   </section>
 
-  {page.plans.length > 0 && (
-    <section class="band" id="what-it-charges"><div class="shell">
-      <p class="eyebrow">Dated, from its own site</p>
-      <h2>{page.plansHeading}</h2>
-      <ul class="promo-plans">
-        {page.plans.map((plan) => <li><strong>{plan.name}</strong><span>{plan.price}{plan.extra ? `, ${plan.extra}` : ""}</span></li>)}
-      </ul>
-      <p class="fine" data-rival-read>Read on {page.readDate} from <a href={page.sourceUrl} rel="nofollow noopener" target="_blank">{page.sourceLabel}</a>. {page.plansNote} Prices change: check the company's own page before you decide.</p>
+  <section class="band ap-compare" id="compare"><div class="shell">
+    <h2>{table.heading}</h2>
+    <div class="table-wrap">
+      <table class="comparison-table ap-labelled">
+        <thead><tr>{table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr>
+              <th scope="row">{row[0]}</th>
+              {row.slice(1).map((cell, index) => {
+                const last = index + 2 === table.columns.length;
+                const at = last ? sources.findIndex((source) => source.label === (table.sourceFor?.[cell] ?? table.sourceFor?.[row[0]])) : -1;
+                const to = at >= 0 ? `#source-${at}` : last && cell === "Pages listed below" ? "#sources-read" : null;
+                return <td data-label={table.columns[index + 1]}>{to ? <a href={to}>{/\d{4}/.test(cell) ? cell : `${cell}, ${page.readDate}`}</a> : cell}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <Fragment set:html={askBlock(askLine, "top")} />
+    <p class="fine" id="sources-read" data-rival-read>{page.sourcesIntro} Read {page.readDate}: {sources.map((source, index) => (
+      <>{index > 0 && ", "}{source.link === false ? <span id={`source-${index}`} data-source="named-not-linked">{source.label}</span> : <a id={`source-${index}`} href={source.href} rel={external(source.href) ? "nofollow noopener" : undefined} target={external(source.href) ? "_blank" : undefined}>{source.label}</a>}</>
+    ))}.</p>
+  </div></section>
+
+  {page.sections.map((section) => (
+    <section class="band" id={section.id}><div class="shell">
+      {section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}
+      <h2>{section.heading}</h2>
+      {(section.paragraphs || []).map((paragraph) => <p>{paragraph}</p>)}
+      {section.list && <ul class="compact-list">{section.list.map((item) => <li>{item}</li>)}</ul>}
+      {section.links && <p>{section.links.map((link, index) => <>{index > 0 && " · "}<a href={href(link.href)} rel={external(link.href) ? "nofollow noopener" : undefined} target={external(link.href) ? "_blank" : undefined}>{link.label}</a></>)}</p>}
     </div></section>
-  )}
+  ))}
 
   {record && (
     <section class="band" id="the-public-record"><div class="shell">
       <p class="eyebrow">{record.definitionLabel}</p>
-      <h2>What does the public record say about Lexington Law?</h2>
+      <h2>What does the public record say about {rival}?</h2>
       <p>{record.definition}</p>
-      <p class="fine" data-rival-read>{record.definitionDetail} <a href={cfpb.url} rel="nofollow noopener" target="_blank">{cfpb.label}</a>. These are the facts as that page states them, with its date; we add no opinion. The same facts, with more sources, are on <a href={internalHref("/lexington-law-alternative/")}>our Lexington Law page</a>.</p>
+      <p class="fine" data-cfpb-read>{record.definitionDetail} <a href={cfpb.url} rel="nofollow noopener" target="_blank">{cfpb.label}</a>. These are the facts as that page states them, with its date; we add no opinion.</p>
     </div></section>
   )}
 
   <section class="band" id="do-it-yourself"><div class="shell">
-    <p class="eyebrow">What you can do yourself for $0</p>
-    <h2>Do you have the same right to dispute an error?</h2>
-    <ol class="steps-list">
-      <li>Get your three free reports at <a href="https://www.annualcreditreport.com/" rel="nofollow noopener" target="_blank">AnnualCreditReport.com</a>.</li>
-      <li>Mark each line that is wrong. Leave accurate lines alone.</li>
-      <li>Draft the dispute letter free in the <a href={internalHref("/letter-writing-studio/")}>Letter Studio</a>. It prints the bureau's address.</li>
-      <li>Mail it with copies of your proof, and keep the receipt. You write and send every letter yourself.</li>
-    </ol>
-    <p>The bureau must investigate a dispute free of charge (<a href="https://www.law.cornell.edu/uscode/text/15/1681i" rel="noopener" target="_blank">15 U.S.C. 1681i</a>). Accurate, current information can lawfully stay on your report, whoever writes the letter.</p>
-    <p>The Credit Letter Kit is the paid, downloadable set of letters for later steps: {kit}, paid once, no subscription, nothing to cancel.</p>
-    <div class="hero-actions">
-      <a class="button primary-button" href={internalHref("/letter-writing-studio/")}>Draft free in the Letter Studio</a>
-      <a class="promo-textlink" href={internalHref("/credit-letter-kit/")}>{`Get the Credit Letter Kit — ${kit} ›`}</a>
-    </div>
+    <h2>Can you dispute an error yourself?</h2>
+    <p>Yes, and the bureau has to investigate without charging you (<a href="https://www.law.cornell.edu/uscode/text/15/1681i" rel="noopener" target="_blank">15 U.S.C. 1681i</a>). <a href={internalHref("/letter-writing-studio/")}>Draft that letter free</a>, or <a href={internalHref("/#free-credit-starter")}>get the free one-page checklist</a>.</p>
   </div></section>
 
-  <section class="band"><div class="shell"><FAQBlock title={`What do people ask before paying ${rival}?`} faq={faq} /></div></section>
-
-  <CreditStarterSignup />
+  <section class="band"><div class="shell"><FAQBlock title={page.faqTitle} faq={page.faq} /></div></section>
 
   <section class="band"><div class="shell">
     <p class="eyebrow">Read more</p>
     <ul class="compact-list">
+      {page.related.map((item) => <li><a href={internalHref(item.href)}>{item.label}</a></li>)}
       <li><a href={internalHref("/questions/how-much-does-credit-repair-cost/")}>What credit repair costs</a></li>
       <li><a href={internalHref("/not-a-credit-repair-company/")}>Why ApprovalPrep is not a credit repair company</a></li>
-      {page.related.map((path) => <li><a href={internalHref(`${path}/`)}>Lexington Law: the dated facts and the free alternative</a></li>)}
     </ul>
-    <p class="notice"><strong>Self-service boundary.</strong> Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. ApprovalPrep is not a credit repair company and is not affiliated with {rival}.</p>
+  </div></section>
+
+  <Fragment set:html={askBlock(askLine, "end", " app-ask-end shell")} />
+
+  <section class="band"><div class="shell">
+    <p class="notice"><strong>Self-service boundary.</strong> Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you. ApprovalPrep is not a credit repair company and is not affiliated with {rival || "any company named here"}.</p>
   </div></section>
   <TrustAndBoundaryBand />
   <style>
     .promo-hero .hero-actions { align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; }
     .promo-textlink { font-weight: 700; }
     .promo-small-line { margin-top: .9rem; max-width: 46rem; }
-    .promo-plans { list-style: none; padding: 0; display: grid; gap: .6rem; }
-    .promo-plans li { display: grid; gap: .15rem; padding: .85rem 1rem; border: 1px solid rgba(0,0,0,.12); border-radius: .75rem; }
-    .steps-list { display: grid; gap: .8rem; padding: 0; list-style: none; }
-    .steps-list li { padding: 1rem; border: 1px solid rgba(0,0,0,.12); border-radius: .75rem; }
+    .ap-compare [data-rival-read] { margin-top: 1rem; }
   </style>
 </BaseLayout>

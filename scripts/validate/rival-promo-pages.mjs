@@ -1,19 +1,24 @@
 #!/usr/bin/env node
-// "<rival> promo code" pages (panel 19 Dec 2026, her Legal call). Reads the BUILT pages in dist/ and the
-// data in data/content/rival_promo_pages.json, and pins what the panel settled:
-//   quantified H1 · the small "we don't sell <rival> codes / not affiliated / not a credit repair company"
-//   line inside the first screen · every rival fact dated and linked to its own page, read within 60 days ·
-//   no Coupon schema and no code text · no scam/fraud wording beside a rival name · no R-ADV-13 outcome words ·
-//   every price of ours equal to kitPriceOf · the pages in the sitemap and llms-full.txt · the cost-page section
-//   and the home page's repaired Credit Saint rows.
+// The rival pages: "<rival> promo code" (panel 19 Dec 2026, her Legal call) and the compared, cost and
+// alternative pages (panel 28 Dec 2026). Reads the BUILT pages in dist/ and the data in
+// data/content/rival_promo_pages.json, and pins what the panels settled:
+//   title and H1 from the data · the small "not affiliated / not a credit repair company" line inside the
+//   first screen · our button right under the first table · every rival fact dated and linked, read within
+//   60 days · money only ours, a dated source's, or checked arithmetic on it · no Coupon schema · a code only
+//   when the rival publishes it, with its source and read date · a guarantee only the rival's own, sourced ·
+//   no scam/fraud wording beside a rival name · no R-ADV-13 outcome words · no two pages sharing a third of
+//   their sentences · the pages in the sitemap and llms-full.txt · the cost-page section · the home rows.
 // The run also feeds each check a page broken exactly its way and fails unless the check goes red, so a check
 // that sees nothing cannot pass (rule-zero-shapes).
 import fs from "node:fs";
 import { fail, requireBuildOutput } from "./_common.mjs";
+import { APP_KIT_PRICE } from "../../src/lib/appPrice.mjs";
 import { priceLabelFromCents } from "../../src/lib/kitPrice.mjs";
+import { fill, kitContents } from "../../src/lib/rivalPage.mjs";
 import { ageInDays, isFresh, MAX_AGE_DAYS, QUOTED_PAGE, WARN_AHEAD_DAYS } from "../../src/components/quotedCompany.mjs";
 
 const FIRST_SCREEN_CHARS = 700; // text between the end of the H1 and the small line (about one phone screen)
+const TWIN_LIMIT = 100 / 3; // the brief's line: under a third of one page's sentences on another
 
 // &amp; is decoded last so "&amp;quot;" stays "&quot;" (no double unescape).
 const decode = (s) => s.replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, "&");
@@ -102,44 +107,49 @@ function selfTestRank(good) {
   return { cases: cases.length, stillGreen };
 }
 
-// Returns a list of failure strings for one built page.
+// Six months of a plan plus its first fee: allowed only when the sum is right and both parts are sourced.
+export function derivedAmounts(page, sourced, out) {
+  const num = (a) => Number(String(a).replace(/[$,]/g, ""));
+  return (page.derived || []).map((d) => {
+    if (Math.abs(num(d.fee) + d.months * num(d.monthly) - num(d.amount)) > 0.005) out.push(`${page.path}: ${d.amount} is not ${d.fee} plus ${d.months} months of ${d.monthly}`);
+    for (const part of [d.monthly, d.fee]) if (part !== "$0" && !sourced.has(part)) out.push(`${page.path}: ${d.amount} is built on ${part}, which no listed source gives`);
+    return d.amount;
+  });
+}
+
+// Returns a list of failure strings for one built page. `page` is the data record with {kit} filled.
 export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
   const out = [];
   const where = page.path;
   const main = mainOf(html);
   const body = textOf(main);
-  const h1 = textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ""])[1]);
+  const rival = page.rival;
+  const linked = (page.sources || []).filter((s) => s.link !== false && s.url.startsWith("https://"));
 
-  // 1. the quantified H1
-  if (!h1) out.push(`${where}: no H1`);
-  if (!/free/i.test(h1) || !h1.includes(`${kit} once`)) out.push(`${where}: H1 must say free letters and "${kit} once": "${h1}"`);
-  if (page.lowestMonthly) {
-    const want = `${page.rival} costs ${page.lowestMonthly}+/month.`;
-    if (!h1.startsWith(want)) out.push(`${where}: H1 must start "${want}" (the rival's lowest monthly price from the data)`);
-    const monthly = page.plans.filter((p) => /month/.test(p.price)).map((p) => Number(amounts(p.price)[0].replace(/[$,]/g, "")));
-    if (!monthly.length || Math.min(...monthly) !== Number(page.lowestMonthly.replace(/[$,]/g, ""))) out.push(`${where}: lowestMonthly ${page.lowestMonthly} is not the lowest monthly plan in the data`);
-  } else if (amounts(h1).some((a) => a !== kit)) out.push(`${where}: H1 quotes a rival figure with no read price: "${h1}"`);
-
-  // the search title names the rival, the promo code search, the read monthly price and our one-time price
+  // 1. what search shows
+  const h1 = h1Of(html);
+  if (h1 !== page.h1) out.push(`${where}: H1 is not the data's H1: "${h1}"`);
+  if (["promo", "alternative"].includes(page.kind) && !(/free/i.test(h1) && h1.includes(`${kit} once`))) out.push(`${where}: H1 must say free and "${kit} once": "${h1}"`);
   const title = titleOf(html);
-  for (const need of [page.rival, "Promo Code?", kit, ...(page.lowestMonthly ? [`${page.lowestMonthly}/mo`] : [])]) if (!title.includes(need)) out.push(`${where}: title lacks "${need}": "${title}"`);
+  const inTitle = {
+    promo: [rival, "Promo Code?", kit, ...(page.lowestMonthly ? [`${page.lowestMonthly}/mo`] : [])],
+    alternative: [rival, "Alternative", kit],
+    cost: [rival, "Cost"],
+    compared: ["Credit Repair Companies Compared"]
+  }[page.kind] || ["(unknown page kind)"];
+  for (const need of inTitle) if (!title.includes(need)) out.push(`${where}: title lacks "${need}": "${title}"`);
   if (title.length > TITLE_MAX) out.push(`${where}: title is ${title.length} characters (search shows about ${TITLE_MAX}): "${title}"`);
-
-  // Credit Saint: the lowest plan price and the first work fee are said directly under the H1, as read
-  if (page.id === "credit-saint-promo-code") {
-    const under = html.match(/<\/h1>\s*<p[^>]*data-under-h1[^>]*>([\s\S]*?)<\/p>/i);
-    const said = under ? amounts(textOf(under[1])) : [];
-    const lowest = page.plans.find((p) => amounts(p.price)[0] === page.lowestMonthly);
-    const want = lowest ? [page.lowestMonthly, ...amounts(lowest.extra)] : [];
-    if (!want.length || want.some((a) => !said.includes(a))) out.push(`${where}: the line directly under the H1 must give the lowest plan price and first work fee (${want.join(" and ") || "no read figures"}), saw ${said.join(" ") || "no line"}`);
-  }
+  if (!html.includes(`<link rel="canonical" href="https://approvalprep.com${where}/"`)) out.push(`${where}: canonical does not point at itself`);
+  if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) out.push(`${where}: the page is set to noindex`);
 
   // 2. the small line, in the first screen
   const small = html.match(/<p[^>]*data-promo-small-line[^>]*>([\s\S]*?)<\/p>/i);
   if (!small) out.push(`${where}: small line (data-promo-small-line) missing`);
   else {
     const t = textOf(small[1]);
-    for (const need of [`We don't sell ${page.rival} codes.`, `not affiliated with ${page.rival}`, "is not a credit repair company"]) if (!t.includes(need)) out.push(`${where}: small line lacks "${need}": "${t}"`);
+    const needs = ["is not a credit repair company", rival ? `not affiliated with ${rival}` : "not affiliated with any of them"];
+    if (page.kind !== "compared") needs.push(`We don't sell ${rival} codes.`);
+    for (const need of needs) if (!t.includes(need)) out.push(`${where}: small line lacks "${need}": "${t}"`);
     const h1End = html.search(/<\/h1>/i);
     const at = html.indexOf(small[0]);
     const between = textOf(html.slice(h1End, at));
@@ -149,48 +159,94 @@ export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
   if (!/Draft free in the Letter Studio/.test(body)) out.push(`${where}: no "Draft free in the Letter Studio" button`);
   if (!body.includes("Self-help templates. Not legal or financial advice. We do not contact bureaus or creditors for you.")) out.push(`${where}: credit boundary line missing`);
 
-  // 3. every rival fact dated, linked and fresh
-  const reads = [...html.matchAll(/<p[^>]*data-rival-read[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[0]);
-  if (page.plans.length) {
-    const read = reads.map(textOf).join(" ");
-    if (!reads.length) out.push(`${where}: rival prices have no dated source paragraph (data-rival-read)`);
-    if (!read.includes(page.readDate)) out.push(`${where}: source paragraph does not name the read date ${page.readDate}`);
-    if (!reads.some((r) => r.includes(`href="${page.sourceUrl}"`))) out.push(`${where}: source paragraph does not link ${page.sourceUrl}`);
-    for (const plan of page.plans) if (!body.includes(plan.price)) out.push(`${where}: plan "${plan.name}" price "${plan.price}" is not on the page`);
-    const age = (todayMs - Date.parse(page.readDateIso)) / 86400000;
-    if (!(age >= 0 && age <= MAX_AGE_DAYS)) out.push(`${where}: rival prices were read ${page.readDate} (${Math.round(age)} days ago): re-read the rival's own page and update the dated rows (limit ${MAX_AGE_DAYS} days)`);
-  } else {
-    if (!reads.some((r) => /\b\d{1,2} [A-Z][a-z]+ 20\d\d\b/.test(textOf(r)) && /href="https:\/\/www\.consumerfinance\.gov\//.test(r))) out.push(`${where}: CFPB facts lack their date or source link`);
-    if (!body.includes("30 August 2023")) out.push(`${where}: the CFPB judgment date (30 August 2023) is not on the page`);
-    if (/139\.95/.test(body)) out.push(`${where}: quotes a Lexington Law price that was not read from its own site`);
+  // 3. the table, with our price in its section and our button right under it
+  const table = main.indexOf("</table>");
+  if (table === -1) out.push(`${where}: no comparison table`);
+  else {
+    const next = main.slice(table).search(/<h2[\s>]/i);
+    if (!main.slice(table, next === -1 ? main.length : table + next).includes('data-app-ask="top"')) out.push(`${where}: no button right under the table`);
+    const section = (main.match(/<section[^>]*id="compare"[\s\S]*?<\/table>/i) || [""])[0];
+    if (!textOf(section).includes(kit)) out.push(`${where}: the comparison does not show our price ${kit}`);
   }
 
-  // 4. money: only ours (kitPriceOf), the rival's dated rows, the CFPB figures and $0
-  const allowed = new Set([kit, "$0", ...page.plans.flatMap((p) => amounts(`${p.price} ${p.extra}`)), ...cfpbAmounts]);
-  for (const a of amounts(body)) if (!allowed.has(a)) out.push(`${where}: amount ${a} is not our kit price, a dated rival row or $0`);
+  // 4. every rival fact dated, linked and fresh
+  const reads = [...html.matchAll(/<p[^>]*data-rival-read[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[0]);
+  if (!reads.length) out.push(`${where}: no dated source paragraph (data-rival-read)`);
+  if (!reads.map(textOf).join(" ").includes(page.readDate)) out.push(`${where}: source paragraph does not name the read date ${page.readDate}`);
+  for (const source of linked) if (!reads.some((r) => r.includes(`href="${source.url.replace(/&/g, "&amp;")}"`))) out.push(`${where}: source paragraph does not link ${source.url}`);
+  if (page.sourceUrl && page.plans?.length && !linked.some((s) => s.url === page.sourceUrl)) out.push(`${where}: ${page.sourceUrl} is not among the linked sources`);
+  const age = (todayMs - Date.parse(page.readDateIso)) / 86400000;
+  if (!(age >= 0 && age <= MAX_AGE_DAYS)) out.push(`${where}: rival facts were read ${page.readDate} (${Math.round(age)} days ago): re-read the rival's own pages (limit ${MAX_AGE_DAYS} days)`);
+  if (page.factsFromPage) {
+    const record = [...html.matchAll(/<p[^>]*data-cfpb-read[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[0]);
+    if (!record.some((r) => /\b\d{1,2} [A-Z][a-z]+ 20\d\d\b/.test(textOf(r)) && /href="https:\/\/www\.consumerfinance\.gov\//.test(r))) out.push(`${where}: CFPB facts lack their date or source link`);
+    if (!body.includes("30 August 2023")) out.push(`${where}: the CFPB judgment date (30 August 2023) is not on the page`);
+  }
+  // Lexington Law's price was never read from its own site: it may appear only on its alternative page.
+  if (/139\.95/.test(body)) out.push(`${where}: quotes a Lexington Law price that was not read from its own site`);
 
-  // 5. schema: our Offer, never a Coupon
+  // 5. money: ours, a dated source's, checked arithmetic on those, the CFPB figures and $0
+  const sourced = new Set((page.sources || []).flatMap((s) => s.amounts || []));
+  const allowed = new Set([kit, APP_KIT_PRICE, "$0", ...sourced, ...derivedAmounts(page, sourced, out), ...(page.factsFromPage ? cfpbAmounts : [])]);
+  for (const a of amounts(body)) if (!allowed.has(a)) out.push(`${where}: amount ${a} is not our kit price, a dated source's figure or $0`);
+
+  // 6. schema: our Offer, never a Coupon
   const nodes = jsonLd(html);
   if (nodes.some((n) => types(n).includes("UNPARSEABLE"))) out.push(`${where}: JSON-LD does not parse`);
   if (nodes.some((n) => types(n).some((t) => /coupon|discount/i.test(t))) || /"@type"\s*:\s*"(Coupon|DiscountOffer)"/i.test(html)) out.push(`${where}: Coupon/discount schema present`);
   const offer = nodes.flatMap((n) => [].concat(n.offers ?? [])).find((o) => types(o).includes("Offer"));
   if (!offer || `$${Number(offer.price)}` !== kit) out.push(`${where}: no Offer for our kit at ${kit} (saw ${offer ? offer.price : "none"})`);
 
-  // 6. no code shown, none offered, no guarantee quoted
-  if (/\b(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9-]{5,}\b/.test(body)) out.push(`${where}: a code-like token (uppercase and digits) is shown`);
-  if (/coupon|discount code|\bcode\s*[:=]|\b(use|enter|apply|try|get)\b[^.]{0,24}\b(promo|coupon|discount)\b/i.test(body)) out.push(`${where}: offers or shows a code`);
-  if (/guarantee/i.test(body)) out.push(`${where}: quotes a guarantee`);
+  // 7. codes: none, except one the rival publishes, shown with its source and read date
+  let codeless = body;
+  const code = page.publicCode;
+  if (code) {
+    const codeAge = (todayMs - Date.parse(code.readDateIso)) / 86400000;
+    const sourcedCode = /^https:\/\//.test(code.sourceUrl || "") && code.readDate && codeAge >= 0 && codeAge <= MAX_AGE_DAYS && main.includes(`href="${code.sourceUrl}"`) && body.includes(code.readDate);
+    if (sourcedCode) codeless = codeless.split(code.code).join("the published code");
+    else out.push(`${where}: the code ${code.code} is shown without a linked source and a read date inside ${MAX_AGE_DAYS} days`);
+  }
+  if (/\b(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9-]{5,}\b/.test(codeless)) out.push(`${where}: a code-like token (uppercase and digits) is shown`);
+  if (/coupon|\bcode\s*[:=]|\b(use|enter|apply|try|get)\b[^.]{0,24}\b(promo|coupon|discount)\b/i.test(codeless)) out.push(`${where}: offers or shows a code`);
 
-  // 7. no scam/fraud words beside a rival name (the search-loop gate, applied here too)
+  // 8. a guarantee: only the rival's own, on a page whose data names the source that states it, never ours
+  if (/guarantee/i.test(body)) {
+    const sources = page.guaranteeSources || [];
+    if (!sources.length || sources.some((url) => !linked.some((s) => s.url === url))) out.push(`${where}: quotes a guarantee with no listed, linked source for it`);
+    if (/\b(we|our|approvalprep)\b[^.?!]{0,40}\bguarantee/i.test(body)) out.push(`${where}: words a guarantee as ours`);
+  }
+
+  // 9. no scam/fraud words beside a rival name (the search-loop gate, applied here too)
   const rivals = "credit saint|the credit pros|credit pros|sky blue credit|lexington law|the credit people|creditrepair\\.com";
   const bad = "scams?|scammers?|fraud\\w*|rip-?offs?|illegal|crooks?";
   for (const sentence of body.split(/(?<=[.?!])\s+/)) if (new RegExp(`\\b(${rivals})\\b[^.?!]{0,160}\\b(${bad})\\b|\\b(${bad})\\b[^.?!]{0,160}\\b(${rivals})\\b`, "i").test(sentence)) out.push(`${where}: scam/fraud wording beside a rival name: "${sentence.slice(0, 90)}"`);
 
-  // 8. R-ADV-13: no outcome words (a credit repair company is named only as the thing we replace)
+  // 10. R-ADV-13: no outcome words (a credit repair company is named only as the thing we replace)
   const stripped = body.replace(/credit repair/gi, " ").replace(/clean slate/gi, " ");
   const hit = stripped.match(/\b(fix|repair|improv|heal|boost|raise|rebuild|remov|delet|eras|clean|score)\w*/i);
   if (hit) out.push(`${where}: outcome wording "${hit[0]}" (R-ADV-13: no fix/repair/improve/heal, score or removal claim)`);
   return out;
+}
+
+// Share of one page's sentences (over six words) that are also on the other. Same count as the
+// promo-code-hack skill's check.mjs --twin, so the two numbers can be compared.
+const sentencesOf = (html) => new Set(textOf(((html.match(/<main\b[\s\S]*<\/main>/i) || [html])[0]).replace(/<(template|nav|footer)\b[\s\S]*?<\/\1>/gi, " ")).replace(/[\u2018\u2019]/g, "'").toLowerCase().split(/(?<=[.?!])\s+/).filter((s) => s.split(" ").length > 6));
+export function twinShare(a, b) {
+  const one = sentencesOf(a);
+  const two = sentencesOf(b);
+  return one.size ? (100 * [...one].filter((s) => two.has(s)).length) / one.size : 100;
+}
+
+export function checkTwins(built) {
+  const out = [];
+  let worst = { share: 0, pair: "" };
+  for (const a of built) for (const b of built) {
+    if (a === b) continue;
+    const share = twinShare(a.html, b.html);
+    if (share > worst.share) worst = { share, pair: `${a.path} on ${b.path}` };
+    if (share >= TWIN_LIMIT) out.push(`${a.path}: ${Math.round(share)}% of its sentences are also on ${b.path} (limit: under a third)`);
+  }
+  return { out, worst };
 }
 
 // Companies quoted without a promo page of their own (the cost page). Bad data fails; a date passing
@@ -262,47 +318,61 @@ export function checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted }) {
 }
 
 // Every check must go red on a page broken exactly its way, and the real pages must pass.
-function selfTest(pages, kit, todayMs, cfpbAmounts, good) {
-  const credit = pages.find((p) => p.plans.length);
-  const lex = pages.find((p) => !p.plans.length);
+function selfTest(pages, kit, todayMs, cfpbAmounts, built) {
+  const get = (path) => ({ page: pages.find((p) => p.path === path), html: built.find((b) => b.path === path)?.html ?? "" });
+  const credit = get("/credit-saint-promo-code");
+  const lex = get("/lexington-law-promo-code");
+  const coded = get("/the-credit-people-promo-code");
+  const cost = get("/credit-saint-cost");
+  const add = (text) => (h) => h.replace("</main>", `<p>${text}</p></main>`);
   const cases = [
-    ["H1 loses the quantified reason", credit, (h) => h.replace(/<h1([^>]*)>[\s\S]*?<\/h1>/, "<h1$1>Credit Saint promo code</h1>"), /H1 must/],
+    ["H1 changes", credit, (h) => h.replace(/<h1([^>]*)>[\s\S]*?<\/h1>/, "<h1$1>Credit Saint promo code</h1>"), /H1 is not/],
+    ["title loses the rival's monthly price", credit, (h) => h.replace(/<title>[\s\S]*?<\/title>/, `<title>Credit Saint Promo Code? vs ${kit} Once</title>`), /title lacks/],
+    ["title too long", credit, (h) => h.replace("</title>", " and a very long tail of extra words</title>"), /characters/],
+    ["canonical points elsewhere", credit, (h) => h.replace('rel="canonical" href="https://approvalprep.com/', 'rel="canonical" href="https://example.com/'), /canonical/],
     ["small line removed", credit, (h) => h.replace(/<p[^>]*data-promo-small-line[\s\S]*?<\/p>/, ""), /small line .*missing/],
     ["small line loses not-affiliated", credit, (h) => h.replace("is not affiliated with", "is friends with"), /not affiliated with/],
     ["small line pushed below the first screen", credit, (h) => h.replace(/(<\/h1>)/, "$1<p>" + "filler words ".repeat(80) + "</p>"), /first screen/],
-    ["rival price loses its date", credit, (h) => h.split(credit.readDate).join("sometime"), /read date/],
-    ["rival price loses its source link", credit, (h) => h.split(`href="${credit.sourceUrl}"`).join('href="https://example.com/"'), /does not link/],
-    ["rival read too long ago", { ...credit, readDateIso: "2026-01-01" }, (h) => h, /days ago/],
-    ["Lexington price quoted", lex, (h) => h.replace("</main>", "<p>Lexington Law costs $139.95 a month.</p></main>"), /Lexington Law price/],
-    ["an unlisted amount appears", credit, (h) => h.replace("</main>", "<p>Join for $5 today.</p></main>"), /amount \$5/],
+    ["button under the table removed", credit, (h) => h.replace('data-app-ask="top"', 'data-app-ask="later"'), /right under the table/],
+    ["table removed", credit, (h) => h.replace(/<table[\s\S]*?<\/table>/g, ""), /no comparison table/],
+    ["rival facts lose their date", credit, (h) => h.split(credit.page.readDate).join("sometime"), /read date/],
+    ["rival source link lost", credit, (h) => h.split(`href="${credit.page.sourceUrl}"`).join('href="https://example.com/"'), /does not link/],
+    ["rival read too long ago", { ...credit, page: { ...credit.page, readDateIso: "2026-01-01" } }, (h) => h, /days ago/],
+    ["Lexington price quoted", lex, add("Lexington Law costs $139.95 a month."), /Lexington Law price/],
+    ["CFPB source link removed", lex, (h) => h.split("https://www.consumerfinance.gov/").join("https://example.com/"), /CFPB facts lack/],
+    ["an unlisted amount appears", credit, add("Join for $5 today."), /amount \$5/],
+    ["a wrong six-month sum", { ...cost, page: { ...cost.page, derived: [{ amount: "$500", months: 6, monthly: "$79.99", fee: "$99" }] } }, (h) => h, /is not \$99 plus/],
     ["Coupon schema added", credit, (h) => h.replace("</head>", '<script type="application/ld+json">{"@type":"Coupon","name":"x"}</script></head>'), /Coupon/],
     ["Offer removed", credit, (h) => h.replace(/"Offer"/g, '"Thing"'), /no Offer/],
-    ["code-like token shown", credit, (h) => h.replace("</main>", "<p>Code SAVE20 at checkout.</p></main>"), /code-like/],
-    ["a code offered", credit, (h) => h.replace("</main>", "<p>Use our promo code today.</p></main>"), /offers or shows a code/],
-    ["scam word beside a rival", credit, (h) => h.replace("</main>", "<p>Credit Saint is a scam.</p></main>"), /scam\/fraud/],
-    ["outcome promise", credit, (h) => h.replace("</main>", "<p>We help you improve your credit.</p></main>"), /outcome wording/],
-    ["score claim", credit, (h) => h.replace("</main>", "<p>See your score go up.</p></main>"), /outcome wording/],
-    ["CFPB source link removed", lex, (h) => h.split("https://www.consumerfinance.gov/").join("https://example.com/"), /CFPB facts lack/],
-    ["boundary line removed", credit, (h) => h.split("We do not contact bureaus or creditors for you.").join(""), /boundary line/],
-    ["title loses the rival's monthly price", credit, (h) => h.replace(/<title>[\s\S]*?<\/title>/, `<title>${credit.rival} Promo Code? vs ${kit} Once</title>`), /title lacks/],
-    ["title too long", credit, (h) => h.replace("</title>", " and a very long tail of extra words</title>"), /characters/],
-    ["lowest plan and fee line removed", credit, (h) => h.replace(/<p[^>]*data-under-h1[\s\S]*?<\/p>/, ""), /under the H1/]
+    ["a code of nobody's shown", credit, add("Code SAVE20 at checkout."), /code-like/],
+    ["a second code beside the public one", coded, add("Also try SAVE20."), /code-like/],
+    ["the public code with no source", { ...coded, page: { ...coded.page, publicCode: { ...coded.page.publicCode, sourceUrl: "" } } }, (h) => h, /without a linked source/],
+    ["the public code with no read date", { ...coded, page: { ...coded.page, publicCode: { ...coded.page.publicCode, readDateIso: "" } } }, (h) => h, /without a linked source/],
+    ["the public code on a page that does not declare it", { ...coded, page: { ...coded.page, publicCode: undefined } }, (h) => h, /code-like/],
+    ["a code offered", credit, add("Use our promo code today."), /offers or shows a code/],
+    ["a guarantee with no source", lex, add("A 90-day guarantee applies."), /no listed, linked source/],
+    ["a guarantee worded as ours", credit, add("We give a guarantee."), /as ours/],
+    ["scam word beside a rival", credit, add("Credit Saint is a scam."), /scam\/fraud/],
+    ["outcome promise", credit, add("We help you improve your credit."), /outcome wording/],
+    ["score claim", credit, add("See your score go up."), /outcome wording/],
+    ["boundary line removed", credit, (h) => h.split("We do not contact bureaus or creditors for you.").join(""), /boundary line/]
   ];
   const stillGreen = [];
-  for (const [name, page, mutate, expect] of cases) {
-    const base = page === lex ? good.lex : good.credit;
-    const failures = checkPage({ html: mutate(base), page, kit, todayMs, cfpbAmounts });
+  for (const [name, base, mutate, expect] of cases) {
+    const failures = checkPage({ html: mutate(base.html), page: base.page, kit, todayMs, cfpbAmounts });
     if (!failures.some((f) => expect.test(f))) stillGreen.push(`${name} (expected ${expect}; saw ${failures.length ? failures[0] : "no failure"})`);
   }
-  return { cases: cases.length, stillGreen };
+  if (!checkTwins([{ path: "/a", html: credit.html }, { path: "/b", html: credit.html }]).out.length) stillGreen.push("two copies of one page passed the shared-sentence check");
+  return { cases: cases.length + 1, stillGreen };
 }
 
 const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());
 if (isMain) {
   const dist = requireBuildOutput("rival-promo-pages");
   const raw = fs.readFileSync("data/content/rival_promo_pages.json", "utf8");
-  const pages = JSON.parse(raw).pages;
-  if (pages.length < 3) fail(`[rival-promo-pages] FAIL: only ${pages.length} pages in the data (expected the 3 the panel settled)`);
+  const parsed = JSON.parse(raw);
+  const records = [...parsed.pages, ...(parsed.sitePages || [])];
+  if (parsed.pages.length < 3 || records.length < 6) fail(`[rival-promo-pages] FAIL: only ${parsed.pages.length} promo pages of ${records.length} in the data (expected 3 of the 6 the panels settled)`);
   const read = (rel) => { const f = `${dist}/${rel}`; return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null; };
   // Our kit price: the seed registry's priceCents, the one place a price is typed.
   const seed = JSON.parse(fs.readFileSync("data/products/seed_product_registry.json", "utf8"));
@@ -312,7 +382,12 @@ if (isMain) {
   const demand = JSON.parse(fs.readFileSync("data/content/demand_coverage_pages.json", "utf8")).pages.find((p) => p.path === "/lexington-law-alternative");
   const cfpbAmounts = amounts(`${demand.definition} ${demand.definitionDetail}`);
   const todayMs = Date.now();
-  const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted: JSON.parse(raw).quoted });
+  const products = JSON.parse(fs.readFileSync("data/products/products.json", "utf8"));
+  const pages = fill(records, { kit, appKit: APP_KIT_PRICE, kitContents: kitContents(products.products || products) });
+  const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted: parsed.quoted });
+  const built = pages.map((page) => ({ path: page.path, html: read(`${page.path.slice(1)}/index.html`) || "" }));
+  const twins = checkTwins(built);
+  failures.push(...twins.out);
   for (const warning of quotedWarnings(JSON.parse(raw).quoted, todayMs)) console.log(`::warning::[rival-promo-pages] ${warning}`);
 
   // the data never types our own price
@@ -330,7 +405,7 @@ if (isMain) {
   // the cost page carries the generic "credit repair promo code" section, linking the three pages
   const cost = read("questions/how-much-does-credit-repair-cost/index.html") || "";
   if (!/<section id="credit-repair-promo-code"><h2>Is there a credit repair promo code\?<\/h2>/.test(cost)) failures.push("cost page: 'Is there a credit repair promo code?' section missing");
-  for (const page of pages) if (!cost.includes(`href="${page.path}/"`)) failures.push(`cost page: no link to ${page.path}/`);
+  for (const page of pages) if (["promo", "compared"].includes(page.kind) && !cost.includes(`href="${page.path}/"`)) failures.push(`cost page: no link to ${page.path}/`);
 
   // the home page's Credit Saint rows: one read date, the packages page, the middle plan
   const homeRaw = read("index.html") || "";
@@ -346,8 +421,7 @@ if (isMain) {
   if (rankTest.stillGreen.length) failures.push(...rankTest.stillGreen.map((s) => `self-test: check stayed green: ${s}`));
 
   // the checks themselves go red on the exact failure they claim to catch
-  const good = { credit: read("credit-saint-promo-code/index.html"), lex: read("lexington-law-promo-code/index.html") };
-  const t = selfTest(pages, kit, todayMs, cfpbAmounts, good);
+  const t = selfTest(pages, kit, todayMs, cfpbAmounts, built);
   if (t.stillGreen.length) failures.push(...t.stillGreen.map((s) => `self-test: check stayed green: ${s}`));
 
   const compare = { lex: read(COMPARE_PAGE), cost: read(COST_PAGE), data: JSON.parse(raw), todayMs };
@@ -356,5 +430,5 @@ if (isMain) {
   if (compareTest.stillGreen.length) failures.push(...compareTest.stillGreen.map((s) => `self-test: check stayed green: ${s}`));
 
   if (failures.length) fail(`[rival-promo-pages] FAIL (${failures.length}):\n- ${failures.slice(0, 12).join("\n- ")}`);
-  console.log(`[rival-promo-pages] OK pages=${pages.length} self-test-cases=${t.cases + rankTest.cases + compareTest.cases}`);
+  console.log(`[rival-promo-pages] OK pages=${pages.length} most-shared=${Math.round(twins.worst.share)}% (${twins.worst.pair}) self-test-cases=${t.cases + rankTest.cases + compareTest.cases}`);
 }

@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { checkAll, quotedWarnings } from "../../scripts/validate/rival-promo-pages.mjs";
 import { quotedAnswer } from "../../src/components/quotedCompany.mjs";
+import { isRivalQuote, sweepKitPrices } from "../../scripts/validate/_kit_price_surfaces.mjs";
 
 // Companies quoted on the cost page have no promo page of their own, so their read date is handled here.
 const today = Date.parse("2026-12-22");
@@ -37,4 +41,32 @@ test("the dated price shows through day 60 and is hidden after it", () => {
 
 test("no quoted companies at all fails", () => {
   for (const quoted of [undefined, []]) assert.match(run(quoted)[0] ?? "", /no quoted companies/);
+});
+
+test("a rival's sourced price may equal ours in the rival data, and nothing else may", () => {
+  const data = { pages: [{ sources: [{ amounts: ["$29", "$19"] }] }], sitePages: [] };
+  const file = "data/content/rival_promo_pages.json";
+  const quoted = (over) => isRivalQuote({ file, slug: null, n: 29, ...over }, data, 19);
+  assert.equal(quoted({}), true);
+  assert.equal(quoted({ n: 39 }), false, "an amount no source lists");
+  assert.equal(quoted({ n: 19 }), false, "our own kit price on these pages");
+  assert.equal(quoted({ slug: "credit-letter-kit" }), false, "a price that names a kit of ours");
+  assert.equal(quoted({ file: "src/pages/pricing.astro" }), false, "any other file");
+});
+
+test("the price sweep skips a rival's sourced price in the rival data and still catches one elsewhere", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rival-sweep-"));
+  const write = (name) => {
+    const file = path.join(dir, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, '"Their own toolkit kit is $29 and the plan is $99, beside our kit."');
+    return file;
+  };
+  const rival = { data: { pages: [{ sources: [{ amounts: ["$29", "$99"] }] }] }, ownPrice: 19 };
+  const seed = [{ slug: "credit-letter-kit", name: "Credit Letter Kit", priceCents: 1900 }, { slug: "budget-kit", name: "Budget Kit", priceCents: 2900 }];
+  const inData = sweepKitPrices(seed, [write("data/content/rival_promo_pages.json")], rival);
+  assert.deepEqual([inData.problems, inData.mentions], [[], []]);
+  const elsewhere = sweepKitPrices(seed, [write("src/copy.json")], rival);
+  assert.deepEqual([elsewhere.problems.length, elsewhere.mentions.map((m) => m.n)], [1, [29]]);
+  fs.rmSync(dir, { recursive: true });
 });

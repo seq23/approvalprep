@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Parser } from "htmlparser2";
+import { fillAppPrice } from "../../src/lib/appPrice.mjs";
 import { fillPrices } from "../../src/lib/kitPrice.mjs";
 
 export const PLAY = "https://play.google.com/store/apps/details?id=com.approvalprep.app";
@@ -31,7 +32,7 @@ export const playHref = (place) => `${PLAY}&referrer=${encodeURIComponent(`utm_s
 
 export function askData(root) {
   const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
-  return fillPrices(read("data/content/app_ask.json"), read("data/products/seed_product_registry.json").products);
+  return fillAppPrice(fillPrices(read("data/content/app_ask.json"), read("data/products/seed_product_registry.json").products));
 }
 
 const lineTag = (line, place) => `<p class="app-ask-line" data-app-ask="${place}">${escapeHtml(line)}</p>`;
@@ -51,7 +52,8 @@ function tagWebButtons(html, place) {
     });
 }
 
-const block = (line, place, extra = "") => `<div class="app-ask${extra}">${lineTag(line, place)}<div class="hero-actions">${tagWebButtons(webButtons, place)}${appButton(place)}</div>${termsTag}</div>`;
+/** The whole ask block: a template that sets its own spot renders this, and addAsk then leaves the page alone. */
+export const askBlock = (line, place, extra = "") => `<div class="app-ask${extra}">${lineTag(line, place)}<div class="hero-actions">${tagWebButtons(webButtons, place)}${appButton(place)}</div>${termsTag}</div>`;
 
 /** Puts the line above an existing button row, the app inside it and the terms under it. */
 function joinRow(body, match, line, place) {
@@ -91,7 +93,7 @@ function addTop(body, line) {
   const row = rows.find((m) => m.index >= after);
   // Only a row in the same section as the answer is "right after" it.
   if (row && !body.slice(after, row.index).includes("</section>")) return joinRow(body, row, line, "top");
-  return body.slice(0, after) + block(line, "top") + body.slice(after);
+  return body.slice(0, after) + askBlock(line, "top") + body.slice(after);
 }
 
 function addEnd(body, line) {
@@ -106,7 +108,7 @@ function addEnd(body, line) {
   // A button row near the end of the page's own content takes the ask; otherwise it gets its own.
   const row = seenRows(body).filter((m) => m.index > topAt && m.index < tailAt).pop();
   if (row && words(body.slice(row.index, tailAt)) <= words(body.slice(0, tailAt)) * 0.2) return joinRow(body, row, line, "end");
-  return body.slice(0, tailAt) + block(line, "end", " app-ask-end shell") + body.slice(tailAt);
+  return body.slice(0, tailAt) + askBlock(line, "end", " app-ask-end shell") + body.slice(tailAt);
 }
 
 export function addAsk(html, route, data) {

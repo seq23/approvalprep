@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Page shape (Search Readiness b3/b5): on the guide pages, the "<rival> promo code" pages, /resources
+// Page shape (Search Readiness b3/b5): on the guide pages, the rival pages (promo code, compared, cost, alternative), /resources
 // and the letter checker every <h2> in the built page is a question, so a shared component cannot
 // bring a statement or empty heading back, and each of those pages shows its FAQ. A guide FAQ answer
 // well under b5's 40 words is only a warning: the size of our own text never fails a build.
@@ -11,7 +11,7 @@ const root = process.cwd();
 const dist = path.join(root, process.env.PAGES_OUT_DIR || 'dist');
 const readPages = (file) => JSON.parse(fs.readFileSync(path.join(root, 'data/content', file), 'utf8')).pages;
 const guides = readPages('demand_coverage_pages.json');
-const routes = [...[...guides, ...readPages('rival_promo_pages.json')].map((p) => p.path), '/resources', '/dispute-letter-checker'];
+const routes = [...[...guides, ...readPages('rival_promo_pages.json'), ...JSON.parse(fs.readFileSync(path.join(root, 'data/content/rival_promo_pages.json'), 'utf8')).sitePages].map((p) => p.path), '/resources', '/dispute-letter-checker'];
 const failures = [];
 const warnings = [];
 const SHORT = 36; // 40 less a 10% cushion
