@@ -146,7 +146,7 @@ function readSurface(file) {
 }
 
 // Returns { problems, filesRead, downloadsRead, mentionsChecked, mentions } (mentions: { file, line, slug, n }).
-export function sweepKitPrices(seedProducts, files) {
+export function sweepKitPrices(seedProducts, files, rival = null) {
   const aliases = seedProducts.flatMap((p) => aliasesFor(p).map((a) => ({ a: a.toLowerCase(), slug: p.slug, price: p.priceCents / 100 })))
     .sort((x, y) => y.a.length - x.a.length);
   const problems = [];
@@ -175,6 +175,7 @@ export function sweepKitPrices(seedProducts, files) {
         for (const x of aliases) { const i = before.lastIndexOf(x.a); if (i > best) { best = i; hit = x; } }
         if (best < 0) hit = null;
       }
+      if (rival && isRivalQuote({ file, slug: hit?.slug ?? null, n }, rival.data, rival.ownPrice)) continue;
       const line = text.slice(0, m.index).split('\n').length;
       const kitWord = /kit|bundle|paid once|complete set/.test(before.slice(-80) + after);
       if (RETIRED.has(n) && kitWord) { problems.push(`${file}:${line}: $${n} is a retired price (${hit ? hit.slug : 'kit copy'})`); mentionsChecked++; continue; }
@@ -186,6 +187,16 @@ export function sweepKitPrices(seedProducts, files) {
     }
   }
   return { problems, filesRead: files.length, downloadsRead, mentionsChecked, mentions };
+}
+
+// A rival's own price can equal one of ours (The Credit People sells a $29 toolkit).
+// The rival pages' data may type such an amount: only in that one file, only an amount
+// its dated sources list, never one that names a kit of ours, and never the price of
+// the kit those pages sell (ownPrice), which stays a {kit} token.
+export function isRivalQuote(mention, rivalData, ownPrice) {
+  if (!mention.file.endsWith('data/content/rival_promo_pages.json') || mention.slug !== null || mention.n === ownPrice) return false;
+  const pages = [...(rivalData.pages || []), ...(rivalData.sitePages || [])];
+  return pages.some((p) => (p.sources || []).some((s) => (s.amounts || []).includes(`$${mention.n}`)));
 }
 
 // --- structured price fields ------------------------------------------------

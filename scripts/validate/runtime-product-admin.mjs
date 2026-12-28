@@ -35,7 +35,10 @@ if (fields.fieldsChecked < seed.products.length * 2) fail(`structured price swee
 if (fields.problems.length) fail(`a price field in the data disagrees with the price charged:\n  ${fields.problems.slice(0, 40).join('\n  ')}`);
 const { publishedDir } = await import('./_common.mjs');
 const surfaces = customerSurfaces({ buildDir: publishedDir() });
-const sweep = sweepKitPrices(seed.products, surfaces);
+// The rival pages' data types other companies' prices, which can equal one of ours.
+const rivalData = JSON.parse(fs.readFileSync('data/content/rival_promo_pages.json', 'utf8'));
+const ownPrice = seed.products.find((p) => p.slug === 'credit-letter-kit').priceCents / 100;
+const sweep = sweepKitPrices(seed.products, surfaces, { data: rivalData, ownPrice });
 // The kit files are private (APPROVALPREP_KITS_DIR). In CI they are absent; the
 // same sweep runs on them at upload (scripts/ops/lib/upload-kits.mjs).
 const { kitsMode, CI_NOTE } = await import('../lib/kits-dir.mjs');
