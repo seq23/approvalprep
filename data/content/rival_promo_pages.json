@@ -1,27 +1,25 @@
 {
-  "schemaVersion": "1.0.0",
-  "about": "The three '<rival> promo code' pages (panel 19 Dec 2026, her Legal call). Rival prices are quoted only as read from the rival's own pricing page on readDate and are re-read monthly: scripts/validate/rival-promo-pages.mjs fails any readDate older than 60 days. No code, discount or coupon text lives here or on the pages. Our own prices are never typed: they come from kitPriceOf in src/data/content.ts. `quoted` holds companies the cost page quotes without a promo page of their own; the same 60-day limit applies.",
+  "schemaVersion": "2.0.0",
+  "about": "The rival pages (panels 19 Dec 2026, her Legal call, and 28 Dec 2026). `pages` holds the '<rival> promo code' pages; `sitePages` holds the shared comparison, cost and alternative pages; all render through src/components/RivalPromoPage.astro. Each rival's facts are written from that rival's own pages, read on readDate, and re-read monthly: scripts/validate/rival-promo-pages.mjs fails a readDate older than 60 days. Every dollar amount on a page must be listed on one of its sources or be a checked sum in `derived`. A rival's own public code is allowed only as `publicCode` with a source url and read date. Our price is never typed: {kit} comes from kitPriceOf and {kitContents} from the kit's included offerings. `quoted` holds companies with a row but no page of their own; the same 60-day limit applies.",
   "pages": [
     {
       "id": "credit-saint-promo-code",
       "path": "/credit-saint-promo-code",
       "rival": "Credit Saint",
       "targetQuery": "credit saint promo code",
-      "title": "Credit Saint Promo Code? $79.99/mo vs {ourPrice} Once",
-      "underH1": "Its lowest plan is $79.99 a month, plus a $99 one-time first work fee.",
-      "metaDescription": "Credit Saint's own pricing page, read 25 Dec 2026, and what you can do yourself: draft a dispute letter free in the Letter Studio, no account.",
+      "title": "Credit Saint Promo Code? $79.99/mo vs {kit} Once",
+      "metaDescription": "No public Credit Saint promo code on its site, read 28 Dec 2026. See its three monthly prices and first work fee beside writing your own letters.",
       "eyebrow": "Before you pay Credit Saint",
       "lowestMonthly": "$79.99",
-      "readDate": "25 December 2026",
-      "readDateIso": "2026-12-25",
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
       "compare": {
         "price": "$79.99, $109.99 or $139.99 a month, plus a one-time first work fee of $99 or $195",
-        "refund": "Its page offers a 90-day money-back guarantee (terms apply) and also says it gives no guaranteed results.",
-        "stop": "Its page says: cancel anytime by email, chat or phone."
+        "refund": "A 90-day money-back guarantee, with conditions, if none of the challenged items change.",
+        "stop": "Cancel by email, chat or phone. No cancellation fee and no part-month refund."
       },
       "sourceUrl": "https://www.creditsaint.com/packages/",
       "sourceLabel": "Credit Saint's own packages page",
-      "plansHeading": "What does Credit Saint charge?",
       "plans": [
         {
           "name": "Credit Polish",
@@ -39,28 +37,239 @@
           "extra": "plus a $195 one-time first work fee"
         }
       ],
-      "plansNote": "Its page also says \"$0 due today\". We found no public code or discount on that page when we read it.",
-      "related": []
+      "related": [
+        {
+          "href": "/credit-saint-cost/",
+          "label": "How much Credit Saint costs, month by month"
+        },
+        {
+          "href": "/credit-saint-alternative/",
+          "label": "Credit Saint alternative: write your own"
+        },
+        {
+          "href": "/credit-repair-companies-compared/",
+          "label": "Five credit repair companies compared"
+        }
+      ],
+      "kind": "promo",
+      "h1": "Credit Saint promo code? Plans start at $79.99 a month. Write your own letters free, or {kit} once.",
+      "answer": {
+        "text": "We found no public Credit Saint promo code on its website on 28 December 2026. Its site does offer a free consultation and $0 due the day you sign up; the first work fee is due on day 6."
+      },
+      "smallLine": "We don't sell Credit Saint codes. ApprovalPrep is not affiliated with Credit Saint and is not a credit repair company.",
+      "refundUrl": "https://www.creditsaint.com/90day/",
+      "table": {
+        "heading": "Like Credit Saint? Want letters to all three bureaus, the company that reported it and debt collectors, plus more, for {kit} once?",
+        "columns": [
+          "What you get",
+          "ApprovalPrep",
+          "Credit Saint",
+          "Source"
+        ],
+        "rows": [
+          [
+            "Price",
+            "Free first letter; full kit {kit} once: {kitContents}",
+            "From $79.99 a month plus a $99 first work fee ($578.94 over six months)",
+            "Packages page"
+          ],
+          [
+            "Who does the work",
+            "You write and send, with our letters",
+            "They write and send for you",
+            "Packages page"
+          ],
+          [
+            "Dispute letters to Equifax, Experian, TransUnion",
+            "Yes, free: one letter to each bureau that shows the error",
+            "Yes, every plan",
+            "Packages page"
+          ],
+          [
+            "Letter to the company that reported it",
+            "Yes, in the {kit} kit",
+            "Creditor letters are on the $139.99 plan",
+            "Packages page"
+          ],
+          [
+            "Learning material",
+            "Yes, free guides",
+            "Yes, every plan",
+            "Packages page"
+          ],
+          [
+            "Plus: check your own letter before you mail it",
+            "Yes, free",
+            "Not mentioned on the pages we read",
+            "Pages listed below"
+          ],
+          [
+            "Plus: editable letters you keep",
+            "Word and PDF",
+            "Not mentioned on the pages we read",
+            "Pages listed below"
+          ],
+          [
+            "Stopping",
+            "Nothing to cancel",
+            "Cancel anytime, no cancellation fee; no part-month refund",
+            "FAQ and terms"
+          ]
+        ]
+      },
+      "sourcesIntro": "Credit Saint's side was read on 28 December 2026 from these pages of its own, plus its App Store listing (version 1.12.0, 23 December 2026). Its prices move, so open the packages page before you decide.",
+      "sources": [
+        {
+          "label": "home",
+          "url": "https://www.creditsaint.com/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Credit Saint's own packages page",
+          "url": "https://www.creditsaint.com/packages/",
+          "amounts": [
+            "$79.99",
+            "$99",
+            "$109.99",
+            "$139.99",
+            "$195"
+          ],
+          "link": true
+        },
+        {
+          "label": "FAQ",
+          "url": "https://www.creditsaint.com/faq/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "90-day guarantee",
+          "url": "https://www.creditsaint.com/90day/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "disclosure",
+          "url": "https://www.creditsaint.com/disclosure/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "terms of service",
+          "url": "https://www.creditsaint.com/terms-of-service/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "App Store listing",
+          "url": "https://apps.apple.com/us/app/credit-saint-credit-repair/id1591290922",
+          "amounts": [],
+          "link": false
+        }
+      ],
+      "derived": [
+        {
+          "amount": "$578.94",
+          "months": 6,
+          "monthly": "$79.99",
+          "fee": "$99"
+        }
+      ],
+      "sections": [
+        {
+          "id": "plans",
+          "heading": "What separates Credit Saint's three plans?",
+          "eyebrow": "Three plans, two fees",
+          "list": [
+            "Credit Polish: $79.99 a month after a $99 first work fee. It challenges items with all three bureaus.",
+            "Credit Remodel: $109.99 a month after a $99 first work fee. It adds challenges to hard inquiries.",
+            "Clean Slate: $139.99 a month after a $195 first work fee. It is the only plan with letters to creditors and collectors."
+          ]
+        },
+        {
+          "id": "guarantee",
+          "heading": "What are the conditions on Credit Saint's 90-day guarantee?",
+          "paragraphs": [
+            "Its guarantee page asks you to stay an active, paying client for 90 days, then request the money between day 91 and day 120 counted from your first payment. Credit Saint takes 30 days to audit the file, and pays out if none of the challenged items change."
+          ],
+          "links": [
+            {
+              "href": "/credit-saint-cost/",
+              "label": "Credit Saint's cost over six months, plan by plan"
+            }
+          ]
+        },
+        {
+          "id": "better",
+          "heading": "When is Credit Saint the better choice?",
+          "list": [
+            "You want another person to write your letters, send them and follow up, month after month.",
+            "You want an app that shows each dispute's status by bureau and lets you chat with the company."
+          ]
+        },
+        {
+          "id": "cancel",
+          "heading": "How do you cancel Credit Saint?",
+          "list": [
+            "Credit Saint's FAQ gives you three business days after signing to back out, so count them from your signature date.",
+            "After that, cancel by email, by chat or on 877-637-2673, and write down the day and the person you reached.",
+            "Expect the plan to run until the end of the month you already paid for; its terms give no part refund.",
+            "Its terms also say the service is not offered to people in South Carolina."
+          ]
+        }
+      ],
+      "faqTitle": "What else do people ask about a Credit Saint discount?",
+      "faq": [
+        {
+          "question": "Is there a Credit Saint promo code or discount code?",
+          "answer": "We found none on its home, packages, FAQ or terms pages. What it does advertise is a free consultation and nothing due on the day you sign."
+        },
+        {
+          "question": "Is there a Credit Saint discount code for a first order?",
+          "answer": "No first-order discount appeared on the pages we read. Ask about the first work fee, $99 or $195 on Clean Slate, before you sign, because it lands on day 6."
+        },
+        {
+          "question": "Does Credit Saint have a military discount or a referral code?",
+          "answer": "Neither one showed on the pages we read. Put both questions to Credit Saint before signing and ask for the reply in writing."
+        },
+        {
+          "question": "Is there an ApprovalPrep promo code?",
+          "answer": "No, and you do not need one to start: the first bureau letter costs nothing in the Letter Studio, and the full kit is {kit}, paid a single time."
+        },
+        {
+          "question": "Is there a Credit Saint alternative that costs less?",
+          "answer": "Writing the letters yourself is one. We set out who does what on each route, side by side.",
+          "link": {
+            "href": "/credit-saint-alternative/",
+            "label": "Compare Credit Saint with writing your own"
+          }
+        }
+      ],
+      "guaranteeSources": [
+        "https://www.creditsaint.com/",
+        "https://www.creditsaint.com/packages/",
+        "https://www.creditsaint.com/faq/"
+      ]
     },
     {
       "id": "the-credit-people-promo-code",
       "path": "/the-credit-people-promo-code",
       "rival": "The Credit People",
       "targetQuery": "the credit people promo code",
-      "title": "The Credit People Promo Code? $99/mo vs {ourPrice} Once",
-      "metaDescription": "The Credit People's own pricing page, read 25 Dec 2026, and what you can do yourself: draft a dispute letter free in the Letter Studio, no account.",
+      "title": "The Credit People Promo Code? $99/mo vs {kit} Once",
+      "metaDescription": "The Credit People showed the code 90DAYS on 28 Dec 2026. It adds free months, not money off. See what it does, beside writing your own letters.",
       "eyebrow": "Before you pay The Credit People",
       "lowestMonthly": "$99",
-      "readDate": "25 December 2026",
-      "readDateIso": "2026-12-25",
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
       "compare": {
         "price": "$99 or $119 a month, or $599 once for 6 months",
-        "refund": "Its page says \"satisfaction guaranteed\"; the terms are not given on that page.",
-        "stop": "Its page says you can stop whenever you are happy with your credit, at any time. It does not say how."
+        "refund": "Monthly customers who cancel are not charged for that month. The flat fee has a six-month satisfaction guarantee.",
+        "stop": "Monthly plans can be cancelled at any time. Call 866-382-3410 and ask for it in writing."
       },
       "sourceUrl": "https://www.thecreditpeople.com/pricing",
       "sourceLabel": "The Credit People's own pricing page",
-      "plansHeading": "What does The Credit People charge?",
       "plans": [
         {
           "name": "Standard",
@@ -78,48 +287,1042 @@
           "extra": ""
         }
       ],
-      "plansNote": "It lists no setup fee. We found no public code or discount on that page when we read it.",
-      "related": []
+      "related": [
+        {
+          "href": "/credit-repair-companies-compared/",
+          "label": "Credit repair companies compared: codes and fees"
+        },
+        {
+          "href": "/lexington-law-alternative/",
+          "label": "Alternatives to a monthly credit repair firm"
+        }
+      ],
+      "kind": "promo",
+      "h1": "The Credit People promo code? Plans start at $99 a month. Your own letters: free, or {kit} once.",
+      "answer": {
+        "text": "Yes. On 28 December 2026 its website showed the code 90DAYS. It does not lower the price: if you are not happy after 90 days, it keeps working for up to three more months at no charge.",
+        "link": {
+          "href": "#code",
+          "label": "What the code does"
+        }
+      },
+      "smallLine": "We don't sell The Credit People codes. ApprovalPrep is not affiliated with The Credit People and is not a credit repair company.",
+      "publicCode": {
+        "code": "90DAYS",
+        "sourceUrl": "https://www.thecreditpeople.com/90-day-challenge",
+        "readDate": "28 December 2026",
+        "readDateIso": "2026-12-28"
+      },
+      "refundUrl": "https://www.thecreditpeople.com/unbeatable-satisfaction-guarantee",
+      "table": {
+        "heading": "Like The Credit People? Want bureau disputes, creditor letters and debt validation, plus more, for {kit} once?",
+        "columns": [
+          "What you get",
+          "ApprovalPrep",
+          "The Credit People",
+          "Source"
+        ],
+        "rows": [
+          [
+            "Price",
+            "Free first letter; full kit {kit} once: {kitContents}",
+            "$99 or $119 a month, or $599 for six months",
+            "Pricing page"
+          ],
+          [
+            "Its own do-it-yourself set",
+            "{kit} once",
+            "A separate DIY Credit Toolkit, \"$29 today\"",
+            "Toolkit page"
+          ],
+          [
+            "Who does the work",
+            "You write and send",
+            "They do it for you on the monthly plans",
+            "Pricing page"
+          ],
+          [
+            "Disputes to all three bureaus",
+            "Yes, a free letter for each",
+            "Yes",
+            "Pricing page"
+          ],
+          [
+            "Letters to creditors",
+            "Yes, in the {kit} kit",
+            "Yes",
+            "Pricing page"
+          ],
+          [
+            "Validation letter",
+            "Debt validation letter, in the {kit} kit",
+            "Validation requests after a dispute cycle",
+            "Pricing page"
+          ],
+          [
+            "Plus: finished dispute letter with no account and no payment",
+            "Yes",
+            "Not mentioned on the pages we read",
+            "Pages listed below"
+          ],
+          [
+            "Plus: free check of your letter",
+            "Yes",
+            "Not mentioned on the pages we read",
+            "Pages listed below"
+          ]
+        ]
+      },
+      "sourcesIntro": "Everything said here about The Credit People came from its own website on 28 December 2026: home, pricing, questions, guarantee, terms, challenge, toolkit and sign-up pages. Offers there can end without a date, so reread the one you care about.",
+      "sources": [
+        {
+          "label": "The Credit People's own pricing page",
+          "url": "https://www.thecreditpeople.com/pricing",
+          "amounts": [
+            "$99",
+            "$119",
+            "$599"
+          ],
+          "link": true
+        },
+        {
+          "label": "questions page",
+          "url": "https://www.thecreditpeople.com/faq",
+          "amounts": [
+            "$20"
+          ],
+          "link": true
+        },
+        {
+          "label": "guarantee page",
+          "url": "https://www.thecreditpeople.com/unbeatable-satisfaction-guarantee",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "90-day challenge",
+          "url": "https://www.thecreditpeople.com/90-day-challenge",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "DIY toolkit",
+          "url": "https://www.thecreditpeople.com/diy-credit-repair-toolkit",
+          "amounts": [
+            "$29"
+          ],
+          "link": true
+        },
+        {
+          "label": "referral programme",
+          "url": "https://www.thecreditpeople.com/send-us-people-bad-credit-well-pay-you-them",
+          "amounts": [
+            "$125"
+          ],
+          "link": true
+        },
+        {
+          "label": "terms",
+          "url": "https://www.thecreditpeople.com/terms-and-conditions",
+          "amounts": [],
+          "link": true
+        }
+      ],
+      "derived": [
+        {
+          "amount": "$594",
+          "months": 6,
+          "monthly": "$99",
+          "fee": "$0"
+        }
+      ],
+      "sections": [
+        {
+          "id": "code",
+          "heading": "What does the 90DAYS code do?",
+          "eyebrow": "The public code",
+          "paragraphs": [
+            "It is not money off. The company's 90-day challenge page prints 90DAYS and says that if you are not happy after 90 days, it keeps working for up to three more months at no charge.",
+            "The page calls this a limited-time offer and shows no end date, so ask the company to confirm it in writing before you sign."
+          ],
+          "links": [
+            {
+              "href": "https://www.thecreditpeople.com/90-day-challenge",
+              "label": "Read the 90-day challenge page"
+            }
+          ]
+        },
+        {
+          "id": "offers",
+          "heading": "What other offers did its website show?",
+          "list": [
+            "A spouse added at the order, or within three days, takes $20 off each first payment. The flat fee does not get it.",
+            "A $29 do-it-yourself toolkit with dispute letters, escalation templates, certified mail tactics and call scripts.",
+            "A referral programme that pays $125 for each person you send who signs up.",
+            "Six months on the Standard plan comes to $594, against $599 for the six-month flat fee."
+          ]
+        },
+        {
+          "id": "better",
+          "heading": "When is The Credit People the better choice?",
+          "list": [
+            "You want reports refreshed every month while somebody else runs the disputes.",
+            "You want call scripts: its $29 toolkit lists them and our kit has none."
+          ]
+        },
+        {
+          "id": "cancel",
+          "heading": "How do you cancel The Credit People?",
+          "list": [
+            "On a monthly plan you may stop at any time, and its guarantee page says you are not charged for that month.",
+            "Ring 866-382-3410, say you are cancelling, and ask them to confirm it in writing.",
+            "Paid the flat fee? Read the six-month satisfaction guarantee before counting on money coming back.",
+            "Open your next bank statement to confirm nothing more was taken."
+          ]
+        }
+      ],
+      "faqTitle": "What else do people ask about The Credit People's codes?",
+      "faq": [
+        {
+          "question": "Is there a The Credit People promo code?",
+          "answer": "Yes, 90DAYS, seen on 28 December 2026. It can add free months after the first 90 days; the monthly price does not move."
+        },
+        {
+          "question": "Is there a Credit People discount code for money off?",
+          "answer": "We saw no code that lowers the price. The money-off offer its questions page does list is $20 off each first payment for a spouse."
+        },
+        {
+          "question": "Is there a referral code or a military discount at The Credit People?",
+          "answer": "Its referral programme pays the person doing the referring, and we saw no code for the new customer. No military or student discount appeared on the pages we read."
+        },
+        {
+          "question": "Is there an ApprovalPrep promo code to use instead?",
+          "answer": "There is nothing to hunt for here. Writing the first letter costs nothing, and the kit is one payment of {kit}."
+        },
+        {
+          "question": "Which costs less over six months?",
+          "answer": "The Standard plan adds up to $594 and the flat fee is $599. Our kit stays {kit}, and the writing and mailing are yours to do.",
+          "link": {
+            "href": "/credit-repair-companies-compared/",
+            "label": "See five companies side by side"
+          }
+        }
+      ],
+      "guaranteeSources": [
+        "https://www.thecreditpeople.com/unbeatable-satisfaction-guarantee"
+      ]
     },
     {
       "id": "lexington-law-promo-code",
       "path": "/lexington-law-promo-code",
       "rival": "Lexington Law",
       "targetQuery": "lexington law promo code",
-      "title": "Lexington Law Promo Code? Write Your Own for {ourPrice}",
-      "metaDescription": "Looking for a Lexington Law promo code? You can draft a dispute letter free in the Letter Studio, no account. The CFPB record is dated and linked.",
+      "title": "Lexington Law Promo Code? Write Your Own, {kit} Once",
+      "metaDescription": "Looking for a Lexington Law promo code? Its website would not open for us on 28 Dec 2026. See what its app listing says, beside writing your own.",
       "eyebrow": "Before you pay Lexington Law",
       "lowestMonthly": null,
-      "readDate": null,
-      "readDateIso": null,
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
       "sourceUrl": null,
       "sourceLabel": null,
-      "plansHeading": null,
       "plans": [],
-      "plansNote": null,
       "factsFromPage": "/lexington-law-alternative",
       "related": [
-        "/lexington-law-alternative"
+        {
+          "href": "/lexington-law-alternative/",
+          "label": "Lexington Law alternative: other companies and their prices"
+        },
+        {
+          "href": "/credit-repair-companies-compared/",
+          "label": "Codes, fees and cancel steps at five companies"
+        }
+      ],
+      "kind": "promo",
+      "h1": "Lexington Law promo code? Write your own dispute letters free, or {kit} once.",
+      "answer": {
+        "text": "We could not open Lexington Law's website on 28 December 2026, so we cannot tell you if a code is running. Ask it directly, and ask about military and family discounts. You can write your own dispute letter free today."
+      },
+      "smallLine": "We don't sell Lexington Law codes. ApprovalPrep is not affiliated with Lexington Law and is not a credit repair company.",
+      "table": {
+        "heading": "Like Lexington Law? Want letters to the bureaus and to creditors, plus more, for {kit} paid once?",
+        "columns": [
+          "What you get",
+          "ApprovalPrep",
+          "Lexington Law",
+          "Source"
+        ],
+        "rows": [
+          [
+            "Price",
+            "Free first letter; full kit {kit} once: {kitContents}",
+            "We could not open its website. Ask for the price in writing",
+            "Website did not open"
+          ],
+          [
+            "Who does the work",
+            "You write and send",
+            "Its legal staff send challenges for you",
+            "App Store listing"
+          ],
+          [
+            "Challenges to the bureaus",
+            "Yes, free letter",
+            "Yes",
+            "App Store listing"
+          ],
+          [
+            "Letters to creditors",
+            "Yes, in the {kit} kit",
+            "Yes",
+            "App Store listing"
+          ],
+          [
+            "Free first look",
+            "Free letter checker and one-page checklist",
+            "Free credit assessment",
+            "App Store listing"
+          ],
+          [
+            "Plus: finished letter with no account",
+            "Yes, free, nothing sent to us",
+            "Its listing says to sign up first",
+            "App Store listing"
+          ],
+          [
+            "Plus: editable letters you keep",
+            "Word and PDF",
+            "Not mentioned in its App Store listing; website not readable",
+            "App Store listing"
+          ]
+        ]
+      },
+      "sourcesIntro": "Lexington Law's side of this table rests on one document of its own, the Apple App Store listing named Lexington Law Credit Repair (version 8.0.20, 18 November 2026), read 28 December 2026. Its website refused every page we asked for.",
+      "sources": [
+        {
+          "label": "App Store listing",
+          "url": "https://apps.apple.com/us/app/lexington-law-credit-repair/id593682112",
+          "amounts": [],
+          "link": false
+        }
+      ],
+      "sections": [
+        {
+          "id": "listing",
+          "heading": "What does Lexington Law's app listing say you get?",
+          "eyebrow": "In its own words, summed up",
+          "paragraphs": [
+            "A free personalized credit assessment, legal staff who challenge items you think are inaccurate with the bureaus and creditors, credit monitoring around the clock and instant notifications."
+          ]
+        },
+        {
+          "id": "ask",
+          "heading": "What should you ask Lexington Law before you sign?",
+          "list": [
+            "The price, how often it is billed, and the date of the first charge.",
+            "Whether a military or a family discount applies to you.",
+            "How to cancel, and what happens to a month you have already paid."
+          ]
+        },
+        {
+          "id": "better",
+          "heading": "When is Lexington Law the better choice?",
+          "list": [
+            "You want a law firm's staff to send the challenges in your place.",
+            "You want credit monitoring inside the same app."
+          ]
+        },
+        {
+          "id": "cancel",
+          "heading": "How do you cancel Lexington Law?",
+          "list": [
+            "Signed within the last three business days? Federal law (15 U.S.C. 1679e) lets you cancel without penalty before midnight of the third one.",
+            "Later than that, we could not read its cancel steps: follow your agreement and put the request in writing.",
+            "Keep a dated copy, then watch the following card statement for the charge."
+          ],
+          "links": [
+            {
+              "href": "https://www.law.cornell.edu/uscode/text/15/1679e",
+              "label": "Read 15 U.S.C. 1679e"
+            }
+          ]
+        }
+      ],
+      "faqTitle": "What else do people ask about a Lexington Law code?",
+      "faq": [
+        {
+          "question": "Is there a Lexington Law promo code?",
+          "answer": "We cannot say either way. Its website would not load for us, so its offers are unread. Ask on the phone or in its app before paying."
+        },
+        {
+          "question": "Does Lexington Law have a discount code or a military discount?",
+          "answer": "We could not read a current Lexington Law page about any of them. Ask for a military or family discount by name, and have the answer put in writing."
+        },
+        {
+          "question": "Does Lexington Law have a referral code?",
+          "answer": "That is unread too. If a friend passes you one, ask Lexington Law what it changes on your bill before you sign."
+        },
+        {
+          "question": "Is there an ApprovalPrep promo code instead?",
+          "answer": "No code exists or is needed: one dispute letter is free to draft, and the later letters come in the {kit} kit."
+        },
+        {
+          "question": "What can I do instead of a Lexington Law monthly plan?",
+          "answer": "Write to the bureau yourself, or look at other firms with their prices dated.",
+          "link": {
+            "href": "/lexington-law-alternative/",
+            "label": "See the Lexington Law alternatives"
+          }
+        }
+      ]
+    }
+  ],
+  "sitePages": [
+    {
+      "id": "credit-repair-companies-compared",
+      "kind": "compared",
+      "path": "/credit-repair-companies-compared",
+      "title": "Credit Repair Companies Compared: Codes, Fees, Cancelling",
+      "metaDescription": "Five credit repair companies on one page, read 28 Dec 2026: public codes, monthly fees, how to stop and money-back terms, with sources.",
+      "eyebrow": "Side by side, before you pay",
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
+      "h1": "Five credit repair companies compared: codes, monthly fees and how to stop",
+      "answer": {
+        "text": "Read 28 December 2026: of the companies we could read, only The Credit People showed a public code. Monthly prices for one person ran from $69 to $149, leaving out Lexington Law, whose site would not open; the $69 plan builds credit and does not challenge items. You can dispute an error yourself free, or use our letters for {kit} once."
+      },
+      "smallLine": "We don't sell codes for any company here. ApprovalPrep is not affiliated with any of them and is not a credit repair company.",
+      "publicCode": {
+        "code": "90DAYS",
+        "sourceUrl": "https://www.thecreditpeople.com/90-day-challenge",
+        "readDate": "28 December 2026",
+        "readDateIso": "2026-12-28"
+      },
+      "table": {
+        "heading": "Like Credit Saint, Lexington Law or The Credit People? Want bureau and creditor letters, plus more, for {kit} once?",
+        "columns": [
+          "Option",
+          "Public code or offer",
+          "What you pay",
+          "How you stop",
+          "Money back",
+          "Source and date"
+        ],
+        "rows": [
+          [
+            "Do it yourself",
+            "Nothing to buy",
+            "Free apart from postage",
+            "Nothing to cancel",
+            "Nothing to refund",
+            "FTC"
+          ],
+          [
+            "ApprovalPrep kit",
+            "No code; the first letter is free",
+            "{kit} once",
+            "No subscription",
+            "Duplicate charge, wrong charge or failed download refunded; a good download is not returnable unless your law says otherwise",
+            "Our refund policy"
+          ],
+          [
+            "Credit Saint",
+            "Free consultation; $0 due the day you sign up",
+            "$79.99, $109.99 or $139.99 a month, plus a $99 or $195 first work fee",
+            "Email, chat or phone",
+            "90 days, if none of the challenged items change; conditions apply",
+            "Its packages, FAQ and 90-day pages, 28 Dec 2026"
+          ],
+          [
+            "Lexington Law",
+            "Could not open its website",
+            "Could not open its website",
+            "Follow your agreement, in writing",
+            "Could not open its website",
+            "Its App Store listing, 18 Nov 2026"
+          ],
+          [
+            "Sky Blue Credit",
+            "None seen on the pages we read",
+            "$79, $99 or $129 a month; couples $119, $149 or $194",
+            "Message center, email or phone; you can pause",
+            "90-day \"condition-free\" refund up to what you paid",
+            "Its home, cost and guarantee pages, 28 Dec 2026"
+          ],
+          [
+            "The Credit People",
+            "90DAYS: up to three more months free if unhappy; $20 off for a spouse",
+            "$99 or $119 a month, or $599 for six months",
+            "Monthly: any time, not charged that month; call 866-382-3410",
+            "Six-month guarantee on the flat fee",
+            "Its pricing, FAQ and guarantee pages, 28 Dec 2026"
+          ],
+          [
+            "The Credit Pros",
+            "None seen on the pages we read",
+            "$69, $129 or $149 a month, plus a $119, $129 or $149 first work fee",
+            "By phone or in your account",
+            "Not money back: more months of service after 60 days",
+            "Its services, FAQ and terms pages, 28 Dec 2026"
+          ]
+        ]
+      },
+      "sourcesIntro": "Each row names where it was read. The companies are listed by name, not ranked, and any of them can change a price or a term tomorrow.",
+      "sources": [
+        {
+          "label": "FTC on fixing your credit",
+          "url": "https://consumer.ftc.gov/articles/fixing-your-credit-faqs",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "our refund policy",
+          "url": "/refund-policy/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Credit Saint packages",
+          "url": "https://www.creditsaint.com/packages/",
+          "amounts": [
+            "$79.99",
+            "$99",
+            "$109.99",
+            "$139.99",
+            "$195"
+          ],
+          "link": true
+        },
+        {
+          "label": "Credit Saint FAQ",
+          "url": "https://www.creditsaint.com/faq/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Credit Saint guarantee",
+          "url": "https://www.creditsaint.com/90day/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Sky Blue Credit",
+          "url": "https://skybluecredit.com/",
+          "amounts": [
+            "$79",
+            "$99",
+            "$129",
+            "$119",
+            "$149",
+            "$194"
+          ],
+          "link": true
+        },
+        {
+          "label": "Sky Blue costs",
+          "url": "https://skybluecredit.com/easy-cost/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Sky Blue guarantee",
+          "url": "https://skybluecredit.com/a-clear-guarantee/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "The Credit People pricing",
+          "url": "https://www.thecreditpeople.com/pricing",
+          "amounts": [
+            "$99",
+            "$119",
+            "$599"
+          ],
+          "link": true
+        },
+        {
+          "label": "The Credit People questions",
+          "url": "https://www.thecreditpeople.com/faq",
+          "amounts": [
+            "$20"
+          ],
+          "link": true
+        },
+        {
+          "label": "The Credit People challenge",
+          "url": "https://www.thecreditpeople.com/90-day-challenge",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "The Credit Pros services",
+          "url": "https://thecreditpros.com/services/",
+          "amounts": [
+            "$69",
+            "$129",
+            "$149",
+            "$119"
+          ],
+          "link": true
+        },
+        {
+          "label": "The Credit Pros questions",
+          "url": "https://thecreditpros.com/faq/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "The Credit Pros terms",
+          "url": "https://thecreditpros.com/terms-and-conditions/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Lexington Law App Store listing",
+          "url": "https://apps.apple.com/us/app/lexington-law-credit-repair/id593682112",
+          "amounts": [],
+          "link": false
+        }
+      ],
+      "sections": [
+        {
+          "id": "choose",
+          "heading": "How do you choose between a company and your own letters?",
+          "list": [
+            "Pay a company when you would rather have it write, send and chase for you, and the monthly bill is worth that.",
+            "Write your own when you can point to the exact line on the report that is wrong and say why.",
+            "See a consumer law attorney when a collector is suing you, or a mistake stays after you sent proof."
+          ],
+          "links": [
+            {
+              "href": "/sued-by-debt-collector/",
+              "label": "What to do if a debt collector sues you"
+            }
+          ]
+        }
+      ],
+      "faqTitle": "What do people ask when comparing these companies?",
+      "faq": [
+        {
+          "question": "Which credit repair company has a public promo code?",
+          "answer": "Of the ones we could read, The Credit People: 90DAYS, which can add free months and takes nothing off the price.",
+          "link": {
+            "href": "/the-credit-people-promo-code/",
+            "label": "The Credit People code and terms"
+          }
+        },
+        {
+          "question": "Which company charges the least per month?",
+          "answer": "The Credit Pros lists $69, but that plan builds credit without challenging items. Sky Blue starts at $79, and Credit Saint at $79.99 with a first work fee on top."
+        },
+        {
+          "question": "Can a company take accurate information off my report?",
+          "answer": "Accurate, current information can lawfully stay on a report, whoever writes the letter, and no one here is promising otherwise."
+        },
+        {
+          "question": "Where are the details on Credit Saint?",
+          "answer": "Its code question, its cost and its alternative each have a page.",
+          "link": {
+            "href": "/credit-saint-promo-code/",
+            "label": "Credit Saint promo code"
+          }
+        },
+        {
+          "question": "And Lexington Law?",
+          "answer": "Its website would not open for us, so that page rests on its app listing and the public record.",
+          "link": {
+            "href": "/lexington-law-promo-code/",
+            "label": "Lexington Law promo code"
+          }
+        }
+      ],
+      "related": [
+        {
+          "href": "/questions/how-much-does-credit-repair-cost/",
+          "label": "What credit repair costs, and doing it yourself"
+        },
+        {
+          "href": "/lexington-law-alternative/",
+          "label": "Which should you pick? The longer answer"
+        },
+        {
+          "href": "/credit-saint-cost/",
+          "label": "Credit Saint's cost"
+        },
+        {
+          "href": "/credit-saint-alternative/",
+          "label": "Credit Saint alternative"
+        }
+      ],
+      "guaranteeSources": [
+        "https://www.creditsaint.com/packages/",
+        "https://www.creditsaint.com/faq/",
+        "https://www.creditsaint.com/90day/"
+      ]
+    },
+    {
+      "id": "credit-saint-cost",
+      "kind": "cost",
+      "rival": "Credit Saint",
+      "path": "/credit-saint-cost",
+      "title": "Credit Saint Cost: $79.99 to $139.99 a Month, Plus a Fee",
+      "metaDescription": "Credit Saint's cost, read 28 Dec 2026: three monthly prices, the first work fee, six-month totals, the free consultation and how to cancel.",
+      "eyebrow": "The bill, before you sign",
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
+      "h1": "How much does Credit Saint cost? $79.99 to $139.99 a month, plus a first work fee",
+      "answer": {
+        "text": "On 28 December 2026 its packages page listed three monthly plans, a one-time first work fee of $99 or $195, and $0 due the day you sign up."
+      },
+      "smallLine": "We don't sell Credit Saint codes. ApprovalPrep is not affiliated with Credit Saint and is not a credit repair company.",
+      "table": {
+        "heading": "Like Credit Saint? Want to see six months of it beside {kit} once?",
+        "columns": [
+          "Plan",
+          "Each month",
+          "First work fee",
+          "Six months in all",
+          "What sets it apart"
+        ],
+        "rows": [
+          [
+            "Credit Polish",
+            "$79.99",
+            "$99",
+            "$578.94",
+            "Challenges with all three bureaus"
+          ],
+          [
+            "Credit Remodel",
+            "$109.99",
+            "$99",
+            "$758.94",
+            "Adds hard inquiry challenges"
+          ],
+          [
+            "Clean Slate",
+            "$139.99",
+            "$195",
+            "$1,034.94",
+            "Adds creditor and collector letters"
+          ],
+          [
+            "ApprovalPrep kit",
+            "None",
+            "None",
+            "{kit} once",
+            "{kitContents}, sent by you"
+          ]
+        ]
+      },
+      "sourcesIntro": "The six-month column is our own sum: six monthly charges plus the fee. The inputs were read on 28 December 2026.",
+      "sources": [
+        {
+          "label": "Credit Saint's own packages page",
+          "url": "https://www.creditsaint.com/packages/",
+          "amounts": [
+            "$79.99",
+            "$99",
+            "$109.99",
+            "$139.99",
+            "$195"
+          ],
+          "link": true
+        },
+        {
+          "label": "Credit Saint FAQ",
+          "url": "https://www.creditsaint.com/faq/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Credit Saint terms of service",
+          "url": "https://www.creditsaint.com/terms-of-service/",
+          "amounts": [],
+          "link": true
+        }
+      ],
+      "derived": [
+        {
+          "amount": "$578.94",
+          "months": 6,
+          "monthly": "$79.99",
+          "fee": "$99"
+        },
+        {
+          "amount": "$758.94",
+          "months": 6,
+          "monthly": "$109.99",
+          "fee": "$99"
+        },
+        {
+          "amount": "$1,034.94",
+          "months": 6,
+          "monthly": "$139.99",
+          "fee": "$195"
+        }
+      ],
+      "sections": [
+        {
+          "id": "when",
+          "heading": "When does Credit Saint take the first payment?",
+          "paragraphs": [
+            "Signing up costs nothing that day. Its team drafts your letters and the first work fee falls due on day 6; cancel before then and it is not charged. The monthly price follows after that."
+          ]
+        },
+        {
+          "id": "consultation",
+          "heading": "Is the Credit Saint consultation free?",
+          "paragraphs": [
+            "Yes, its website advertises a free consultation. Take it with a list of questions: which plan is proposed, what the first fee will be, and the date of the first monthly charge."
+          ]
+        },
+        {
+          "id": "stop",
+          "heading": "What happens to the money if you cancel?",
+          "list": [
+            "There is no cancellation fee.",
+            "A month already paid is not split: the account stays open until it runs out.",
+            "Cancel on 877-637-2673, by email or in chat, and keep your own note of the date.",
+            "People in South Carolina are outside the service, according to its terms."
+          ]
+        }
+      ],
+      "faqTitle": "What do people ask about Credit Saint's price?",
+      "faq": [
+        {
+          "question": "How much is Credit Saint per month?",
+          "answer": "$79.99, $109.99 or $139.99, depending on the plan you choose."
+        },
+        {
+          "question": "What is the Credit Saint first work fee?",
+          "answer": "A one-time charge of $99 on the two lower plans and $195 on Clean Slate, billed separately from the monthly price."
+        },
+        {
+          "question": "Does the price include letters to creditors?",
+          "answer": "Only on Clean Slate at $139.99. The other two plans write to the bureaus."
+        },
+        {
+          "question": "Does a Credit Saint promo code lower the cost?",
+          "answer": "We found no public one.",
+          "link": {
+            "href": "/credit-saint-promo-code/",
+            "label": "Credit Saint promo code"
+          }
+        },
+        {
+          "question": "Could I write the dispute myself instead?",
+          "answer": "Yes. One bureau letter is free to draft, with no account.",
+          "link": {
+            "href": "/letter-writing-studio/",
+            "label": "Open the free Letter Studio"
+          }
+        }
+      ],
+      "related": [
+        {
+          "href": "/credit-saint-alternative/",
+          "label": "Credit Saint vs writing your own letters"
+        },
+        {
+          "href": "/credit-repair-companies-compared/",
+          "label": "Other companies and what they charge"
+        },
+        {
+          "href": "/questions/how-much-does-credit-repair-cost/",
+          "label": "Credit repair cost in general"
+        }
+      ]
+    },
+    {
+      "id": "credit-saint-alternative",
+      "kind": "alternative",
+      "rival": "Credit Saint",
+      "path": "/credit-saint-alternative",
+      "title": "Credit Saint Alternative: Write Your Own, {kit} Once",
+      "metaDescription": "A Credit Saint alternative you run yourself: free bureau letter, or one kit paid once. See who writes, who mails, what you pay and how you stop.",
+      "eyebrow": "Credit Saint vs doing it yourself",
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
+      "h1": "Credit Saint alternative: write your own dispute letters free, or {kit} once",
+      "answer": {
+        "text": "Credit Saint writes and sends letters for you for a monthly fee. If you can name what is wrong on your report, you can write to the bureaus yourself, free apart from postage."
+      },
+      "smallLine": "We don't sell Credit Saint codes. ApprovalPrep is not affiliated with Credit Saint and is not a credit repair company.",
+      "table": {
+        "heading": "Credit Saint vs ApprovalPrep: which fits you, a monthly fee or {kit} once?",
+        "columns": [
+          "Question",
+          "ApprovalPrep",
+          "Credit Saint"
+        ],
+        "rows": [
+          [
+            "Who writes the letter",
+            "You, from a draft that fills in as you answer",
+            "Its team"
+          ],
+          [
+            "Who mails it",
+            "You do, and you keep the receipt",
+            "Its team"
+          ],
+          [
+            "Who reads the replies",
+            "You, with a guide to what each answer means",
+            "Its team, with status shown to you"
+          ],
+          [
+            "What you pay",
+            "Nothing for the first letter; {kit} once for the kit",
+            "$79.99 to $139.99 a month, plus a first work fee"
+          ],
+          [
+            "Paperwork you keep",
+            "Your own PDF and Word files",
+            "Ask it for copies of what it sent"
+          ],
+          [
+            "Stopping",
+            "There is no plan to stop",
+            "Cancel by email, chat or phone"
+          ],
+          [
+            "Where it runs",
+            "Any web browser, and an Android app",
+            "Website and its own app; not offered in South Carolina"
+          ]
+        ]
+      },
+      "sourcesIntro": "Credit Saint's column was read on 28 December 2026 from its packages page, its questions page, its terms and its App Store listing.",
+      "sources": [
+        {
+          "label": "Credit Saint's own packages page",
+          "url": "https://www.creditsaint.com/packages/",
+          "amounts": [
+            "$79.99",
+            "$99",
+            "$109.99",
+            "$139.99",
+            "$195"
+          ],
+          "link": true
+        },
+        {
+          "label": "Credit Saint FAQ",
+          "url": "https://www.creditsaint.com/faq/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "Credit Saint terms of service",
+          "url": "https://www.creditsaint.com/terms-of-service/",
+          "amounts": [],
+          "link": true
+        },
+        {
+          "label": "App Store listing",
+          "url": "https://apps.apple.com/us/app/credit-saint-credit-repair/id1591290922",
+          "amounts": [],
+          "link": false
+        }
+      ],
+      "sections": [
+        {
+          "id": "pay",
+          "heading": "When should you pay Credit Saint instead?",
+          "list": [
+            "You do not have the hours to read reports, sort proof and go to the post office.",
+            "You would like one company to handle creditor and collector letters too, on its top plan."
+          ]
+        },
+        {
+          "id": "switch",
+          "heading": "How do you move from a Credit Saint plan to writing your own?",
+          "list": [
+            "Ask for copies of every letter sent in your name and keep the bureaus' replies with them.",
+            "Cancel, then check that the next monthly charge does not appear.",
+            "Pull fresh reports and mark only what is still wrong.",
+            "Already holding a reply? Read what it means before you write again."
+          ],
+          "links": [
+            {
+              "href": "/the-bureau-answered/",
+              "label": "What to do when the bureau answers"
+            }
+          ]
+        },
+        {
+          "id": "not",
+          "heading": "What does the do-it-yourself route leave to you?",
+          "paragraphs": [
+            "We do not contact bureaus or creditors, and we mail nothing. No result is promised: the bureau decides after it looks into what you sent."
+          ]
+        }
+      ],
+      "faqTitle": "What do people ask about leaving Credit Saint out?",
+      "faq": [
+        {
+          "question": "Is there a free Credit Saint alternative?",
+          "answer": "Yes: write to the bureau yourself. The Letter Studio drafts that letter at no cost and asks for no account.",
+          "link": {
+            "href": "/letter-writing-studio/",
+            "label": "Draft your letter"
+          }
+        },
+        {
+          "question": "What is the main difference between Credit Saint and ApprovalPrep?",
+          "answer": "Credit Saint does the writing and sending as a monthly service. ApprovalPrep hands you the letters and you send them."
+        },
+        {
+          "question": "Is there a check on a letter I already wrote?",
+          "answer": "There is a free letter checker that looks over your draft before it goes in the envelope.",
+          "link": {
+            "href": "/dispute-letter-checker/",
+            "label": "Check a letter"
+          }
+        },
+        {
+          "question": "What does Credit Saint cost in full?",
+          "answer": "The monthly price plus a first work fee; six months of each plan is totalled on the cost page.",
+          "link": {
+            "href": "/credit-saint-cost/",
+            "label": "Credit Saint cost"
+          }
+        }
+      ],
+      "related": [
+        {
+          "href": "/credit-saint-promo-code/",
+          "label": "Credit Saint promo code"
+        },
+        {
+          "href": "/credit-saint-cost/",
+          "label": "Credit Saint cost"
+        },
+        {
+          "href": "/credit-repair-companies-compared/",
+          "label": "Five companies compared"
+        }
       ]
     }
   ],
   "lexingtonReport": {
     "rival": "Lexington Law",
-    "readDate": "25 December 2026",
-    "readDateIso": "2026-12-25",
+    "readDate": "28 December 2026",
+    "readDateIso": "2026-12-28",
     "sourceUrl": "https://money.com/lexington-law-credit-repair-review/",
     "sourceLabel": "Money.com's review",
     "compare": {
-      "price": "One package at $139.95, as Money.com reports it. Ask how often that is billed before you sign.",
-      "refund": "Money.com reports no money-back guarantee.",
+      "price": "One package at $139.95, per Money.com, published Nov 2022, updated 25 Sep 2026; not Lexington Law's own page. Ask how often it is billed.",
+      "refund": "No money-back guarantee, per Money.com, published Nov 2022, updated 25 Sep 2026; not Lexington Law's own page.",
       "stop": "Follow your own agreement, or ask the company, and put it in writing."
     }
   },
   "quoted": [
     {
       "rival": "Sky Blue Credit",
-      "readDate": "25 December 2026",
-      "readDateIso": "2026-12-25",
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
       "compare": {
         "price": "$79, $99 or $129 a month for one person; $119, $149 or $194 for a couple",
         "refund": "A 90-day guarantee from the day you enroll, \"condition-free\", up to what you paid in those 90 days; it promises no particular result.",
@@ -142,8 +1345,8 @@
     },
     {
       "rival": "The Credit Pros",
-      "readDate": "25 December 2026",
-      "readDateIso": "2026-12-25",
+      "readDate": "28 December 2026",
+      "readDateIso": "2026-12-28",
       "compare": {
         "price": "$69, $129 or $149 a month, with first work fees of $119, $129 and $149. The $69 plan is credit building and does not challenge items.",
         "refund": "Its page says that if you are not satisfied after 60 days it extends your service free; that is not money back.",

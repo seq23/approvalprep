@@ -2332,11 +2332,11 @@ const manualRouteCopy = {
 
 // The "<rival> promo code" pages render from rival_promo_pages.json (RivalPromoPage.astro); this is the route-copy record the
 // journey check and the route index read for them: the CTAs the page carries and its boundary line.
-const rivalPromoRouteCopy = Object.fromEntries((rivalPromoData.pages || []).map((page) => [page.path, {
-  "heading": page.title.replace("{ourPrice}", kitPriceOf("credit-letter-kit")),
+const rivalPromoRouteCopy = Object.fromEntries([...(rivalPromoData.pages || []), ...(rivalPromoData.sitePages || [])].map((page) => [page.path, {
+  "heading": page.title.replace("{kit}", kitPriceOf("credit-letter-kit")),
   "metaDescription": page.metaDescription,
   "primaryCta": "Draft free in the Letter Studio",
   "secondaryCta": "Get the Credit Letter Kit",
-  "boundary": `ApprovalPrep does not contact bureaus or creditors for you, is not a credit repair company and is not affiliated with ${page.rival}.`
+  "boundary": `ApprovalPrep does not contact bureaus or creditors for you, is not a credit repair company and is not affiliated with ${page.rival || "any company named here"}.`
 }]));
 export const routeCopy = { ...(generatedRouteCopyData.routes || {}), ...manualRouteCopy, ...rivalPromoRouteCopy };
