@@ -12,9 +12,9 @@ export function kitContents(products, sku = "credit-letter-kit") {
   return `${letters} letters, a checklist and a mailing log`;
 }
 
-/** Replaces {kit} and {kitContents} in every string of a record. */
+/** Replaces {kit}, {appKit} and {kitContents} in every string of a record. */
 export function fill(value, vars) {
-  if (typeof value === "string") return value.replaceAll("{kitContents}", vars.kitContents).replaceAll("{kit}", vars.kit);
+  if (typeof value === "string") return value.replaceAll("{kitContents}", vars.kitContents).replaceAll("{kit}", vars.kit).replaceAll("{appKit}", vars.appKit);
   if (Array.isArray(value)) return value.map((item) => fill(item, vars));
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, fill(item, vars)]));
   return value;

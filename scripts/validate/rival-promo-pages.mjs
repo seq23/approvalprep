@@ -12,6 +12,7 @@
 // that sees nothing cannot pass (rule-zero-shapes).
 import fs from "node:fs";
 import { fail, requireBuildOutput } from "./_common.mjs";
+import { APP_KIT_PRICE } from "../../src/lib/appPrice.mjs";
 import { priceLabelFromCents } from "../../src/lib/kitPrice.mjs";
 import { fill, kitContents } from "../../src/lib/rivalPage.mjs";
 import { ageInDays, isFresh, MAX_AGE_DAYS, QUOTED_PAGE, WARN_AHEAD_DAYS } from "../../src/components/quotedCompany.mjs";
@@ -186,7 +187,7 @@ export function checkPage({ html, page, kit, todayMs, cfpbAmounts = [] }) {
 
   // 5. money: ours, a dated source's, checked arithmetic on those, the CFPB figures and $0
   const sourced = new Set((page.sources || []).flatMap((s) => s.amounts || []));
-  const allowed = new Set([kit, "$0", ...sourced, ...derivedAmounts(page, sourced, out), ...(page.factsFromPage ? cfpbAmounts : [])]);
+  const allowed = new Set([kit, APP_KIT_PRICE, "$0", ...sourced, ...derivedAmounts(page, sourced, out), ...(page.factsFromPage ? cfpbAmounts : [])]);
   for (const a of amounts(body)) if (!allowed.has(a)) out.push(`${where}: amount ${a} is not our kit price, a dated source's figure or $0`);
 
   // 6. schema: our Offer, never a Coupon
@@ -382,7 +383,7 @@ if (isMain) {
   const cfpbAmounts = amounts(`${demand.definition} ${demand.definitionDetail}`);
   const todayMs = Date.now();
   const products = JSON.parse(fs.readFileSync("data/products/products.json", "utf8"));
-  const pages = fill(records, { kit, kitContents: kitContents(products.products || products) });
+  const pages = fill(records, { kit, appKit: APP_KIT_PRICE, kitContents: kitContents(products.products || products) });
   const failures = checkAll({ pages, read, kit, todayMs, cfpbAmounts, quoted: parsed.quoted });
   const built = pages.map((page) => ({ path: page.path, html: read(`${page.path.slice(1)}/index.html`) || "" }));
   const twins = checkTwins(built);

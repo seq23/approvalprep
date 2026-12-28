@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Parser } from "htmlparser2";
+import { fillAppPrice } from "../../src/lib/appPrice.mjs";
 import { fillPrices } from "../../src/lib/kitPrice.mjs";
 
 export const PLAY = "https://play.google.com/store/apps/details?id=com.approvalprep.app";
@@ -31,7 +32,7 @@ export const playHref = (place) => `${PLAY}&referrer=${encodeURIComponent(`utm_s
 
 export function askData(root) {
   const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
-  return fillPrices(read("data/content/app_ask.json"), read("data/products/seed_product_registry.json").products);
+  return fillAppPrice(fillPrices(read("data/content/app_ask.json"), read("data/products/seed_product_registry.json").products));
 }
 
 const lineTag = (line, place) => `<p class="app-ask-line" data-app-ask="${place}">${escapeHtml(line)}</p>`;

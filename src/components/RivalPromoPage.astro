@@ -13,8 +13,9 @@ import TrustAndBoundaryBand from "./TrustAndBoundaryBand.astro";
 import { breadcrumbSchema, canonicalUrl, faqSchema, internalHref, productSchema } from "../lib/schema";
 import { kitPriceOf, productForSku } from "../data/content";
 import { fill, kitContents } from "../lib/rivalPage.mjs";
+import { APP_KIT_PRICE as appKit, fillAppPrice } from "../lib/appPrice.mjs";
 import { fillPrices } from "../lib/kitPrice.mjs";
-import { askBlock } from "../../scripts/build/add_app_ask.mjs";
+import { askBlock, playHref } from "../../scripts/build/add_app_ask.mjs";
 import demand from "../../data/content/demand_coverage_pages.json";
 import products from "../../data/products/products.json";
 import seed from "../../data/products/seed_product_registry.json";
@@ -23,12 +24,12 @@ import asks from "../../data/content/app_ask.json";
 const SKU = "credit-letter-kit";
 const kit = kitPriceOf(SKU);
 const product = productForSku(SKU);
-const page = fill(Astro.props.page, { kit, kitContents: kitContents(products.products || products) });
+const page = fill(Astro.props.page, { kit, appKit, kitContents: kitContents(products.products || products) });
 const rival = page.rival;
 const canonical = canonicalUrl(page.path);
 const table = page.table;
 const sources = page.sources.map((source) => ({ ...source, href: source.url.startsWith("/") ? internalHref(source.url) : source.url }));
-const askLines = fillPrices(asks, seed.products);
+const askLines = fillAppPrice(fillPrices(asks, seed.products));
 const askLine = askLines.lines[page.path] || askLines.default;
 // Lexington Law: the CFPB facts come from the live /lexington-law-alternative/ page's own record,
 // so the two pages cannot drift apart. They sit below the table, never beside a button.
@@ -51,6 +52,7 @@ const schema = [
     <div class="hero-actions">
       <a class="button primary-button" href={internalHref("/letter-writing-studio/")}>Draft free in the Letter Studio</a>
       <a class="promo-textlink" href={internalHref("/credit-letter-kit/")}>{`Get the Credit Letter Kit, ${kit} once ›`}</a>
+      <a class="promo-textlink" data-hero-app href={playHref("hero")} rel="noopener">{`Get the Android app (kit ${appKit} there) ›`}</a>
     </div>
   </section>
 
@@ -63,15 +65,20 @@ const schema = [
           {table.rows.map((row) => (
             <tr>
               <th scope="row">{row[0]}</th>
-              {row.slice(1).map((cell, index) => <td data-label={table.columns[index + 1]}>{cell}</td>)}
+              {row.slice(1).map((cell, index) => {
+                const last = index + 2 === table.columns.length;
+                const at = last ? sources.findIndex((source) => source.label === (table.sourceFor?.[cell] ?? table.sourceFor?.[row[0]])) : -1;
+                const to = at >= 0 ? `#source-${at}` : last && cell === "Pages listed below" ? "#sources-read" : null;
+                return <td data-label={table.columns[index + 1]}>{to ? <a href={to}>{/\d{4}/.test(cell) ? cell : `${cell}, ${page.readDate}`}</a> : cell}</td>;
+              })}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
     <Fragment set:html={askBlock(askLine, "top")} />
-    <p class="fine" data-rival-read>{page.sourcesIntro} Read {page.readDate}: {sources.map((source, index) => (
-      <>{index > 0 && ", "}{source.link === false ? <span data-source="named-not-linked">{source.label}</span> : <a href={source.href} rel={external(source.href) ? "nofollow noopener" : undefined} target={external(source.href) ? "_blank" : undefined}>{source.label}</a>}</>
+    <p class="fine" id="sources-read" data-rival-read>{page.sourcesIntro} Read {page.readDate}: {sources.map((source, index) => (
+      <>{index > 0 && ", "}{source.link === false ? <span id={`source-${index}`} data-source="named-not-linked">{source.label}</span> : <a id={`source-${index}`} href={source.href} rel={external(source.href) ? "nofollow noopener" : undefined} target={external(source.href) ? "_blank" : undefined}>{source.label}</a>}</>
     ))}.</p>
   </div></section>
 
