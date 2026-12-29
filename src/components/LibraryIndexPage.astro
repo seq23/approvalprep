@@ -47,7 +47,7 @@ const schema = [
   faqSchema(copy.faq)
 ];
 ---
-<BaseLayout title={`${copy.heading} - ApprovalPrep`} description={copy.metaDescription || copy.lead} canonical={canonical} schema={schema}>
+<BaseLayout title={copy.title || `${copy.heading} - ApprovalPrep`} description={copy.metaDescription || copy.lead} canonical={canonical} schema={schema}>
   <section class="hero shell hero-split">
     <div>
       <p class="eyebrow">{eyebrow}</p>

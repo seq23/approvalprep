@@ -684,6 +684,7 @@ const manualRouteCopy = {
     "primaryCta": "Compare the paid kits",
     "secondaryCta": "Draft free in the Letter Studio",
     "heading": "ApprovalPrep Public Reports",
+    "title": "ApprovalPrep Public Reports: Rentals, Funding, Checklists",
     "metaDescription": "Three ApprovalPrep public reports on what applicants are asked to produce: a checklist catalog, a rental prep report, and a business funding report.",
     "lead": "Three public reports on what applicants are actually asked to produce: a full catalog of 100 public application checklists, and two shorter prep reports, on rental applications and small-business funding, published inside the guides they serve.",
     "shortAnswer": "Each report states its method and what it does not claim. The full report lists the 100 public sources it catalogs. The two shorter reports draw on ApprovalPrep's own guides.",
