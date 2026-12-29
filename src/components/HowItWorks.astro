@@ -4,7 +4,15 @@ const { steps = [] } = Astro.props;
 <section class="section-block">
   <p class="eyebrow">How it works</p>
   <h2>Simple steps. You stay in control.</h2>
-  <div class="steps-grid">
-    {steps.map((step, index) => <article class="card step-card"><span class="step-number">{index + 1}</span><p>{step}</p></article>)}
-  </div>
+  <ol class="steps-grid" role="list">
+    {steps.map((step, index) => <li class="card step-card"><span class="step-number" aria-hidden="true">{index + 1}</span><p>{step}</p></li>)}
+  </ol>
 </section>
+
+<style>
+  ol.steps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

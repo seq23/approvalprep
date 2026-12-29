@@ -43,7 +43,7 @@ const schema = [
   ...(product ? [productSchema({ product: { sku: SKU, name: product.name, priceLabel: product.priceLabel, image: product.image }, description: product.customer_situation || page.metaDescription, url: canonicalUrl("/pricing") })] : [])
 ];
 ---
-<BaseLayout title={page.title} exactTitle description={page.metaDescription} canonical={canonical} schema={schema}>
+<BaseLayout title={page.title} description={page.metaDescription} canonical={canonical} schema={schema}>
   <section class="hero shell promo-hero">
     <p class="eyebrow">{page.eyebrow}</p>
     <h1>{page.h1}</h1>

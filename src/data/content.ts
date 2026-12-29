@@ -686,7 +686,7 @@ const manualRouteCopy = {
     "heading": "ApprovalPrep Public Reports",
     "metaDescription": "Three ApprovalPrep public reports on what applicants are asked to produce: a checklist catalog, a rental prep report, and a business funding report.",
     "lead": "Three public reports on what applicants are actually asked to produce: a full catalog of 100 public application checklists, and two shorter prep reports, on rental applications and small-business funding, published inside the guides they serve.",
-    "shortAnswer": "Each report states its method and what it does not claim. The full report lists the 100 public sources it catalogs; the two shorter reports were built from ApprovalPrep's own guides and say so. Read the method first, then use the findings to decide what to gather before you apply.",
+    "shortAnswer": "Each report states its method and what it does not claim. The full report lists the 100 public sources it catalogs. The two shorter reports draw on ApprovalPrep's own guides.",
     "decisionContext": [
       "Use this section when you want the reasoning behind ApprovalPrep's guidance rather than the guidance itself. The full report shows which public sources were read and how they were coded.",
       "A report is useful for deciding what to prepare across a whole category. A checklist is better once you know your specific situation, and a letter template is better once you know what you have to explain.",
