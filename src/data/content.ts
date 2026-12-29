@@ -1383,12 +1383,10 @@ const manualRouteCopy = {
       "Using a guarantor who does not meet the landlord's guarantor requirements."
     ],
     "steps": [
-      "Clarify the request or situation.",
-      "Gather real supporting documents.",
-      "Write the explanation or checklist notes in plain language.",
-      "Review for truth, tone, dates, and completeness.",
-      "Download or save the final files if using a kit.",
-      "Send the materials yourself and keep copies."
+      "Ask the leasing office for its written screening criteria and guarantor rules before paying an application fee.",
+      "Match each income document to what the leasing office accepts, especially if you are self-employed.",
+      "Confirm that your rental references can be reached and have the correct dates.",
+      "If your file has a gap, attach a short explanation and the document that supports it."
     ],
     "faq": [
     ],
@@ -1611,12 +1609,10 @@ const manualRouteCopy = {
       "Storing scans in an unencrypted shared folder."
     ],
     "steps": [
-      "Clarify the request or situation.",
-      "Gather real supporting documents.",
-      "Write the explanation or checklist notes in plain language.",
-      "Review for truth, tone, dates, and completeness.",
-      "Download or save the final files if using a kit.",
-      "Send the materials yourself and keep copies."
+      "Sort records into identity, finances, property, and health or legal documents.",
+      "Record where each original lives and note any expiration dates.",
+      "Store copies separately in a secure location you can reach when you need them.",
+      "Check the index after a move, renewal, or policy change."
     ],
     "faq": [
       { "question": "Should I upload my documents to ApprovalPrep?", "answer": "No. ApprovalPrep does not store or ask for your documents. The checklist helps you organise originals and copies you keep yourself." }

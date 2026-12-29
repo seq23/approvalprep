@@ -1,9 +1,9 @@
 ---
-const { steps = [] } = Astro.props;
+const { steps = [], title = "What should you do first?" } = Astro.props;
 ---
 <section class="section-block">
   <p class="eyebrow">How it works</p>
-  <h2>Simple steps. You stay in control.</h2>
+  <h2>{title}</h2>
   <ol class="steps-grid" role="list">
     {steps.map((step, index) => <li class="card step-card"><span class="step-number" aria-hidden="true">{index + 1}</span><p>{step}</p></li>)}
   </ol>
