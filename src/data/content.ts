@@ -684,9 +684,10 @@ const manualRouteCopy = {
     "primaryCta": "Compare the paid kits",
     "secondaryCta": "Draft free in the Letter Studio",
     "heading": "ApprovalPrep Public Reports",
+    "title": "ApprovalPrep Public Reports: Rentals, Funding, Checklists",
     "metaDescription": "Three ApprovalPrep public reports on what applicants are asked to produce: a checklist catalog, a rental prep report, and a business funding report.",
     "lead": "Three public reports on what applicants are actually asked to produce: a full catalog of 100 public application checklists, and two shorter prep reports, on rental applications and small-business funding, published inside the guides they serve.",
-    "shortAnswer": "Each report states its method and what it does not claim. The full report lists the 100 public sources it catalogs; the two shorter reports were built from ApprovalPrep's own guides and say so. Read the method first, then use the findings to decide what to gather before you apply.",
+    "shortAnswer": "Each report states its method and what it does not claim. The full report lists the 100 public sources it catalogs. The two shorter reports draw on ApprovalPrep's own guides.",
     "decisionContext": [
       "Use this section when you want the reasoning behind ApprovalPrep's guidance rather than the guidance itself. The full report shows which public sources were read and how they were coded.",
       "A report is useful for deciding what to prepare across a whole category. A checklist is better once you know your specific situation, and a letter template is better once you know what you have to explain.",
@@ -1383,12 +1384,10 @@ const manualRouteCopy = {
       "Using a guarantor who does not meet the landlord's guarantor requirements."
     ],
     "steps": [
-      "Clarify the request or situation.",
-      "Gather real supporting documents.",
-      "Write the explanation or checklist notes in plain language.",
-      "Review for truth, tone, dates, and completeness.",
-      "Download or save the final files if using a kit.",
-      "Send the materials yourself and keep copies."
+      "Ask the leasing office for its written screening criteria and guarantor rules before paying an application fee.",
+      "Match each income document to what the leasing office accepts, especially if you are self-employed.",
+      "Confirm that your rental references can be reached and have the correct dates.",
+      "If your file has a gap, attach a short explanation and the document that supports it."
     ],
     "faq": [
     ],
@@ -1611,12 +1610,10 @@ const manualRouteCopy = {
       "Storing scans in an unencrypted shared folder."
     ],
     "steps": [
-      "Clarify the request or situation.",
-      "Gather real supporting documents.",
-      "Write the explanation or checklist notes in plain language.",
-      "Review for truth, tone, dates, and completeness.",
-      "Download or save the final files if using a kit.",
-      "Send the materials yourself and keep copies."
+      "Sort records into identity, finances, property, and health or legal documents.",
+      "Record where each original lives and note any expiration dates.",
+      "Store copies separately in a secure location you can reach when you need them.",
+      "Check the index after a move, renewal, or policy change."
     ],
     "faq": [
       { "question": "Should I upload my documents to ApprovalPrep?", "answer": "No. ApprovalPrep does not store or ask for your documents. The checklist helps you organise originals and copies you keep yourself." }

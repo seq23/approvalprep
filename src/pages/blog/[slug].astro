@@ -51,8 +51,11 @@ const schema = [
 <BaseLayout title={`${answer.title} - ApprovalPrep Blog`} description={description} canonical={canonical} schema={schema}>
   <section class="hero shell">
     <p class="eyebrow">Daily document-prep answer · {answer.riskLevel} risk</p>
-    <h1>{answer.title}</h1>
-    <p class="lead">{answer.answer}</p><Byline />
+    <div data-content-block="faq">
+      <h1>{answer.title}</h1>
+      <p class="lead">{answer.answer}</p>
+    </div>
+    <Byline />
     <div class="hero-actions">
       <a class="button primary-button" href={internalHref(answer.route)}>Continue to related page</a>
       <a class="button secondary-button" href="/letter-writing-studio/">Draft free in the Letter Studio</a>
@@ -63,19 +66,19 @@ const schema = [
       answer with no sequence gets no block. */}
   {answer.steps?.length > 0 && (
     <section class="band recommendation-summary-band"><div class="shell">
-      <RecommendationSummary headline="Use this order before you send anything." points={answer.steps} ordered={true} ctaLabel="Open related ApprovalPrep page" ctaHref={answer.route} />
+      <RecommendationSummary headline="What should you do before sending your documents?" points={answer.steps} ordered={true} ctaLabel="Open related ApprovalPrep page" ctaHref={answer.route} />
     </div></section>
   )}
   {answer.checklist?.length > 0 && (
     <section class="band"><div class="shell two">
       <article class="card">
         <p class="eyebrow">Review checklist</p>
-        <h2>Check the packet for clarity and proof.</h2>
+        <h2>What should you check before sending the packet?</h2>
         <ul>{answer.checklist.map((item) => <li>{item}</li>)}</ul>
       </article>
       <article class="card">
         <p class="eyebrow">Common mistakes</p>
-        <h2>Remove avoidable friction.</h2>
+        <h2>Which mistakes can delay a review?</h2>
         <ul>{(answer.commonMistakes || []).map((item) => <li>{item}</li>)}</ul>
       </article>
     </div></section>
@@ -84,7 +87,7 @@ const schema = [
     <section class="band"><div class="shell">
       <article class="card">
         <p class="eyebrow">Sources</p>
-        <h2>Where each statement on this page comes from.</h2>
+        <h2>Which sources support this answer?</h2>
         <ul>{answer.citations.map((citation) => (
           <li>{citation.claimText} {citation.sources.map((source) => <a href={source.url} rel="noopener">{source.name}</a>)}</li>
         ))}</ul>

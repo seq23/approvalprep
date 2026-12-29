@@ -28,6 +28,7 @@ const {
   entryEyebrow,
   entriesHeading,
   entriesLead,
+  stepsTitle,
   entries = [],
   copy,
   ctaHref = "/pricing"
@@ -46,7 +47,7 @@ const schema = [
   faqSchema(copy.faq)
 ];
 ---
-<BaseLayout title={`${copy.heading} - ApprovalPrep`} description={copy.metaDescription || copy.lead} canonical={canonical} schema={schema}>
+<BaseLayout title={copy.title || `${copy.heading} - ApprovalPrep`} description={copy.metaDescription || copy.lead} canonical={canonical} schema={schema}>
   <section class="hero shell hero-split">
     <div>
       <p class="eyebrow">{eyebrow}</p>
@@ -71,7 +72,7 @@ const schema = [
   <section class="band"><div class="shell">
     <p class="eyebrow">{entryEyebrow}</p>
     <h2>{entriesHeading}</h2>
-    <p class="lead">{entriesLead}</p>
+    {entriesLead && <p class="lead">{entriesLead}</p>}
     <div class="resource-grid">
       {entries.map((entry) => (
         <a class="card resource-card" href={internalHref(entry.path)}>
@@ -93,7 +94,7 @@ const schema = [
   <section class="band"><div class="shell"><WhatYouGet title="Why this section exists" items={copy.value} /></div></section>
   <section class="band"><div class="shell"><WhatYouGet title="What you get" items={copy.whatYouGet} /></div></section>
   <section class="band"><div class="shell"><WhatYouGet title="Common mistakes this helps prevent" items={copy.commonMistakes} /></div></section>
-  <section class="band"><div class="shell"><HowItWorks steps={copy.steps} /></div></section>
+  <section class="band"><div class="shell"><HowItWorks steps={copy.steps} title={stepsTitle} /></div></section>
   <section class="band"><div class="shell"><WhatYouGet title="Review before you send" items={copy.reviewChecklist} /></div></section>
   <section class="band"><div class="shell"><UseCaseList items={copy.useCases} /></div></section>
   <section class="band"><div class="shell"><FAQBlock faq={copy.faq} /></div></section>
