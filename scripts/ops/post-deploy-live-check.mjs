@@ -18,7 +18,7 @@
 //     asserts at build time, confirmed at the edge;
 //   - the measured URLs: every page Search Console has recorded an impression
 //     for (data/search_intelligence/gsc_truth.json) must answer 200 directly,
-//     not through a redirect. Those are the URLs real traffic lands on.
+//     or one registered permanent move to the new canonical 200. Those are the URLs real traffic lands on.
 //   - the free Letter Checker: a choice for every letter type the grader knows;
 //   - a sample of sitemap URLs, same rule.
 //
@@ -31,6 +31,7 @@ import path from "node:path";
 import { letterCheckerProblems } from "./letter-checker-live.mjs";
 import { checkoutHealthProblem } from "./checkout-health-live.mjs";
 import { appPagePaths, appViewProblems, appViewUrl } from "./app-view.mjs";
+import { measuredRedirectTarget, registered301s, measuredRedirectProblem } from "./measured-url-check.mjs";
 
 const root = process.cwd();
 const arg = (name) => { const i = process.argv.indexOf(name); return i === -1 ? null : process.argv[i + 1]; };
@@ -174,7 +175,17 @@ if (fs.existsSync(path.join(root, truthPath))) {
   const truth = JSON.parse(fs.readFileSync(path.join(root, truthPath), "utf8"));
   const measured = [...new Set((truth.window_queries || []).flatMap((q) => q.pages || []).concat((truth.history || []).map((q) => q.page).filter(Boolean)))];
   if (!measured.length) failures.push(`${truthPath} exists but names no measured page; nothing was checked against real traffic`);
-  for (const url of measured) await expect200(url, { what: "measured URL", contentType: "text/html" });
+  const moves = registered301s(fs.readFileSync(path.join(root, "public/_redirects"), "utf8"));
+  for (const url of measured) {
+    const destination = measuredRedirectTarget(url, moves);
+    if (!destination) {
+      await expect200(url, { what: "measured URL", contentType: "text/html" });
+      continue;
+    }
+    checks += 1;
+    const problem = await measuredRedirectProblem(url, destination, get);
+    if (problem) failures.push(`measured URL: ${problem}`);
+  }
   notes.push(`measured urls=${measured.length}`);
 } else {
   failures.push(`${truthPath} is missing; the measured URLs were not checked`);
