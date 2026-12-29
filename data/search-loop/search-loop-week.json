@@ -2,18 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W53",
   "site": "approvalprep.com",
-  "generated_at": "2026-12-28T11:14:07.267Z",
-  "state": "running",
+  "tier": "own",
+  "generated_at": "2026-12-29T11:14:14.938Z",
+  "state": "off",
   "published": 0,
   "indexed": 0,
-  "pace": 10,
+  "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 439,
+  "ai_bot_hits": 412,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
-  "merged": 29,
-  "held_by_cap": 10,
+  "merged": 0,
+  "held_by_cap": 0,
   "redirected": [],
   "cap": {
     "max_live_pages": 25,
@@ -21,7 +22,10 @@
     "room": 24,
     "why": "up from 22 to 25: Google impressions 44 in the last 28 days beat 42 in the 28 before"
   },
-  "notes": [],
+  "notes": [
+    "Search loop is switched off (mode=off)",
+    "site config lowers the mode to off"
+  ],
   "lanes": {
     "ratio": {
       "can_be_one": 2,
@@ -182,5 +186,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/52283094287"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/52508506225"
 }
