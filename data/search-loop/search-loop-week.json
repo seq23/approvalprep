@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "approvalprep.com",
   "tier": "own",
-  "generated_at": "2026-12-29T11:14:14.938Z",
+  "generated_at": "2026-12-30T11:13:16.302Z",
   "state": "off",
   "published": 0,
   "indexed": 0,
   "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 412,
+  "ai_bot_hits": 422,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -24,7 +24,8 @@
   },
   "notes": [
     "Search loop is switched off (mode=off)",
-    "site config lowers the mode to off"
+    "site config lowers the mode to off",
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run"
   ],
   "lanes": {
     "ratio": {
@@ -53,35 +54,14 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W52 (status not_read)",
     "week": "2026-W52",
-    "misses": 5,
+    "misses": 0,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [
-      {
-        "id": "4c1457c1b5378f29ac2b0704f4872ecea53d0bd8",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "90e8a5abc7b8336645db99a065b923e65f444765",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "98e0e41c769feb763a2508b39dd1c3b5f334ec5a",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "b3dcc11bf8e3261882fc19ebc870bf6059b1e922",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "c7de7b1ad278040989bf0ac062dd739d86a5c6bd",
-        "reason": "not an engine page"
-      }
-    ],
+    "skipped": [],
     "rejected": [],
-    "could_not_tell": 0
+    "could_not_tell": 1
   },
   "comparison": {
     "pulled": "ok: 1 row(s) (1 already above position 8, left alone)",
@@ -90,7 +70,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 22,
+    "configured": 25,
     "built": [],
     "strengthened": [],
     "answered_by": [],
@@ -183,8 +163,20 @@
       {
         "query": "what to include with credit dispute letter id proof of address certified mail",
         "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "dispute letter to creditor after credit bureau verified wrong account sample",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "first apartment application checklist no rental history limited credit",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "debt validation letter template for debt i dont recognize 30 days",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/52508506225"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/52738055360"
 }
