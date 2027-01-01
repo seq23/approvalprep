@@ -23,6 +23,9 @@ const WHERE: Record<string, string[]> = {
   'Print': [LETTER],
   'Mark as sent': [LETTER],
   'Get this kit': [KIT, FILE_KIT],
+  'Download the files': ['src/KitFiles.tsx'],
+  'Get the bundle': [BUNDLE],
+  'Save or share documents': [BUNDLE],
   'Restore purchase': [KIT, FILE_KIT, BUNDLE],
   'Restore a purchase': [MORE],
   'Bought on approvalprep.com?': [MORE],
@@ -63,6 +66,18 @@ test('every label the review notes quote is on the iOS screen the notes name', (
     }
     assert.ok(WHERE[q], `"${q}" is quoted in the review notes but not mapped to a screen in this test`);
     for (const file of WHERE[q]) assert.ok(shows(iosText(file), q), `"${q}" is quoted in the review notes but ${file} does not show it on iOS`);
+  }
+});
+
+// The 2.1(a) rejection (download failed, 1.0.1): Apple reads the fix and the iPad steps first, for a kit
+// and for the bundle, whose buttons differ. Rewrite this with the next version's notes.
+test('the notes open with the 2.1(a) fix and the download steps for a kit and for the bundle', () => {
+  const end = notes.indexOf('1. SCREEN RECORDING');
+  assert.ok(end > 0, 'section 1 not found');
+  const opening = notes.slice(0, end);
+  assert.match(opening, /Guideline 2\.1\(a\)/);
+  for (const label of ['Download the files', 'Get the bundle', 'Save or share documents']) {
+    assert.ok(opening.includes(`"${label}"`), `the opening does not send the reviewer to "${label}"`);
   }
 });
 
