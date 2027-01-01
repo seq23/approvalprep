@@ -82,7 +82,13 @@ export function carouselFor(slug, hashtags, copy = PIN_COPY) {
     'Draft yours free in the Letter Studio, no account: link in bio.',
     ...(credit ? ['', CREDIT_LINE] : [])
   ].join('\n');
-  return { id, type: 'carousel', page: `/${slug}/`, title: headline, credit, slides, caption, hashtags: tagsFor(slug, hashtags) };
+  // No AI: the words are the site's fixed pin copy and letter templates (PIN_COPY), and code draws the slides.
+  return { id, type: 'carousel', page: `/${slug}/`, title: headline, credit, slides, caption, hashtags: tagsFor(slug, hashtags), madeWithAI: false };
+}
+
+/** The tool video's AI answer, from what the recorded Letter Studio says about itself. Without that sentence there is no answer. */
+export function aiRecord(statements) {
+  return statements.some((s) => s.includes('It is not AI and not a promise of approval.')) ? { madeWithAI: false, readBy: 'tool-statement' } : null;
 }
 
 /**
@@ -130,10 +136,11 @@ export function tagsForPlatform(post, platform, tiktokMax = 5) {
   return platform === 'tiktok' ? tags.slice(0, tiktokMax) : tags;
 }
 
-/** The exact text a platform posts: the caption, a blank line, its hashtags. */
+/** The exact text a platform posts: the caption, a blank line, its hashtags, and "Made with AI" last when it was. */
 export function postText(post, platform, tiktokMax = 5) {
   const tags = tagsForPlatform(post, platform, tiktokMax);
-  return tags.length ? `${post.caption}\n\n${tags.join(' ')}` : post.caption;
+  const text = tags.length ? `${post.caption}\n\n${tags.join(' ')}` : post.caption;
+  return post.madeWithAI === true ? `${text}\n\nMade with AI` : text;
 }
 
 export function hashtagsFresh(doc, now) {

@@ -12,9 +12,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NamedStop, TOKEN_ENV, bufferClient, createPost, forgetVanished, noteHold, planWeek, postInput, readState, waitLive } from './buffer_queue.mjs';
+import { NamedStop, TOKEN_ENV, answersAi, bufferClient, createPost, forgetVanished, noteHold, planWeek, postInput, readState, waitLive } from './buffer_queue.mjs';
 import { SITE, hashtagsFresh, postText, roomInQueue, weekIndex } from './posts.mjs';
-import { allCarousels, loadHashtags, loadPlan, render, weekVideo } from './render_posts.mjs';
+import { allCarousels, loadHashtags, loadPlan, readAiAnswer, render, weekVideo } from './render_posts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LEDGER = path.join(ROOT, 'data', 'brand-social', 'posted.json');
@@ -31,7 +31,8 @@ export function candidates(plan, ledger, week) {
   const carousels = allCarousels();
   const platforms = Object.keys(plan.channels);
   const unposted = carousels.filter((c) => platforms.some((p) => !ledger.posts?.[c.id]?.[p]));
-  return { carousels: unposted, video: weekVideo(week), all: carousels };
+  const video = weekVideo(week);
+  return { carousels: unposted, video: { ...video, madeWithAI: readAiAnswer(video.id) }, all: carousels };
 }
 
 // BRAND_SOCIAL_NOW: another clock (ISO date), for tests only.
@@ -55,7 +56,9 @@ async function main(mode, now = Date.now()) {
   if (mode === '--render') {
     // BRAND_SOCIAL_DRY_RUN: everything up to drawing (the validator runs the real entrypoint this way).
     if (process.env.BRAND_SOCIAL_DRY_RUN) { console.log(`OUTPUT ${label}: dry run - would draw ${need.map((p) => p.id).join(', ')} for week ${week}`); return; }
-    const missing = need.filter((p) => !mediaFiles(p).every((f) => fs.existsSync(path.join(ROOT, 'public', 'social', p.id, f))));
+    // A video not yet queued anywhere that lacks its AI answer is recorded again, so it gets one.
+    const unanswered = (p) => p.type === 'video' && !answersAi(p) && !ledger.posts?.[p.id];
+    const missing = need.filter((p) => unanswered(p) || !mediaFiles(p).every((f) => fs.existsSync(path.join(ROOT, 'public', 'social', p.id, f))));
     if (missing.length) await render(missing);
     const still = missing.filter((p) => !mediaFiles(p).every((f) => fs.existsSync(path.join(ROOT, 'public', 'social', p.id, f))));
     if (still.length) throw new NamedStop('BRAND_SOCIAL_RENDER_FAILED', still.map((p) => p.id).join(', '));
@@ -69,6 +72,11 @@ async function main(mode, now = Date.now()) {
   const gone = forgetVanished(ledger, state.pendingIds, now);
   if (gone.length) { writeLedger(ledger); console.log(`NAMED NOTE BRAND_SOCIAL_POST_VANISHED ${gone.join(', ')}: gone from Buffer before its time; queued again`); }
   if (gone.length) ({ carousels, video } = candidates(plan, ledger, week));
+  for (const p of [video, ...carousels.slice(0, plan.posts_per_week)]) {
+    if (answersAi(p) || Object.keys(plan.channels).every((c) => ledger.posts?.[p.id]?.[c])) continue;
+    console.error(`NAMED STOP: BRAND_SOCIAL_NO_AI_ANSWER - ${p.id} held: no "made with AI: yes or no" on its record; the other posts still load`);
+    process.exitCode = 1;
+  }
   const picks = planWeek({ plan, carousels, video, ledger, week, state, roomInQueue });
   const total = Object.values(picks).flat().length;
   const thisWeek = Object.values(ledger.posts ?? {}).filter((v) => Object.values(v).some((x) => x.week === week)).length;
@@ -99,7 +107,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (e instanceof NamedStop) {
       console.error(`NAMED STOP: ${e.message}`);
       noteHold(e);
-      process.exit(e.exitCode);
+      process.exit(e.exitCode || process.exitCode || 0);
     }
     throw e;
   });
