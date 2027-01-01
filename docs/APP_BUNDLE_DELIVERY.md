@@ -72,6 +72,11 @@ that token through the vault; never put it in a command line or the repo.
   sandbox, so a review needs both; the day the window closes, sandbox purchases stop opening anything
   even if the flag was left on. Real purchases are never sandbox ones, so paid access never depends on
   either. Refunded purchases stay refused either way.
+- The switch is committed in both `wrangler.toml` variable blocks (1 Jan 2027). Before that it was a hand step
+  that was never done: production refused the App Store reviewer's test purchase, and Apple rejected iPhone 1.0.1
+  (28 Dec 2026, guideline 2.1(a), files did not download after purchase). Both store build workflows now run
+  `apps/mobile/scripts/store-review-window.mjs`, which stops the build unless the switch is on and the window has
+  at least 14 days left.
 
 ## Single-kit files (13 Nov 2026)
 
@@ -117,8 +122,8 @@ Google Play's reviewer cannot buy, and the app has no accounts, so every paid ki
   `REVIEW_UNTIL` (ISO date) are vars in `wrangler.toml` (production only). Missing, past or more than 30 days ahead
   = every review route 404, no RevenueCat call, and sandbox purchases refused. Preview deployments have no
   `REVIEW_CODE_SECRET`, so they stay closed.
-- **Window** (13 Dec 2026): `REVIEW_UNTIL = 2027-01-03` covers the App Store resubmission of 13 Dec with its 14
-  in-app purchases (send day + 21 days; it replaced 2026-12-18, set for the 27 Nov sends). It is ONE review's window, never a standing date: the code caps it at
+- **Window** (1 Jan 2027): `REVIEW_UNTIL = 2027-01-22` covers the App Store resubmission of 1 Jan
+  (send day + 21 days; it replaced 2027-01-03, set for the 13 Dec send). It is ONE review's window, never a standing date: the code caps it at
   30 days (`LIMITS.maxWindowDays`), so the guessing budget is at most 100,000 x 30 = 3,000,000 tries per window against
   10^10 codes (3 in 10,000), and only if someone fills the backstop every day of the window. For every later Play or App Store submission (an update re-review too), set
   `REVIEW_UNTIL` in both `wrangler.toml` blocks to send day + 21 days in the same PR that ships the build, and land
