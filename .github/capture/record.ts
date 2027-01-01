@@ -38,6 +38,15 @@ driver.act = (name, args) => send(name, args.map((v, i) => {
   if (/^--?(start-|end-)?y$/.test(flag)) return String(Math.round(Number(v) * fit.s));
   return v;
 }));
+// In the compatibility window a closed keyboard leaves an empty container on screen (run 53159397833: every key at
+// y=667, one unlabelled box at y=407), which the driver reads as "still open". A keyboard with no labelled key on
+// screen is closed.
+const tree = ui.tree.bind(ui);
+ui.tree = () => {
+  const els = tree(), bottom = els[0]!.box.y2;
+  const onScreen = (e: El) => e.type === 'Keyboard' && e.box.y1 < bottom - 1;
+  return els.some(e => onScreen(e) && e.text) ? els : els.filter(e => !onScreen(e));
+};
 /** A finger-length touch at a screen point (what OCR reads), with no mapping. */
 function screenTouch(x: number, y: number, name: string) {
   const r = run('axe', ['touch', '-x', String(x), '-y', String(y), '--down', '--up', '--delay', '0.15', '--udid', udid]);
