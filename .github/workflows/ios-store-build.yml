@@ -1,4 +1,6 @@
 name: iOS store build
+# A walk of the app broken on purpose ends green when it catches the break, so its runs carry another title.
+run-name: ${{ inputs.ipad_only && ((inputs.mutate || 'none') == 'none' && 'iPad walk' || 'iPad walk, broken app') || 'iOS store build' }}
 # Free App Store build on a GitHub-hosted Mac (public repo = free minutes).
 # Signing credentials stay on EAS; EXPO_TOKEN lets the local build fetch them.
 # Output: app.ipa as a 3-day artifact. Submitting it to TestFlight is a separate step.

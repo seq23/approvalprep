@@ -94,6 +94,17 @@ test('every check has a mutation patch naming it, and every patch still applies 
   for (const p of patches) execFileSync('git', ['apply', '--check', join(dir, 'mutations', p)], { cwd: repo });
 });
 
+// The gate reads "# check:", "# breaks:", "# build:" and "# expect:" and silently ignores any other header, so a
+// misspelt "# expect:" lets a broken app count as caught whatever made it fail.
+test('the iPad fault patch says what the failure must name', () => {
+  const ipad = join(dir, 'ipad/mutations');
+  for (const p of readdirSync(ipad).filter(f => f.endsWith('.patch'))) {
+    const head = readFileSync(join(ipad, p), 'utf8').split('\ndiff --git ')[0]!.split('\n');
+    assert.deepEqual(head.filter(l => !/^# (check|breaks|build|expect): \S/.test(l)), [], `${p}: a header the gate does not read`);
+    assert.ok(head.some(l => l.startsWith('# expect: ')), `${p}: no "# expect:" line`);
+  }
+});
+
 test('every tap-through.json journey is walked by named checks', () => {
   const tt = JSON.parse(readFileSync(join(repo, 'tap-through.json'), 'utf8')) as { journeys: { name: string }[] };
   assert.ok(tt.journeys.length >= 10);
