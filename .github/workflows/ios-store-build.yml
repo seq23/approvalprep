@@ -47,6 +47,9 @@ jobs:
           cache: npm
           cache-dependency-path: apps/mobile/package-lock.json
       - run: npm ci --no-audit --no-fund
+      - name: Stop unless the server will honour the store reviewer's test purchase
+        if: inputs.fixture_trace != 'true' && !inputs.simulator
+        run: node scripts/store-review-window.mjs
       - name: Build the store .ipa
         if: inputs.fixture_trace != 'true'
         run: npx -y eas-cli@latest build --platform ios --profile ${{ inputs.simulator && 'simulator' || 'production' }} --local --non-interactive --output "$GITHUB_WORKSPACE/${{ inputs.simulator && 'app.tar.gz' || 'app.ipa' }}"

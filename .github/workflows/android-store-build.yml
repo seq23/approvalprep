@@ -53,6 +53,9 @@ jobs:
           cache: npm
           cache-dependency-path: apps/mobile/package-lock.json
       - run: npm ci --no-audit --no-fund
+      - name: Stop unless the server will honour the store reviewer's test purchase
+        if: inputs.fixture_trace != 'true'
+        run: node scripts/store-review-window.mjs
       - name: Build the store .aab (internal profile, EAS keystore)
         if: inputs.fixture_trace != 'true'
         run: npx -y eas-cli@latest build --platform android --profile internal --local --non-interactive --output "$RUNNER_TEMP/app.aab"
