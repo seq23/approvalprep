@@ -65,3 +65,12 @@ test('the device gate runs on app changes, never on a timer: both triggers list 
   }
   assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
 });
+
+test('the gate walks an iPad Air 11-inch as well as an iPhone, on one release of device-gate', () => {
+  const jobs = WF.slice(WF.indexOf('\njobs:\n')).split(/\n(?=  [a-z][\w-]*:\n)/).slice(1);
+  const ipad = jobs.filter(j => /^ +device: iPad Air 11-inch$/m.test(j));
+  assert.equal(ipad.length, 1, 'one job walks the iPad');
+  assert.match(ipad[0]!, /^ +label: ipad$/m, "the iPad's artifacts must not overwrite the iPhone's");
+  assert.equal(jobs.filter(j => !/^ +device:/m.test(j)).length, 1, 'one job still walks the iPhone');
+  assert.equal(new Set([...WF.matchAll(/gate\.yml@([0-9a-f]{40})/g)].map(m => m[1])).size, 1);
+});
