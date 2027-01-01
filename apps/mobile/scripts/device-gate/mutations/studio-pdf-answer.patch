@@ -1,6 +1,6 @@
 # check: studio-loan
 # breaks: the Studio's PDF drops one middle answer (question 6, the dates); the draft on screen still holds it
-# names: When did it happen?
+# expect: When did it happen?
 diff --git a/apps/mobile/app/(tabs)/letters/studio.tsx b/apps/mobile/app/(tabs)/letters/studio.tsx
 index 58670282..4ba390cc 100644
 --- a/apps/mobile/app/(tabs)/letters/studio.tsx
