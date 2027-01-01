@@ -23,6 +23,7 @@ const WHERE: Record<string, string[]> = {
   'Print': [LETTER],
   'Mark as sent': [LETTER],
   'Get this kit': [KIT, FILE_KIT],
+  'Download the files': ['src/KitFiles.tsx'],
   'Restore purchase': [KIT, FILE_KIT, BUNDLE],
   'Restore a purchase': [MORE],
   'Bought on approvalprep.com?': [MORE],
