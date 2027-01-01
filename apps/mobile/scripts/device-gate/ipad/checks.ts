@@ -3,7 +3,8 @@
 // The every-change gate is the iPhone one (../checks.ts); this adds no second copy of it, it borrows its eyes.
 // Each screen must be read off the picture as well as off the screen tree, so a screen that draws nothing fails, and
 // so does a finger that lands beside the app's window.
-import { COMPLETE_BUNDLE, PRODUCTS } from '../../../src/offers';
+import { COMPLETE_BUNDLE } from '../../../src/kit';
+import { PRODUCTS } from '../../../src/offers';
 import { HOME, kitRow, LAYOUT, open, readScreen, waitScreen, type Check, type Ctx } from '../checks';
 import { AppFail, type Match } from '@seq23/device-gate';
 
