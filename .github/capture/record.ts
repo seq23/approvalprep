@@ -2,7 +2,7 @@
 // the free dispute letter, saved as a PDF to Files; More > website order refused; the Letter of Explanation Kit up to
 // Apple's sign-in box (last, so the recording ends there, as section 1 says). Made-up details only.
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Ui, find, center, type El, type Match } from '../../gate/src/ui';
 import { run, pause, type Sim } from '../../gate/src/sim';
 
@@ -18,12 +18,38 @@ function shot(name: string): string {
   run('xcrun', ['simctl', 'io', udid, 'screenshot', png]);
   return png;
 }
+// The app is iPhone-only, so on an iPad it runs in a compatibility window: AXe reports frames in the app's own points,
+// while taps, drags and screenshots are in screen points. fit maps app to screen (1 and 0 on an iPhone).
+const fit = { s: 1, ox: 0, W: 0, H: 0 };
+function fitWindow() {
+  const png = readFileSync(shot('fit'));
+  fit.W = png.readUInt32BE(16) / 2; fit.H = png.readUInt32BE(20) / 2; // both simulators used are @2x
+  const app = ui.tree()[0]!.box;
+  fit.s = fit.H / (app.y2 - app.y1);
+  fit.ox = (fit.W - (app.x2 - app.x1) * fit.s) / 2;
+  log(`screen ${fit.W}x${fit.H}, app ${app.x2 - app.x1}x${app.y2 - app.y1}, scale ${fit.s.toFixed(3)}, left ${fit.ox.toFixed(1)}`);
+}
+// Every coordinate the shared driver sends goes through its act(); map them there.
+const driver = ui as unknown as { act(name: string, args: string[]): void };
+const send = driver.act.bind(ui);
+driver.act = (name, args) => send(name, args.map((v, i) => {
+  const flag = args[i - 1] ?? '';
+  if (/^--?(start-|end-)?x$/.test(flag)) return String(Math.round(fit.ox + Number(v) * fit.s));
+  if (/^--?(start-|end-)?y$/.test(flag)) return String(Math.round(Number(v) * fit.s));
+  return v;
+}));
+/** A finger-length touch at a screen point (what OCR reads), with no mapping. */
+function screenTouch(x: number, y: number, name: string) {
+  const r = run('axe', ['touch', '-x', String(x), '-y', String(y), '--down', '--up', '--delay', '0.15', '--udid', udid]);
+  if (r.status !== 0) throw new Error(`touch ${name} failed: ${r.err.slice(0, 200)}`);
+  pause(900);
+}
 interface Line { x: number; y: number; text: string }
 /** The whole screen read by OCR (system sheets are another process: AXe does not see them). */
 function ocr(name: string): Line[] {
   const r = run('./ocr', ['--boxes', shot(name)], { timeout: 90_000 });
   if (r.status !== 0) throw new Error(`OCR failed: ${r.err.slice(0, 200)}`);
-  const root = ui.tree()[0]!.box, W = root.x2 - root.x1, H = root.y2 - root.y1;
+  const { W, H } = fit;
   const lines = r.out.split('\n').filter(Boolean).map(l => {
     const [b, text = ''] = l.split('\t');
     const [x, y, w, h] = b!.split(' ').map(Number) as [number, number, number, number];
@@ -43,7 +69,7 @@ function waitOcr(re: RegExp, ms: number, name: string): Line | undefined {
 const see = (m: Match, ms = 40_000): El => ui.waitFor(els => find(els, m), ms, String(m))!;
 
 function walk() {
-  see('Free credit bureau dispute letter ›', 90_000); pause(3000); shot('home');
+  see('Free credit bureau dispute letter ›', 90_000); fitWindow(); pause(3000); shot('home');
   ui.seek(/^Complete ApprovalPrep Bundle · /); pause(3000); shot('home-kits');
   ui.tap('Free credit bureau dispute letter ›');
 
@@ -63,15 +89,15 @@ function walk() {
   let save = waitOcr(/^Save to Files$/, 100_000, 'share');
   if (!save) throw new Error('no "Save to Files" on the share sheet');
   pause(3000);
-  ui.touchPoint(save.x, save.y, 'save-to-files');
+  screenTouch(save.x, save.y, 'save-to-files');
   const confirm = waitOcr(/^Save$/, 45_000, 'files');
   if (!confirm) throw new Error('no "Save" in the Files picker');
   pause(3000);
-  ui.touchPoint(confirm.x, confirm.y, 'save');
+  screenTouch(confirm.x, confirm.y, 'save');
   pause(5000);
   const after = ocr('after-save');
   const no = after.find(l => l.text === 'Not Now');
-  if (no) ui.touchPoint(no.x, no.y, 'not-now');
+  if (no) screenTouch(no.x, no.y, 'not-now');
   if (after.some(l => /^(Save to Files|Save)$/.test(l.text))) throw new Error('a sheet is still open after Save');
   const saved = run('find', [`${process.env.HOME}/Library/Developer/CoreSimulator/Devices/${udid}/data/Containers/Shared/AppGroup`, '-path', '*File Provider Storage*', '-name', '*.pdf']);
   log(`PDF saved in Files: ${saved.out.trim().split('/').pop() || 'NONE'}`);
