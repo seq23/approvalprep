@@ -1,0 +1,47 @@
+name: Review video build (temporary)
+# TEMPORARY, never merged: an iPad/iPhone SIMULATOR app cut from build 11's exact commit, for the App Review
+# recording. A simulator app cannot be submitted to any store.
+on:
+  push:
+    branches: [capture/review-video]
+    paths: ['.github/workflows/review-video-build.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Named stop when EXPO_TOKEN is missing
+        if: env.EXPO_TOKEN == ''
+        working-directory: .
+        run: echo "NAMED STOP [EXPO_TOKEN_MISSING]" && exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: 9998f0a41e3248ab302235fb56b429e38f254401
+      - name: Use the newest Xcode on the runner
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Build the simulator app
+        run: npx -y eas-cli@latest build --platform ios --profile simulator --local --non-interactive --output "$GITHUB_WORKSPACE/app.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-simulator-b11
+          path: app.tar.gz
+          if-no-files-found: error
+          retention-days: 3
