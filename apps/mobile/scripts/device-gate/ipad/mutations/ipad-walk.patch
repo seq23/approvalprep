@@ -1,0 +1,15 @@
+# check: ipad-walk
+# breaks: the two letter kits' purchase screen loses Restore purchase
+# names: Credit Letter Kit
+diff --git a/apps/mobile/app/(tabs)/letters/unlock.tsx b/apps/mobile/app/(tabs)/letters/unlock.tsx
+index 7c152e5a..8ad79738 100644
+--- a/apps/mobile/app/(tabs)/letters/unlock.tsx
++++ b/apps/mobile/app/(tabs)/letters/unlock.tsx
+@@ -144,7 +144,6 @@ export default function Unlock() {
+         : canBuy ? null : <Text testID="buying-off" style={type.sub}>{PREVIEW_ENABLED ? 'This is a preview, so buying is switched off and the button above does nothing. The price is shown so you can see it.' : 'Buying is not available right now.'}</Text>}
+       <Button quiet label={`${CREDIT_REPAIR_DEFENSE_LABEL} ›`} onPress={() => void Linking.openURL(CREDIT_REPAIR_DEFENSE_URL)} />
+     </>}
+-    <Button quiet label={busy ? 'Checking…' : 'Restore purchase'} disabled={busy} onPress={() => void act('restore')} />
+     <Sheet>{(explanation ? EXPLANATION_LETTERS : LETTERS.filter(l => l.access === 'kit')).map(l => <Text key={l.kind} style={type.body}>{l.name}</Text>)}<Text style={type.body}>{TRACKING_LINE}</Text></Sheet>
+     <Text style={type.sub}>{explanation ? REQUEST_LINE : HONEST_LIMIT}</Text>
+     {explanation ? <UnderwriterGuide open={owned} caution={false} /> : null}

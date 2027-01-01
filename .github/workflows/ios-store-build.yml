@@ -2,6 +2,8 @@ name: iOS store build
 # Free App Store build on a GitHub-hosted Mac (public repo = free minutes).
 # Signing credentials stay on EAS; EXPO_TOKEN lets the local build fetch them.
 # Output: app.ipa as a 3-day artifact. Submitting it to TestFlight is a separate step.
+# A store build first walks the app on an iPad Air 11-inch (Apple rejected it on one, 2.1(a)); no iPad pass, no .ipa.
+# Ordinary merges run the iPhone gate only (device-gate.yml). By hand on any branch: -f ipad_only=true.
 on:
   workflow_dispatch:
     inputs:
@@ -13,14 +15,39 @@ on:
         description: Build for the iPhone simulator instead (app.tar.gz, for the App Review recording; cannot be submitted)
         type: boolean
         default: false
+      ipad_only:
+        description: Walk the iPad only, no store build (any branch)
+        type: boolean
+        default: false
+      mutate:
+        description: Break the app on purpose for the iPad walk (a mutations/ name, or all); never builds for the store
+        default: none
 permissions:
   contents: read
 concurrency:
-  group: ios-store-build
+  group: ${{ inputs.ipad_only && format('ios-ipad-{0}', github.ref) || 'ios-store-build' }}
   cancel-in-progress: false
 jobs:
+  ipad:
+    if: inputs.ipad_only || (github.ref == 'refs/heads/main' && inputs.fixture_trace != 'true' && !inputs.simulator)
+    permissions:
+      contents: read
+      actions: read
+    uses: seq23/device-gate/.github/workflows/gate.yml@768494875821eafe1cfd256dab17607672fbeaf0   # v1.7.0
+    with:
+      app-name: ApprovalPrep
+      app-dir: apps/mobile
+      gate-dir: scripts/device-gate/ipad
+      build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/package-lock.json apps/mobile/package.json apps/mobile/app.config.ts apps/mobile/metro.config.js apps/mobile/tsconfig.json apps/mobile/scripts/release-gate.mjs apps/mobile/store/events/in-app-events.json data/products/products.json data/products/seed_product_registry.json src/lib src/data
+      device: iPad Air 11-inch
+      label: ipad
+      mutate: ${{ inputs.mutate || 'none' }}
   build:
-    if: github.ref == 'refs/heads/main'
+    needs: ipad
+    # The iPad walk must have passed; only the two no-store paths may go on without it (a cancelled walk never does).
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && !inputs.ipad_only && (inputs.mutate || 'none') == 'none' &&
+      (needs.ipad.result == 'success' || (needs.ipad.result == 'skipped' && (inputs.fixture_trace == 'true' || inputs.simulator)))
     environment: reviewed-main
     runs-on: macos-26
     timeout-minutes: 90

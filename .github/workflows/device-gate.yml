@@ -1,5 +1,5 @@
 # THE DEVICE GATE (docs/device-gate.md, apps/mobile/scripts/device-gate/checks.ts): ApprovalPrep's real
-# iPhone app, built in Release for the iOS Simulator from this commit, walked via seq23/device-gate v1.6.0
+# iPhone app, built in Release for the iOS Simulator from this commit, walked via seq23/device-gate v1.7.0
 # on free GitHub macOS runners. When the app changes (PR or merge to main, paths below), by hand before each store build, and on device-gate/mutate** branches.
 name: Device gate (Simulator)
 on:
@@ -62,23 +62,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   gate:
-    uses: seq23/device-gate/.github/workflows/gate.yml@eaa76fc83921bf2c50e2c735243e6a787cccae2d   # v1.6.0
+    uses: seq23/device-gate/.github/workflows/gate.yml@768494875821eafe1cfd256dab17607672fbeaf0   # v1.7.0
     with:
       app-name: ApprovalPrep
       app-dir: apps/mobile
       build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/package-lock.json apps/mobile/package.json apps/mobile/app.config.ts apps/mobile/metro.config.js apps/mobile/tsconfig.json apps/mobile/scripts/release-gate.mjs apps/mobile/store/events/in-app-events.json data/products/products.json data/products/seed_product_registry.json src/lib src/data
       mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
       group: ${{ github.event.inputs.group || 'all' }}
-  # The same gate on an iPad (Apple rejected this app on an iPad Air 11-inch, 2.1(a)); its artifacts carry "ipad".
-  gate-ipad:
-    uses: seq23/device-gate/.github/workflows/gate.yml@eaa76fc83921bf2c50e2c735243e6a787cccae2d   # v1.6.0
-    with:
-      app-name: ApprovalPrep
-      app-dir: apps/mobile
-      build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/package-lock.json apps/mobile/package.json apps/mobile/app.config.ts apps/mobile/metro.config.js apps/mobile/tsconfig.json apps/mobile/scripts/release-gate.mjs apps/mobile/store/events/in-app-events.json data/products/products.json data/products/seed_product_registry.json src/lib src/data
-      mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
-      group: ${{ github.event.inputs.group || 'all' }}
-      device: iPad Air 11-inch
-      label: ipad
-      # GitHub runs 5 macOS jobs at once for the whole account.
-      max-parallel: 2

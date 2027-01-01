@@ -35,7 +35,7 @@ export function markSettled(v = true) { settled = v; }
 /** A clean app state (sim.ts cleanState: every file the app wrote deleted, no reinstall), opened: Home must show
  *  within 90 s (first launch loads its fonts). On the first check of a Simulator boot, runs settle(c) once so the
  *  app is installed and iOS's post-install clean-up is finished before any check is judged. */
-function open(c: Ctx, beforeLaunch?: () => void) {
+export function open(c: Ctx, beforeLaunch?: () => void) {
   if (!settled) {
     c.log(settle(c));
     c.ui.steps = 0;

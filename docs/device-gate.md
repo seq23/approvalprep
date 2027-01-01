@@ -2,8 +2,10 @@
 
 ApprovalPrep's real iPhone app, built in Release for the iOS Simulator from main's commit, walked by a
 robot through every journey a person uses. It runs free on GitHub's macOS runners:
-`.github/workflows/device-gate.yml` (once on the newest iPhone, once on an iPad Air 11-inch), when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code). The build paths hold every file the app's build reads (its imports, JSON data, the release gate app.config.ts loads); `apps/mobile/tests/deviceGatePaths.test.ts` walks the imports and fails when one is outside them or a trigger misses one. The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
+`.github/workflows/device-gate.yml` (on the newest iPhone), when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code). The build paths hold every file the app's build reads (its imports, JSON data, the release gate app.config.ts loads); `apps/mobile/tests/deviceGatePaths.test.ts` walks the imports and fails when one is outside them or a trigger misses one. The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
 `apps/mobile/scripts/device-gate/`.
+
+An iPad Air 11-inch is walked only when a store build is being prepared: the `ipad` job of `.github/workflows/ios-store-build.yml` runs `apps/mobile/scripts/device-gate/ipad/` (one short walk: Home, Write a letter, My letters, More, the Credit Letter Kit and bundle purchase screens), and the store build does not start unless it passes. By hand on any branch: `gh workflow run ios-store-build.yml --ref <branch> -f ipad_only=true`. The walk stops before a purchase: the Simulator has no signed-in store account.
 
 ## What is built, and what it is not
 
