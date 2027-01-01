@@ -78,7 +78,8 @@ check('a stale hashtag file warns in validate but still stops the weekly run', (
 check('queue limits', () => {
   assert.equal(roomInQueue({ channelScheduled: 0, orgScheduled: 9, perChannelMax: 3, orgLimit: 10 }), 1);
   assert.equal(roomInQueue({ channelScheduled: 3, orgScheduled: 3, perChannelMax: 3, orgLimit: 10 }), 0);
-  const video = videoFor(5, tags);
+  // The video's AI answer is written when it is recorded; these shape checks give it one.
+  const video = { ...videoFor(5, tags), madeWithAI: false };
   const state = { orgLimit: 10, orgScheduled: 0, channels: { instagram: { scheduled: 0 } } };
   const picks = planWeek({ plan, carousels, video, ledger: { posts: { [carousels[0].id]: { instagram: { week: 4 } } } }, week: 5, state, roomInQueue });
   assert.equal(picks.instagram.length, plan.posts_per_week);
@@ -148,7 +149,7 @@ check('a post gone from Buffer before its time is queued again; a sent one is no
   assert.deepEqual(forgetVanished(ledger, new Set(['kept']), now), ['c1 instagram']);
   assert.deepEqual(Object.keys(ledger.posts).sort(), ['c2', 'v']);
   const state = { orgLimit: 10, orgScheduled: 7, channels: { instagram: { scheduled: 1 } } };
-  const picks = planWeek({ plan, carousels: [{ id: 'c1' }, { id: 'c9' }], video: { id: 'v' }, ledger, week: 45, state, roomInQueue });
+  const picks = planWeek({ plan, carousels: [{ id: 'c1', madeWithAI: false }, { id: 'c9', madeWithAI: false }], video: { id: 'v', madeWithAI: false }, ledger, week: 45, state, roomInQueue });
   assert.deepEqual(picks.instagram.map((p) => p.id), ['c1'], 'the lost carousel goes again, the sent video does not');
   assert.equal(forgetVanished({ posts: {} }, new Set(), now).length, 0);
 });

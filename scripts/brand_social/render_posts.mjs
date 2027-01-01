@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { carouselFor, carouselSlugs, videoFor } from './posts.mjs';
+import { aiRecord, carouselFor, carouselSlugs, videoFor } from './posts.mjs';
 import { concatSeconds, muxArgs, writeTrack } from './music.mjs';
 
 const MUSIC_PRESET = 'approvalprep';
@@ -90,6 +90,16 @@ async function drawCarousel(browser, post) {
 }
 
 const bandCss = `body{padding-top:74px!important}#bs-band{position:fixed;left:0;right:0;top:0;z-index:2147483647;min-height:74px;display:flex;align-items:center;justify-content:center;padding:10px 18px;background:#1D1C21;color:#F7F3EA;font:700 22px/1.15 Archivo,'Arial Black',sans-serif;text-align:center}`;
+/** A video's recorded AI answer (public/social/<id>/ai.json); undefined when there is none to read. */
+export function readAiAnswer(id, out = OUT) {
+  try {
+    const { madeWithAI } = JSON.parse(fs.readFileSync(path.join(out, id, 'ai.json'), 'utf8'));
+    return typeof madeWithAI === 'boolean' ? madeWithAI : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function band(page, text) {
   await page.evaluate(({ text, css }) => {
     let el = document.getElementById('bs-band');
@@ -106,6 +116,7 @@ async function drawVideo(browser, post) {
   const dir = path.join(OUT, post.id);
   const frames = path.join(dir, 'frames');
   fs.rmSync(frames, { recursive: true, force: true });
+  fs.rmSync(path.join(dir, 'ai.json'), { force: true }); // an old answer never outlives a redraw
   fs.mkdirSync(frames, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: 405, height: 720 }, deviceScaleFactor: 8 / 3 });
   const page = await ctx.newPage();
@@ -137,6 +148,7 @@ async function drawVideo(browser, post) {
   await page.getByRole('button', { name: 'Write my letter' }).click(); await page.waitForTimeout(1500);
   const letterTop = await page.evaluate(() => { const el = [...document.querySelectorAll('h2,h3')].find((h) => /letter/i.test(h.textContent) && h.offsetParent && h.getBoundingClientRect().top > 0); return el ? el.getBoundingClientRect().top + window.scrollY - 90 : window.scrollY; });
   await page.evaluate((y) => window.scrollTo(0, y), letterTop); await page.waitForTimeout(300);
+  const ai = aiRecord(await page.locator('.ap-selfhelp').allTextContents());
   await band(page, 'A first-pass letter, in proper letter form'); await shot(2.6);
   for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 150); await page.waitForTimeout(120); await shot(0.4); }
   await ctx.close();
@@ -158,6 +170,8 @@ async function drawVideo(browser, post) {
   const cover = path.join(dir, 'cover.jpg');
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(frames, '000.png'), '-vf', 'scale=1080:1920', '-q:v', '3', cover]);
   fs.rmSync(frames, { recursive: true, force: true });
+  if (ai) fs.writeFileSync(path.join(dir, 'ai.json'), `${JSON.stringify(ai)}\n`);
+  else console.error(`BRAND_SOCIAL_NO_AI_ANSWER: the recorded tool did not say whether it uses AI; ${post.id} will be held`);
   return [mp4, cover];
 }
 
