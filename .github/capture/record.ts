@@ -91,8 +91,12 @@ function walk() {
   ui.tap(/^Letter of Explanation Kit · /);
   see(/^Get this kit, /, 60_000); pause(4000); shot('kit');
   ui.seek(/^Get this kit, /); pause(2500); shot('buy-button');
+  // Only words that were not on the kit screen count as Apple's box.
+  const before = new Set(ocr('before-buy').map(l => l.text));
   ui.tap(/^Get this kit, /);
-  const box = waitOcr(/Sign.?In|Apple (Account|ID)/i, 90_000, 'apple');
+  const end = Date.now() + 90_000;
+  let box: Line | undefined;
+  while (!box && Date.now() < end) { pause(1000); box = ocr('apple').find(l => !before.has(l.text) && /Sign.?In|Apple (Account|ID)/i.test(l.text)); }
   if (!box) throw new Error('no Apple sign-in box after the buy button');
   pause(7000);
   log(`Apple box says: ${ocr('end').map(l => l.text).join(' | ').slice(0, 600)}`);
