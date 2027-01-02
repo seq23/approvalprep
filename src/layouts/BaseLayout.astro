@@ -9,7 +9,7 @@ import AnalyticsEvent from "../components/AnalyticsEvent.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ProfessionalBoundaryBlock from "../components/ProfessionalBoundaryBlock.astro";
 import DemandGuideLinks from "../components/DemandGuideLinks.astro";
-import { titleForPath, canonicalUrl, internalHref, OG_IMAGE, organizationNode } from "../lib/schema";
+import { titleForPath, canonicalUrl, internalHref, OG_IMAGE, organizationNode, articleSchema } from "../lib/schema";
 import { fitTitle } from "../lib/title";
 import { navCta, primaryNav, secondaryNav } from "../data/navigation";
 const { title = "ApprovalPrep", exactTitle = false, description = "Self-service approval prep tools.", canonical = "https://approvalprep.com", noindex = false, showPrivacyNotice = true, schema = [], ogType: ogTypeProp = null, publishedTime = null, hideNavCta = false } = Astro.props;
@@ -43,6 +43,11 @@ const articlePublished = publishedTime || articleNode?.datePublished || null;
 // Bing flags <title> over 70 characters; see src/lib/title.mjs. A title the owner ruled word for
 // word (exactTitle, the home page since 13 Nov 2026) ships as ruled.
 const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
+// A page marked og:type article also says so in schema (Ahrefs "Article page missing Article
+// schema", 2 Jan 2027). No datePublished is made up for a page that records none.
+const pageSchema = ogType === "article" && !articleNode
+  ? [...schemaList, articleSchema({ title: String(title), description, url: canonicalHref })]
+  : schema;
 ---
 <!doctype html>
 <html lang="en">
@@ -80,7 +85,7 @@ const documentTitle = exactTitle ? String(title) : fitTitle(String(title));
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" />
     <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...organizationNode() })}></script>
     {!hasWebPageSchema && <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: documentTitle, description, url: canonicalHref, isPartOf: { "@type": "WebSite", name: "ApprovalPrep", url: canonicalUrl("/") }, publisher: organizationNode() })}></script>}
-    <StructuredData schema={schema} />
+    <StructuredData schema={pageSchema} />
   </head>
   <body>
     <header class="site-header">
