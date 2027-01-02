@@ -55,6 +55,8 @@ const pageSchema = ogType === "article" && !articleNode
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="p:domain_verify" content="d45778a613c69a5efaa46ee79ab687cc"/>
+    {/* The address here holds the order id that opens the buyer's files, so no page or tool she goes to next is told it. */}
+    {/^\/(checkout\/success|download)\/?$/.test(Astro.url.pathname) && <meta name="referrer" content="strict-origin" />}
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
@@ -198,7 +200,7 @@ const pageSchema = ogType === "article" && !articleNode
               }
               const support = document.createElement("p");
               support.className = "fine";
-              support.textContent = `Choose either path: download the blank/editable kit files now, or use the free browser-only Studio to prefill a draft without storing your answers. Session: ${session_id}`;
+              support.textContent = `Choose either path: download the blank/editable kit files now, or use the free browser-only Studio to prefill a draft without storing your answers. Order reference: …${session_id.slice(-6)}`;
               links.appendChild(support);
               const studio = document.createElement("a");
               studio.className = "button secondary secondary-button";
@@ -227,7 +229,7 @@ const pageSchema = ogType === "article" && !articleNode
             }
           } catch (error) {
             showOrder("Your files are not open", "", false);
-            if (status) status.textContent = `${error.message || "Download verification failed."} Session: ${session_id}`;
+            if (status) status.textContent = `${error.message || "Download verification failed."} Order reference: …${session_id.slice(-6)}`;
             if (links && error.code === "UNCHECKED") {
               links.innerHTML = "";
               const retry = document.createElement("button");

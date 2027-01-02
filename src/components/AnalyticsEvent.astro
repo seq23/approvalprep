@@ -44,6 +44,8 @@ const { surface = 'site' } = Astro.props;
         source: pinRef && (event === 'checkout_start' || event === 'checkout_success_seen') ? `${surface}|pin:${pinRef}` : surface,
         ...extra
       };
+      // A download button's link holds the order id, so the clicked link is cleaned like every other address.
+      if (payload.targetUrl && payload.targetUrl !== 'stripe_checkout') payload.targetUrl = cleanPath(payload.targetUrl);
       const body = JSON.stringify(payload);
       if (navigator.sendBeacon) {
         navigator.sendBeacon('/api/track-event', new Blob([body], { type: 'application/json' }));
@@ -54,7 +56,7 @@ const { surface = 'site' } = Astro.props;
     document.addEventListener('DOMContentLoaded', () => {
       send('page_view');
       const params = new URLSearchParams(window.location.search);
-      if (window.location.pathname === '/checkout/success') send('checkout_success_seen', { sku: params.get('sku') || '', sessionIdHash: hash(params.get('session_id') || '') });
+      if (/^\/checkout\/success\/?$/.test(window.location.pathname)) send('checkout_success_seen', { sku: params.get('sku') || '', sessionIdHash: hash(params.get('session_id') || '') });
     });
     document.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target.closest('a,button') : null;
