@@ -10,9 +10,18 @@ const allowedEvents = new Set(['page_view','related_link_click','studio_click','
 const allowedKeys = new Set(['event','url','path','referrerPath','targetUrl','sku','source','sessionIdHash','createdAt']);
 const blockedKeys = ['letterText','documentText','email','phone','name','address','ssn','dob','fullIp','userAgentRaw','freeText'];
 
+// The address of the purchase page carries the Stripe order id, and that id opens the buyer's download. It is never
+// saved: the parameter is dropped here whatever the page sent, and an order id anywhere else in the text is cut.
+const ORDER_ID = /cs_(?:live|test)_[A-Za-z0-9]*/g;
 function cleanPath(value){
-  const text = String(value || '').slice(0, 500);
-  try { const url = new URL(text, 'https://approvalprep.com'); return url.pathname + (url.search ? url.search.slice(0,160) : ''); } catch { return text.replace(/[^a-zA-Z0-9_\-/?=&.#]/g,'').slice(0,200); }
+  const text = String(value || '').slice(0, 1000);
+  let out;
+  try {
+    const url = new URL(text, 'https://approvalprep.com');
+    if (url.searchParams.has('session_id')) url.searchParams.delete('session_id');
+    out = url.pathname + url.search.slice(0,160);
+  } catch { out = text.replace(/[^a-zA-Z0-9_\-/?=&.#]/g,'').slice(0,200); }
+  return out.replace(ORDER_ID, '');
 }
 function hashSession(value){
   const text = String(value || '');
@@ -30,7 +39,7 @@ function sanitize(body){
     if (!(key in body) || key === 'event' || key === 'createdAt') continue;
     if (key === 'url' || key === 'path' || key === 'referrerPath' || key === 'targetUrl') out[key] = cleanPath(body[key]);
     else if (key === 'sessionIdHash') out[key] = String(body[key]).startsWith('fnv1a_') ? String(body[key]).slice(0,80) : hashSession(body[key]);
-    else out[key] = String(body[key] || '').replace(/[\r\n\t]/g,' ').slice(0,120);
+    else out[key] = String(body[key] || '').replace(/[\r\n\t]/g,' ').replace(ORDER_ID, '').slice(0,120);
   }
   return out;
 }

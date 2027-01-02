@@ -14,7 +14,7 @@ const { surface = 'site' } = Astro.props;
       return `fnv1a_${(h >>> 0).toString(16)}`;
     };
     const cleanPath = (value) => {
-      try { const url = new URL(String(value || ''), window.location.origin); return url.pathname + url.search; } catch { return String(value || '').slice(0, 160); }
+      try { const url = new URL(String(value || ''), window.location.origin); if (url.searchParams.has('session_id')) url.searchParams.delete('session_id'); return url.pathname + url.search; } catch { return String(value || '').slice(0, 160); }
     };
     // Pin visit -> checkout (owner-approved 1 Nov 2026): a visit from a pin
     // (utm_source=pinterest) remembers the pin's id on this device for 30 days, and

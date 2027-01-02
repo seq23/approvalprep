@@ -100,5 +100,31 @@ let recorded = 0;
   const r = await post(db, '198.51.100.10', NOW, JSON.stringify({ ...EVENT, email: 'a@b.test' }));
   if (r.status !== 400 || rows(db) !== 0) fail(`a body with an email field was stored (${r.status})`);
 }
+// 8. The Stripe order id opens the buyer's download, so no saved column ever holds it, whatever the page sent; the sku
+// and a pin's id beside it are kept.
+{
+  const db = fakeD1();
+  const id = 'cs_live_a1B2c3D4e5F6';
+  const send = (o) => post(db, '198.51.100.11', NOW, JSON.stringify({ ...EVENT, event: 'checkout_success_seen', ...o }));
+  await send({ path: `/checkout/success?session_id=${id}&sku=credit-letter-kit&utm_content=pin-7` });
+  await send({ path: `https://approvalprep.com/checkout/success?sku=x&session%5Fid=${id}`, sessionIdHash: id });
+  await send({ path: '/kits', targetUrl: `/api/download-file?session_id=${id}&type=pdf`, source: `site ${id}`, sku: id });
+  await send({ path: `//[bad?session_id=${id}` });
+  const saved = db.raw.prepare('SELECT * FROM conversion_events').all();
+  if (saved.length !== 4) fail(`the order-id cases recorded ${saved.length} rows, want 4`);
+  if (/a1B2c3D4e5F6/.test(JSON.stringify(saved))) fail(`an order id was saved: ${JSON.stringify(saved)}`);
+  if (saved[0].path !== '/checkout/success?sku=credit-letter-kit&utm_content=pin-7') fail(`the rest of the address was lost: ${saved[0].path}`);
+  if (saved[2].target_url !== '/api/download-file?type=pdf') fail(`the link clicked was lost: ${saved[2].target_url}`);
+  recorded += saved.length;
+}
+// 9. The page does not send the id either: its own cleanPath, run as the browser runs it.
+{
+  const page = fs.readFileSync('src/components/AnalyticsEvent.astro', 'utf8');
+  const src = page.match(/const cleanPath = (\(value\) => \{[\s\S]*?\n    \});/);
+  if (!src) fail('the page script has no cleanPath to run');
+  const clean = new Function('window', `return ${src[1]}`)({ location: { origin: 'https://approvalprep.com' } });
+  const got = clean('https://approvalprep.com/checkout/success?session_id=cs_live_a1B2&sku=kit');
+  if (got !== '/checkout/success?sku=kit') fail(`the page sends ${got}`);
+}
 if (recorded === 0) fail('zero events recorded: the guard examined nothing');
 console.log(`[validate:track-event-limits] OK recorded=${recorded} limits=${JSON.stringify(TRACK_LIMITS)}`);
