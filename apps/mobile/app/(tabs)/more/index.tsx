@@ -95,7 +95,7 @@ export default function More() {
     <Button label={emailing ? 'Sending…' : 'Email me my link ›'} disabled={emailing} onPress={() => void emailLinks()} />
     {emailed ? <Text accessibilityRole="alert" style={type.sub}>{emailed}</Text> : null}
     <Text style={type.section} accessibilityRole="header">Your letters</Text>
-    <Text style={type.sub}>Your letters and mailing dates are kept only on this device. Deleting the app deletes them. Save a copy you can keep.</Text>
+    <Text style={type.sub}>Your letters and mailing dates are kept on this device, not with us. Deleting the app deletes them. Save a copy you can keep.</Text>
     <Button label={exporting ? 'Making the PDF…' : 'Save all my letters as one PDF ›'} disabled={exporting} onPress={() => void exportAll()} />
     {exported ? <Text accessibilityRole="alert" style={type.sub}>{exported}</Text> : null}
     <Text style={type.section} accessibilityRole="header">About</Text>

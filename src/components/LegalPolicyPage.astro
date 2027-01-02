@@ -10,7 +10,7 @@ const legalPolicies = {
     // apps/mobile/src/purchases (RevenueCat configured with diagnostics and device identifiers off;
     // websiteUnlock.ts sends only the order code or the typed email) and functions/api/app-*.js +
     // email-download-links.js (no buyer list; Stripe searched read-only; hashed rate-limit buckets).
-    effectiveDate: "November 16, 2026",
+    effectiveDate: "January 2, 2027",
     summary: "ApprovalPrep does not ask users to create accounts for public self-service tools and does not store letter answers, completed drafts, uploaded documents, or personal application packets.",
     sections: [
       {
@@ -20,7 +20,7 @@ const legalPolicies = {
           "The app collects only what it needs to sell you a kit and open what you bought:"
         ],
         items: [
-          "Purchase history. When you buy a kit in the app, Apple or Google processes the payment. We never see your card, your Apple ID or your Google account. The purchase is recorded through RevenueCat, our service provider for in-app purchases, so the app can open your kit, restore it on a new device, and so we can count sales. It is linked to your purchases, not to your name.",
+          "Purchase history. When you buy a kit in the app, Apple or Google processes the payment. We never see your card, your Apple ID or your Google account. The purchase is recorded through RevenueCat, our service provider for in-app purchases, so the app can open your kit, restore it on a new device with the same Apple or Google account, and so we can count sales. It is linked to your purchases, not to your name.",
           "An anonymous app user ID. RevenueCat gives the app a random ID. The app sends it to our server only to check that a kit is paid for before it hands over the files. It is not linked to your name or email.",
           "Your email address, only if you type it. If you bought a kit on approvalprep.com and lost the link, you can type the email you paid with. We use it once to look up your order with Stripe and email the link to that address only. We keep no list of buyers; a one-way scrambled copy of the address is kept for a short time to stop repeated tries.",
           "An order code, only if you paste it. If you paste the link from a website purchase, the app sends only the order code in it, so our server can check the order with Stripe and open the kit at no charge.",
@@ -30,7 +30,7 @@ const legalPolicies = {
       {
         heading: "Deleting your app data",
         paragraphs: [
-          "Deleting the app removes everything kept on your device. To ask us to delete the purchase record linked to your app user ID, email info@approvalprep.com with the words “delete my app data”, the kit you bought and roughly when. Apple and Google keep their own records of App Store and Google Play purchases under their own privacy policies."
+          "Deleting the app removes everything the app keeps on your device. To ask us to delete the purchase record linked to your app user ID, email info@approvalprep.com with the words “delete my app data”, the kit you bought and roughly when. Apple and Google keep their own records of App Store and Google Play purchases under their own privacy policies."
         ],
         links: [
           { href: "https://www.revenuecat.com/privacy/", label: "RevenueCat privacy policy" },
@@ -184,7 +184,7 @@ const legalPolicies = {
           "We never promise a result. We do not say we will raise a score, remove an item, fix or repair your credit, or get you approved.",
           "Paid once, delivered at once. You pay one price and get the files right after paying, so you never pay ahead for future work.",
           "No monthly fee and no per-round, per-letter or per-bureau charge. One kit covers every later letter, and coming back is never a new charge.",
-          "In the phone app, the mailing date and the day-30 reminder live only on your own device. We never see them or act on them.",
+          "In the phone app, the mailing date and the day-30 reminder are kept on your own device, not with us. We never see them or act on them.",
           "The free path comes first: a free credit bureau dispute letter and a free Letter Studio draft.",
           "Accurate information stays on a report. A letter is a request, not a promise.",
           "We hold no customer documents. We do not keep your answers, finished letters or uploads; only payment and download records.",
