@@ -65,7 +65,7 @@ export default function Sent() {
       haptics.success();
       setBlocked(result.reminder === 'denied');
       setMessage(result.reminder === 'scheduled' ? 'Saved as sent. Your reminder is set for the answer date.'
-        : result.reminder === 'denied' ? 'Saved as sent without a reminder. Your phone is blocking notifications. Allow them in its settings, then save again for your reminder.'
+        : result.reminder === 'denied' ? 'Saved as sent without a reminder. This device is blocking notifications. Allow them in its settings, then save again for your reminder.'
         : result.reminder === 'past' ? 'Saved as sent. That reminder date has passed, so no notification was set.' : 'Saved as sent.');
       // The one rating ask follows the success, never an error (src/ratingPrompt.ts).
       if (Platform.OS !== 'web') void askForRatingAfterSave();
@@ -97,7 +97,7 @@ export default function Sent() {
         </View>}
         <Button primary label={busy ? 'Saving…' : 'Save sent details ›'} disabled={busy} onPress={() => void save()} />
         {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
-        {blocked ? <Button label="Open phone settings ›" disabled={busy} onPress={() => { void Linking.openSettings().catch(() => {}); }} /> : null}
+        {blocked ? <Button label="Open device settings ›" disabled={busy} onPress={() => { void Linking.openSettings().catch(() => {}); }} /> : null}
         <Button label="My letters ›" disabled={busy} onPress={() => router.push('/mine')} />
       </>}
   </Screen>;
