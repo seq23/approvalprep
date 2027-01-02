@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "approvalprep.com",
   "tier": "own",
-  "generated_at": "2027-01-01T11:13:10.903Z",
+  "generated_at": "2027-01-02T11:12:08.923Z",
   "state": "off",
   "published": 0,
   "indexed": 0,
   "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 392,
+  "ai_bot_hits": 409,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -24,8 +24,7 @@
   },
   "notes": [
     "Search loop is switched off (mode=off)",
-    "site config lowers the mode to off",
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run"
+    "site config lowers the mode to off"
   ],
   "lanes": {
     "ratio": {
@@ -54,12 +53,17 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W52 (status not_read)",
-    "week": "2026-W52",
-    "misses": 0,
+    "read": "ok",
+    "week": "2026-W53",
+    "misses": 1,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [],
+    "skipped": [
+      {
+        "id": "b3dcc11bf8e3261882fc19ebc870bf6059b1e922",
+        "reason": "not an engine page"
+      }
+    ],
     "rejected": [],
     "could_not_tell": 3
   },
@@ -178,5 +182,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/approvalprep/actions/runs/53130376664"
+  "run_url": "https://github.com/seq23/approvalprep/actions/runs/53289186344"
 }
