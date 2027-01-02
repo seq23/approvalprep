@@ -9,7 +9,7 @@ test('concurrent kit readers share one open; a stalled worker fails and permits 
   assert.equal(calls, 1);
   let stalled = true;
   const retry = sharedDatabase(async () => stalled ? new Promise<{}>(() => {}) : db, 5);
-  await assert.rejects(storageDeadline(retry('kits'), 20), /PHONE_STORAGE_UNAVAILABLE/);
+  await assert.rejects(storageDeadline(retry('kits'), 20), /saved letters could not be opened/);
   stalled = false;
   assert.equal(await retry('kits'), db);
 });
@@ -53,10 +53,10 @@ test('a store held by another tab is never started; it opens once the files are 
   console.error = (...args: unknown[]) => { lines.push(args.join(' ')); };
   try {
     const shared = sharedDatabase(openWhenFree(async () => { asked++; return !busy; }, async (name: string) => { opens++; return name; }, 3, 1));
-    await assert.rejects(shared('letters'), /PHONE_STORAGE_BUSY/);
+    await assert.rejects(shared('letters'), /open in another tab or window/);
     assert.equal(asked, 3);
     assert.equal(opens, 0, 'the store was not touched while busy');
-    assert.match(lines[0], /PHONE_STORAGE_BUSY/);
+    assert.match(lines[0], /open in another tab or window/);
     busy = false;
     assert.equal(await shared('letters'), 'letters');
     assert.equal(await shared('kits'), 'kits');
