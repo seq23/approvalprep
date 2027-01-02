@@ -44,7 +44,8 @@ export function myLetters(letters: SavedLetter[], hasKit: boolean, today = new D
       sub = letter.sentDate ? `Sent · ${showDate(new Date(`${letter.sentDate}T12:00:00`))}` : 'Sent · Mailing date not entered';
       if (due) sub += hasKit
         ? ` · ${days! > 0 ? `Answer due in ${days} days` : days === 0 ? 'Answer due today' : `${-days!} days past the reminder date`}`
-        : ` · Answer date ${showDate(due)}`;
+        // Free for everyone: once the date she was already shown has passed, her list asks about it. The day count stays the kit's.
+        : days! < 0 ? ` · Did the bureau answer? The date was ${showDate(due)}` : ` · Answer date ${showDate(due)}`;
       else if (letter.reminderDate) sub += ` · Follow-up reminder ${showDate(new Date(`${letter.reminderDate}T12:00:00`))}`;
     }
     if (letter.status === 'answered') {

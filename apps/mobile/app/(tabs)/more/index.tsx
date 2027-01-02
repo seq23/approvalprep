@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Linking, Text, View } from 'react-native';
+import { Linking, Share, Text, View } from 'react-native';
+import { FRIEND_MESSAGE } from '../../../src/tellFriend';
 import { Button, Field, Row, Screen, flushFields, useTypedText } from '../../../src/ui';
 import { type, space, color } from '../../../src/theme';
 import { PRIVACY_LINE } from '../../../src/copy';
@@ -99,6 +100,7 @@ export default function More() {
     <Button label={exporting ? 'Making the PDF…' : 'Save all my letters as one PDF ›'} disabled={exporting} onPress={() => void exportAll()} />
     {exported ? <Text accessibilityRole="alert" style={type.sub}>{exported}</Text> : null}
     <Text style={type.section} accessibilityRole="header">About</Text>
+    <Row title="Tell a friend" sub="Sends one line and our web address. Nothing from your letters." onPress={() => void Share.share({ message: FRIEND_MESSAGE }).catch(() => {})} />
     {MORE_LINKS.map(link => <Row key={link.url} title={link.label} onPress={() => { Linking.openURL(link.url).catch(() => setMessage('Could not open the page. Try again when you are online.')); }} />)}
     <View style={{ marginTop: space[6], paddingTop: space[4], borderTopWidth: 1, borderColor: color.rule, gap: space[3] }}>
       <Button label="Delete all my letters" disabled={busy || confirming} onPress={() => { deletion.request(); setConfirming(true); setMessage(''); }} />

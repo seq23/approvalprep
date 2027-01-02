@@ -1,7 +1,7 @@
 import { storageDeadline } from '../../../src/phoneDatabase';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Platform, Switch, Text, View } from 'react-native';
+import { Linking, Platform, Switch, Text, View } from 'react-native';
 import { Button, Field, Row, Screen, Sheet, flushFields, useTypedText } from '../../../src/ui';
 import { type, space } from '../../../src/theme';
 import { savedLetters } from '../../../src/savedLetters';
@@ -31,6 +31,8 @@ export default function Sent() {
   const [remind, setRemind] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  // The phone refused the reminder: only its own settings can allow it, so the way there is one tap.
+  const [blocked, setBlocked] = useState(false);
   const prices = usePrices();
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -53,7 +55,7 @@ export default function Sent() {
   try { due = showDate(reminderDate(date)); } catch {}
   async function save() {
     if (!letter || busy) return;
-    setBusy(true); setMessage('');
+    setBusy(true); setMessage(''); setBlocked(false);
     try {
       await flushFields();
       const result = await markSent(letter, { date, method, tracking: trackingNow(), remind }, {
@@ -61,8 +63,9 @@ export default function Sent() {
       });
       setLetter(result.letter);
       haptics.success();
+      setBlocked(result.reminder === 'denied');
       setMessage(result.reminder === 'scheduled' ? 'Saved as sent. Your reminder is set for the answer date.'
-        : result.reminder === 'denied' ? 'Saved as sent without a reminder. Notifications are not allowed; you can enable them in device settings and save again.'
+        : result.reminder === 'denied' ? 'Saved as sent without a reminder. Your phone is blocking notifications. Allow them in its settings, then save again for your reminder.'
         : result.reminder === 'past' ? 'Saved as sent. That reminder date has passed, so no notification was set.' : 'Saved as sent.');
       // The one rating ask follows the success, never an error (src/ratingPrompt.ts).
       if (Platform.OS !== 'web') void askForRatingAfterSave();
@@ -94,6 +97,7 @@ export default function Sent() {
         </View>}
         <Button primary label={busy ? 'Saving…' : 'Save sent details ›'} disabled={busy} onPress={() => void save()} />
         {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}
+        {blocked ? <Button label="Open phone settings ›" disabled={busy} onPress={() => { void Linking.openSettings().catch(() => {}); }} /> : null}
         <Button label="My letters ›" disabled={busy} onPress={() => router.push('/mine')} />
       </>}
   </Screen>;
