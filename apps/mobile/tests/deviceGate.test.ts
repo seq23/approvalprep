@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { attempt, caught, decide, evidenced, AppFail, Sim, TestError, filesUnder, Ui, clear, elements, find, keyboard, matches, region, type Attempt, type AxNode, type El, type Match } from '@seq23/device-gate';
 import { CHECKS, largestText, JOURNEYS, LAYOUT, SEEDED_CREDIT_KIT, PAID_KIT_ANSWERS, shareState, each, kitRow, pdfMissing, HOME, coldBoot, markSettled, firstPdfSinceBoot, noSheet, afterFirstWait, settle, NotReady, READY_TAP_MS, READY_DEADLINE_MS, READY_TYPE, waitScreen, simStall, STALL_SPAWN_MS, STALL_DEADLINE_MS, STALL_PROBE, type Ctx } from '../scripts/device-gate/checks';
+import { CHECKS as IPAD } from '../scripts/device-gate/ipad/checks';
 import { parseKitTemplates, renderKitLetter } from '../src/kitTemplates';
 import { PRODUCTS } from '../src/offers';
 import { LETTERS, EXPLANATION_LETTERS } from '../src/letters';
@@ -92,6 +93,17 @@ test('every check has a mutation patch naming it, and every patch still applies 
   for (const c of Object.keys(CHECKS)) assert.ok(covered.includes(c), `no mutation turns ${c} red`);
   for (const c of covered) assert.ok(CHECKS[c], `a mutation names ${c}, which is not a check`);
   for (const p of patches) execFileSync('git', ['apply', '--check', join(dir, 'mutations', p)], { cwd: repo });
+});
+
+// The gate reads "# check:", "# breaks:", "# build:" and "# expect:" and silently ignores any other header, so a
+// misspelt "# expect:" lets a broken app count as caught whatever made it fail.
+test('the iPad fault patch says what the failure must name', () => {
+  const ipad = join(dir, 'ipad/mutations');
+  for (const p of readdirSync(ipad).filter(f => f.endsWith('.patch'))) {
+    const head = readFileSync(join(ipad, p), 'utf8').split('\ndiff --git ')[0]!.split('\n');
+    assert.deepEqual(head.filter(l => !/^# (check|breaks|build|expect): \S/.test(l)), [], `${p}: a header the gate does not read`);
+    assert.ok(head.some(l => l.startsWith('# expect: ')), `${p}: no "# expect:" line`);
+  }
 });
 
 test('every tap-through.json journey is walked by named checks', () => {
@@ -527,4 +539,41 @@ test('website-order-refused pictures the kit screen, Home with the tab bar and W
   blind.ui.screen = [intro];
   assert.throws(() => largest(blind.ctx), (e: Error) => e instanceof TestError && /no screenshot/.test(e.message));
   assert.deepEqual(calls, sizes, 'the size is put back when the picture fails');
+});
+
+// On an iPad the app is a short phone window: "Restore a purchase" starts below it on More (walk 53212705011 read the
+// picture without scrolling and failed a screen that was fine).
+test('the iPad walk scrolls to Restore before it reads the picture, and a Restore no finger can reach is red', async () => {
+  const walk = (reachable: boolean, restoreSold = true) => {
+    const more = 'Restore a purchase, Checks this store account', scrolled = new Set<string>();
+    let bundle = false;
+    const { ctx, ui, work } = fakeCtx((how, what) => {
+      if (how === 'launch' || what === 'Home') return homeScreen();
+      if (what === 'Write a letter') return [el('Which letter do you need?')];
+      if (what === 'My letters') return [el('No saved letters yet.')];
+      if (what === '☰ More') return [el('About ApprovalPrep'), el(more, 'Button')];
+      if (how !== 'tap') return undefined;
+      bundle = String(what).includes('Bundle');
+      return [el(bundle ? 'Get the bundle, $39.99' : 'Get this kit, $14.99', 'Button'), ...(restoreSold ? [el('Restore purchase', 'Button')] : [])];
+    }, { screenshot(f: string) {
+      writeFileSync(f, 'png');
+      const inView = ui.screen.filter(e => !e.text.startsWith('Restore') || scrolled.has(e.text));
+      writeFileSync(join(work, 'picture.txt'), inView.map(e => `0 0 1 1\t${e.text}`).join('\n'));
+    } });
+    const seek = ui.seek.bind(ui);
+    ui.seek = (m: Match) => { const e = !reachable && String(m).includes('Restore a') ? undefined : seek(m); if (e) scrolled.add(e.text); return e; };
+    ctx.ocr = join(work, 'ocr.sh');
+    writeFileSync(ctx.ocr, '#!/bin/sh\ncat "${2%/*}/picture.txt"\n'); chmodSync(ctx.ocr, 0o755);
+    return attempt(() => IPAD['ipad-walk']!.run(ctx), ctx.misses);
+  };
+  const ok = await walk(true);
+  assert.equal(ok.result, 'pass', ok.why);
+  const lost = await walk(false);
+  assert.equal(lost.result, 'fail');
+  assert.match(lost.why, /ipad-more: .*a finger can reach/);
+  // The broken build (ipad-walk.patch) is this one. The gate counts it only if the walk's own words match every
+  // "# expect:" line, so they are judged here before a Mac is spent.
+  const expects = readFileSync(join(dir, 'ipad/mutations/ipad-walk.patch'), 'utf8').split('\n').filter(l => l.startsWith('# expect: ')).map(l => l.slice('# expect: '.length));
+  const broken = await walk(true, false);
+  assert.ok(expects.length && caught([broken], expects), `the gate would not count this: ${broken.why}`);
 });

@@ -65,3 +65,15 @@ test('the device gate runs on app changes, never on a timer: both triggers list 
   }
   assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
 });
+
+test('a store build waits for an iPad Air 11-inch walk; ordinary landings walk the iPhone only', () => {
+  const store = readFileSync(join(ROOT, '.github/workflows/ios-store-build.yml'), 'utf8');
+  const job = (name: string) => store.slice(store.indexOf('\njobs:\n')).split(/\n(?=  [a-z][\w-]*:\n)/).find(j => j.startsWith(`  ${name}:\n`))!;
+  assert.match(job('ipad'), /^ +device: iPad Air 11-inch$/m);
+  assert.match(job('ipad'), /^ +gate-dir: scripts\/device-gate\/ipad$/m);
+  assert.equal(job('ipad').match(/^ +build-paths: (.+)$/m)![1], BUILD_PATHS.join(' '), 'the iPad walks the app the iPhone walks');
+  assert.match(job('build'), /^ +needs: ipad$/m);
+  assert.match(job('build'), /needs\.ipad\.result == 'success' \|\| \(needs\.ipad\.result == 'skipped' && \(inputs\.fixture_trace == 'true' \|\| inputs\.simulator\)\)/);
+  assert.doesNotMatch(WF, /iPad/, 'device-gate.yml is the iPhone gate');
+  assert.equal(new Set([...(WF + store).matchAll(/gate\.yml@([0-9a-f]{40})/g)].map(m => m[1])).size, 1, 'one release of device-gate');
+});
