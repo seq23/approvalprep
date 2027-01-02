@@ -544,7 +544,7 @@ test('website-order-refused pictures the kit screen, Home with the tab bar and W
 // On an iPad the app is a short phone window: "Restore a purchase" starts below it on More (walk 53212705011 read the
 // picture without scrolling and failed a screen that was fine).
 test('the iPad walk scrolls to Restore before it reads the picture, and a Restore no finger can reach is red', async () => {
-  const walk = (reachable: boolean) => {
+  const walk = (reachable: boolean, restoreSold = true) => {
     const more = 'Restore a purchase, Checks this store account', scrolled = new Set<string>();
     let bundle = false;
     const { ctx, ui, work } = fakeCtx((how, what) => {
@@ -554,7 +554,7 @@ test('the iPad walk scrolls to Restore before it reads the picture, and a Restor
       if (what === '☰ More') return [el('About ApprovalPrep'), el(more, 'Button')];
       if (how !== 'tap') return undefined;
       bundle = String(what).includes('Bundle');
-      return [el(bundle ? 'Get the bundle, $39.99' : 'Get this kit, $14.99', 'Button'), el('Restore purchase', 'Button')];
+      return [el(bundle ? 'Get the bundle, $39.99' : 'Get this kit, $14.99', 'Button'), ...(restoreSold ? [el('Restore purchase', 'Button')] : [])];
     }, { screenshot(f: string) {
       writeFileSync(f, 'png');
       const inView = ui.screen.filter(e => !e.text.startsWith('Restore') || scrolled.has(e.text));
@@ -571,4 +571,9 @@ test('the iPad walk scrolls to Restore before it reads the picture, and a Restor
   const lost = await walk(false);
   assert.equal(lost.result, 'fail');
   assert.match(lost.why, /ipad-more: .*a finger can reach/);
+  // The broken build (ipad-walk.patch) is this one. The gate counts it only if the walk's own words match every
+  // "# expect:" line, so they are judged here before a Mac is spent.
+  const expects = readFileSync(join(dir, 'ipad/mutations/ipad-walk.patch'), 'utf8').split('\n').filter(l => l.startsWith('# expect: ')).map(l => l.slice('# expect: '.length));
+  const broken = await walk(true, false);
+  assert.ok(expects.length && caught([broken], expects), `the gate would not count this: ${broken.why}`);
 });
