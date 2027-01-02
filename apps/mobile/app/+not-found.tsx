@@ -6,7 +6,7 @@ import { type } from '../src/theme';
 // "Unmatched Route" page.
 export default function NotFound() {
   return <Screen route="/+not-found" label="ApprovalPrep" title="That page is not in the app">
-    <Text style={type.body}>The address may be mistyped, or the page may have moved. Your saved letters are still on this phone.</Text>
+    <Text style={type.body}>The address may be mistyped, or the page may have moved. Your saved letters are still on this device.</Text>
     <Button primary label="Go to the first screen ›" onPress={() => router.replace('/')} />
     <Button label="Write a letter ›" onPress={() => router.replace('/letters')} />
   </Screen>;

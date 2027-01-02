@@ -49,14 +49,14 @@ export default function Studio() {
       const mine = found && found.kind === studioKind(situation.id) ? found : null;
       write.current = draftWriter(store, !!mine);
       setStored(!!mine); setLetter(mine ?? newStudioDraft(params.id!, situation.id));
-      setNote(mine ? 'Saved on this phone.' : 'Your answers save on this phone as you type.');
+      setNote(mine ? 'Saved on this device.' : 'Your answers save on this device as you type.');
     })().catch(() => { if (active) setLoadError(true); });
     return () => { active = false; };
   }, [situation?.id, params.id, attempt]));
   function persist(next: SavedLetter) {
     setLetter(next); setNote('Saving…');
     const version = ++revision.current;
-    pending.current = write.current!(next).then(() => { if (version === revision.current) { setStored(true); setNote('Saved on this phone.'); } })
+    pending.current = write.current!(next).then(() => { if (version === revision.current) { setStored(true); setNote('Saved on this device.'); } })
       .catch(() => { if (version === revision.current) setNote('Your latest answer could not be saved. Type it again to retry.'); });
   }
   // The next step opens only after the box has finished editing (its last letters handed up, even when
@@ -107,7 +107,7 @@ export default function Studio() {
   </Screen>;
   return <Screen route="/letters/studio" label="Free Letter Studio" title={!situation ? 'What do you need to write?' : reading ? 'Your first-pass draft' : field!.label}>
     {!situation ? <>
-      <Text style={type.body}>A first-pass letter to save as a PDF, print, copy or share. Free every time, with no account. Your answers save on this phone as you type, and the draft is kept in My letters.</Text>
+      <Text style={type.body}>A first-pass letter to save as a PDF, print, copy or share. Free every time, with no account. Your answers save on this device as you type, and the draft is kept in My letters.</Text>
       {situations.map(s => <Row key={s.id} title={s.label} sub={s.kind === 'dispute' ? 'The full free dispute letter · PDF included' : 'Free first-pass draft'} onPress={() => void choose(s.id)} />)}
     </> : reading ? <>
       {limit}

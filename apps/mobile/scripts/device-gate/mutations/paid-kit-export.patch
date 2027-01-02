@@ -1,6 +1,6 @@
 # check: paid-kit-export
 # breaks: a paid kit letter's PDF drops the Account reference answer while the draft on screen still holds it
-# names: Account reference
+# expect: Account reference
 diff --git a/apps/mobile/app/(tabs)/letters/draft.tsx b/apps/mobile/app/(tabs)/letters/draft.tsx
 --- a/apps/mobile/app/(tabs)/letters/draft.tsx
 +++ b/apps/mobile/app/(tabs)/letters/draft.tsx

@@ -21,7 +21,7 @@ export function KitFiles({ sku, productId, name, primary = false, onSaved }: { s
   async function download() {
     if (busy) return;
     setBusy(true); setMessage('');
-    try { await downloadKitFiles(sku, await bundleAccount()); setFiles(await kitFilesOnPhone(sku, productId)); setMessage('Both files are saved on this phone.'); haptics.success(); onSaved?.(); }
+    try { await downloadKitFiles(sku, await bundleAccount()); setFiles(await kitFilesOnPhone(sku, productId)); setMessage('Both files are saved on this device.'); haptics.success(); onSaved?.(); }
     catch (error) {
       const code = error instanceof Error ? error.message : '';
       console.warn('Kit files download failed', code);

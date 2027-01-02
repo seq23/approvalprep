@@ -5,7 +5,7 @@ robot through every journey a person uses. It runs free on GitHub's macOS runner
 `.github/workflows/device-gate.yml` (on the newest iPhone), when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code). The build paths hold every file the app's build reads (its imports, JSON data, the release gate app.config.ts loads); `apps/mobile/tests/deviceGatePaths.test.ts` walks the imports and fails when one is outside them or a trigger misses one. The harness is copied from the KeepMyProof gate (keepmyproof `gate/rebuild` @ 50a866b) and lives in
 `apps/mobile/scripts/device-gate/`.
 
-An iPad Air 11-inch is walked only when a store build is being prepared: the `ipad` job of `.github/workflows/ios-store-build.yml` runs `apps/mobile/scripts/device-gate/ipad/` (one short walk: Home, Write a letter, My letters, More, the Credit Letter Kit and bundle purchase screens), and the store build does not start unless it passes. By hand on any branch: `gh workflow run ios-store-build.yml --ref <branch> -f ipad_only=true`. The walk stops before a purchase: the Simulator has no signed-in store account.
+An iPad Air 11-inch is walked only when a store build is being prepared: the `ipad` job of `.github/workflows/ios-store-build.yml` runs `apps/mobile/scripts/device-gate/ipad/` (one short walk: Home, Write a letter, My letters, More, the Letter of Explanation Kit and Complete Bundle purchase screens), and the store build does not start unless it passes. By hand on any branch: `gh workflow run ios-store-build.yml --ref <branch> -f ipad_only=true`. The walk stops before a purchase: the Simulator has no signed-in store account.
 
 ## What is built, and what it is not
 
@@ -93,4 +93,4 @@ a Simulator today:
 | Mark your free credit bureau dispute letter as sent | review-notes-free-letter |
 | With the Credit Letter Kit, Letter of Explanation Kit or Complete Bundle, My Letters also counts the days to a credit bureau's answer and can remind you on day 30 | Not built (needs a purchase) |
 | Already own a kit? The bundle upgrade means you never pay for it twice | Not built (needs a purchase) |
-| No account and no upload. Your answers stay on this phone | first-open (no account); "no upload" Not built (no network capture) |
+| No account and no upload. Your answers stay on this device | first-open (no account); "no upload" Not built (no network capture) |

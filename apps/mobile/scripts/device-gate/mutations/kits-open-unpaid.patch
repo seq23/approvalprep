@@ -1,6 +1,10 @@
 # check: kits-open-unpaid
 # breaks: the five file-kit screens lose Restore purchase
-# names: Income + Employment Letter Kit | Rental Application Kit | Loan Prep Letter Kit | Business Funding Prep Kit | Life Admin Letter Kit
+# expect: Income + Employment Letter Kit
+# expect: Rental Application Kit
+# expect: Loan Prep Letter Kit
+# expect: Business Funding Prep Kit
+# expect: Life Admin Letter Kit
 diff --git a/apps/mobile/app/(tabs)/letters/files.tsx b/apps/mobile/app/(tabs)/letters/files.tsx
 index b535d298..d70a7fc4 100644
 --- a/apps/mobile/app/(tabs)/letters/files.tsx

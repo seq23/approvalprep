@@ -38,10 +38,10 @@ export async function restoreAll(deps: RestoreDeps): Promise<Restored> {
   return kits || files ? 'kits' : 'none';
 }
 export function restoreMessage(result: Restored | Error, preview: boolean): string {
-  if (result === 'bundle') return 'Your Complete Bundle is back on this phone: both kits and your documents.';
-  if (result === 'kits') return 'Your kits are back on this phone and ready offline.';
+  if (result === 'bundle') return 'Your Complete Bundle is back on this device: both kits and your documents.';
+  if (result === 'kits') return 'Your kits are back on this device and ready offline.';
   if (preview) return 'This is a preview, so there are no purchases to restore here.';
   if (result === 'none') return 'No kit or bundle purchase was found for this store account.';
-  return result.message === 'KIT_RESTORE_PARTIAL' ? 'One kit is back on this phone. Another could not be restored; try again. You do not need to buy it again.'
+  return result.message === 'KIT_RESTORE_PARTIAL' ? 'One kit is back on this device. Another could not be restored; try again. You do not need to buy it again.'
     : hasMark(result, 'owned') ? ON_RECORD_LINE : NOT_CHECKED_LINE;
 }

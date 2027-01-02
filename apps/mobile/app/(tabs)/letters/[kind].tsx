@@ -59,7 +59,7 @@ export default function Questions() {
       const found = !!draft;
       if (!draft) draft = template ? newKitDraft(draftId.current, template.kind) : newDispute(draftId.current);
       if (!active) return;
-      write.current = draftWriter(store, found); setStored(found); latest.current = draft; setLetter(draft); setMessage(found ? 'Saved on this phone.' : 'Your answers save on this phone as you type.');
+      write.current = draftWriter(store, found); setStored(found); latest.current = draft; setLetter(draft); setMessage(found ? 'Saved on this device.' : 'Your answers save on this device as you type.');
     })()).catch(() => { if (active) { setLoadError(true); setMessage('Your draft could not be opened. Please try again.'); } });
     return () => { active = false; };
   }, [kind, id, attempt]);
@@ -83,7 +83,7 @@ export default function Questions() {
     const saved = write.current!(next);
     pending.current = saved; lastSave = saved;
     saved.then(() => {
-      if (version === revision.current) { setStored(true); setMessage('Saved on this phone.'); }
+      if (version === revision.current) { setStored(true); setMessage('Saved on this device.'); }
     }).catch(() => {
       if (version === revision.current) { setFailed(true); setMessage('Your latest answers could not be saved. Try saving again before continuing.'); }
     });

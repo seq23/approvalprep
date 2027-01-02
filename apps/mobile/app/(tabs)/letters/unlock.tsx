@@ -97,7 +97,7 @@ export default function Unlock() {
       const waiting = !has && (!!bought || standing === 'paid' || (action === 'deliver' && storeOwns));
       await settle(waiting ? KEPT_PAID_LINE : null);
       setStanding(waiting ? 'paid' : null);
-      setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Your kit is saved on this phone and ready offline.' : standing === 'hold' ? NONE_YET_LINE : 'No letter kit purchase was found for this store account.');
+      setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Your kit is saved on this device and ready offline.' : standing === 'hold' ? NONE_YET_LINE : 'No letter kit purchase was found for this store account.');
       if (action !== 'restore') (has ? haptics.success : haptics.error)();
       if (has && bought) openWanted();
     } catch (error) {
@@ -124,7 +124,7 @@ export default function Unlock() {
   const canBuy = (KIT_SALES_ENABLED && !mock) || preview;
   const recorded = !owned && !preview && (standing === 'paid' || storeOwns);
   const other = kitOfferFor(explanation ? KIT_ID : EXPLANATION_KIT_ID);
-  return <Screen route="/letters/unlock" label={kitName} title={owned ? 'Your kit is on this phone' : recorded ? 'Your kit is ready to download' : explanation ? 'Asked to explain? 9 letters, paid once' : 'Four more letters, paid once'}>
+  return <Screen route="/letters/unlock" label={kitName} title={owned ? 'Your kit is on this device' : recorded ? 'Your kit is ready to download' : explanation ? 'Asked to explain? 9 letters, paid once' : 'Four more letters, paid once'}>
     <Text style={type.body}>{explanation ? 'Late payment, gap in income or work, past address, rental problem: answer the questions and your explanation is written, ready to print and send. Pay once for all nine, as often as you need them.' : 'Collector contacted you? Their notice gives you 30 days to ask for proof in writing. This kit writes that letter, plus goodwill, settlement-terms and follow-up letters. Pay once, use them as often as you need.'}</Text>
     {explanation ? null : <Text style={type.body}>Skip the monthly credit repair fee: pay once and send the letters yourself. ApprovalPrep is not a credit repair company.</Text>}
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}

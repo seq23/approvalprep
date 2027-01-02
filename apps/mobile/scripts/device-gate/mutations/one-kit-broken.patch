@@ -1,6 +1,6 @@
 # check: kits-open-unpaid,paid-unreachable
 # breaks: one kit in the middle of the list (the Rental Application Kit, 4th of 8) loses Restore purchase; the kits after it are fine
-# names: Rental Application Kit
+# expect: Rental Application Kit
 diff --git a/apps/mobile/app/(tabs)/letters/files.tsx b/apps/mobile/app/(tabs)/letters/files.tsx
 index b535d298..ae4a5b07 100644
 --- a/apps/mobile/app/(tabs)/letters/files.tsx

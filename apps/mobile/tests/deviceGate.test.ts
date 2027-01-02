@@ -97,12 +97,15 @@ test('every check has a mutation patch naming it, and every patch still applies 
 
 // The gate reads "# check:", "# breaks:", "# build:" and "# expect:" and silently ignores any other header, so a
 // misspelt "# expect:" lets a broken app count as caught whatever made it fail.
-test('the iPad fault patch says what the failure must name', () => {
-  const ipad = join(dir, 'ipad/mutations');
-  for (const p of readdirSync(ipad).filter(f => f.endsWith('.patch'))) {
-    const head = readFileSync(join(ipad, p), 'utf8').split('\ndiff --git ')[0]!.split('\n');
-    assert.deepEqual(head.filter(l => !/^# (check|breaks|build|expect): \S/.test(l)), [], `${p}: a header the gate does not read`);
-    assert.ok(head.some(l => l.startsWith('# expect: ')), `${p}: no "# expect:" line`);
+test('every patch header is one the gate reads, and the iPad fault says what the failure must name', () => {
+  for (const folder of ['mutations', 'ipad/mutations']) {
+    const patches = readdirSync(join(dir, folder)).filter(f => f.endsWith('.patch'));
+    assert.ok(patches.length, `${folder}: no patches read`);
+    for (const p of patches) {
+      const head = readFileSync(join(dir, folder, p), 'utf8').split('\ndiff --git ')[0]!.split('\n');
+      assert.deepEqual(head.filter(l => /^#\s*[\w-]+\s*:/.test(l) && !/^# (check|breaks|build|expect): \S/.test(l)), [], `${p}: a header the gate does not read`);
+      if (folder === 'ipad/mutations') assert.ok(head.some(l => l.startsWith('# expect: ')), `${p}: no "# expect:" line`);
+    }
   }
 });
 
@@ -300,7 +303,7 @@ esac
     chmodSync(ocr, 0o755);
     const creditLetters = LETTERS.filter(l => l.access === 'kit');
     const screen = [
-      el(HOME), el('Credit Letter Kit · $19.99 once'), el('Your kit is on this phone'),
+      el(HOME), el('Credit Letter Kit · $19.99 once'), el('Your kit is on this device'),
       el('Write a kit letter ›'), el('Your files: the Credit Letter Kit'), el('Which letter do you need?'),
       ...creditLetters.map(l => el(`${l.name}, In your kit · ${l.when}`)),
       ...goodwill.questions.map((_, i) => el(`Question ${i + 1} of ${goodwill.questions.length}`)),

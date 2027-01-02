@@ -62,7 +62,7 @@ export default function Sent() {
       setLetter(result.letter);
       haptics.success();
       setMessage(result.reminder === 'scheduled' ? 'Saved as sent. Your reminder is set for the answer date.'
-        : result.reminder === 'denied' ? 'Saved as sent without a reminder. Notifications are not allowed; you can enable them in phone settings and save again.'
+        : result.reminder === 'denied' ? 'Saved as sent without a reminder. Notifications are not allowed; you can enable them in device settings and save again.'
         : result.reminder === 'past' ? 'Saved as sent. That reminder date has passed, so no notification was set.' : 'Saved as sent.');
       // The one rating ask follows the success, never an error (src/ratingPrompt.ts).
       if (Platform.OS !== 'web') void askForRatingAfterSave();

@@ -53,7 +53,7 @@ export default function Answer() {
   const due = bureau && letter ? dueDate(letter) : null;
   return <Screen route="/mine/answer" label="Your saved letter" title={letter ? letterTitle(letter) : 'What did they answer?'}>
     {state === 'loading' ? <Text style={type.sub}>Opening your letter…</Text> : null}
-    {state === 'missing' ? <><Text style={type.body}>This mailed letter is no longer on this phone.</Text><Button label="My letters ›" onPress={() => router.replace('/mine')} /></> : null}
+    {state === 'missing' ? <><Text style={type.body}>This mailed letter is no longer on this device.</Text><Button label="My letters ›" onPress={() => router.replace('/mine')} /></> : null}
     {state === 'error' ? <><Text style={type.body}>Your mailed letter could not be opened.</Text><Button label="Try again ›" onPress={() => setRetry(value => value + 1)} /><Button label="My letters ›" onPress={() => router.replace('/mine')} /></> : null}
     {state === 'ready' && letter ? <>
       <Text style={type.letter}>Mailed on {showDate(new Date(`${letter.sentDate}T12:00:00`))}.{due ? ` Day 30 ${due > new Date() ? 'is' : 'was'} ${showDate(due)}.` : ''}</Text>

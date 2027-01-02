@@ -2,13 +2,13 @@ import { storeFree } from './storeFree';
 /** A failed SQLite worker must not leave the person waiting forever. */
 export function storageDeadline<T>(work: Promise<T>, milliseconds = 8000): Promise<T> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(Error('PHONE_STORAGE_UNAVAILABLE')), milliseconds);
+    const timer = setTimeout(() => reject(Error('Your saved letters could not be opened. Close ApprovalPrep and open it again.')), milliseconds);
     work.then(value => { clearTimeout(timer); resolve(value); }, error => { clearTimeout(timer); reject(error); });
   });
 }
 /** One line in the console with the real reason, so a storage failure is never silent. */
 export function reportStorageFailure(what: string, error: unknown) {
-  console.error(`Phone storage failed (${what}): ${error instanceof Error ? error.message : String(error)}`);
+  console.error(`Device storage failed (${what}): ${error instanceof Error ? error.message : String(error)}`);
 }
 export function sharedDatabase<T>(open: (name: string) => Promise<T>, milliseconds = 8000) {
   const pending = new Map<string, Promise<T>>();
@@ -38,7 +38,7 @@ export function openWhenFree<T>(free: () => Promise<boolean>, open: (name: strin
   return async (name: string): Promise<T> => {
     for (let attempt = 1; !started; attempt++) {
       if (await free()) { started = true; break; }
-      if (attempt >= tries) throw Error('PHONE_STORAGE_BUSY: the saved letters are open in another tab or window');
+      if (attempt >= tries) throw Error('Your saved letters are open in another tab or window. Close it and try again.');
       await new Promise(resolve => setTimeout(resolve, pause));
     }
     return open(name);

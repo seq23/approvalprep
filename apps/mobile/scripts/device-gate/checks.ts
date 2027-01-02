@@ -563,7 +563,7 @@ export const CHECKS: Record<string, Check> = {
     c.ui.tab('☰ More');
     c.ui.tap('Delete all my letters');
     c.ui.tap('Yes, delete');
-    waitScreen(c, 'Your letters have been deleted from this phone.', 'the delete');
+    waitScreen(c, 'Your letters have been deleted from this device.', 'the delete');
     c.sim.terminate(); c.sim.launch();
     waitScreen(c, HOME, 'Home after relaunch', 60_000);
     c.ui.tab('My letters');
@@ -591,7 +591,7 @@ export const CHECKS: Record<string, Check> = {
   'paid-kit-export': { min: 24, run(c) {
     open(c, () => seedCreditKit(c));
     c.ui.tap(kitRow('Credit Letter Kit'));
-    waitScreen(c, 'Your kit is on this phone', 'Credit Letter Kit unlocked');
+    waitScreen(c, 'Your kit is on this device', 'Credit Letter Kit unlocked');
     want(c, 'Write a kit letter ›', 'Credit Letter Kit unlocked: Write a kit letter');
     want(c, 'Your files: the Credit Letter Kit', 'Credit Letter Kit unlocked: Your files');
     absent(c, /^(Get this kit, |Store price unavailable$)/, 'Credit Letter Kit unlocked: no buy button');

@@ -11,7 +11,7 @@ export function ErrorScreen({ retry }: { retry: () => void }) {
       <StatusBar barStyle="dark-content" />
       <View style={{ flex: 1, justifyContent: 'center', padding: space[5], gap: space[4] }}>
         <Text accessibilityRole="header" style={type.section}>Something went wrong</Text>
-        <Text style={type.body}>The letters saved on this phone are still here.</Text>
+        <Text style={type.body}>The letters saved on this device are still here.</Text>
         <Button primary label="Try again" onPress={retry} />
       </View>
     </SafeAreaView>

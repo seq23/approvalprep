@@ -61,7 +61,7 @@ export default function Mine() {
           {selected.status === 'sent' ? <Button label="Not sent yet" disabled={busy} onPress={() => void change('unsend')} /> : null}
         </>}
         {confirmDelete ? <>
-          <Text style={type.body}>Delete this letter and its details from this phone? This cannot be undone.</Text>
+          <Text style={type.body}>Delete this letter and its details from this device? This cannot be undone.</Text>
           <Button label="Yes, delete it" disabled={busy} onPress={() => void change('delete')} />
           <Button label="Keep it" disabled={busy} onPress={() => setConfirmDelete(false)} />
         </> : <Button label="Delete this letter" disabled={busy} onPress={() => setConfirmDelete(true)} />}
