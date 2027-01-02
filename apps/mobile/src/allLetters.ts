@@ -32,7 +32,7 @@ export function allLettersHtml(letters: SavedLetter[], kitFor: (kind: string) =>
     const status = letter.status === 'draft' ? 'Draft, not mailed' : letter.sentDate ? `Mailed ${showDate(new Date(`${letter.sentDate}T12:00:00`))}${letter.method ? ` by ${letter.method.toLowerCase()}` : ''}${letter.trackingNumber ? `, tracking ${letter.trackingNumber}` : ''}` : 'Marked as sent';
     const answer = letter.answerNote ? ` · Answer recorded: ${letter.answerNote}` : '';
     return `<section><h2>${escapeHtml(letterTitle(letter))}</h2><p class="meta">${escapeHtml(status + answer)}</p>`
-      + `<article>${escapeHtml(rendered?.text ?? 'This kit letter needs its kit on this phone to print. Restore your purchase on More, then save again.')}</article></section>`;
+      + `<article>${escapeHtml(rendered?.text ?? 'This kit letter needs its kit on this device to print. Restore your purchase on More, then save again.')}</article></section>`;
   });
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>My ApprovalPrep letters</title><style>
     @page { size: letter; margin: ${PAGE_MARGIN_IN}in; }

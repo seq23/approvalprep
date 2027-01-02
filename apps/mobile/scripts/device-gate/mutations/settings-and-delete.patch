@@ -12,4 +12,4 @@ index dc1466db..54e265c3 100644
 +  const deletion = useMemo(() => deletionController(async () => { await savedLetters(); }), []);
    async function remove() {
      setBusy(true); setMessage('');
-     try { if (await deletion.confirm()) { setConfirming(false); setMessage('Your letters have been deleted from this phone.'); } }
+     try { if (await deletion.confirm()) { setConfirming(false); setMessage('Your letters have been deleted from this device.'); } }

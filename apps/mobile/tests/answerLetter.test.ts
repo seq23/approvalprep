@@ -134,7 +134,7 @@ test('non-bureau letters save neutral answers and reject bureau-only outcomes', 
   }
 });
 
-test('a letter that is not on this phone shows no Try again (it could never work), only the way back to My letters', async () => {
+test('a letter that is not on this device shows no Try again (it could never work), only the way back to My letters', async () => {
   const { runInNewContext } = await import('node:vm');
   const ts = await import('typescript');
   const { createRequire } = await import('node:module');
@@ -173,7 +173,7 @@ test('a letter that is not on this phone shows no Try again (it could never work
     const nodes = walk(render());
     const labels = nodes.filter(node => node.type === 'Button').map(node => node.props.label);
     assert.deepEqual(labels, ['My letters ›'], `id=${id} stored=${stored?.status}`);
-    assert.ok(JSON.stringify(nodes).includes('no longer on this phone'));
+    assert.ok(JSON.stringify(nodes).includes('no longer on this device'));
     nodes.find(node => node.props?.label === 'My letters ›').props.onPress();
     assert.equal(replaced, '/mine');
   }

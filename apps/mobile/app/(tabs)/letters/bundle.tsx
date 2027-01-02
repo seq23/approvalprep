@@ -83,7 +83,7 @@ export default function Bundle() {
       await settle(waiting ? KEPT_PAID_LINE : null);
       setStanding(waiting ? 'paid' : null);
       if (action !== 'restore') (restored ? haptics.success : haptics.error)();
-      setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Both kits and your documents are saved on this phone. Use Save or share to open the ZIP in Files.' : standing === 'hold' ? NONE_YET_LINE : 'No bundle purchase was found. A previous kit purchase is restored from its kit screen.');
+      setMessage(waiting ? NOT_SHOWN_LINE : restored ? 'Both kits and your documents are saved on this device. Use Save or share to open the ZIP in Files.' : standing === 'hold' ? NONE_YET_LINE : 'No bundle purchase was found. A previous kit purchase is restored from its kit screen.');
     } catch (error) {
       console.warn('Bundle purchase or restore failed', error instanceof Error ? error.message : '');
       const told = await afterFailure(error, { buying: action === 'buy', confirmed: bought || standing === 'paid' || ownership.bundle, before: standing,

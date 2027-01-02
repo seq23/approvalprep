@@ -303,7 +303,7 @@ esac
     chmodSync(ocr, 0o755);
     const creditLetters = LETTERS.filter(l => l.access === 'kit');
     const screen = [
-      el(HOME), el('Credit Letter Kit · $19.99 once'), el('Your kit is on this phone'),
+      el(HOME), el('Credit Letter Kit · $19.99 once'), el('Your kit is on this device'),
       el('Write a kit letter ›'), el('Your files: the Credit Letter Kit'), el('Which letter do you need?'),
       ...creditLetters.map(l => el(`${l.name}, In your kit · ${l.when}`)),
       ...goodwill.questions.map((_, i) => el(`Question ${i + 1} of ${goodwill.questions.length}`)),

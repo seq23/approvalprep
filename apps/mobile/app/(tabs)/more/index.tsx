@@ -71,7 +71,7 @@ export default function More() {
   const deletion = useMemo(() => deletionController(async () => { await (await savedLetters()).removeAll(); }), []);
   async function remove() {
     setBusy(true); setMessage('');
-    try { if (await deletion.confirm()) { setConfirming(false); setMessage('Your letters have been deleted from this phone.'); } }
+    try { if (await deletion.confirm()) { setConfirming(false); setMessage('Your letters have been deleted from this device.'); } }
     catch { setMessage('Your letters could not be deleted. Try again.'); }
     finally { setBusy(false); }
   }
@@ -81,7 +81,7 @@ export default function More() {
     <Text style={type.section} accessibilityRole="header">Kits and the bundle</Text>
     <Text style={type.sub}>{PAID_ONCE_LINE}</Text>
     {PRODUCTS.map(p => <Row key={p.sku} title={offerTitle(p.name, prices[p.productId])} sub={p.what} onPress={() => openFrom('/more', p.screen, p.params)} />)}
-    <Row title={restoring ? 'Checking…' : 'Restore a purchase'} sub="Checks this store account for a kit or the bundle and puts it back on this phone" onPress={() => void restore()} />
+    <Row title={restoring ? 'Checking…' : 'Restore a purchase'} sub="Checks this store account for a kit or the bundle and puts it back on this device" onPress={() => void restore()} />
     {restored ? <Text accessibilityRole="alert" style={type.sub}>{restored}</Text> : null}
     <ReviewCode />
     <Text style={type.section} accessibilityRole="header">Bought on approvalprep.com?</Text>
@@ -95,7 +95,7 @@ export default function More() {
     <Button label={emailing ? 'Sending…' : 'Email me my link ›'} disabled={emailing} onPress={() => void emailLinks()} />
     {emailed ? <Text accessibilityRole="alert" style={type.sub}>{emailed}</Text> : null}
     <Text style={type.section} accessibilityRole="header">Your letters</Text>
-    <Text style={type.sub}>Your letters and mailing dates are kept only on this phone. Deleting the app deletes them. Save a copy you can keep.</Text>
+    <Text style={type.sub}>Your letters and mailing dates are kept only on this device. Deleting the app deletes them. Save a copy you can keep.</Text>
     <Button label={exporting ? 'Making the PDF…' : 'Save all my letters as one PDF ›'} disabled={exporting} onPress={() => void exportAll()} />
     {exported ? <Text accessibilityRole="alert" style={type.sub}>{exported}</Text> : null}
     <Text style={type.section} accessibilityRole="header">About</Text>
@@ -103,7 +103,7 @@ export default function More() {
     <View style={{ marginTop: space[6], paddingTop: space[4], borderTopWidth: 1, borderColor: color.rule, gap: space[3] }}>
       <Button label="Delete all my letters" disabled={busy || confirming} onPress={() => { deletion.request(); setConfirming(true); setMessage(''); }} />
       {confirming ? <>
-        <Text style={type.body}>Delete every saved letter and its details from this phone? This cannot be undone.</Text>
+        <Text style={type.body}>Delete every saved letter and its details from this device? This cannot be undone.</Text>
         <Button label="Yes, delete" disabled={busy} onPress={remove} />
         <Button label="Keep" disabled={busy} onPress={() => { deletion.keep(); setConfirming(false); }} />
       </> : null}

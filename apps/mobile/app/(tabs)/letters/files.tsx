@@ -85,7 +85,7 @@ export default function Files() {
       await marked('owned', () => downloadKitFiles(offer.id, account));
       await settle(null);
       setStanding(null);
-      setMessage('Both files are saved on this phone.');
+      setMessage('Both files are saved on this device.');
       if (action !== 'restore') haptics.success();
     } catch (error) {
       console.warn('Kit files failed', error instanceof Error ? error.message : '');
@@ -103,7 +103,7 @@ export default function Files() {
       : route.pathname === '/letters/bundle' ? `${BUNDLE_LINE} · ${prices.find(p => p.id === id)?.price || 'Store price unavailable'}` : `Self-help templates · ${prices.find(p => p.id === id)?.price || 'Store price unavailable'} · paid once`}
       onPress={() => router.push(route.pathname === '/letters/bundle' ? '/letters/bundle' : { pathname: route.pathname, params: route.params })} />;
   };
-  return <Screen route="/letters/files" label={offer.name} title={onPhone ? 'Your kit is on this phone' : owned || recorded ? 'Your kit is ready to download' : `${offer.documentNames.length} documents, paid once`}>
+  return <Screen route="/letters/files" label={offer.name} title={onPhone ? 'Your kit is on this device' : owned || recorded ? 'Your kit is ready to download' : `${offer.documentNames.length} documents, paid once`}>
     <Text style={type.body}>Download right away: an editable Word file with these {offer.documentNames.length} documents, plus a PDF guide. Type in your true facts and send each one yourself.</Text>
     {offers[0] === COMPLETE_BUNDLE.productId ? option(offers[0]) : null}
     {message ? <Text accessibilityRole="alert" style={type.sub}>{message}</Text> : null}

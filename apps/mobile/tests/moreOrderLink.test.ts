@@ -25,7 +25,7 @@ function mountMore(unlock: (link: string) => Promise<unknown>, lookup: (email: s
     if (name.endsWith('/offers')) return { PAID_ONCE_LINE: '', PRODUCTS: [], offerTitle: () => '' };
     if (name.endsWith('/more')) return { MORE_LINKS: [], deletionController: () => ({}) };
     if (name.endsWith('/websiteUnlock')) return { unlockWebsiteOrder: unlock, emailWebsiteOrderLinks: lookup,
-      websiteUnlockMessage: (r: any) => r && typeof r === 'object' && 'message' in r ? 'That does not look like an ApprovalPrep order link.' : 'Your kit is on this phone.' };
+      websiteUnlockMessage: (r: any) => r && typeof r === 'object' && 'message' in r ? 'That does not look like an ApprovalPrep order link.' : 'Your kit is on this device.' };
     return stub;
   } });
   const flat = (node: any): any[] => node == null || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(flat) : [node, ...flat(node.props?.children)];

@@ -124,7 +124,7 @@ test('#19 every saved letter goes into one PDF page, mailing dates included and 
   assert.match(html, /Mailed Oct 1, 2026/);
   assert.match(html, /&lt;Maria&gt;/);
   assert.match(html, /Draft, not mailed/);
-  assert.match(html, /needs its kit on this phone/);
+  assert.match(html, /needs its kit on this device/);
   assert.equal((html.match(/<section>/g) ?? []).length, 2);
 });
 
