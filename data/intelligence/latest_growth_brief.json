@@ -1,7 +1,144 @@
 {
   "schemaVersion": "4.2.0",
-  "generatedAt": "2026-12-31T11:45:25.753Z",
+  "generatedAt": "2027-01-02T11:44:01.232Z",
   "sourceStatus": [
+    {
+      "id": "7b72de49-00f9-415c-b124-ef961d5f1884",
+      "connectorId": "page_action_recommendation",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:44:01.188Z",
+      "recordsImported": 5435
+    },
+    {
+      "id": "eb1d2bfa-66d2-43ec-9801-4b67853e7557",
+      "connectorId": "authority_requirement_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:44:01.138Z",
+      "recordsImported": 73
+    },
+    {
+      "id": "281322d5-50f1-4e70-bb78-6ddcfc024be2",
+      "connectorId": "growth_maintenance_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:44:01.110Z",
+      "recordsImported": 73
+    },
+    {
+      "id": "78b1e7d3-628f-42d9-9a9e-4d5a8567cc88",
+      "connectorId": "content_opportunity_analysis",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:44:01.076Z",
+      "recordsImported": 5435
+    },
+    {
+      "id": "4289164f-f2a9-468c-a517-c0c9ed54d8d4",
+      "connectorId": "official_source_fetcher",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:43:59.896Z",
+      "recordsImported": 12
+    },
+    {
+      "id": "01722fd7-d176-446d-bd2e-46a76046304e",
+      "connectorId": "manual_social_signal_import",
+      "status": "NO_DATA",
+      "ranAt": "2027-01-02T11:43:58.193Z",
+      "reason": "No social signal import found at data/imports/social-signals.json.",
+      "recordsImported": 0
+    },
+    {
+      "id": "8f298e5e-2a62-4e4b-9f63-cd9e3068548a",
+      "connectorId": "manual_serp_csv",
+      "status": "NO_DATA",
+      "ranAt": "2027-01-02T11:43:58.166Z",
+      "reason": "No SERP CSV found at data/imports/serp.csv.",
+      "recordsImported": 0
+    },
+    {
+      "id": "d5b2ab24-04f5-49aa-8060-e3558267708b",
+      "connectorId": "competitor_public_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:43:58.139Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "2a7d7843-3aaf-4ff8-9656-6654ee087586",
+      "connectorId": "competitor_sitemap_discovery",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:43:57.998Z",
+      "recordsImported": 2
+    },
+    {
+      "id": "6b0ac828-f8db-473a-98d8-aa03804a7c57",
+      "connectorId": "owned_site_crawler",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:43:57.572Z",
+      "recordsImported": 101
+    },
+    {
+      "id": "742e7b1b-bd24-4377-9c31-2148b5512f45",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2027-01-02T11:43:57.542Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "bb83d08c-8cef-4f0f-ab95-9ad0ba7b8bd0",
+      "connectorId": "google_url_inspection",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:43:57.512Z",
+      "mode": "live",
+      "recordsImported": 25
+    },
+    {
+      "id": "0a1a0542-baa5-430f-9333-40d75cf9fcc4",
+      "connectorId": "google_search_console_search_analytics",
+      "status": "COMPLETE",
+      "ranAt": "2027-01-02T11:41:19.001Z",
+      "mode": "live",
+      "recordsImported": 30
+    },
+    {
+      "id": "f0ad2d1c-de7a-4923-a603-5ab69d6a0d97",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2027-01-02T11:16:00.983Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "5ce35f7d-f0db-4cc2-aa4d-d346c7027c6f",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2027-01-02T11:16:00.846Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 77
+    },
+    {
+      "id": "6f446736-df88-422e-a532-aebf4b6ae174",
+      "connectorId": "bing_webmaster",
+      "status": "NOT_CONFIGURED",
+      "ranAt": "2027-01-01T11:14:00.997Z",
+      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
+      "recordsImported": 0
+    },
+    {
+      "id": "e0faee7e-18b7-443d-a515-2a9bed754a07",
+      "connectorId": "indexnow",
+      "status": "NO_DATA",
+      "ranAt": "2027-01-01T11:14:00.856Z",
+      "mode": "live",
+      "recordsImported": 0,
+      "preparedUrlCount": 77
+    },
+    {
+      "id": "b8846b00-6419-4c7a-aab2-6948903335ad",
+      "connectorId": "growth_brief_generation",
+      "status": "COMPLETE",
+      "ranAt": "2026-12-31T11:45:25.756Z",
+      "recordsImported": 40
+    },
     {
       "id": "79fb63d6-60ac-4f9d-b555-93a08e10093f",
       "connectorId": "authority_requirement_analysis",
@@ -15,152 +152,12 @@
       "status": "COMPLETE",
       "ranAt": "2026-12-31T11:45:25.413Z",
       "recordsImported": 73
-    },
-    {
-      "id": "e1ecea22-b319-4262-bdd4-bab4582129db",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-31T11:14:22.628Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "70f97c01-30e1-434e-9631-5ae98871f2e7",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-31T11:14:22.517Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 77
-    },
-    {
-      "id": "b7b8b541-2cc3-44b0-9b27-cf2a3018bc82",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-30T11:14:06.003Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "80b2bc79-b0b2-4e8e-8bcc-aa9354a86394",
-      "connectorId": "indexnow",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-30T11:14:05.829Z",
-      "mode": "live",
-      "recordsImported": 0,
-      "preparedUrlCount": 77
-    },
-    {
-      "id": "c325adea-66f5-42e1-865b-9c8859002140",
-      "connectorId": "growth_brief_generation",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T19:08:02.034Z",
-      "recordsImported": 40
-    },
-    {
-      "id": "d4d08a6a-6c5b-4a3b-996b-584579dd9583",
-      "connectorId": "authority_requirement_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T19:08:01.890Z",
-      "recordsImported": 73
-    },
-    {
-      "id": "f00fd179-4581-4f91-87c7-62b659300791",
-      "connectorId": "growth_maintenance_analysis",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T19:08:01.618Z",
-      "recordsImported": 73
-    },
-    {
-      "id": "b7ded8bd-3b4c-4d60-bb31-5e854ca59c20",
-      "connectorId": "official_source_fetcher",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T17:17:49.466Z",
-      "recordsImported": 12
-    },
-    {
-      "id": "9a4a47f7-7bd9-4a73-9c83-39579dbc7535",
-      "connectorId": "manual_social_signal_import",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-29T17:17:48.399Z",
-      "reason": "No social signal import found at data/imports/social-signals.json.",
-      "recordsImported": 0
-    },
-    {
-      "id": "564ba4e8-c458-43fe-af91-369a87650a37",
-      "connectorId": "manual_serp_csv",
-      "status": "NO_DATA",
-      "ranAt": "2026-12-29T17:17:48.305Z",
-      "reason": "No SERP CSV found at data/imports/serp.csv.",
-      "recordsImported": 0
-    },
-    {
-      "id": "41ab919b-747c-40a6-bb6f-d3633078cb82",
-      "connectorId": "competitor_public_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T17:17:48.205Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "cd81c67a-9fff-4cb8-ac9e-58fb533d4149",
-      "connectorId": "competitor_sitemap_discovery",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T17:17:47.993Z",
-      "recordsImported": 2
-    },
-    {
-      "id": "07c23d89-5245-4d77-a7a3-95668c0437a7",
-      "connectorId": "owned_site_crawler",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T17:17:47.452Z",
-      "recordsImported": 101
-    },
-    {
-      "id": "ac08240d-cdda-48c7-b598-e0bc23cb0cee",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-29T17:17:47.353Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "7af5d17a-a820-49e1-af95-a63e6a13aa18",
-      "connectorId": "google_url_inspection",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T17:17:47.255Z",
-      "mode": "live",
-      "recordsImported": 25
-    },
-    {
-      "id": "512279d7-6a0a-4c54-82d3-2684249b3206",
-      "connectorId": "google_search_console_search_analytics",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T17:15:08.101Z",
-      "mode": "live",
-      "recordsImported": 25
-    },
-    {
-      "id": "f1d24605-565d-4a6e-9d78-dc6fcdb60236",
-      "connectorId": "bing_webmaster",
-      "status": "NOT_CONFIGURED",
-      "ranAt": "2026-12-29T11:15:19.764Z",
-      "reason": "BING_WEBMASTER_API_KEY and BING_WEBMASTER_API_URL, or BING_WEBMASTER_IMPORT_FILE, are required.",
-      "recordsImported": 0
-    },
-    {
-      "id": "4d5fc076-c1ac-46ff-ad86-5e678e7bf31f",
-      "connectorId": "indexnow",
-      "status": "COMPLETE",
-      "ranAt": "2026-12-29T11:15:19.643Z",
-      "mode": "live",
-      "recordsImported": 72,
-      "preparedUrlCount": 77
     }
   ],
   "topContentOpportunities": [
     {
-      "id": "brief_maxfanout_075001_eb670fb4a8",
-      "query": "what is letter of explanation for auto loan applicants with missing documents",
+      "id": "brief_maxfanout_000001_0c0726eeb6",
+      "query": "what is letter of explanation for first time applicants beginner",
       "route": null,
       "pageFamily": "letter-of-explanation",
       "searchOpportunityScore": 0,
@@ -173,54 +170,14 @@
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
+      "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
+      "createdAt": "2027-01-02T11:44:01.011Z"
     },
     {
-      "id": "brief_maxfanout_075003_fcbb50eea4",
-      "query": "what is rental application preparation for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "rental-application-preparation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075004_b53f1c6845",
-      "query": "what is proof of income for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "proof-of-income",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075005_2cb82cd345",
-      "query": "what is self employed income documents for auto loan applicants with missing documents",
+      "id": "brief_maxfanout_000005_1135a41f99",
+      "query": "what is self employed income documents for first time applicants beginner",
       "route": null,
       "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
@@ -236,71 +193,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
+      "createdAt": "2027-01-02T11:44:01.011Z"
     },
     {
-      "id": "brief_maxfanout_075010_7797edd573",
-      "query": "what is credit report understanding for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "credit-report-understanding",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075011_1bacef8fdc",
-      "query": "what is credit dispute self service for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "credit-dispute-self-service",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075012_220b0f05ac",
-      "query": "what is credit utilization for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "credit-utilization",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075016_46ac8891d3",
-      "query": "what is gift letter explanation for auto loan applicants with missing documents",
+      "id": "brief_maxfanout_000016_d7fc247bfe",
+      "query": "what is gift letter explanation for first time applicants beginner",
       "route": null,
       "pageFamily": "gift-letter-explanation",
       "searchOpportunityScore": 0,
@@ -313,74 +210,14 @@
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
+      "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
+      "createdAt": "2027-01-02T11:44:01.011Z"
     },
     {
-      "id": "brief_maxfanout_075018_3719b8a14f",
-      "query": "what is address history explanation for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "address-history-explanation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075019_f568d7018e",
-      "query": "what is income change explanation for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "income-change-explanation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075020_624d6368a7",
-      "query": "what is employment verification for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "employment-verification",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075026_b5dd653aad",
-      "query": "what is apartment application documents for auto loan applicants with missing documents",
+      "id": "brief_maxfanout_000026_39d9900c3f",
+      "query": "what is apartment application documents for first time applicants beginner",
       "route": null,
       "pageFamily": "apartment-application-documents",
       "searchOpportunityScore": 0,
@@ -396,11 +233,11 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
+      "createdAt": "2027-01-02T11:44:01.011Z"
     },
     {
-      "id": "brief_maxfanout_075030_7970613717",
-      "query": "what is document discrepancy explanation for auto loan applicants with missing documents",
+      "id": "brief_maxfanout_000030_7dff771417",
+      "query": "what is document discrepancy explanation for first time applicants beginner",
       "route": null,
       "pageFamily": "document-discrepancy-explanation",
       "searchOpportunityScore": 0,
@@ -413,74 +250,14 @@
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
+      "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
+      "createdAt": "2027-01-02T11:44:01.011Z"
     },
     {
-      "id": "brief_maxfanout_075034_890685c571",
-      "query": "what is income verification packet for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "income-verification-packet",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075035_b52a60febb",
-      "query": "what is credit readiness education for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "credit-readiness-education",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075037_99706f1290",
-      "query": "what is rental screening preparation for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "rental-screening-preparation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075041_33832a85a2",
-      "query": "how to prepare letter of explanation for auto loan applicants with missing documents",
+      "id": "brief_maxfanout_000041_fbf2564d52",
+      "query": "how to prepare letter of explanation for first time applicants beginner",
       "route": null,
       "pageFamily": "letter-of-explanation",
       "searchOpportunityScore": 0,
@@ -493,54 +270,14 @@
       "backlinkRequirement": "NO_BACKLINK_NEEDED",
       "recommendedAction": "build_or_add_utility_content",
       "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
+      "bestFormat": "faq_or_section",
       "adminReviewRequired": false,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
+      "createdAt": "2027-01-02T11:44:01.011Z"
     },
     {
-      "id": "brief_maxfanout_075043_1630498514",
-      "query": "how to prepare rental application preparation for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "rental-application-preparation",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 20,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": false,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075044_3932e9ced2",
-      "query": "how to prepare proof of income for auto loan applicants with missing documents",
-      "route": null,
-      "pageFamily": "proof-of-income",
-      "searchOpportunityScore": 0,
-      "citationOpportunityScore": 50,
-      "competitorGapScore": 0,
-      "userUtilityScore": 80,
-      "productSupportScore": 30,
-      "complianceRiskScore": 65,
-      "authorityRequirementScore": 25,
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "recommendedAction": "build_or_add_utility_content",
-      "admissionStatus": "indexable_growth_page",
-      "bestFormat": "checklist_or_numbered_steps",
-      "adminReviewRequired": true,
-      "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
-    },
-    {
-      "id": "brief_maxfanout_075045_86889b3431",
-      "query": "how to prepare self employed income documents for auto loan applicants with missing documents",
+      "id": "brief_maxfanout_000045_cf0524db5f",
+      "query": "how to prepare self employed income documents for first time applicants beginner",
       "route": null,
       "pageFamily": "self-employed-income-documents",
       "searchOpportunityScore": 0,
@@ -556,7 +293,267 @@
       "bestFormat": "checklist_or_numbered_steps",
       "adminReviewRequired": true,
       "reason": "Useful to onsite visitors even if search upside is limited.",
-      "createdAt": "2026-12-28T20:57:33.568Z"
+      "createdAt": "2027-01-02T11:44:01.011Z"
+    },
+    {
+      "id": "brief_maxfanout_000056_ac3da8e0c6",
+      "query": "how to prepare gift letter explanation for first time applicants beginner",
+      "route": null,
+      "pageFamily": "gift-letter-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "faq_or_section",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.011Z"
+    },
+    {
+      "id": "brief_maxfanout_000066_605af99749",
+      "query": "how to prepare apartment application documents for first time applicants beginner",
+      "route": null,
+      "pageFamily": "apartment-application-documents",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000070_914d431864",
+      "query": "how to prepare document discrepancy explanation for first time applicants beginner",
+      "route": null,
+      "pageFamily": "document-discrepancy-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 30,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "faq_or_section",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000081_f0f47b2ec2",
+      "query": "letter of explanation checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "letter-of-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "improve_existing_page",
+      "admissionStatus": "indexable_utility_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Existing route can satisfy intent with improvements.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000083_822d464f79",
+      "query": "rental application preparation checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "rental-application-preparation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000084_99337e8e54",
+      "query": "proof of income checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "proof-of-income",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "improve_existing_page",
+      "admissionStatus": "indexable_utility_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Existing route can satisfy intent with improvements.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000085_cdf2f58222",
+      "query": "self employed income documents checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "self-employed-income-documents",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000090_52d1196cf5",
+      "query": "credit report understanding checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "credit-report-understanding",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000091_5fa7a5f672",
+      "query": "credit dispute self service checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "credit-dispute-self-service",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000092_73373c766e",
+      "query": "credit utilization checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "credit-utilization",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000096_241d93a96a",
+      "query": "gift letter explanation checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "gift-letter-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000098_853735f71b",
+      "query": "address history explanation checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "address-history-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 20,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "improve_existing_page",
+      "admissionStatus": "indexable_utility_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": false,
+      "reason": "Existing route can satisfy intent with improvements.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
+    },
+    {
+      "id": "brief_maxfanout_000099_3ad2a87a84",
+      "query": "income change explanation checklist for first time applicants beginner",
+      "route": null,
+      "pageFamily": "income-change-explanation",
+      "searchOpportunityScore": 0,
+      "citationOpportunityScore": 50,
+      "competitorGapScore": 0,
+      "userUtilityScore": 80,
+      "productSupportScore": 80,
+      "complianceRiskScore": 65,
+      "authorityRequirementScore": 25,
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "recommendedAction": "build_or_add_utility_content",
+      "admissionStatus": "indexable_growth_page",
+      "bestFormat": "checklist_or_numbered_steps",
+      "adminReviewRequired": true,
+      "reason": "Useful to onsite visitors even if search upside is limited.",
+      "createdAt": "2027-01-02T11:44:01.012Z"
     }
   ],
   "rankingBasis": {
@@ -580,7 +577,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.410Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/dispute-letter-checker",
@@ -596,7 +593,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/blog",
@@ -612,7 +609,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/resources",
@@ -628,7 +625,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/pricing",
@@ -644,7 +641,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/letter-of-explanation",
@@ -660,7 +657,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/letter-of-explanation/credit",
@@ -676,7 +673,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/letter-of-explanation/eviction",
@@ -692,7 +689,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/letter-of-explanation/income",
@@ -708,7 +705,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/letter-of-explanation/employment-gap",
@@ -724,7 +721,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/609-dispute-letter",
@@ -740,7 +737,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/goodwill-letter-to-remove-late-payment",
@@ -756,7 +753,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/letter-of-explanation/late-payment",
@@ -772,7 +769,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/letter-of-explanation/large-deposit",
@@ -788,7 +785,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/proof-of-income-letter",
@@ -804,7 +801,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/credit-dispute-letter",
@@ -820,7 +817,23 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": true,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
+    },
+    {
+      "route": "/apartment-application",
+      "pageFamily": "apartment_rental",
+      "currentQueryCoverage": 0,
+      "gscTrend": "NO_DATA",
+      "competitorDelta": "NO_COMPETITOR_STRUCTURE_GAP",
+      "recommendedFix": "add_internal_links_and_answer_atoms",
+      "expectedEffort": "medium",
+      "authorityRequirement": "low",
+      "backlinkRequirement": "NO_BACKLINK_NEEDED",
+      "citationOpportunity": "low",
+      "priorityScore": 55,
+      "safeToSelfHeal": true,
+      "adminReviewRequired": false,
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/rental-application-checklist",
@@ -836,7 +849,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/auto-loan-documents",
@@ -852,7 +865,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     },
     {
       "route": "/business-loan-documents",
@@ -868,23 +881,7 @@
       "priorityScore": 55,
       "safeToSelfHeal": true,
       "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
-    },
-    {
-      "route": "/mortgage-document-checklist",
-      "pageFamily": "mortgage",
-      "currentQueryCoverage": 0,
-      "gscTrend": "NO_DATA",
-      "competitorDelta": "NO_COMPETITOR_STRUCTURE_GAP",
-      "recommendedFix": "add_internal_links_and_answer_atoms",
-      "expectedEffort": "medium",
-      "authorityRequirement": "low",
-      "backlinkRequirement": "NO_BACKLINK_NEEDED",
-      "citationOpportunity": "medium",
-      "priorityScore": 55,
-      "safeToSelfHeal": true,
-      "adminReviewRequired": false,
-      "createdAt": "2026-12-31T11:45:25.411Z"
+      "createdAt": "2027-01-02T11:44:01.108Z"
     }
   ],
   "hardTruth": "Low ranking potential never blocks useful onsite content. It only changes indexing, priority, and authority strategy."
