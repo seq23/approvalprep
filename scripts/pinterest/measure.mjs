@@ -62,9 +62,9 @@ if (!totalViews) namedStop(`D1 conversion_events holds no page_view rows since $
 // (src/components/AnalyticsEvent.astro tags `source` with "|pin:<id>").
 let pinCheckouts = 0, pinSales = 0;
 try {
-  for (const r of d1(`SELECT event, COUNT(*) AS n FROM conversion_events WHERE event IN ('checkout_start','checkout_success_seen') AND created_at >= '${since}' AND source LIKE '%|pin:%' GROUP BY event`)) {
+  for (const r of d1(`SELECT event, COUNT(*) AS n, COUNT(DISTINCT NULLIF(session_id_hash, '')) AS visits FROM conversion_events WHERE event IN ('checkout_start','checkout_success_seen') AND created_at >= '${since}' AND source LIKE '%|pin:%' GROUP BY event`)) {
     if (r.event === "checkout_start") pinCheckouts = Number(r.n);
-    if (r.event === "checkout_success_seen") pinSales = Number(r.n);
+    if (r.event === "checkout_success_seen") pinSales = Number(r.visits); // a reload of the thank-you page is not another sale
   }
 } catch (e) {
   namedStop(`D1 read failed: ${e.message}`);
