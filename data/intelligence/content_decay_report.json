@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T03:17:32.789Z",
+  "generatedAt": "2027-01-02T11:44:01.361Z",
   "mode": "structural",
   "policy": "Lifecycle recommendations do not claim traffic, ranking, indexing, or conversion decay without live telemetry.",
   "items": [
@@ -313,34 +313,6 @@
       "ownerReviewRequired": false
     },
     {
-      "route": "/car-loan-checklist",
-      "title": "Car Loan Checklist",
-      "risk": "medium",
-      "pageFamily": "auto",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/documents-needed-for-car-loan",
-      "title": "Documents Needed for a Car Loan",
-      "risk": "medium",
-      "pageFamily": "auto",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
       "route": "/sba-loan-checklist",
       "title": "SBA Loan Checklist",
       "risk": "medium",
@@ -359,20 +331,6 @@
       "title": "Business Loan Documents",
       "risk": "medium",
       "pageFamily": "business",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/mortgage-checklist",
-      "title": "Mortgage Checklist",
-      "risk": "medium",
-      "pageFamily": "mortgage",
       "recommendedAction": "refresh",
       "reasonCodes": [
         "no_live_performance_data_yet"
@@ -551,48 +509,6 @@
       "ownerReviewRequired": false
     },
     {
-      "route": "/letter-of-explanation/address-history",
-      "title": "Address History Letter of Explanation",
-      "risk": "medium",
-      "pageFamily": "letter_studio",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/letter-of-explanation/bank-statement-deposits",
-      "title": "Bank Statement Deposit Letter of Explanation",
-      "risk": "medium",
-      "pageFamily": "letter_studio",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/letter-of-explanation/income-change",
-      "title": "Income Change Letter of Explanation",
-      "risk": "medium",
-      "pageFamily": "income_employment",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
       "route": "/tools",
       "title": "Free ApprovalPrep Document Checklists",
       "risk": "low",
@@ -733,62 +649,6 @@
       "ownerReviewRequired": false
     },
     {
-      "route": "/rental-application/cover-letter",
-      "title": "Rental Application Cover Letter",
-      "risk": "medium",
-      "pageFamily": "apartment_rental",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/proof-of-income/self-employed",
-      "title": "Self-Employed Proof of Income Packet",
-      "risk": "medium",
-      "pageFamily": "income_employment",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/auto-loan/income-verification",
-      "title": "Auto Loan Income Verification Documents",
-      "risk": "medium",
-      "pageFamily": "auto",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/business-funding/documents-for-llc",
-      "title": "Business Funding Documents for an LLC",
-      "risk": "medium",
-      "pageFamily": "business_funding",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
       "route": "/mortgage/gift-letter-explanation",
       "title": "Mortgage Gift Letter Template",
       "risk": "medium",
@@ -845,48 +705,6 @@
       "ownerReviewRequired": false
     },
     {
-      "route": "/employment-verification-letter-template",
-      "title": "Employment Verification Letter Template",
-      "risk": "medium",
-      "pageFamily": "income_employment",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/proof-of-employment-letter",
-      "title": "Proof of Employment Letter",
-      "risk": "medium",
-      "pageFamily": "income_employment",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
-      "route": "/letter-of-explanation/template",
-      "title": "Letter of Explanation Template",
-      "risk": "medium",
-      "pageFamily": "letter_studio",
-      "recommendedAction": "refresh",
-      "reasonCodes": [
-        "no_live_performance_data_yet"
-      ],
-      "priorityScore": 55,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": false
-    },
-    {
       "route": "/letter-of-explanation/mortgage",
       "title": "Letter of Explanation for a Mortgage",
       "risk": "medium",
@@ -929,8 +747,8 @@
       "ownerReviewRequired": false
     },
     {
-      "route": "/goodwill-letter-credit",
-      "title": "Goodwill Letter for Credit: Which Items It Can Reach",
+      "route": "/the-bureau-answered",
+      "title": "The Credit Bureau Answered Your Dispute: What Next?",
       "risk": "regulated",
       "pageFamily": "credit_self_service",
       "recommendedAction": "approval_required_refresh",
@@ -943,8 +761,8 @@
       "ownerReviewRequired": true
     },
     {
-      "route": "/the-bureau-answered",
-      "title": "The Credit Bureau Answered Your Dispute: What Next?",
+      "route": "/sued-by-debt-collector",
+      "title": "Sued by a Debt Collector? What to Do First",
       "risk": "regulated",
       "pageFamily": "credit_self_service",
       "recommendedAction": "approval_required_refresh",
@@ -999,50 +817,8 @@
       "ownerReviewRequired": true
     },
     {
-      "route": "/equifax-dispute-address",
-      "title": "Equifax Dispute Address: Where to Mail a Credit Dispute",
-      "risk": "regulated",
-      "pageFamily": "credit_self_service",
-      "recommendedAction": "approval_required_refresh",
-      "reasonCodes": [
-        "regulated_or_credit_sensitive"
-      ],
-      "priorityScore": 90,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": true
-    },
-    {
-      "route": "/experian-dispute-address",
-      "title": "Experian Dispute Address: Where to Mail a Credit Dispute",
-      "risk": "regulated",
-      "pageFamily": "credit_self_service",
-      "recommendedAction": "approval_required_refresh",
-      "reasonCodes": [
-        "regulated_or_credit_sensitive"
-      ],
-      "priorityScore": 90,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": true
-    },
-    {
-      "route": "/transunion-dispute-address",
-      "title": "TransUnion Dispute Address: Where to Mail a Credit Dispute",
-      "risk": "regulated",
-      "pageFamily": "credit_self_service",
-      "recommendedAction": "approval_required_refresh",
-      "reasonCodes": [
-        "regulated_or_credit_sensitive"
-      ],
-      "priorityScore": 90,
-      "source": "route_manifest_and_existing_intelligence",
-      "claimType": "structural_not_live_performance",
-      "ownerReviewRequired": true
-    },
-    {
       "route": "/lexington-law-alternative",
-      "title": "Lexington Law: Price, CFPB Record, DIY Option",
+      "title": "Lexington Law Alternative: Write Your Own",
       "risk": "regulated",
       "pageFamily": "credit_self_service",
       "recommendedAction": "approval_required_refresh",
@@ -1081,6 +857,104 @@
       "source": "route_manifest_and_existing_intelligence",
       "claimType": "structural_not_live_performance",
       "ownerReviewRequired": false
+    },
+    {
+      "route": "/credit-saint-promo-code",
+      "title": "Credit Saint promo code",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/the-credit-people-promo-code",
+      "title": "The Credit People promo code",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/credit-repair-companies-compared",
+      "title": "Companies compared",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/credit-saint-cost",
+      "title": "Credit Saint cost",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/credit-saint-alternative",
+      "title": "Credit Saint alternative",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/lexington-law-promo-code",
+      "title": "Lexington Law promo code",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
+    },
+    {
+      "route": "/questions/how-much-does-credit-repair-cost",
+      "title": "How Much Does Credit Repair Cost?",
+      "risk": "regulated",
+      "pageFamily": "credit_self_service",
+      "recommendedAction": "approval_required_refresh",
+      "reasonCodes": [
+        "regulated_or_credit_sensitive"
+      ],
+      "priorityScore": 90,
+      "source": "route_manifest_and_existing_intelligence",
+      "claimType": "structural_not_live_performance",
+      "ownerReviewRequired": true
     }
   ]
 }

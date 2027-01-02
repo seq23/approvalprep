@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-13T03:17:33.177Z",
+  "generatedAt": "2027-01-02T11:44:01.628Z",
   "summary": {
-    "BLOCKED_MISSING_DISCLOSURE": 14,
-    "BLOCKED_PROHIBITED_CLAIM": 24,
+    "BLOCKED_MISSING_DISCLOSURE": 18,
+    "BLOCKED_PROHIBITED_CLAIM": 19,
     "BLOCKED_SOURCE_REQUIRED": 1
   },
   "decisions": [
@@ -21,7 +21,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-fb68902731265a87",
@@ -37,7 +37,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-c82d716711566a9d",
@@ -53,7 +53,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "pass"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-50b78619a942e170",
@@ -69,7 +69,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "pass"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-83406967c13dbfe1",
@@ -85,7 +85,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "pass"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-dd9e5ac589a264e7",
@@ -101,7 +101,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "pass"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-581015dda3862e07",
@@ -117,7 +117,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-b5623d80abe91e68",
@@ -133,39 +133,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-9d8f8673c2e9e050",
-      "contentId": "/car-loan-checklist",
-      "path": "/car-loan-checklist",
-      "risk": "medium",
-      "decision": "BLOCKED_PROHIBITED_CLAIM",
-      "reason": "credit-repair-service",
-      "checks": {
-        "prohibitedClaims": "fail",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-a0f53f775b741d39",
-      "contentId": "/documents-needed-for-car-loan",
-      "path": "/documents-needed-for-car-loan",
-      "risk": "medium",
-      "decision": "BLOCKED_PROHIBITED_CLAIM",
-      "reason": "credit-repair-service",
-      "checks": {
-        "prohibitedClaims": "fail",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-c8ee7ba8ae020240",
@@ -181,7 +149,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-53d38548977409d4",
@@ -197,23 +165,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-6f206550c37323aa",
-      "contentId": "/mortgage-checklist",
-      "path": "/mortgage-checklist",
-      "risk": "medium",
-      "decision": "BLOCKED_PROHIBITED_CLAIM",
-      "reason": "credit-repair-service",
-      "checks": {
-        "prohibitedClaims": "fail",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-ec438b374eb7eb64",
@@ -229,7 +181,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-87498a65ad388c3e",
@@ -245,7 +197,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-7a7c2a0746632417",
@@ -261,7 +213,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-991e14b34c363df7",
@@ -277,7 +229,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-318f2afbddccb179",
@@ -293,7 +245,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-072ff1b97fb7bb01",
@@ -309,23 +261,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-ac95f5d55e76c713",
-      "contentId": "/letter-of-explanation/bank-statement-deposits",
-      "path": "/letter-of-explanation/bank-statement-deposits",
-      "risk": "medium",
-      "decision": "BLOCKED_PROHIBITED_CLAIM",
-      "reason": "credit-repair-service",
-      "checks": {
-        "prohibitedClaims": "fail",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-67b6b7df15556077",
@@ -341,7 +277,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-037f00bf9692ed77",
@@ -357,7 +293,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-99bb8474f6f6951b",
@@ -373,23 +309,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-fec22fd19cd48c0c",
-      "contentId": "/auto-loan/income-verification",
-      "path": "/auto-loan/income-verification",
-      "risk": "medium",
-      "decision": "BLOCKED_PROHIBITED_CLAIM",
-      "reason": "credit-repair-service",
-      "checks": {
-        "prohibitedClaims": "fail",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-c883206bc580aa35",
@@ -405,7 +325,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-3480eb79b9152ef4",
@@ -421,7 +341,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-73a407b6ea3402c2",
@@ -437,23 +357,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-33d9edca6be0b418",
-      "contentId": "/goodwill-letter-credit",
-      "path": "/goodwill-letter-credit",
-      "risk": "regulated",
-      "decision": "BLOCKED_MISSING_DISCLOSURE",
-      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
-      "checks": {
-        "prohibitedClaims": "pass",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-f828696b3d1742df",
@@ -469,7 +373,23 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-9ffef5c07ef23026",
+      "contentId": "/sued-by-debt-collector",
+      "path": "/sued-by-debt-collector",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-97e514322a8d1466",
@@ -485,7 +405,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "pass"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-219208eda71b488f",
@@ -501,7 +421,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-eadf372cb179ab05",
@@ -517,7 +437,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-767906a3cfb63382",
@@ -533,7 +453,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-721dbd6aea682c46",
@@ -549,55 +469,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-6f10157b8c4d8c66",
-      "contentId": "/equifax-dispute-address",
-      "path": "/equifax-dispute-address",
-      "risk": "regulated",
-      "decision": "BLOCKED_MISSING_DISCLOSURE",
-      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
-      "checks": {
-        "prohibitedClaims": "pass",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-e6d18fac723b832e",
-      "contentId": "/experian-dispute-address",
-      "path": "/experian-dispute-address",
-      "risk": "regulated",
-      "decision": "BLOCKED_MISSING_DISCLOSURE",
-      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
-      "checks": {
-        "prohibitedClaims": "pass",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
-    },
-    {
-      "auditId": "safeharbor-314f6d0e4804bd5b",
-      "contentId": "/transunion-dispute-address",
-      "path": "/transunion-dispute-address",
-      "risk": "regulated",
-      "decision": "BLOCKED_MISSING_DISCLOSURE",
-      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
-      "checks": {
-        "prohibitedClaims": "pass",
-        "requiredDisclosures": "fail",
-        "sourceRequiredClaims": "pass",
-        "templateLeakage": "pass",
-        "selfServiceBoundary": "fail"
-      },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-a1879ee382d73b0a",
@@ -613,7 +485,7 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     },
     {
       "auditId": "safeharbor-755142ba2970c713",
@@ -629,7 +501,119 @@
         "templateLeakage": "pass",
         "selfServiceBoundary": "fail"
       },
-      "decidedAt": "2026-12-13T03:17:33.131Z"
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-0632dc6eea886b32",
+      "contentId": "/credit-saint-promo-code",
+      "path": "/credit-saint-promo-code",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-1fd9058c634ea352",
+      "contentId": "/the-credit-people-promo-code",
+      "path": "/the-credit-people-promo-code",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-1614bd5096cd752b",
+      "contentId": "/credit-repair-companies-compared",
+      "path": "/credit-repair-companies-compared",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-8c5daba4601dcea0",
+      "contentId": "/credit-saint-cost",
+      "path": "/credit-saint-cost",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-4ad473fba88b4983",
+      "contentId": "/credit-saint-alternative",
+      "path": "/credit-saint-alternative",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-6b9771c7c8e42d16",
+      "contentId": "/lexington-law-promo-code",
+      "path": "/lexington-law-promo-code",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
+    },
+    {
+      "auditId": "safeharbor-4f82692b60f1ab89",
+      "contentId": "/questions/how-much-does-credit-repair-cost",
+      "path": "/questions/how-much-does-credit-repair-cost",
+      "risk": "regulated",
+      "decision": "BLOCKED_MISSING_DISCLOSURE",
+      "reason": "self-service,no-guarantee,truthful-info,not-legal-credit-repair,supporting-documents",
+      "checks": {
+        "prohibitedClaims": "pass",
+        "requiredDisclosures": "fail",
+        "sourceRequiredClaims": "pass",
+        "templateLeakage": "pass",
+        "selfServiceBoundary": "fail"
+      },
+      "decidedAt": "2027-01-02T11:44:01.597Z"
     }
   ]
 }
