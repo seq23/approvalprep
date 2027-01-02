@@ -100,5 +100,63 @@ let recorded = 0;
   const r = await post(db, '198.51.100.10', NOW, JSON.stringify({ ...EVENT, email: 'a@b.test' }));
   if (r.status !== 400 || rows(db) !== 0) fail(`a body with an email field was stored (${r.status})`);
 }
+// 8. The Stripe order id opens the buyer's download, so no saved column ever holds it, whatever was sent and however it
+// was written; the product and a pin's id beside it are kept.
+{
+  const db = fakeD1();
+  const secret = 'a1B2c3D4e5F6';
+  const id = `cs_live_${secret}`;
+  const cases = [
+    { path: `/checkout/success?session_id=${id}&sku=credit-letter-kit&utm_content=pin-7` },
+    { path: `https://approvalprep.com/checkout/success/?sku=x&session%5Fid=${id}`, sessionIdHash: id },
+    { path: '/kits', targetUrl: `/api/download-file?session_id=${id}&type=pdf`, source: `site ${id}`, sku: id },
+    { path: `//[bad?session_id=${id}` },
+    { path: '/kits', sessionIdHash: `fnv1a_${id}` },
+    { path: `/kits?back=cs%5Flive%5F${secret}`, sku: `cs%5Flive%5F${secret}` },
+    { path: `/kits?SESSION_ID=CS_LIVE_${secret}`, source: `CS_TEST_${secret}` },
+    { path: '/kits', sku: `cs_li\nve_${secret}`, source: `cs_livecs_live__${secret}` },
+    { path: `/kits?next=%2Fcheckout%2Fsuccess%3Fsession_id%3Dcs%255Flive%255F${secret}` },
+  ];
+  for (const c of cases) await post(db, '198.51.100.11', NOW, JSON.stringify({ ...EVENT, event: 'checkout_success_seen', ...c }));
+  const saved = db.raw.prepare('SELECT * FROM conversion_events').all();
+  if (saved.length !== cases.length) fail(`the order-id cases recorded ${saved.length} rows, want ${cases.length}`);
+  const leaked = saved.filter((r) => JSON.stringify(r).toLowerCase().includes(secret.toLowerCase()));
+  if (leaked.length) fail(`an order id was saved: ${JSON.stringify(leaked[0])}`);
+  if (saved[0].path !== '/checkout/success?sku=credit-letter-kit&utm_content=pin-7') fail(`the rest of the address was lost: ${saved[0].path}`);
+  if (saved[2].target_url !== '/api/download-file?type=pdf') fail(`the link clicked was lost: ${saved[2].target_url}`);
+  recorded += saved.length;
+}
+// 9. The page does not send the id either: its own script, run on the live thank-you address (which ends in a slash),
+// through the page opening and a click on a download button. It also counts the sale there.
+{
+  const page = fs.readFileSync('src/components/AnalyticsEvent.astro', 'utf8');
+  const script = page.match(/<script is:inline define:vars=\{\{ surface \}\}>([\s\S]*?)<\/script>/)?.[1];
+  if (!script) fail('the page script was not found');
+  const href = 'https://approvalprep.com/checkout/success/?session_id=cs_live_a1B2c3&sku=kit';
+  const sent = [];
+  const on = {};
+  class Element { constructor(a) { this.a = a; this.classList = { contains: (c) => (a.class || '').split(' ').includes(c) }; }
+    closest(s) { return s === 'a,button' ? this : null; } getAttribute(k) { return this.a[k] ?? null; } }
+  const run = new Function('window', 'document', 'navigator', 'localStorage', 'Element', 'Blob', 'fetch', 'surface', script);
+  run({ location: new URL(href) },
+    { referrer: href, addEventListener: (name, fn) => { on[name] = fn; } },
+    { sendBeacon: (_, b) => { sent.push(b.text); return true; } },
+    { getItem: () => null, setItem() {} }, Element, class { constructor(p) { this.text = p.join(''); } }, () => fail('no beacon'), 'site');
+  on.DOMContentLoaded();
+  on.click({ target: new Element({ class: 'button secondary secondary-button', href: '/api/download-file?session_id=cs_live_a1B2c3&type=pdf' }) });
+  const events = sent.map((s) => JSON.parse(s));
+  if (events.map((e) => e.event).join() !== 'page_view,checkout_success_seen,product_cta_click') fail(`the thank-you page sent ${events.map((e) => e.event).join() || 'nothing'}: a paid sale must be counted there`);
+  if (sent.some((s) => s.includes('a1B2c3'))) fail(`the page sends the order id: ${sent.find((s) => s.includes('a1B2c3'))}`);
+  if (events[2].targetUrl !== '/api/download-file?type=pdf') fail(`the page lost the link clicked: ${events[2].targetUrl}`);
+}
+// 10. The next page (and any tool on it) is never told the thank-you address: the layout sends the site name only.
+{
+  const layout = fs.readFileSync('src/layouts/BaseLayout.astro', 'utf8');
+  const rule = layout.match(/\{\/(.+)\/\.test\(Astro\.url\.pathname\) && <meta name="referrer" content="strict-origin" \/>\}/);
+  if (!rule) fail('the thank-you page tells the next page its full address, which holds the order id');
+  for (const p of ['/checkout/success', '/checkout/success/', '/download/']) if (!new RegExp(rule[1]).test(p)) fail(`${p} tells the next page its full address`);
+  if (new RegExp(rule[1]).test('/pricing/')) fail('the referrer rule reaches ordinary pages');
+  if (/\$\{session_id\}`/.test(layout)) fail('the thank-you page prints the whole order id on screen');
+}
 if (recorded === 0) fail('zero events recorded: the guard examined nothing');
 console.log(`[validate:track-event-limits] OK recorded=${recorded} limits=${JSON.stringify(TRACK_LIMITS)}`);

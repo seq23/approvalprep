@@ -137,7 +137,7 @@ for (const [name, fetchImpl] of Object.entries(UNKNOWN)) {
   test(`order page: when ${name}, it says we could not check and offers Try again`, async () => {
     const page = await orderPage(fetchImpl);
     assert.ok(page.status.startsWith(ORDER_UNCHECKED), page.status);
-    assert.match(page.status, /Session: cs_test_x$/);
+    assert.match(page.status, /Order reference: …test_x$/);
     assert.equal(page.title, 'Your files are not open');
     assert.equal(page.eyebrow, 'Your order');
     assert.equal(page.badgeHidden, true);
