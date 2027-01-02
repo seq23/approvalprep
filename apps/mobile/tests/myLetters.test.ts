@@ -32,3 +32,11 @@ test('free list retains absolute answer date but gates paid counts and answer re
   assert.throws(() => recordAnswer(sent, 'Verified', false));
   assert.equal(myLetters([], false).rows.length, 0);
 });
+test('once the answer date has passed, a free list asks if the bureau answered; the day count stays the kit\'s', () => {
+  const sent = { ...newDispute('free-late'), status: 'sent' as const, sentDate: '2026-11-06' };
+  const on = (day: number, kit = false) => myLetters([sent], kit, new Date(2026, 11, day, 12)).rows[0].sub;
+  assert.doesNotMatch(on(6), /Did the bureau answer/, 'not on the day itself');
+  assert.match(on(7), /Did the bureau answer\? The date was Dec 6, 2026/);
+  assert.doesNotMatch(on(7), /\d+ days/);
+  assert.doesNotMatch(on(7, true), /Did the bureau answer/, 'the kit keeps its day count');
+});
